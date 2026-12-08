@@ -59,6 +59,24 @@ public sealed class HappierSessionSummaryDto
     [JsonProperty("permissionMode")]
     public string PermissionMode { get; init; } = string.Empty;
 
+    [JsonProperty("section")]
+    public string Section { get; init; } = "inactive";
+
+    [JsonProperty("pinned")]
+    public bool Pinned { get; init; }
+
+    [JsonProperty("pinnedOrder")]
+    public int? PinnedOrder { get; init; }
+
+    [JsonProperty("attentionState")]
+    public string AttentionState { get; init; } = "quiet";
+
+    [JsonProperty("hasUnread")]
+    public bool HasUnread { get; init; }
+
+    [JsonProperty("lastViewedSessionSeq")]
+    public int? LastViewedSessionSeq { get; init; }
+
     [JsonProperty("active")]
     public bool Active { get; init; }
 
@@ -85,6 +103,9 @@ public sealed class HappierSessionSummaryDto
 
     [JsonProperty("activeAt")]
     public long ActiveAt { get; init; }
+
+    [JsonProperty("meaningfulActivityAt")]
+    public long MeaningfulActivityAt { get; init; }
 
     [JsonProperty("archived")]
     public bool Archived { get; init; }
@@ -163,6 +184,61 @@ public sealed class HappierSendMessageResponse
 
     [JsonProperty("pendingCount")]
     public int? PendingCount { get; init; }
+}
+
+public sealed class HappierSetReadStateRequest
+{
+    [Required]
+    [MaxLength(16)]
+    [JsonProperty("state")]
+    public string State { get; set; } = "read";
+}
+
+public sealed class HappierSetReadStateResponse
+{
+    [JsonProperty("ok")]
+    public bool Ok { get; init; }
+
+    [JsonProperty("state")]
+    public string State { get; init; } = "read";
+
+    [JsonProperty("lastViewedSessionSeq")]
+    public int? LastViewedSessionSeq { get; init; }
+}
+
+public sealed class HappierSetPinRequest
+{
+    [JsonProperty("pinned")]
+    public bool Pinned { get; set; }
+}
+
+public sealed class HappierSetPinResponse
+{
+    [JsonProperty("ok")]
+    public bool Ok { get; init; }
+
+    [JsonProperty("pinned")]
+    public bool Pinned { get; init; }
+}
+
+public sealed class HappierRenameSessionRequest
+{
+    [Required]
+    [MaxLength(512)]
+    [JsonProperty("title")]
+    public string Title { get; set; } = string.Empty;
+}
+
+public sealed class HappierRenameSessionResponse
+{
+    [JsonProperty("ok")]
+    public bool Ok { get; init; }
+
+    [JsonProperty("title")]
+    public string Title { get; init; } = string.Empty;
+
+    [JsonProperty("metadataVersion")]
+    public int MetadataVersion { get; init; }
 }
 
 public sealed class HappierSpawnTargetsResponse

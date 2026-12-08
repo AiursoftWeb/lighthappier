@@ -17,8 +17,19 @@ public sealed class FakeHappierRelayServer : IAsyncDisposable
         public int Seq { get; set; }
         public bool Active { get; set; }
         public bool Thinking { get; set; }
+        public string? LatestTurnStatus { get; set; } = "completed";
+        public int? LastViewedSessionSeq { get; set; }
+        public long? UnreadSince { get; set; }
+        public int PendingCount { get; set; }
+        public int PendingBlockedCount { get; set; }
+        public int PendingPermissionRequestCount { get; set; }
+        public int PendingUserActionRequestCount { get; set; }
+        public bool HasRuntimeIssue { get; set; }
+        public string? RuntimeActivityState { get; set; }
+        public int? RuntimeActivityActiveCount { get; set; }
         public long CreatedAt { get; init; }
         public long UpdatedAt { get; set; }
+        public long? MeaningfulActivityAt { get; set; }
         public long? ArchivedAt { get; init; }
         public int MetadataVersion { get; set; } = 1;
         public required JObject PlainMetadata { get; set; }
@@ -27,20 +38,29 @@ public sealed class FakeHappierRelayServer : IAsyncDisposable
     }
 
     public sealed record RecordedRpcCall(string Method, string? SessionId, JToken? DecryptedParams);
+    public sealed record RecordedReadStateCall(string SessionId, string State, int? ResultingLastViewedSeq);
+    public sealed record RecordedPinCall(string SessionId, bool Pinned);
+
+    private sealed record FakePinRecord(string? SortKey, long PinnedAt);
 
     private WebApplication? _app;
     private readonly byte[] _accountPublicKey;
     private readonly byte[] _machineDek;
     private readonly string _machineDekEnvelopeB64;
     private readonly ConcurrentDictionary<string, FakeSessionRecord> _sessions = new(StringComparer.Ordinal);
+    private readonly ConcurrentDictionary<string, FakePinRecord> _pins = new(StringComparer.Ordinal);
 
     public string BaseUrl { get; private set; } = string.Empty;
     public string Token => "fake-happier-jwt-token";
     public string AccessKeyJson { get; }
     public int MessagesEndpointHitCount;
     public bool SimulateProviderSafeUnsupported { get; set; }
+    public bool SimulateNextPatchVersionMismatch { get; set; }
+    public List<string> ExplicitPinnedOrder { get; } = [];
     public ConcurrentQueue<JObject> ReceivedPendingRecords { get; } = new();
     public ConcurrentQueue<RecordedRpcCall> RpcCalls { get; } = new();
+    public ConcurrentQueue<RecordedReadStateCall> ReadStateCalls { get; } = new();
+    public ConcurrentQueue<RecordedPinCall> PinCalls { get; } = new();
 
     public FakeHappierRelayServer()
     {
@@ -62,6 +82,60 @@ public sealed class FakeHappierRelayServer : IAsyncDisposable
         }.ToString(Formatting.None);
 
         SeedDefaultSessions();
+    }
+
+    public FakeSessionRecord GetSession(string sessionId) => _sessions[sessionId];
+
+    public bool IsPinned(string sessionId) => _pins.ContainsKey(sessionId);
+
+    public void SetPinned(string sessionId, bool pinned, string? sortKey = null, long? pinnedAt = null)
+    {
+        if (pinned)
+        {
+            _pins[sessionId] = new FakePinRecord(
+                sortKey,
+                pinnedAt ?? DateTimeOffset.UtcNow.ToUnixTimeMilliseconds());
+        }
+        else
+        {
+            _pins.TryRemove(sessionId, out _);
+        }
+    }
+
+    public FakeSessionRecord UpsertCustomSession(
+        string id,
+        string title,
+        string path,
+        string backend,
+        bool active,
+        bool thinking,
+        string? latestTurnStatus = "completed",
+        int seq = 3,
+        int? lastViewedSessionSeq = 3,
+        long? meaningfulActivityAt = null,
+        int pendingPermissionRequestCount = 0,
+        bool hasRuntimeIssue = false)
+    {
+        var record = CreateSessionRecord(
+            id: id,
+            title: title,
+            path: path,
+            backend: backend,
+            active: active,
+            thinking: thinking);
+        record.Seq = seq;
+        record.LatestTurnStatus = latestTurnStatus;
+        record.LastViewedSessionSeq = lastViewedSessionSeq;
+        if (meaningfulActivityAt.HasValue)
+        {
+            record.MeaningfulActivityAt = meaningfulActivityAt.Value;
+            record.UpdatedAt = meaningfulActivityAt.Value;
+        }
+
+        record.PendingPermissionRequestCount = pendingPermissionRequestCount;
+        record.HasRuntimeIssue = hasRuntimeIssue;
+        _sessions[id] = record;
+        return record;
     }
 
     public async Task StartAsync()
@@ -95,6 +169,73 @@ public sealed class FakeHappierRelayServer : IAsyncDisposable
             return Results.Text(body.ToString(Formatting.None), "application/json");
         });
 
+        _app.MapGet("/v2/session-organization", (HttpContext ctx) =>
+        {
+            if (!IsAuthorized(ctx))
+            {
+                return Results.Unauthorized();
+            }
+
+            var pinsArr = new JArray();
+            foreach (var kv in _pins)
+            {
+                pinsArr.Add(new JObject
+                {
+                    ["sessionId"] = kv.Key,
+                    ["sortKey"] = kv.Value.SortKey is null ? JValue.CreateNull() : new JValue(kv.Value.SortKey),
+                    ["pinnedAt"] = kv.Value.PinnedAt
+                });
+            }
+
+            var orderArr = new JArray();
+            for (var i = 0; i < ExplicitPinnedOrder.Count; i++)
+            {
+                orderArr.Add(new JObject
+                {
+                    ["scopeKind"] = "pinned",
+                    ["scopeKey"] = "",
+                    ["itemKind"] = "session",
+                    ["itemKey"] = ExplicitPinnedOrder[i],
+                    ["position"] = i
+                });
+            }
+
+            var body = new JObject
+            {
+                ["snapshot"] = new JObject
+                {
+                    ["pins"] = pinsArr,
+                    ["orderEntries"] = orderArr
+                }
+            };
+            return Results.Text(body.ToString(Formatting.None), "application/json");
+        });
+
+        _app.MapPut("/v2/session-organization/pins/{sessionId}", async (HttpContext ctx, string sessionId) =>
+        {
+            if (!IsAuthorized(ctx))
+            {
+                return Results.Unauthorized();
+            }
+
+            if (!_sessions.ContainsKey(sessionId))
+            {
+                return Results.NotFound(new { error = "Session not found" });
+            }
+
+            using var sr = new StreamReader(ctx.Request.Body, Encoding.UTF8);
+            var json = JObject.Parse(await sr.ReadToEndAsync());
+            var pinned = json["pinned"]?.Value<bool>() ?? false;
+            SetPinned(sessionId, pinned);
+            PinCalls.Enqueue(new RecordedPinCall(sessionId, pinned));
+
+            var resp = new JObject
+            {
+                ["pinned"] = pinned
+            };
+            return Results.Text(resp.ToString(Formatting.None), "application/json");
+        });
+
         _app.MapGet("/v2/sessions/{sessionId}", (HttpContext ctx, string sessionId) =>
         {
             if (!IsAuthorized(ctx))
@@ -112,6 +253,113 @@ public sealed class FakeHappierRelayServer : IAsyncDisposable
                 ["session"] = SerializeSessionJson(s)
             };
             return Results.Text(body.ToString(Formatting.None), "application/json");
+        });
+
+        _app.MapPost("/v2/sessions/{sessionId}/read-state", async (HttpContext ctx, string sessionId) =>
+        {
+            if (!IsAuthorized(ctx))
+            {
+                return Results.Unauthorized();
+            }
+
+            if (!_sessions.TryGetValue(sessionId, out var s))
+            {
+                return Results.NotFound(new { error = "Session not found" });
+            }
+
+            using var sr = new StreamReader(ctx.Request.Body, Encoding.UTF8);
+            var json = JObject.Parse(await sr.ReadToEndAsync());
+            var state = json["state"]?.Value<string>();
+            if (state is not ("read" or "unread"))
+            {
+                return Results.BadRequest(new { error = "invalid-read-state" });
+            }
+
+            if (state == "read")
+            {
+                s.LastViewedSessionSeq = s.Seq;
+                s.UnreadSince = null;
+            }
+            else
+            {
+                s.LastViewedSessionSeq = Math.Max(0, s.Seq - 1);
+                s.UnreadSince = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+            }
+
+            ReadStateCalls.Enqueue(new RecordedReadStateCall(sessionId, state, s.LastViewedSessionSeq));
+
+            var resp = new JObject
+            {
+                ["success"] = true,
+                ["state"] = state,
+                ["lastViewedSessionSeq"] = s.LastViewedSessionSeq.HasValue
+                    ? new JValue(s.LastViewedSessionSeq.Value)
+                    : JValue.CreateNull(),
+                ["didChange"] = true
+            };
+            return Results.Text(resp.ToString(Formatting.None), "application/json");
+        });
+
+        _app.MapPatch("/v2/sessions/{sessionId}", async (HttpContext ctx, string sessionId) =>
+        {
+            if (!IsAuthorized(ctx))
+            {
+                return Results.Unauthorized();
+            }
+
+            if (!_sessions.TryGetValue(sessionId, out var s))
+            {
+                return Results.NotFound(new { error = "Session not found" });
+            }
+
+            using var sr = new StreamReader(ctx.Request.Body, Encoding.UTF8);
+            var json = JObject.Parse(await sr.ReadToEndAsync());
+            var metaPatch = json["metadata"] as JObject;
+            if (metaPatch is null)
+            {
+                return Results.BadRequest(new { error = "Invalid parameters" });
+            }
+
+            var encCtx = new HappierEncryptionContext(HappierEncryptionVariant.DataKey, s.Dek);
+            if (SimulateNextPatchVersionMismatch)
+            {
+                SimulateNextPatchVersionMismatch = false;
+                s.PlainMetadata["concurrentDaemonFlag"] = "preserved-on-retry";
+                s.MetadataVersion++;
+            }
+
+            var expectedVersion = metaPatch["expectedVersion"]?.Value<int>() ?? -1;
+            if (expectedVersion != s.MetadataVersion)
+            {
+                var conflict = new JObject
+                {
+                    ["success"] = false,
+                    ["error"] = "version-mismatch",
+                    ["metadata"] = new JObject
+                    {
+                        ["version"] = s.MetadataVersion,
+                        ["value"] = HappierCrypto.EncryptToBase64(encCtx, s.PlainMetadata)
+                    }
+                };
+                return Results.Text(conflict.ToString(Formatting.None), "application/json");
+            }
+
+            var cipher = metaPatch["ciphertext"]?.Value<string>();
+            var decrypted = HappierCrypto.DecryptFromBase64(encCtx, cipher) as JObject;
+            Assert.IsNotNull(decrypted, "PATCH /v2/sessions/:id metadata ciphertext failed AES-256-GCM decryption.");
+
+            s.PlainMetadata = decrypted;
+            s.MetadataVersion++;
+
+            var okResp = new JObject
+            {
+                ["success"] = true,
+                ["metadata"] = new JObject
+                {
+                    ["version"] = s.MetadataVersion
+                }
+            };
+            return Results.Text(okResp.ToString(Formatting.None), "application/json");
         });
 
         _app.MapGet("/v1/sessions/{sessionId}/messages", (HttpContext ctx, string sessionId) =>
@@ -351,6 +599,7 @@ public sealed class FakeHappierRelayServer : IAsyncDisposable
 
                     if (!string.IsNullOrWhiteSpace(firstText))
                     {
+                        spawned.LatestTurnStatus = "running";
                         AppendEncryptedMessage(
                             spawned,
                             new JObject
@@ -447,6 +696,9 @@ public sealed class FakeHappierRelayServer : IAsyncDisposable
             }
         });
 
+        // Completed turn not yet viewed -> green "ready" dot!
+        active.LatestTurnStatus = "completed";
+        active.LastViewedSessionSeq = 0;
         _sessions[active.Id] = active;
 
         var idle = CreateSessionRecord(
@@ -461,6 +713,9 @@ public sealed class FakeHappierRelayServer : IAsyncDisposable
             ["role"] = "user",
             ["content"] = new JObject { ["type"] = "text", ["text"] = "Inspect recent Caddy latency spikes." }
         });
+        // Already read and not working -> "quiet" (NO dot at all!)
+        idle.LatestTurnStatus = "completed";
+        idle.LastViewedSessionSeq = idle.Seq;
         _sessions[idle.Id] = idle;
 
         // Hidden system helper session (must be filtered out)
@@ -510,6 +765,7 @@ public sealed class FakeHappierRelayServer : IAsyncDisposable
             Thinking = thinking,
             CreatedAt = now - 600_000,
             UpdatedAt = now,
+            MeaningfulActivityAt = now,
             ArchivedAt = archivedAt,
             PlainMetadata = new JObject
             {
@@ -534,6 +790,7 @@ public sealed class FakeHappierRelayServer : IAsyncDisposable
         {
             session.Seq++;
             session.UpdatedAt = now;
+            session.MeaningfulActivityAt = now;
             session.Messages.Add(new JObject
             {
                 ["id"] = $"msg-{session.Id}-{session.Seq}",
@@ -559,14 +816,33 @@ public sealed class FakeHappierRelayServer : IAsyncDisposable
             ["seq"] = s.Seq,
             ["createdAt"] = s.CreatedAt,
             ["updatedAt"] = s.UpdatedAt,
+            ["meaningfulActivityAt"] = s.MeaningfulActivityAt ?? s.UpdatedAt,
             ["active"] = s.Active,
             ["activeAt"] = s.UpdatedAt,
             ["archivedAt"] = s.ArchivedAt,
             ["thinking"] = s.Thinking,
-            ["latestTurnStatus"] = "completed",
-            ["pendingCount"] = 0,
-            ["pendingPermissionRequestCount"] = 0,
-            ["pendingUserActionRequestCount"] = 0,
+            ["lastViewedSessionSeq"] = s.LastViewedSessionSeq.HasValue
+                ? new JValue(s.LastViewedSessionSeq.Value)
+                : JValue.CreateNull(),
+            ["unreadSince"] = s.UnreadSince.HasValue
+                ? new JValue(s.UnreadSince.Value)
+                : JValue.CreateNull(),
+            ["latestTurnStatus"] = s.LatestTurnStatus is null
+                ? JValue.CreateNull()
+                : new JValue(s.LatestTurnStatus),
+            ["lastRuntimeIssue"] = s.HasRuntimeIssue
+                ? new JObject { ["kind"] = "error", ["message"] = "Runtime failure" }
+                : JValue.CreateNull(),
+            ["runtimeActivityState"] = s.RuntimeActivityState is null
+                ? JValue.CreateNull()
+                : new JValue(s.RuntimeActivityState),
+            ["runtimeActivityActiveCount"] = s.RuntimeActivityActiveCount.HasValue
+                ? new JValue(s.RuntimeActivityActiveCount.Value)
+                : JValue.CreateNull(),
+            ["pendingCount"] = s.PendingCount,
+            ["pendingBlockedCount"] = s.PendingBlockedCount,
+            ["pendingPermissionRequestCount"] = s.PendingPermissionRequestCount,
+            ["pendingUserActionRequestCount"] = s.PendingUserActionRequestCount,
             ["encryptionMode"] = "e2ee",
             ["dataEncryptionKey"] = s.DekEnvelopeB64,
             ["metadataVersion"] = s.MetadataVersion,

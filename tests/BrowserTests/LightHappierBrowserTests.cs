@@ -1,4 +1,5 @@
 using System.Text.RegularExpressions;
+using Newtonsoft.Json.Linq;
 using static Microsoft.Playwright.Assertions;
 
 namespace Aiursoft.LightHappier.Tests.BrowserTests;
@@ -73,7 +74,7 @@ public class LightHappierBrowserTests : BrowserTestBase
         await Expect(Page.Locator("#chat-title")).ToHaveTextAsync("Build Aiursoft.LightHappier");
 
         // 2. Last N messages, collapsed tool summary, and <options> chips
-        await Expect(Page.Locator(".tool-pill-line")).ToContainTextAsync("run_command ×2");
+        await Expect(Page.Locator(".tool-pill-line")).ToContainTextAsync("run_command \u00d72");
         var runTestsChip = Page.Locator(".option-chip", new() { HasTextString = "Run tests" });
         await Expect(runTestsChip).ToBeVisibleAsync();
 
@@ -98,5 +99,94 @@ public class LightHappierBrowserTests : BrowserTestBase
 
         await Expect(Page.Locator("#chat-title")).ToContainTextAsync("Spawned in new-work");
         await Expect(Page.Locator(".msg-row-user .msg-bubble").First).ToHaveTextAsync("Hello from Playwright!");
+    }
+
+    [TestMethod]
+    public async Task SidebarParityDotsReadStatePinRenameAndSearchInBrowser()
+    {
+        _fakeRelay!.UpsertCustomSession(
+            id: "sess-working",
+            title: "Background Migration Worker",
+            path: "/home/anduin/worker",
+            backend: "claude",
+            active: true,
+            thinking: true,
+            latestTurnStatus: "running",
+            seq: 4,
+            lastViewedSessionSeq: 4);
+
+        await Page.SetViewportSizeAsync(1280, 800);
+        await Page.GotoAsync("/Account/Login?returnUrl=%2F");
+        var form = Page.Locator("form").Filter(new() { Has = Page.Locator("#EmailOrUserName") });
+        await form.Locator("#EmailOrUserName").FillAsync("admin@default.com");
+        await form.Locator("#Password").FillAsync("Admin@123456!");
+        await form.Locator("button[type=submit]").ClickAsync();
+        await Expect(Page).ToHaveURLAsync(new Regex(@"\/(?:#session=.*)?$"));
+
+        // 1. Section headers (ACTIVE & INACTIVE initially; PINNED hidden when empty)
+        await Expect(Page.Locator("[data-section-header='pinned']")).ToHaveCountAsync(0);
+        await Expect(Page.Locator("[data-section-header='active']")).ToHaveTextAsync("Active");
+        await Expect(Page.Locator("[data-section-header='inactive']")).ToHaveTextAsync("Inactive");
+
+        // 2. Dot colors & dot-first ordering:
+        //    - sess-working is first with blue spinner (data-dot="working")
+        //    - sess-active is second with green dot (data-dot="ready", preserved during passive preview)
+        //    - sess-idle is quiet with ZERO dots (count == 0) and shows relative time instead
+        await Expect(Page.Locator("#session-list .session-item").First).ToHaveAttributeAsync("data-session-id", "sess-working");
+        await Expect(Page.Locator("[data-session-id='sess-working'] [data-dot='working']")).ToBeVisibleAsync();
+
+        var activeRow = Page.Locator("[data-session-id='sess-active']");
+        await Expect(activeRow.Locator("[data-dot='ready']")).ToBeVisibleAsync();
+
+        var idleRow = Page.Locator("[data-session-id='sess-idle']");
+        await Expect(idleRow).ToHaveAttributeAsync("data-attention", "quiet");
+        await Expect(idleRow.Locator("[data-dot]")).ToHaveCountAsync(0);
+        await Expect(idleRow.Locator(".session-time")).ToBeVisibleAsync();
+
+        // 3. Clicking sess-active clears its green dot immediately and syncs read-state upstream
+        await activeRow.Locator(".session-main").ClickAsync();
+        await Expect(Page.Locator("#chat-title")).ToHaveTextAsync("Build Aiursoft.LightHappier");
+        await Expect(activeRow).ToHaveAttributeAsync("data-attention", "quiet");
+        await Expect(activeRow.Locator("[data-dot]")).ToHaveCountAsync(0);
+
+        // 4. Row action menu ("...") -> Mark as unread restores the green dot
+        await activeRow.HoverAsync();
+        await activeRow.Locator(".session-action-more").ClickAsync();
+        await Expect(Page.Locator("#row-action-menu")).ToBeVisibleAsync();
+        await Page.Locator("#menu-btn-read").ClickAsync();
+        await Expect(activeRow.Locator("[data-dot='ready']")).ToBeVisibleAsync();
+
+        // Clicking sess-active again marks it read and removes the green dot
+        await activeRow.Locator(".session-main").ClickAsync();
+        await Expect(activeRow.Locator("[data-dot]")).ToHaveCountAsync(0);
+
+        // 5. Pinning sess-idle hoists it into a new PINNED section at the very top
+        await idleRow.HoverAsync();
+        await idleRow.Locator(".session-action-pin").ClickAsync();
+        await Expect(Page.Locator("[data-section-header='pinned']")).ToHaveTextAsync("Pinned");
+        await Expect(Page.Locator("#session-list .session-item").First).ToHaveAttributeAsync("data-session-id", "sess-idle");
+        await Expect(idleRow).ToHaveAttributeAsync("data-section", "pinned");
+        await Expect(idleRow).ToHaveAttributeAsync("data-pinned", "true");
+
+        // 6. Renaming sess-active via chat header pencil button syncs E2EE metadata upstream
+        await Page.Locator("#btn-rename-chat").ClickAsync();
+        await Expect(Page.Locator("#rename-dialog")).ToBeVisibleAsync();
+        await Page.Locator("#rename-title-input").FillAsync("Happier Parity Verified");
+        await Page.Locator("#btn-submit-rename").ClickAsync();
+
+        await Expect(Page.Locator("#chat-title")).ToHaveTextAsync("Happier Parity Verified");
+        await Expect(activeRow.Locator(".session-title")).ToHaveTextAsync("Happier Parity Verified");
+        Assert.AreEqual(
+            "Happier Parity Verified",
+            _fakeRelay.GetSession("sess-active").PlainMetadata["summary"]?["text"]?.Value<string>());
+
+        // 7. Instant search & clear button
+        await Page.Locator("#session-search").FillAsync("Caddy");
+        await Expect(Page.Locator("#btn-clear-search")).ToBeVisibleAsync();
+        await Expect(Page.Locator("#session-list .session-item")).ToHaveCountAsync(1);
+        await Expect(Page.Locator("#session-list .session-item").First).ToContainTextAsync("Proart Caddy Log Audit");
+
+        await Page.Locator("#btn-clear-search").ClickAsync();
+        await Expect(Page.Locator("#session-list .session-item")).ToHaveCountAsync(3);
     }
 }

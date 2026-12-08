@@ -23,7 +23,7 @@ public class HappierApiController(
 
     [HttpGet("sessions")]
     public async Task<IActionResult> ListSessions(
-        [FromQuery] int limit = 40,
+        [FromQuery] int limit = 60,
         [FromQuery] bool includeArchived = false,
         CancellationToken ct = default)
     {
@@ -64,6 +64,69 @@ public class HappierApiController(
         return await ExecuteApiAsync(
             () => happierService.SendMessageAsync(sessionId, model, ct),
             "send session message");
+    }
+
+    [HttpPost("sessions/{sessionId}/read-state")]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> SetReadState(
+        [FromRoute] string sessionId,
+        [FromBody] HappierSetReadStateRequest? model,
+        CancellationToken ct = default)
+    {
+        if (model is null || !ModelState.IsValid)
+        {
+            return BadRequest(new HappierErrorResponse
+            {
+                Error = "Invalid read-state request payload.",
+                Code = "invalid_request"
+            });
+        }
+
+        return await ExecuteApiAsync(
+            () => happierService.SetSessionReadStateAsync(sessionId, model, ct),
+            "update session read state");
+    }
+
+    [HttpPost("sessions/{sessionId}/pin")]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> SetPin(
+        [FromRoute] string sessionId,
+        [FromBody] HappierSetPinRequest? model,
+        CancellationToken ct = default)
+    {
+        if (model is null || !ModelState.IsValid)
+        {
+            return BadRequest(new HappierErrorResponse
+            {
+                Error = "Invalid pin request payload.",
+                Code = "invalid_request"
+            });
+        }
+
+        return await ExecuteApiAsync(
+            () => happierService.SetSessionPinAsync(sessionId, model, ct),
+            "pin or unpin session");
+    }
+
+    [HttpPost("sessions/{sessionId}/rename")]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> RenameSession(
+        [FromRoute] string sessionId,
+        [FromBody] HappierRenameSessionRequest? model,
+        CancellationToken ct = default)
+    {
+        if (model is null || !ModelState.IsValid)
+        {
+            return BadRequest(new HappierErrorResponse
+            {
+                Error = "Invalid rename request payload.",
+                Code = "invalid_request"
+            });
+        }
+
+        return await ExecuteApiAsync(
+            () => happierService.RenameSessionAsync(sessionId, model, ct),
+            "rename session");
     }
 
     [HttpGet("spawn-targets")]
