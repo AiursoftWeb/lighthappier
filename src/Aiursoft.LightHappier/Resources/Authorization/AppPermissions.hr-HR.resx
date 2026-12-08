@@ -39,6 +39,9 @@
   <data name="Allows the permanent deletion of user accounts." xml:space="preserve">
     <value>Omogućuje trajno brisanje korisničkih računa.</value>
   </data>
+  <data name="Allows viewing all Happier sessions, reading recent messages, sending messages, and starting new sessions." xml:space="preserve">
+    <value>Omogućava pregled svih Happier sesija, čitanje nedavnih poruka, slanje poruka i pokretanje novih sesija.</value>
+  </data>
   <data name="Allows viewing and modifying global application settings." xml:space="preserve">
     <value>Omogućuje pregled i izmjenu globalnih postavki aplikacije.</value>
   </data>
@@ -95,6 +98,9 @@
   </data>
   <data name="Reboot This App" xml:space="preserve">
     <value>Ponovno pokreni ovu aplikaciju</value>
+  </data>
+  <data name="Talk With Happier" xml:space="preserve">
+    <value>Razgovaraj s Happierom</value>
   </data>
   <data name="View Background Jobs" xml:space="preserve">
     <value>Pregled pozadinskih poslova</value>

@@ -33,11 +33,23 @@
   <data name="Allow users to adjust their nickname in the profile management page." xml:space="preserve">
     <value>Cho phép người dùng điều chỉnh biệt danh của họ trên trang quản lý hồ sơ.</value>
   </data>
+  <data name="Base URL of the upstream Happier relay server (for example http://relay:3005 or https://happier.aiursoft.com)." xml:space="preserve">
+    <value>URL gốc của máy chủ trung chuyển Happier phía thượng nguồn (ví dụ http://relay:3005 hoặc https://happier.aiursoft.com).</value>
+  </data>
   <data name="Brand Home URL" xml:space="preserve">
     <value>URL trang chủ thương hiệu</value>
   </data>
   <data name="Brand Name" xml:space="preserve">
     <value>Tên thương hiệu</value>
+  </data>
+  <data name="Default built-in agent backend when starting a new session (for example agy, codex, claude, gemini, or opencode)." xml:space="preserve">
+    <value>Nền tảng agent tích hợp mặc định khi bắt đầu phiên mới (ví dụ: agy, codex, claude, gemini hoặc opencode).</value>
+  </data>
+  <data name="Default permission mode when starting a new session (for example yolo or default)." xml:space="preserve">
+    <value>Chế độ quyền truy cập mặc định khi bắt đầu phiên mới (ví dụ: yolo hoặc default).</value>
+  </data>
+  <data name="Default workspace directory pre-filled when starting a new session." xml:space="preserve">
+    <value>Thư mục làm việc mặc định được điền trước khi bắt đầu một phiên mới.</value>
   </data>
   <data name="Dummy Choice" xml:space="preserve">
     <value>Lựa chọn giả</value>
@@ -45,8 +57,32 @@
   <data name="Dummy Number" xml:space="preserve">
     <value>Số giả mạo</value>
   </data>
+  <data name="Happier Access Key JSON" xml:space="preserve">
+    <value>JSON khóa truy cập Happier</value>
+  </data>
+  <data name="Happier Default Backend" xml:space="preserve">
+    <value>Happier Default Backend</value>
+  </data>
+  <data name="Happier Default Directory" xml:space="preserve">
+    <value>Thư mục mặc định của Happier</value>
+  </data>
+  <data name="Happier Default Machine ID" xml:space="preserve">
+    <value>ID máy mặc định của Happier</value>
+  </data>
+  <data name="Happier Default Permission Mode" xml:space="preserve">
+    <value>Chế độ quyền mặc định của Happier</value>
+  </data>
+  <data name="Happier Server URL" xml:space="preserve">
+    <value>URL máy chủ Happier</value>
+  </data>
   <data name="ICP Number" xml:space="preserve">
     <value>Số đăng ký ICP</value>
+  </data>
+  <data name="JSON content of Happier access.key containing token and account encryption material. Stored encrypted at rest." xml:space="preserve">
+    <value>Nội dung JSON của access.key Happier chứa token và tài liệu mã hóa tài khoản. Được lưu trữ dưới dạng mã hóa khi nghỉ.</value>
+  </data>
+  <data name="Optional preferred Happier machine ID when starting a new session. Leave empty to auto-select the active machine." xml:space="preserve">
+    <value>ID máy tính Happier ưu tiên (tùy chọn) khi bắt đầu phiên mới. Để trống để tự động chọn máy tính đang hoạt động.</value>
   </data>
   <data name="Project Logo" xml:space="preserve">
     <value>Logo dự án</value>

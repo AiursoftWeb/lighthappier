@@ -39,6 +39,9 @@
   <data name="Allows the permanent deletion of user accounts." xml:space="preserve">
     <value>Sallii käyttäjätilien pysyvän poistamisen.</value>
   </data>
+  <data name="Allows viewing all Happier sessions, reading recent messages, sending messages, and starting new sessions." xml:space="preserve">
+    <value>Sallii kaikkien Happier-istuntojen näyttämisen, viimeaikaisen viestien lukemisen, viestien lähettämisen ja uusien istuntojen aloittamisen.</value>
+  </data>
   <data name="Allows viewing and modifying global application settings." xml:space="preserve">
     <value>Salli näytön ja muokkaus yleiset sovelluksen asetukset.</value>
   </data>
@@ -95,6 +98,9 @@
   </data>
   <data name="Reboot This App" xml:space="preserve">
     <value>Käynnistä tämä sovellus uudelleen</value>
+  </data>
+  <data name="Talk With Happier" xml:space="preserve">
+    <value>Keskustele Happierin kanssa</value>
   </data>
   <data name="View Background Jobs" xml:space="preserve">
     <value>Näytä taustatehtävät</value>

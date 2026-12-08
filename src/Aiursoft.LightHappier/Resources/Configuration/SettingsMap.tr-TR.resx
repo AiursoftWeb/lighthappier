@@ -33,11 +33,23 @@
   <data name="Allow users to adjust their nickname in the profile management page." xml:space="preserve">
     <value>Kullanıcıların profil yönetimi sayfasında takma isimlerini ayarlamasına izin ver.</value>
   </data>
+  <data name="Base URL of the upstream Happier relay server (for example http://relay:3005 or https://happier.aiursoft.com)." xml:space="preserve">
+    <value>Yukarı akış Happier iletim sunucusunun temel URL&apos;si (örneğin http://relay:3005 veya https://happier.aiursoft.com).</value>
+  </data>
   <data name="Brand Home URL" xml:space="preserve">
     <value>Marka Ana Sayfa URL&apos;si</value>
   </data>
   <data name="Brand Name" xml:space="preserve">
     <value>Marka Adı</value>
+  </data>
+  <data name="Default built-in agent backend when starting a new session (for example agy, codex, claude, gemini, or opencode)." xml:space="preserve">
+    <value>Yeni bir oturum başlatılırken varsayılan yerleşik ajan arka ucu (örneğin agy, codex, claude, gemini veya opencode).</value>
+  </data>
+  <data name="Default permission mode when starting a new session (for example yolo or default)." xml:space="preserve">
+    <value>Yeni bir oturum başlatırken varsayılan izin modu (örneğin yolo veya default).</value>
+  </data>
+  <data name="Default workspace directory pre-filled when starting a new session." xml:space="preserve">
+    <value>Yeni bir oturum başlatılırken önceden doldurulan varsayılan çalışma alanı dizini.</value>
   </data>
   <data name="Dummy Choice" xml:space="preserve">
     <value>Yanlış Seçim</value>
@@ -45,8 +57,32 @@
   <data name="Dummy Number" xml:space="preserve">
     <value>Yanlış Numara</value>
   </data>
+  <data name="Happier Access Key JSON" xml:space="preserve">
+    <value>Happier Erişim Anahtarı JSON</value>
+  </data>
+  <data name="Happier Default Backend" xml:space="preserve">
+    <value>Happier Varsayılan Arka Uç</value>
+  </data>
+  <data name="Happier Default Directory" xml:space="preserve">
+    <value>Happier Varsayılan Dizin</value>
+  </data>
+  <data name="Happier Default Machine ID" xml:space="preserve">
+    <value>Happier Varsayılan Makine Kimliği</value>
+  </data>
+  <data name="Happier Default Permission Mode" xml:space="preserve">
+    <value>Happier Varsayılan İzin Modu</value>
+  </data>
+  <data name="Happier Server URL" xml:space="preserve">
+    <value>Happier Sunucu URL</value>
+  </data>
   <data name="ICP Number" xml:space="preserve">
     <value>ICP Numarası</value>
+  </data>
+  <data name="JSON content of Happier access.key containing token and account encryption material. Stored encrypted at rest." xml:space="preserve">
+    <value>Happier access.key dosyasının JSON içeriği; token ve hesap şifreleme materyali içerir. Saklama sırasında şifreli olarak depolanır.</value>
+  </data>
+  <data name="Optional preferred Happier machine ID when starting a new session. Leave empty to auto-select the active machine." xml:space="preserve">
+    <value>Yeni bir oturum başlatırken isteğe bağlı tercih edilen Happier makine kimliği. Otomatik olarak etkin makineyi seçmek için boş bırakın.</value>
   </data>
   <data name="Project Logo" xml:space="preserve">
     <value>Proje Logosu</value>

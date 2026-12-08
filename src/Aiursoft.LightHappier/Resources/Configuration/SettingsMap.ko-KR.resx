@@ -33,11 +33,23 @@
   <data name="Allow users to adjust their nickname in the profile management page." xml:space="preserve">
     <value>프로필 관리 페이지에서 사용자가 닉네임을 수정할 수 있도록 허용합니다.</value>
   </data>
+  <data name="Base URL of the upstream Happier relay server (for example http://relay:3005 or https://happier.aiursoft.com)." xml:space="preserve">
+    <value>상위 Happier 릴레이 서버의 기본 URL(예: http://relay:3005 또는 https://happier.aiursoft.com).</value>
+  </data>
   <data name="Brand Home URL" xml:space="preserve">
     <value>브랜드 홈 URL</value>
   </data>
   <data name="Brand Name" xml:space="preserve">
     <value>브랜드 이름</value>
+  </data>
+  <data name="Default built-in agent backend when starting a new session (for example agy, codex, claude, gemini, or opencode)." xml:space="preserve">
+    <value>새 세션을 시작할 때 기본 내장 에이전트 백엔드(예: agy, codex, claude, gemini 또는 opencode).</value>
+  </data>
+  <data name="Default permission mode when starting a new session (for example yolo or default)." xml:space="preserve">
+    <value>새 세션을 시작할 때의 기본 권한 모드(예: yolo 또는 default).</value>
+  </data>
+  <data name="Default workspace directory pre-filled when starting a new session." xml:space="preserve">
+    <value>새 세션을 시작할 때 미리 입력되는 기본 워크스페이스 디렉터리입니다.</value>
   </data>
   <data name="Dummy Choice" xml:space="preserve">
     <value>임의 선택</value>
@@ -45,8 +57,32 @@
   <data name="Dummy Number" xml:space="preserve">
     <value>임시 번호</value>
   </data>
+  <data name="Happier Access Key JSON" xml:space="preserve">
+    <value>Happier 액세스 키 JSON</value>
+  </data>
+  <data name="Happier Default Backend" xml:space="preserve">
+    <value>Happier 기본 백엔드</value>
+  </data>
+  <data name="Happier Default Directory" xml:space="preserve">
+    <value>Happier 기본 디렉터리</value>
+  </data>
+  <data name="Happier Default Machine ID" xml:space="preserve">
+    <value>Happier 기본 머신 ID</value>
+  </data>
+  <data name="Happier Default Permission Mode" xml:space="preserve">
+    <value>Happier 기본 권한 모드</value>
+  </data>
+  <data name="Happier Server URL" xml:space="preserve">
+    <value>Happier 서버 URL</value>
+  </data>
   <data name="ICP Number" xml:space="preserve">
     <value>ICP 번호</value>
+  </data>
+  <data name="JSON content of Happier access.key containing token and account encryption material. Stored encrypted at rest." xml:space="preserve">
+    <value>토큰 및 계정 암호화 자료를 포함하는 Happier access.key의 JSON 내용. 저장 시 암호화되어 저장됩니다.</value>
+  </data>
+  <data name="Optional preferred Happier machine ID when starting a new session. Leave empty to auto-select the active machine." xml:space="preserve">
+    <value>새 세션을 시작할 때 선택할 수 있는 선호 Happier 머신 ID입니다. 비워 두면 활성 머신이 자동으로 선택됩니다.</value>
   </data>
   <data name="Project Logo" xml:space="preserve">
     <value>프로젝트 로고</value>

@@ -33,11 +33,23 @@
   <data name="Allow users to adjust their nickname in the profile management page." xml:space="preserve">
     <value>Autoriser les utilisateurs à modifier leur surnom sur la page de gestion du profil.</value>
   </data>
+  <data name="Base URL of the upstream Happier relay server (for example http://relay:3005 or https://happier.aiursoft.com)." xml:space="preserve">
+    <value>URL de base du serveur relais upstream Happier (par exemple http://relay:3005 ou https://happier.aiursoft.com).</value>
+  </data>
   <data name="Brand Home URL" xml:space="preserve">
     <value>URL de la page d&apos;accueil de la marque</value>
   </data>
   <data name="Brand Name" xml:space="preserve">
     <value>Nom de marque</value>
+  </data>
+  <data name="Default built-in agent backend when starting a new session (for example agy, codex, claude, gemini, or opencode)." xml:space="preserve">
+    <value>Backend d&apos;agent intégré par défaut lors du démarrage d&apos;une nouvelle session (par exemple agy, codex, claude, gemini ou opencode).</value>
+  </data>
+  <data name="Default permission mode when starting a new session (for example yolo or default)." xml:space="preserve">
+    <value>Mode d&apos;autorisation par défaut lors du démarrage d&apos;une nouvelle session (par exemple yolo ou default).</value>
+  </data>
+  <data name="Default workspace directory pre-filled when starting a new session." xml:space="preserve">
+    <value>Répertoire d&apos;espace de travail par défaut pré-rempli au démarrage d&apos;une nouvelle session.</value>
   </data>
   <data name="Dummy Choice" xml:space="preserve">
     <value>Choix fictif</value>
@@ -45,8 +57,32 @@
   <data name="Dummy Number" xml:space="preserve">
     <value>Numéro fictif</value>
   </data>
+  <data name="Happier Access Key JSON" xml:space="preserve">
+    <value>JSON de la clé d&apos;accès Happier</value>
+  </data>
+  <data name="Happier Default Backend" xml:space="preserve">
+    <value>Backend par défaut de Happier</value>
+  </data>
+  <data name="Happier Default Directory" xml:space="preserve">
+    <value>Répertoire par défaut de Happier</value>
+  </data>
+  <data name="Happier Default Machine ID" xml:space="preserve">
+    <value>ID de machine par défaut de Happier</value>
+  </data>
+  <data name="Happier Default Permission Mode" xml:space="preserve">
+    <value>Mode d&apos;autorisation par défaut de Happier</value>
+  </data>
+  <data name="Happier Server URL" xml:space="preserve">
+    <value>URL du serveur Happier</value>
+  </data>
   <data name="ICP Number" xml:space="preserve">
     <value>Numéro ICP</value>
+  </data>
+  <data name="JSON content of Happier access.key containing token and account encryption material. Stored encrypted at rest." xml:space="preserve">
+    <value>Contenu JSON de Happier access.key contenant le jeton et le matériel de chiffrement du compte. Stocké chiffré au repos.</value>
+  </data>
+  <data name="Optional preferred Happier machine ID when starting a new session. Leave empty to auto-select the active machine." xml:space="preserve">
+    <value>ID de machine Happier facultatif à privilégier lors du démarrage d&apos;une nouvelle session. Laisser vide pour sélectionner automatiquement la machine active.</value>
   </data>
   <data name="Project Logo" xml:space="preserve">
     <value>Logo du projet</value>

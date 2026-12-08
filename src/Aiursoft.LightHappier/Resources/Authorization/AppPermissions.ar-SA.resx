@@ -39,6 +39,9 @@
   <data name="Allows the permanent deletion of user accounts." xml:space="preserve">
     <value>يسمح بالحذف الدائم لحسابات المستخدمين.</value>
   </data>
+  <data name="Allows viewing all Happier sessions, reading recent messages, sending messages, and starting new sessions." xml:space="preserve">
+    <value>يتيح عرض جميع جلسات Happier، وقراءة الرسائل الأخيرة، وإرسال الرسائل، وبدء جلسات جديدة.</value>
+  </data>
   <data name="Allows viewing and modifying global application settings." xml:space="preserve">
     <value>يُمكّن من عرض الإعدادات العامة للتطبيق وتعديلها.</value>
   </data>
@@ -95,6 +98,9 @@
   </data>
   <data name="Reboot This App" xml:space="preserve">
     <value>إعادة تشغيل هذا التطبيق</value>
+  </data>
+  <data name="Talk With Happier" xml:space="preserve">
+    <value>التحدث مع هابير</value>
   </data>
   <data name="View Background Jobs" xml:space="preserve">
     <value>عرض المهام الخلفية</value>

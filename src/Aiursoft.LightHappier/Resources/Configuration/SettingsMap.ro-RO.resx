@@ -33,11 +33,23 @@
   <data name="Allow users to adjust their nickname in the profile management page." xml:space="preserve">
     <value>Permite utilizatorilor să-și ajusteze nickname-ul în pagina de gestionare a profilului.</value>
   </data>
+  <data name="Base URL of the upstream Happier relay server (for example http://relay:3005 or https://happier.aiursoft.com)." xml:space="preserve">
+    <value>URL de bază al serverului de relay Happier din amonte (de exemplu http://relay:3005 sau https://happier.aiursoft.com).</value>
+  </data>
   <data name="Brand Home URL" xml:space="preserve">
     <value>URL pagină principală marcă</value>
   </data>
   <data name="Brand Name" xml:space="preserve">
     <value>Numele mărcii</value>
+  </data>
+  <data name="Default built-in agent backend when starting a new session (for example agy, codex, claude, gemini, or opencode)." xml:space="preserve">
+    <value>Backend integrat de agent implicit la pornirea unei sesiuni noi (de exemplu agy, codex, claude, gemini sau opencode).</value>
+  </data>
+  <data name="Default permission mode when starting a new session (for example yolo or default)." xml:space="preserve">
+    <value>Modul implicit de permisiuni la pornirea unei noi sesiuni (de exemplu yolo sau default).</value>
+  </data>
+  <data name="Default workspace directory pre-filled when starting a new session." xml:space="preserve">
+    <value>Directoriul implicit de lucru precompletat la pornirea unei noi sesiuni.</value>
   </data>
   <data name="Dummy Choice" xml:space="preserve">
     <value>Alegere Dummy</value>
@@ -45,8 +57,32 @@
   <data name="Dummy Number" xml:space="preserve">
     <value>Număr dummy</value>
   </data>
+  <data name="Happier Access Key JSON" xml:space="preserve">
+    <value>JSON pentru cheia de acces Happier</value>
+  </data>
+  <data name="Happier Default Backend" xml:space="preserve">
+    <value>Backend implicit pentru Happier</value>
+  </data>
+  <data name="Happier Default Directory" xml:space="preserve">
+    <value>Director implicit pentru Happier</value>
+  </data>
+  <data name="Happier Default Machine ID" xml:space="preserve">
+    <value>ID implicit de mașină Happier</value>
+  </data>
+  <data name="Happier Default Permission Mode" xml:space="preserve">
+    <value>Modul implicit de permisiuni pentru Happier</value>
+  </data>
+  <data name="Happier Server URL" xml:space="preserve">
+    <value>URL server Happier</value>
+  </data>
   <data name="ICP Number" xml:space="preserve">
     <value>Număr ICP</value>
+  </data>
+  <data name="JSON content of Happier access.key containing token and account encryption material. Stored encrypted at rest." xml:space="preserve">
+    <value>Conținutul JSON al fișierului Happier access.key, care conține tokenul și materialele de criptare a contului. Stocat criptat în repaus.</value>
+  </data>
+  <data name="Optional preferred Happier machine ID when starting a new session. Leave empty to auto-select the active machine." xml:space="preserve">
+    <value>ID opțional preferat pentru mașina Happier la pornirea unei noi sesiuni. Lăsați gol pentru a selecta automat mașina activă.</value>
   </data>
   <data name="Project Logo" xml:space="preserve">
     <value>Logo Proiect</value>

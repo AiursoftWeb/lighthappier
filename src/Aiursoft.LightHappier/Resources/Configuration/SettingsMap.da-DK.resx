@@ -33,11 +33,23 @@
   <data name="Allow users to adjust their nickname in the profile management page." xml:space="preserve">
     <value>Tillad brugere at justere deres nickname på siden til at administrere profil.</value>
   </data>
+  <data name="Base URL of the upstream Happier relay server (for example http://relay:3005 or https://happier.aiursoft.com)." xml:space="preserve">
+    <value>Basis-URL for den opstrømsvendte Happier-relæserver (for eksempel http://relay:3005 eller https://happier.aiursoft.com).</value>
+  </data>
   <data name="Brand Home URL" xml:space="preserve">
     <value>Brand Home URL</value>
   </data>
   <data name="Brand Name" xml:space="preserve">
     <value>Varenavn</value>
+  </data>
+  <data name="Default built-in agent backend when starting a new session (for example agy, codex, claude, gemini, or opencode)." xml:space="preserve">
+    <value>Standard indbygget agent-backend ved start af en ny session (for eksempel agy, codex, claude, gemini eller opencode).</value>
+  </data>
+  <data name="Default permission mode when starting a new session (for example yolo or default)." xml:space="preserve">
+    <value>Standard tilladelses tilstand ved start af en ny session (for eksempel yolo eller default).</value>
+  </data>
+  <data name="Default workspace directory pre-filled when starting a new session." xml:space="preserve">
+    <value>Standardmappened til arbejdsområdet, der udfyldes automatisk ved start af en ny session.</value>
   </data>
   <data name="Dummy Choice" xml:space="preserve">
     <value>Dummyvalg</value>
@@ -45,8 +57,32 @@
   <data name="Dummy Number" xml:space="preserve">
     <value>Dummy-nummer</value>
   </data>
+  <data name="Happier Access Key JSON" xml:space="preserve">
+    <value>Happier Access Key JSON</value>
+  </data>
+  <data name="Happier Default Backend" xml:space="preserve">
+    <value>Happier standard backend</value>
+  </data>
+  <data name="Happier Default Directory" xml:space="preserve">
+    <value>Happier standardmappe</value>
+  </data>
+  <data name="Happier Default Machine ID" xml:space="preserve">
+    <value>Happier standard maskin-ID</value>
+  </data>
+  <data name="Happier Default Permission Mode" xml:space="preserve">
+    <value>Happier standardtilladelsesmodus</value>
+  </data>
+  <data name="Happier Server URL" xml:space="preserve">
+    <value>Happier Server URL</value>
+  </data>
   <data name="ICP Number" xml:space="preserve">
     <value>ICP-nummer</value>
+  </data>
+  <data name="JSON content of Happier access.key containing token and account encryption material. Stored encrypted at rest." xml:space="preserve">
+    <value>JSON-indhold fra Happier access.key, der indeholder token og konto-krypteringsmateriale. Opbevares krypteret, når det er i ro.</value>
+  </data>
+  <data name="Optional preferred Happier machine ID when starting a new session. Leave empty to auto-select the active machine." xml:space="preserve">
+    <value>Valgfri foretrukken Happier-maskin-ID ved start af en ny session. Lad feltet være tomt for automatisk at vælge den aktive maskin.</value>
   </data>
   <data name="Project Logo" xml:space="preserve">
     <value>Projekttast</value>
