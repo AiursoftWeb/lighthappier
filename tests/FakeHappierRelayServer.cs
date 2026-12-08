@@ -1,0 +1,620 @@
+using System.Collections.Concurrent;
+using System.Net.WebSockets;
+using System.Text;
+using Aiursoft.LightHappier.Services.Happier;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
+
+namespace Aiursoft.LightHappier.Tests;
+
+public sealed class FakeHappierRelayServer : IAsyncDisposable
+{
+    public sealed class FakeSessionRecord
+    {
+        public required string Id { get; init; }
+        public required byte[] Dek { get; init; }
+        public required string DekEnvelopeB64 { get; init; }
+        public int Seq { get; set; }
+        public bool Active { get; set; }
+        public bool Thinking { get; set; }
+        public long CreatedAt { get; init; }
+        public long UpdatedAt { get; set; }
+        public long? ArchivedAt { get; init; }
+        public int MetadataVersion { get; set; } = 1;
+        public required JObject PlainMetadata { get; set; }
+        public required string HugeAgentState { get; init; }
+        public List<JObject> Messages { get; } = [];
+    }
+
+    public sealed record RecordedRpcCall(string Method, string? SessionId, JToken? DecryptedParams);
+
+    private WebApplication? _app;
+    private readonly byte[] _accountPublicKey;
+    private readonly byte[] _machineDek;
+    private readonly string _machineDekEnvelopeB64;
+    private readonly ConcurrentDictionary<string, FakeSessionRecord> _sessions = new(StringComparer.Ordinal);
+
+    public string BaseUrl { get; private set; } = string.Empty;
+    public string Token => "fake-happier-jwt-token";
+    public string AccessKeyJson { get; }
+    public int MessagesEndpointHitCount;
+    public bool SimulateProviderSafeUnsupported { get; set; }
+    public ConcurrentQueue<JObject> ReceivedPendingRecords { get; } = new();
+    public ConcurrentQueue<RecordedRpcCall> RpcCalls { get; } = new();
+
+    public FakeHappierRelayServer()
+    {
+        var accountMachineKey = Enumerable.Range(1, 32).Select(i => (byte)i).ToArray();
+        _accountPublicKey = TweetNaCl.ScalarMultBase(accountMachineKey);
+
+        _machineDek = Enumerable.Range(65, 32).Select(i => (byte)i).ToArray();
+        _machineDekEnvelopeB64 = Convert.ToBase64String(
+            HappierCrypto.SealEncryptedDataKeyEnvelopeV1(_machineDek, _accountPublicKey));
+
+        AccessKeyJson = new JObject
+        {
+            ["token"] = Token,
+            ["encryption"] = new JObject
+            {
+                ["publicKey"] = Convert.ToBase64String(_accountPublicKey),
+                ["machineKey"] = Convert.ToBase64String(accountMachineKey)
+            }
+        }.ToString(Formatting.None);
+
+        SeedDefaultSessions();
+    }
+
+    public async Task StartAsync()
+    {
+        var builder = WebApplication.CreateSlimBuilder();
+        builder.WebHost.UseUrls("http://127.0.0.1:0");
+        builder.Logging.ClearProviders();
+
+        _app = builder.Build();
+        _app.UseWebSockets();
+
+        _app.MapGet("/v2/sessions", (HttpContext ctx) =>
+        {
+            if (!IsAuthorized(ctx))
+            {
+                return Results.Unauthorized();
+            }
+
+            var arr = new JArray();
+            foreach (var s in _sessions.Values.OrderByDescending(x => x.UpdatedAt))
+            {
+                arr.Add(SerializeSessionJson(s));
+            }
+
+            var body = new JObject
+            {
+                ["sessions"] = arr,
+                ["nextCursor"] = null,
+                ["hasNext"] = false
+            };
+            return Results.Text(body.ToString(Formatting.None), "application/json");
+        });
+
+        _app.MapGet("/v2/sessions/{sessionId}", (HttpContext ctx, string sessionId) =>
+        {
+            if (!IsAuthorized(ctx))
+            {
+                return Results.Unauthorized();
+            }
+
+            if (!_sessions.TryGetValue(sessionId, out var s))
+            {
+                return Results.NotFound();
+            }
+
+            var body = new JObject
+            {
+                ["session"] = SerializeSessionJson(s)
+            };
+            return Results.Text(body.ToString(Formatting.None), "application/json");
+        });
+
+        _app.MapGet("/v1/sessions/{sessionId}/messages", (HttpContext ctx, string sessionId) =>
+        {
+            if (!IsAuthorized(ctx))
+            {
+                return Results.Unauthorized();
+            }
+
+            Interlocked.Increment(ref MessagesEndpointHitCount);
+            if (!_sessions.TryGetValue(sessionId, out var s))
+            {
+                return Results.NotFound();
+            }
+
+            int? afterSeq = int.TryParse(ctx.Request.Query["afterSeq"], out var a) ? a : null;
+            int? beforeSeq = int.TryParse(ctx.Request.Query["beforeSeq"], out var b) ? b : null;
+            var limit = int.TryParse(ctx.Request.Query["limit"], out var l) ? l : 50;
+
+            List<JObject> rows;
+            lock (s.Messages)
+            {
+                IEnumerable<JObject> query = s.Messages;
+                if (afterSeq.HasValue)
+                {
+                    query = query.Where(m => m["seq"]!.Value<int>() > afterSeq.Value).OrderBy(m => m["seq"]!.Value<int>());
+                }
+                else
+                {
+                    if (beforeSeq.HasValue)
+                    {
+                        query = query.Where(m => m["seq"]!.Value<int>() < beforeSeq.Value);
+                    }
+
+                    query = query.OrderByDescending(m => m["seq"]!.Value<int>());
+                }
+
+                rows = query.Take(limit).ToList();
+            }
+
+            var page = new JObject
+            {
+                ["messages"] = new JArray(rows),
+                ["hasMore"] = false,
+                ["nextBeforeSeq"] = null,
+                ["nextAfterSeq"] = rows.Count > 0 ? rows.Max(r => r["seq"]!.Value<int>()) : afterSeq
+            };
+            return Results.Text(page.ToString(Formatting.None), "application/json");
+        });
+
+        _app.MapPost("/v2/sessions/{sessionId}/pending", async (HttpContext ctx, string sessionId) =>
+        {
+            if (!IsAuthorized(ctx))
+            {
+                return Results.Unauthorized();
+            }
+
+            if (!_sessions.TryGetValue(sessionId, out var s))
+            {
+                return Results.NotFound();
+            }
+
+            using var sr = new StreamReader(ctx.Request.Body, Encoding.UTF8);
+            var rawBody = await sr.ReadToEndAsync();
+            var json = JObject.Parse(rawBody);
+
+            var localId = json["localId"]?.Value<string>() ?? Guid.NewGuid().ToString();
+            var cipher = json["ciphertext"]?.Value<string>();
+            Assert.IsFalse(string.IsNullOrWhiteSpace(cipher), "Expected encrypted ciphertext in pending payload.");
+
+            var encCtx = new HappierEncryptionContext(HappierEncryptionVariant.DataKey, s.Dek);
+            var decrypted = HappierCrypto.DecryptFromBase64(encCtx, cipher) as JObject;
+            Assert.IsNotNull(decrypted, "Pending message ciphertext failed AES-256-GCM decryption.");
+
+            ReceivedPendingRecords.Enqueue(decrypted);
+            AppendEncryptedMessage(s, decrypted, localId);
+
+            var resp = new JObject
+            {
+                ["didWrite"] = true,
+                ["pendingCount"] = 1,
+                ["pendingVersion"] = 1
+            };
+            return Results.Text(resp.ToString(Formatting.None), "application/json");
+        });
+
+        _app.MapGet("/v1/machines", (HttpContext ctx) =>
+        {
+            if (!IsAuthorized(ctx))
+            {
+                return Results.Unauthorized();
+            }
+
+            var machineEnc = new HappierEncryptionContext(HappierEncryptionVariant.DataKey, _machineDek);
+            var metaPlain = new JObject
+            {
+                ["host"] = "proart-worker",
+                ["platform"] = "linux",
+                ["homeDir"] = "/home/anduin"
+            };
+
+            var arr = new JArray
+            {
+                new JObject
+                {
+                    ["id"] = "machine-proart",
+                    ["active"] = true,
+                    ["activeAt"] = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(),
+                    ["revokedAt"] = null,
+                    ["replacedByMachineId"] = null,
+                    ["dataEncryptionKey"] = _machineDekEnvelopeB64,
+                    ["metadata"] = HappierCrypto.EncryptToBase64(machineEnc, metaPlain)
+                }
+            };
+            return Results.Text(arr.ToString(Formatting.None), "application/json");
+        });
+
+        _app.Map("/v1/updates/", async ctx =>
+        {
+            if (!ctx.WebSockets.IsWebSocketRequest)
+            {
+                ctx.Response.StatusCode = 400;
+                return;
+            }
+
+            using var ws = await ctx.WebSockets.AcceptWebSocketAsync();
+            await HandleSocketIoRpcSessionAsync(ws, ctx.RequestAborted);
+        });
+
+        await _app.StartAsync();
+        BaseUrl = _app.Urls.First().TrimEnd('/');
+    }
+
+    private async Task HandleSocketIoRpcSessionAsync(WebSocket ws, CancellationToken ct)
+    {
+        await SendFrameAsync(ws, """0{"sid":"eio-test","upgrades":[],"pingInterval":25000,"pingTimeout":20000}""", ct);
+
+        string? connectedSessionId = null;
+        while (ws.State == WebSocketState.Open && !ct.IsCancellationRequested)
+        {
+            var frame = await ReceiveFrameAsync(ws, ct);
+            if (frame is null || frame == "41")
+            {
+                break;
+            }
+
+            if (frame.StartsWith('3'))
+            {
+                continue;
+            }
+
+            if (frame.StartsWith("40", StringComparison.Ordinal))
+            {
+                var authJson = JObject.Parse(frame[2..]);
+                var token = authJson["token"]?.Value<string>();
+                if (!string.Equals(token, Token, StringComparison.Ordinal))
+                {
+                    await SendFrameAsync(ws, """44{"message":"invalid-token"}""", ct);
+                    break;
+                }
+
+                connectedSessionId = authJson["sessionId"]?.Value<string>();
+                // Exercise Engine.IO ping -> pong handling before completing namespace connect.
+                await SendFrameAsync(ws, "2probe", ct);
+                await SendFrameAsync(ws, """40{"sid":"sio-test"}""", ct);
+                continue;
+            }
+
+            if (frame.StartsWith("421", StringComparison.Ordinal))
+            {
+                var arr = JArray.Parse(frame[3..]);
+                var reqPayload = (JObject)arr[1];
+                var method = reqPayload["method"]!.Value<string>()!;
+                var rawParams = reqPayload["params"]?.Value<string>();
+
+                if (SimulateProviderSafeUnsupported &&
+                    method.EndsWith(":spawn-happy-session.provider-safe.v1", StringComparison.Ordinal))
+                {
+                    var notFoundAck = new JArray(new JObject
+                    {
+                        ["ok"] = false,
+                        ["error"] = "RPC method not found",
+                        ["errorCode"] = "RPC_METHOD_NOT_FOUND"
+                    });
+                    await SendFrameAsync(ws, $"431{notFoundAck.ToString(Formatting.None)}", ct);
+                    continue;
+                }
+
+                if (method.EndsWith(":session.pendingQueue.wake.v1", StringComparison.Ordinal))
+                {
+                    var s = _sessions[connectedSessionId!];
+                    var sEnc = new HappierEncryptionContext(HappierEncryptionVariant.DataKey, s.Dek);
+                    var decWake = HappierCrypto.DecryptFromBase64(sEnc, rawParams);
+                    RpcCalls.Enqueue(new RecordedRpcCall(method, connectedSessionId, decWake));
+
+                    var wakeRes = HappierCrypto.EncryptToBase64(sEnc, new JObject { ["woken"] = true });
+                    var ack = new JArray(new JObject { ["ok"] = true, ["result"] = wakeRes });
+                    await SendFrameAsync(ws, $"431{ack.ToString(Formatting.None)}", ct);
+                    continue;
+                }
+
+                if (method.Contains(":spawn-happy-session", StringComparison.Ordinal))
+                {
+                    var machineEnc = new HappierEncryptionContext(HappierEncryptionVariant.DataKey, _machineDek);
+                    var decSpawn = HappierCrypto.DecryptFromBase64(machineEnc, rawParams) as JObject;
+                    RpcCalls.Enqueue(new RecordedRpcCall(method, connectedSessionId, decSpawn));
+
+                    if (string.Equals(decSpawn?["type"]?.Value<string>(), "resume-session", StringComparison.Ordinal))
+                    {
+                        var resumeSid = decSpawn!["sessionId"]!.Value<string>()!;
+                        if (_sessions.TryGetValue(resumeSid, out var resumed))
+                        {
+                            resumed.Active = true;
+                        }
+
+                        var resumeRes = HappierCrypto.EncryptToBase64(
+                            machineEnc,
+                            new JObject { ["type"] = "success", ["sessionId"] = resumeSid });
+                        var ack = new JArray(new JObject { ["ok"] = true, ["result"] = resumeRes });
+                        await SendFrameAsync(ws, $"431{ack.ToString(Formatting.None)}", ct);
+                        continue;
+                    }
+
+                    var newSid = $"sess-spawned-{_sessions.Count + 1}";
+                    var dir = decSpawn?["directory"]?.Value<string>() ?? "/home/anduin";
+                    var backend = decSpawn?["backendTarget"]?["agentId"]?.Value<string>() ?? "agy";
+                    var firstText = decSpawn?["pendingFirstInput"]?["text"]?.Value<string>();
+                    var firstLocalId = decSpawn?["pendingFirstInput"]?["localId"]?.Value<string>();
+
+                    var spawned = CreateSessionRecord(
+                        id: newSid,
+                        title: $"Spawned in {Path.GetFileName(dir.TrimEnd('/'))}",
+                        path: dir,
+                        backend: backend,
+                        active: true,
+                        thinking: !string.IsNullOrWhiteSpace(firstText));
+
+                    if (!string.IsNullOrWhiteSpace(firstText))
+                    {
+                        AppendEncryptedMessage(
+                            spawned,
+                            new JObject
+                            {
+                                ["role"] = "user",
+                                ["content"] = new JObject { ["type"] = "text", ["text"] = firstText }
+                            },
+                            firstLocalId);
+                    }
+
+                    _sessions[newSid] = spawned;
+
+                    var encRes = HappierCrypto.EncryptToBase64(
+                        machineEnc,
+                        new JObject { ["type"] = "success", ["sessionId"] = newSid });
+                    var spawnAck = new JArray(new JObject { ["ok"] = true, ["result"] = encRes });
+                    await SendFrameAsync(ws, $"431{spawnAck.ToString(Formatting.None)}", ct);
+                }
+            }
+        }
+
+        if (ws.State is WebSocketState.Open or WebSocketState.CloseReceived)
+        {
+            await ws.CloseAsync(WebSocketCloseStatus.NormalClosure, "bye", CancellationToken.None);
+        }
+    }
+
+    private void SeedDefaultSessions()
+    {
+        var active = CreateSessionRecord(
+            id: "sess-active",
+            title: "Build Aiursoft.LightHappier",
+            path: "/home/anduin/Source/Repos/Aiursoft/aspnetcore-web/LightHappier",
+            backend: "agy",
+            active: true,
+            thinking: false,
+            agentStateBytes: 512 * 1024);
+
+        // 1. CLI caveat noise (must be filtered out)
+        AppendEncryptedMessage(active, new JObject
+        {
+            ["role"] = "user",
+            ["content"] = new JObject { ["type"] = "text", ["text"] = "<local-command-caveat>internal caveat</local-command-caveat>" }
+        });
+
+        // 2. Real user prompt
+        AppendEncryptedMessage(active, new JObject
+        {
+            ["role"] = "user",
+            ["content"] = new JObject { ["type"] = "text", ["text"] = "Check why Happier GET /v2/sessions is 29 MB over 4G." }
+        });
+
+        // 3. Consecutive ACP tool calls (must collapse into a single tools summary pill)
+        AppendEncryptedMessage(active, new JObject
+        {
+            ["role"] = "agent",
+            ["content"] = new JObject
+            {
+                ["type"] = "acp",
+                ["data"] = new JObject { ["type"] = "tool-call", ["name"] = "run_command" }
+            }
+        });
+        AppendEncryptedMessage(active, new JObject
+        {
+            ["role"] = "agent",
+            ["content"] = new JObject
+            {
+                ["type"] = "acp",
+                ["data"] = new JObject { ["type"] = "tool-call", ["name"] = "run_command" }
+            }
+        });
+        AppendEncryptedMessage(active, new JObject
+        {
+            ["role"] = "agent",
+            ["content"] = new JObject
+            {
+                ["type"] = "acp",
+                ["data"] = new JObject { ["type"] = "tool-call", ["name"] = "client_view_file" }
+            }
+        });
+
+        // 4. Assistant response with trailing <options>
+        AppendEncryptedMessage(active, new JObject
+        {
+            ["role"] = "agent",
+            ["content"] = new JObject
+            {
+                ["type"] = "acp",
+                ["data"] = new JObject
+                {
+                    ["type"] = "message",
+                    ["message"] = "Found the root cause: `GET /v2/sessions` embeds multi-megabyte `agentState` blobs on every row. LightHappier strips `agentState` completely and drops payload size to **~2 KB**.\n\n<options>\n<option>Ship LightHappier</option>\n<option>Run tests</option>\n</options>"
+                }
+            }
+        });
+
+        _sessions[active.Id] = active;
+
+        var idle = CreateSessionRecord(
+            id: "sess-idle",
+            title: "Proart Caddy Log Audit",
+            path: "/home/anduin/CICI",
+            backend: "codex",
+            active: false,
+            thinking: false);
+        AppendEncryptedMessage(idle, new JObject
+        {
+            ["role"] = "user",
+            ["content"] = new JObject { ["type"] = "text", ["text"] = "Inspect recent Caddy latency spikes." }
+        });
+        _sessions[idle.Id] = idle;
+
+        // Hidden system helper session (must be filtered out)
+        var sys = CreateSessionRecord(
+            id: "sess-system",
+            title: "Internal Voice Carrier",
+            path: "/tmp/sys",
+            backend: "agy",
+            active: true,
+            thinking: false);
+        sys.PlainMetadata["systemSessionV1"] = new JObject { ["v"] = 1, ["key"] = "voice" };
+        _sessions[sys.Id] = sys;
+
+        // Archived session (filtered out by default)
+        var archived = CreateSessionRecord(
+            id: "sess-archived",
+            title: "Old Archived Investigation",
+            path: "/home/anduin/old",
+            backend: "claude",
+            active: false,
+            thinking: false,
+            archivedAt: DateTimeOffset.UtcNow.AddDays(-5).ToUnixTimeMilliseconds());
+        _sessions[archived.Id] = archived;
+    }
+
+    private FakeSessionRecord CreateSessionRecord(
+        string id,
+        string title,
+        string path,
+        string backend,
+        bool active,
+        bool thinking,
+        int agentStateBytes = 1024,
+        long? archivedAt = null)
+    {
+        var dek = Enumerable.Range(0, 32).Select(i => (byte)((i + id.GetHashCode()) & 0xff)).ToArray();
+        var envelope = HappierCrypto.SealEncryptedDataKeyEnvelopeV1(dek, _accountPublicKey);
+        var now = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+
+        return new FakeSessionRecord
+        {
+            Id = id,
+            Dek = dek,
+            DekEnvelopeB64 = Convert.ToBase64String(envelope),
+            Seq = 0,
+            Active = active,
+            Thinking = thinking,
+            CreatedAt = now - 600_000,
+            UpdatedAt = now,
+            ArchivedAt = archivedAt,
+            PlainMetadata = new JObject
+            {
+                ["summary"] = new JObject { ["text"] = title, ["updatedAt"] = now },
+                ["path"] = path,
+                ["host"] = "proart-worker",
+                ["machineId"] = "machine-proart",
+                ["flavor"] = backend,
+                ["permissionMode"] = "yolo"
+            },
+            HugeAgentState = new string('A', agentStateBytes)
+        };
+    }
+
+    private static void AppendEncryptedMessage(FakeSessionRecord session, JObject plainRecord, string? localId = null)
+    {
+        var encCtx = new HappierEncryptionContext(HappierEncryptionVariant.DataKey, session.Dek);
+        var cipher = HappierCrypto.EncryptToBase64(encCtx, plainRecord);
+        var now = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+
+        lock (session.Messages)
+        {
+            session.Seq++;
+            session.UpdatedAt = now;
+            session.Messages.Add(new JObject
+            {
+                ["id"] = $"msg-{session.Id}-{session.Seq}",
+                ["seq"] = session.Seq,
+                ["localId"] = localId,
+                ["createdAt"] = now,
+                ["updatedAt"] = now,
+                ["content"] = new JObject
+                {
+                    ["t"] = "encrypted",
+                    ["c"] = cipher
+                }
+            });
+        }
+    }
+
+    private static JObject SerializeSessionJson(FakeSessionRecord s)
+    {
+        var encCtx = new HappierEncryptionContext(HappierEncryptionVariant.DataKey, s.Dek);
+        return new JObject
+        {
+            ["id"] = s.Id,
+            ["seq"] = s.Seq,
+            ["createdAt"] = s.CreatedAt,
+            ["updatedAt"] = s.UpdatedAt,
+            ["active"] = s.Active,
+            ["activeAt"] = s.UpdatedAt,
+            ["archivedAt"] = s.ArchivedAt,
+            ["thinking"] = s.Thinking,
+            ["latestTurnStatus"] = "completed",
+            ["pendingCount"] = 0,
+            ["pendingPermissionRequestCount"] = 0,
+            ["pendingUserActionRequestCount"] = 0,
+            ["encryptionMode"] = "e2ee",
+            ["dataEncryptionKey"] = s.DekEnvelopeB64,
+            ["metadataVersion"] = s.MetadataVersion,
+            ["metadata"] = HappierCrypto.EncryptToBase64(encCtx, s.PlainMetadata),
+            ["agentStateVersion"] = 99,
+            ["agentState"] = s.HugeAgentState
+        };
+    }
+
+    private bool IsAuthorized(HttpContext ctx)
+    {
+        var auth = ctx.Request.Headers.Authorization.ToString();
+        return string.Equals(auth, $"Bearer {Token}", StringComparison.Ordinal);
+    }
+
+    private static async Task SendFrameAsync(WebSocket ws, string text, CancellationToken ct)
+    {
+        var bytes = Encoding.UTF8.GetBytes(text);
+        await ws.SendAsync(bytes, WebSocketMessageType.Text, endOfMessage: true, ct);
+    }
+
+    private static async Task<string?> ReceiveFrameAsync(WebSocket ws, CancellationToken ct)
+    {
+        var buf = new byte[8192];
+        using var ms = new MemoryStream();
+        while (true)
+        {
+            var res = await ws.ReceiveAsync(buf, ct);
+            if (res.MessageType == WebSocketMessageType.Close)
+            {
+                return null;
+            }
+
+            ms.Write(buf, 0, res.Count);
+            if (res.EndOfMessage)
+            {
+                return Encoding.UTF8.GetString(ms.GetBuffer(), 0, (int)ms.Length);
+            }
+        }
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        if (_app is not null)
+        {
+            await _app.StopAsync();
+            await _app.DisposeAsync();
+            _app = null;
+        }
+    }
+}

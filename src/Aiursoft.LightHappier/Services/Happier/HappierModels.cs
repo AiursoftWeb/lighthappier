@@ -1,0 +1,287 @@
+using System.ComponentModel.DataAnnotations;
+using Newtonsoft.Json;
+
+namespace Aiursoft.LightHappier.Services.Happier;
+
+public sealed class HappierStatusResponse
+{
+    [JsonProperty("configured")]
+    public bool Configured { get; init; }
+
+    [JsonProperty("serverUrl")]
+    public string ServerUrl { get; init; } = string.Empty;
+
+    [JsonProperty("encryptionVariant")]
+    public string EncryptionVariant { get; init; } = "unconfigured";
+
+    [JsonProperty("defaultDirectory")]
+    public string DefaultDirectory { get; init; } = "/home/anduin";
+
+    [JsonProperty("defaultBackend")]
+    public string DefaultBackend { get; init; } = "agy";
+
+    [JsonProperty("defaultPermissionMode")]
+    public string DefaultPermissionMode { get; init; } = "yolo";
+}
+
+public sealed class HappierSessionListResponse
+{
+    [JsonProperty("configured")]
+    public bool Configured { get; init; }
+
+    [JsonProperty("serverTimeMs")]
+    public long ServerTimeMs { get; init; }
+
+    [JsonProperty("sessions")]
+    public List<HappierSessionSummaryDto> Sessions { get; init; } = [];
+}
+
+public sealed class HappierSessionSummaryDto
+{
+    [JsonProperty("id")]
+    public string Id { get; init; } = string.Empty;
+
+    [JsonProperty("title")]
+    public string Title { get; init; } = string.Empty;
+
+    [JsonProperty("path")]
+    public string Path { get; init; } = string.Empty;
+
+    [JsonProperty("host")]
+    public string Host { get; init; } = string.Empty;
+
+    [JsonProperty("machineId")]
+    public string MachineId { get; init; } = string.Empty;
+
+    [JsonProperty("backend")]
+    public string Backend { get; init; } = string.Empty;
+
+    [JsonProperty("permissionMode")]
+    public string PermissionMode { get; init; } = string.Empty;
+
+    [JsonProperty("active")]
+    public bool Active { get; init; }
+
+    [JsonProperty("thinking")]
+    public bool Thinking { get; init; }
+
+    [JsonProperty("latestTurnStatus")]
+    public string? LatestTurnStatus { get; init; }
+
+    [JsonProperty("pendingCount")]
+    public int PendingCount { get; init; }
+
+    [JsonProperty("pendingAttentionCount")]
+    public int PendingAttentionCount { get; init; }
+
+    [JsonProperty("seq")]
+    public int Seq { get; init; }
+
+    [JsonProperty("createdAt")]
+    public long CreatedAt { get; init; }
+
+    [JsonProperty("updatedAt")]
+    public long UpdatedAt { get; init; }
+
+    [JsonProperty("activeAt")]
+    public long ActiveAt { get; init; }
+
+    [JsonProperty("archived")]
+    public bool Archived { get; init; }
+}
+
+public sealed class HappierMessagesResponse
+{
+    [JsonProperty("session")]
+    public required HappierSessionSummaryDto Session { get; init; }
+
+    [JsonProperty("messages")]
+    public List<HappierMessageDto> Messages { get; init; } = [];
+
+    [JsonProperty("latestSeq")]
+    public int LatestSeq { get; init; }
+
+    [JsonProperty("oldestSeq")]
+    public int? OldestSeq { get; init; }
+
+    [JsonProperty("hasOlder")]
+    public bool HasOlder { get; init; }
+}
+
+public sealed class HappierMessageDto
+{
+    [JsonProperty("id")]
+    public string Id { get; init; } = string.Empty;
+
+    [JsonProperty("seq")]
+    public int Seq { get; init; }
+
+    [JsonProperty("localId")]
+    public string? LocalId { get; init; }
+
+    [JsonProperty("role")]
+    public string Role { get; init; } = "agent";
+
+    [JsonProperty("kind")]
+    public string Kind { get; init; } = "message";
+
+    [JsonProperty("text")]
+    public string Text { get; init; } = string.Empty;
+
+    [JsonProperty("tools")]
+    public List<string> Tools { get; init; } = [];
+
+    [JsonProperty("options")]
+    public List<string> Options { get; init; } = [];
+
+    [JsonProperty("createdAt")]
+    public long CreatedAt { get; init; }
+}
+
+public sealed class HappierSendMessageRequest
+{
+    [Required]
+    [MaxLength(65536)]
+    [JsonProperty("text")]
+    public string Text { get; set; } = string.Empty;
+
+    [MaxLength(128)]
+    [JsonProperty("localId")]
+    public string? LocalId { get; set; }
+}
+
+public sealed class HappierSendMessageResponse
+{
+    [JsonProperty("ok")]
+    public bool Ok { get; init; }
+
+    [JsonProperty("localId")]
+    public string LocalId { get; init; } = string.Empty;
+
+    [JsonProperty("deliveryStatus")]
+    public string DeliveryStatus { get; init; } = "queued";
+
+    [JsonProperty("pendingCount")]
+    public int? PendingCount { get; init; }
+}
+
+public sealed class HappierSpawnTargetsResponse
+{
+    [JsonProperty("configured")]
+    public bool Configured { get; init; }
+
+    [JsonProperty("machines")]
+    public List<HappierMachineDto> Machines { get; init; } = [];
+
+    [JsonProperty("recentDirectories")]
+    public List<string> RecentDirectories { get; init; } = [];
+
+    [JsonProperty("backends")]
+    public List<HappierBackendOptionDto> Backends { get; init; } = [];
+
+    [JsonProperty("defaultMachineId")]
+    public string DefaultMachineId { get; init; } = string.Empty;
+
+    [JsonProperty("defaultDirectory")]
+    public string DefaultDirectory { get; init; } = "/home/anduin";
+
+    [JsonProperty("defaultBackend")]
+    public string DefaultBackend { get; init; } = "agy";
+
+    [JsonProperty("defaultPermissionMode")]
+    public string DefaultPermissionMode { get; init; } = "yolo";
+}
+
+public sealed class HappierMachineDto
+{
+    [JsonProperty("id")]
+    public string Id { get; init; } = string.Empty;
+
+    [JsonProperty("host")]
+    public string Host { get; init; } = string.Empty;
+
+    [JsonProperty("platform")]
+    public string Platform { get; init; } = string.Empty;
+
+    [JsonProperty("homeDir")]
+    public string HomeDir { get; init; } = string.Empty;
+
+    [JsonProperty("active")]
+    public bool Active { get; init; }
+
+    [JsonProperty("activeAt")]
+    public long ActiveAt { get; init; }
+}
+
+public sealed class HappierBackendOptionDto
+{
+    [JsonProperty("id")]
+    public string Id { get; init; } = string.Empty;
+
+    [JsonProperty("label")]
+    public string Label { get; init; } = string.Empty;
+}
+
+public sealed class HappierSpawnSessionRequest
+{
+    [MaxLength(128)]
+    [JsonProperty("machineId")]
+    public string? MachineId { get; set; }
+
+    [Required]
+    [MaxLength(1024)]
+    [JsonProperty("directory")]
+    public string Directory { get; set; } = string.Empty;
+
+    [MaxLength(64)]
+    [JsonProperty("backend")]
+    public string? Backend { get; set; }
+
+    [MaxLength(64)]
+    [JsonProperty("permissionMode")]
+    public string? PermissionMode { get; set; }
+
+    [MaxLength(65536)]
+    [JsonProperty("initialMessage")]
+    public string? InitialMessage { get; set; }
+}
+
+public sealed class HappierSpawnSessionResponse
+{
+    [JsonProperty("ok")]
+    public bool Ok { get; init; }
+
+    [JsonProperty("sessionId")]
+    public string SessionId { get; init; } = string.Empty;
+
+    [JsonProperty("session")]
+    public HappierSessionSummaryDto? Session { get; init; }
+}
+
+public sealed class HappierErrorResponse
+{
+    [JsonProperty("error")]
+    public string Error { get; init; } = string.Empty;
+
+    [JsonProperty("code")]
+    public string Code { get; init; } = "error";
+}
+
+public sealed class HappierRpcEnvelope
+{
+    public bool Ok { get; init; }
+
+    public string? Result { get; init; }
+
+    public string? Error { get; init; }
+
+    public string? ErrorCode { get; init; }
+}
+
+public sealed class HappierApiException(string message, string code, int statusCode)
+    : Exception(message)
+{
+    public string Code { get; } = code;
+
+    public int StatusCode { get; } = statusCode;
+}

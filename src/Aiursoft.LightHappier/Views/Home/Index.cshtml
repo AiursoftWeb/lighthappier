@@ -1,0 +1,257 @@
+@model Aiursoft.LightHappier.Models.HomeViewModels.IndexViewModel
+@inject Microsoft.AspNetCore.Antiforgery.IAntiforgery Antiforgery
+@{
+    Layout = null;
+    var csrfToken = Antiforgery.GetAndStoreTokens(Context).RequestToken ?? string.Empty;
+    var themeName = Model.PreferDarkTheme ? "dark" : "light";
+}
+<!DOCTYPE html>
+<html lang="@System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName" data-theme="@themeName">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark light" />
+    <title>@Model.AppName</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/styles/lighthappier.css" asp-append-version="true" />
+</head>
+<body data-mobile-view="list">
+<form id="csrf-form" hidden>@Html.AntiForgeryToken()</form>
+
+@if (!Model.IsAuthenticated)
+{
+    <main class="gate-shell">
+        <section class="gate-card">
+            <div class="brand-chip">
+                <span class="pulse-dot"></span>
+                <span>@Localizer["Ultra-Light Web Console"]</span>
+            </div>
+            <h1 id="main-slogan" class="gate-title">@Model.AppName</h1>
+            <p class="gate-desc">
+                @Localizer["Connect to your Happier sessions over mobile or low-bandwidth links in kilobytes instead of megabytes."]
+            </p>
+            <div class="gate-features">
+                <span>@Localizer["Session List"]</span>
+                <span>@Localizer["Recent Messages"]</span>
+                <span>@Localizer["Quick Reply"]</span>
+                <span>@Localizer["New Session"]</span>
+            </div>
+            <div class="gate-actions">
+                <a class="btn btn-primary btn-block" href="/Account/Login?returnUrl=%2F">@Localizer["Sign in"]</a>
+            </div>
+        </section>
+    </main>
+}
+else if (!Model.CanTalkWithHappier)
+{
+    <main class="gate-shell">
+        <section class="gate-card">
+            <div class="brand-chip brand-chip-warn">
+                <span>@Localizer["Permission Required"]</span>
+            </div>
+            <h1 id="main-slogan" class="gate-title">@Model.AppName</h1>
+            <p class="gate-desc">
+                @Localizer["Signed in as"] <strong>@Model.UserDisplayName</strong>.
+                @Localizer["Your account needs the TalkWithHappier permission to access Happier sessions."]
+            </p>
+            <div class="gate-actions">
+                <a class="btn btn-secondary" href="/Dashboard/Index">@Localizer["Admin Console"]</a>
+                <a class="btn btn-ghost" href="/Account/LogOff">@Localizer["Sign out"]</a>
+            </div>
+        </section>
+    </main>
+}
+else
+{
+    <div id="lh-app"
+         class="lh-shell"
+         data-csrf="@csrfToken"
+         data-configured="@Model.HappierConfigured.ToString().ToLowerInvariant()"
+         data-default-dir="@Model.DefaultDirectory"
+         data-default-backend="@Model.DefaultBackend"
+         data-default-perm="@Model.DefaultPermissionMode">
+
+        <header class="lh-topbar">
+            <div class="lh-topbar-left">
+                <button type="button" id="btn-back-sessions" class="icon-btn mobile-only" title="@Localizer["Back to sessions"]" aria-label="@Localizer["Back to sessions"]">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+                </button>
+                <div class="lh-brand">
+                    <span class="lh-logo-mark" aria-hidden="true">⚡</span>
+                    <span id="main-slogan" class="lh-brand-name">@Model.AppName</span>
+                </div>
+                <span id="net-badge" class="lh-net-badge" title="@Localizer["Total API payload transferred in this tab"]">0.0 KB</span>
+            </div>
+
+            <div class="lh-topbar-right">
+                <button type="button" id="btn-new-session" class="btn btn-primary btn-sm">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>
+                    <span>@Localizer["New"]</span>
+                </button>
+                <button type="button" id="btn-theme-toggle" class="icon-btn" title="@Localizer["Toggle theme"]" aria-label="@Localizer["Toggle theme"]">
+                    <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+                </button>
+                <a class="icon-btn" href="/Dashboard/Index" title="@Localizer["Admin Console"]" aria-label="@Localizer["Admin Console"]">
+                    <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+                </a>
+                <a class="icon-btn" href="/Account/LogOff" title="@Localizer["Sign out"] (@Model.UserDisplayName)" aria-label="@Localizer["Sign out"]">
+                    <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                </a>
+            </div>
+        </header>
+
+        @if (!Model.HappierConfigured)
+        {
+            <div id="setup-banner" class="lh-banner lh-banner-warn">
+                <span>@Localizer["Happier access.key is not configured yet."]</span>
+                <a href="/GlobalSettings/Index">@Localizer["Configure in Global Settings"] →</a>
+            </div>
+        }
+
+        <div id="error-toast" class="lh-banner lh-banner-error" hidden></div>
+
+        <div class="lh-workspace">
+            <aside class="lh-sidebar" aria-label="@Localizer["Sessions"]">
+                <div class="lh-sidebar-toolbar">
+                    <input type="search"
+                           id="session-search"
+                           class="lh-input"
+                           placeholder="@Localizer["Filter sessions..."]"
+                           autocomplete="off" />
+                    <button type="button" id="btn-refresh-sessions" class="icon-btn" title="@Localizer["Refresh sessions"]" aria-label="@Localizer["Refresh sessions"]">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+                    </button>
+                </div>
+                <div id="session-list" class="lh-session-list" role="list">
+                    <div class="lh-empty-hint">@Localizer["Loading sessions..."]</div>
+                </div>
+            </aside>
+
+            <main class="lh-chat-pane">
+                <div id="chat-empty-state" class="lh-chat-placeholder">
+                    <div class="lh-placeholder-card">
+                        <h2>@Localizer["Select a session or start a new one"]</h2>
+                        <p>@Localizer["Only the last few messages are fetched on demand — zero agentState bloat."]</p>
+                        <button type="button" id="btn-empty-new" class="btn btn-primary">@Localizer["Start New Session"]</button>
+                    </div>
+                </div>
+
+                <section id="chat-active-view" class="lh-chat-active" hidden>
+                    <div class="lh-chat-header">
+                        <div class="lh-chat-meta">
+                            <div class="lh-chat-title-row">
+                                <span id="chat-status-dot" class="status-dot"></span>
+                                <h2 id="chat-title" class="lh-chat-title">—</h2>
+                                <span id="chat-backend-badge" class="lh-pill" hidden></span>
+                            </div>
+                            <div id="chat-subtitle" class="lh-chat-subtitle"></div>
+                        </div>
+                        <div class="lh-chat-controls">
+                            <label class="lh-limit-label" for="msg-limit-select">@Localizer["Last"]</label>
+                            <select id="msg-limit-select" class="lh-select lh-select-sm" title="@Localizer["Number of recent messages"]">
+                                <option value="8">8</option>
+                                <option value="12" selected>12</option>
+                                <option value="25">25</option>
+                                <option value="40">40</option>
+                            </select>
+                            <button type="button" id="btn-refresh-chat" class="icon-btn" title="@Localizer["Refresh messages"]" aria-label="@Localizer["Refresh messages"]">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="chat-scroll" class="lh-chat-scroll">
+                        <div id="older-wrap" class="lh-older-wrap" hidden>
+                            <button type="button" id="btn-load-older" class="btn btn-ghost btn-sm">@Localizer["Load older messages"]</button>
+                        </div>
+                        <div id="message-list" class="lh-message-list"></div>
+                        <div id="thinking-bar" class="lh-thinking-bar" hidden>
+                            <span class="thinking-spinner" aria-hidden="true"></span>
+                            <span id="thinking-label">@Localizer["Agent is thinking..."]</span>
+                        </div>
+                    </div>
+
+                    <form id="composer-form" class="lh-composer">
+                        <textarea id="composer-input"
+                                  class="lh-textarea"
+                                  rows="1"
+                                  maxlength="65536"
+                                  placeholder="@Localizer["Send a message... (Enter to send, Shift+Enter for newline)"]"></textarea>
+                        <button type="submit" id="btn-send-msg" class="btn btn-primary lh-send-btn">
+                            <span>@Localizer["Send"]</span>
+                        </button>
+                    </form>
+                </section>
+            </main>
+        </div>
+
+        <dialog id="spawn-dialog" class="lh-dialog">
+            <form id="spawn-form" method="dialog" class="lh-dialog-card">
+                <div class="lh-dialog-header">
+                    <h3>@Localizer["New Happier Session"]</h3>
+                    <button type="button" id="btn-close-spawn" class="icon-btn" aria-label="@Localizer["Close"]">✕</button>
+                </div>
+                <div class="lh-dialog-body">
+                    <label class="lh-field">
+                        <span>@Localizer["Machine"]</span>
+                        <select id="spawn-machine" class="lh-select" required></select>
+                    </label>
+                    <label class="lh-field">
+                        <span>@Localizer["Workspace Directory"]</span>
+                        <input type="text"
+                               id="spawn-directory"
+                               class="lh-input"
+                               list="recent-dirs-list"
+                               value="@Model.DefaultDirectory"
+                               required />
+                        <datalist id="recent-dirs-list"></datalist>
+                    </label>
+                    <div class="lh-field-grid">
+                        <label class="lh-field">
+                            <span>@Localizer["Agent Backend"]</span>
+                            <select id="spawn-backend" class="lh-select"></select>
+                        </label>
+                        <label class="lh-field">
+                            <span>@Localizer["Permission Mode"]</span>
+                            <select id="spawn-perm" class="lh-select">
+                                <option value="yolo">yolo</option>
+                                <option value="default">default</option>
+                                <option value="safe-yolo">safe-yolo</option>
+                                <option value="read-only">read-only</option>
+                            </select>
+                        </label>
+                    </div>
+                    <label class="lh-field">
+                        <span>@Localizer["First Message (Optional)"]</span>
+                        <textarea id="spawn-initial-msg"
+                                  class="lh-textarea"
+                                  rows="3"
+                                  placeholder="@Localizer["Optional prompt to kick off right away..."]"></textarea>
+                    </label>
+                </div>
+                <div class="lh-dialog-footer">
+                    <button type="button" id="btn-cancel-spawn" class="btn btn-ghost">@Localizer["Cancel"]</button>
+                    <button type="submit" id="btn-submit-spawn" class="btn btn-primary">@Localizer["Create Session"]</button>
+                </div>
+            </form>
+        </dialog>
+
+        <div id="loc-data"
+             hidden
+             data-no-sessions="@Localizer["No sessions found."]"
+             data-no-messages="@Localizer["No messages in this window yet."]"
+             data-status-thinking="@Localizer["Thinking"]"
+             data-status-online="@Localizer["Active"]"
+             data-status-idle="@Localizer["Idle"]"
+             data-queued="@Localizer["Queued"]"
+             data-sending="@Localizer["Sending..."]"
+             data-spawning="@Localizer["Spawning..."]"
+             data-create-session="@Localizer["Create Session"]"
+             data-tools-prefix="@Localizer["Tools"]"
+             data-no-machines="@Localizer["No machines found"]"></div>
+    </div>
+
+    <script src="/scripts/lighthappier.js" asp-append-version="true" defer></script>
+}
+</body>
+</html>

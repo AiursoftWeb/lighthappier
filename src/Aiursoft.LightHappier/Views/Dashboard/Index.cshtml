@@ -1,0 +1,21 @@
+<div class="text-center mt-5">
+    <h1 class="display-4">@Localizer["LightHappier Administration"]</h1>
+    <p>@Localizer["Manage users, roles, OIDC permissions, and upstream Happier connection settings."]</p>
+</div>
+
+<div class="container-fluid p-5">
+    <div class="row mb-2 mb-xl-3">
+        <div class="col-auto d-none d-sm-block">
+            <h3>@Localizer["Quick Actions"]</h3>
+        </div>
+
+        <div class="col-auto ms-auto text-end mt-n1">
+            <a href="/" class="btn btn-primary me-2 shadow-sm">
+                <i class="align-middle" data-lucide="zap"></i> @Localizer["Open LightHappier Console"]
+            </a>
+            <a asp-controller="GlobalSettings" asp-action="Index" class="btn btn-outline-primary shadow-sm">
+                <i class="align-middle" data-lucide="settings-2"></i> @Localizer["Global Settings"]
+            </a>
+        </div>
+    </div>
+</div>
