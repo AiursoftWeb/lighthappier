@@ -32,7 +32,9 @@
         spawning: locEl?.dataset.spawning || "Spawning...",
         createSession: locEl?.dataset.createSession || "Create Session",
         toolsPrefix: locEl?.dataset.toolsPrefix || "Tools",
-        noMachines: locEl?.dataset.noMachines || "No machines found"
+        noMachines: locEl?.dataset.noMachines || "No machines found",
+        copy: locEl?.dataset.copy || "Copy",
+        copied: locEl?.dataset.copied || "Copied"
     };
 
     const csrfInput = document.querySelector('#csrf-form input[name="__RequestVerificationToken"]');
@@ -118,6 +120,8 @@
         sending: false
     };
 
+    let cachedMarkdownRenderer = null;
+
     function addTransferredBytes(rawText) {
         if (!rawText) {
             return;
@@ -190,6 +194,214 @@
             .replace(/>/g, "&gt;")
             .replace(/"/g, "&quot;")
             .replace(/'/g, "&#39;");
+    }
+
+    async function copyTextToClipboard(text) {
+        if (!text) {
+            return false;
+        }
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+            try {
+                await navigator.clipboard.writeText(text);
+                return true;
+            } catch {
+                // Fall back to execCommand when Clipboard API permission is restricted.
+            }
+        }
+        try {
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            ta.setAttribute("readonly", "");
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            const copied = document.execCommand("copy");
+            ta.remove();
+            return copied;
+        } catch {
+            return false;
+        }
+    }
+
+    function normalizeFileUrl(href) {
+        const raw = String(href || "").trim();
+        try {
+            const parsed = new URL(raw);
+            let pathname = decodeURIComponent(parsed.pathname || "");
+            if (/^\/[a-zA-Z]:\//.test(pathname)) {
+                pathname = pathname.slice(1);
+            }
+            const hashSuffix = parsed.hash ? parsed.hash.replace(/^#/, ":") : "";
+            return (pathname || raw) + hashSuffix;
+        } catch {
+            return raw.replace(/^file:\/\//i, "");
+        }
+    }
+
+    function getAiursoftMarkdownRenderer() {
+        if (cachedMarkdownRenderer) {
+            return cachedMarkdownRenderer;
+        }
+
+        const ui = window.AiursoftMarkdownUi;
+        if (!ui || typeof ui.createMarkdownIt !== "function") {
+            return null;
+        }
+
+        const md = ui.createMarkdownIt({
+            breaks: false,
+            linkify: true,
+            typographer: false
+        });
+
+        // Allow file:// references in Markdown AST while preserving strict XSS blocking (javascript:, data:, vbscript:).
+        const origValidate = md.validateLink.bind(md);
+        md.validateLink = url => /^file:\/\//i.test(String(url || "").trim()) || origValidate(url);
+
+        const defaultRender = (tokens, idx, options, env, self) => self.renderToken(tokens, idx, options);
+        const origLinkOpen = md.renderer.rules.link_open || defaultRender;
+        const origLinkClose = md.renderer.rules.link_close || defaultRender;
+
+        md.renderer.rules.link_open = (tokens, idx, options, env, self) => {
+            const href = tokens[idx].attrGet("href") || "";
+            if (/^file:\/\//i.test(href)) {
+                if (!Array.isArray(env.__lhLinkCloseTags)) {
+                    env.__lhLinkCloseTags = [];
+                }
+                env.__lhLinkCloseTags.push("</span>");
+                const cleanPath = normalizeFileUrl(href);
+                const safePath = escapeHtml(cleanPath);
+                return `<span class="lh-file-ref" role="button" tabindex="0" title="${safePath}" data-file-path="${safePath}">`;
+            }
+            if (Array.isArray(env.__lhLinkCloseTags) && env.__lhLinkCloseTags.length > 0) {
+                env.__lhLinkCloseTags.push(null);
+            }
+            return origLinkOpen(tokens, idx, options, env, self);
+        };
+
+        md.renderer.rules.link_close = (tokens, idx, options, env, self) => {
+            if (Array.isArray(env.__lhLinkCloseTags) && env.__lhLinkCloseTags.length > 0) {
+                const customClose = env.__lhLinkCloseTags.pop();
+                if (customClose) {
+                    return customClose;
+                }
+            }
+            return origLinkClose(tokens, idx, options, env, self);
+        };
+
+        cachedMarkdownRenderer = md;
+        return cachedMarkdownRenderer;
+    }
+
+    function formatInlineMarkdown(escapedLine) {
+        let out = escapedLine.replace(/`([^`\n]+)`/g, "<code>$1</code>");
+        out = out.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+        out = out.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+        return out;
+    }
+
+    function renderLiteMarkdown(rawText) {
+        const text = String(rawText ?? "");
+        if (!text) {
+            return "";
+        }
+
+        const segments = text.split(/```/);
+        const htmlParts = [];
+
+        for (let i = 0; i < segments.length; i++) {
+            if (i % 2 === 1) {
+                let codeBlock = segments[i];
+                let langAttr = "";
+                const firstNewline = codeBlock.indexOf("\n");
+                if (firstNewline >= 0) {
+                    const firstLine = codeBlock.slice(0, firstNewline).trim();
+                    if (/^[a-zA-Z0-9_+-]{1,24}$/.test(firstLine)) {
+                        langAttr = ` class="language-${escapeHtml(firstLine.toLowerCase())}"`;
+                        codeBlock = codeBlock.slice(firstNewline + 1);
+                    }
+                }
+                htmlParts.push(`<pre><code${langAttr}>${escapeHtml(codeBlock.replace(/\n$/, ""))}</code></pre>`);
+            } else {
+                const prose = segments[i].trim();
+                if (!prose) {
+                    continue;
+                }
+                const paragraphs = prose.split(/\n{2,}/);
+                for (const para of paragraphs) {
+                    const escaped = escapeHtml(para);
+                    const formatted = formatInlineMarkdown(escaped).replace(/\n/g, "<br>");
+                    htmlParts.push(`<p>${formatted}</p>`);
+                }
+            }
+        }
+
+        return htmlParts.join("");
+    }
+
+    function decorateCodeBlocks(container) {
+        const preNodes = Array.from(container.querySelectorAll("pre"));
+        for (const pre of preNodes) {
+            if (pre.parentElement?.classList.contains("lh-code-block")) {
+                continue;
+            }
+
+            const codeEl = pre.querySelector("code");
+            let lang = "";
+            if (codeEl) {
+                const langMatch = codeEl.className.match(/\blanguage-([a-zA-Z0-9_+-]+)/);
+                if (langMatch) {
+                    lang = langMatch[1];
+                }
+            }
+
+            const wrapper = document.createElement("div");
+            wrapper.className = "lh-code-block";
+
+            const header = document.createElement("div");
+            header.className = "lh-code-header";
+
+            const langSpan = document.createElement("span");
+            langSpan.className = "lh-code-lang";
+            langSpan.textContent = lang || "code";
+
+            const copyBtn = document.createElement("button");
+            copyBtn.type = "button";
+            copyBtn.className = "lh-code-copy";
+            copyBtn.textContent = L.copy;
+
+            header.appendChild(langSpan);
+            header.appendChild(copyBtn);
+
+            pre.parentNode?.insertBefore(wrapper, pre);
+            wrapper.appendChild(header);
+            wrapper.appendChild(pre);
+        }
+    }
+
+    function renderAgentMarkdownInto(bodyDiv, rawText) {
+        bodyDiv.className = "msg-body markdown-content";
+        const text = String(rawText ?? "");
+        if (!text) {
+            bodyDiv.textContent = "";
+            return;
+        }
+
+        const md = getAiursoftMarkdownRenderer();
+        if (md) {
+            bodyDiv.innerHTML = md.render(text);
+            window.AiursoftMarkdownUi?.enhanceMarkdown?.({
+                container: bodyDiv,
+                tableClassNames: ["lh-md-table"],
+                tableWrapperClassName: "lh-table-wrap",
+                openLinksInNewTab: true
+            });
+        } else {
+            bodyDiv.innerHTML = renderLiteMarkdown(text);
+        }
+
+        decorateCodeBlocks(bodyDiv);
     }
 
     function renderAgentIconSvg(backend) {
@@ -295,50 +507,6 @@
             }
             return (b.createdAt || 0) - (a.createdAt || 0);
         });
-    }
-
-    function formatInlineMarkdown(escapedLine) {
-        let out = escapedLine.replace(/`([^`\n]+)`/g, "<code>$1</code>");
-        out = out.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
-        out = out.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
-        return out;
-    }
-
-    function renderLiteMarkdown(rawText) {
-        const text = String(rawText ?? "");
-        if (!text) {
-            return "";
-        }
-
-        const segments = text.split(/```/);
-        const htmlParts = [];
-
-        for (let i = 0; i < segments.length; i++) {
-            if (i % 2 === 1) {
-                let codeBlock = segments[i];
-                const firstNewline = codeBlock.indexOf("\n");
-                if (firstNewline >= 0) {
-                    const firstLine = codeBlock.slice(0, firstNewline).trim();
-                    if (/^[a-zA-Z0-9_+-]{1,24}$/.test(firstLine)) {
-                        codeBlock = codeBlock.slice(firstNewline + 1);
-                    }
-                }
-                htmlParts.push(`<pre><code>${escapeHtml(codeBlock.replace(/\n$/, ""))}</code></pre>`);
-            } else {
-                const prose = segments[i].trim();
-                if (!prose) {
-                    continue;
-                }
-                const paragraphs = prose.split(/\n{2,}/);
-                for (const para of paragraphs) {
-                    const escaped = escapeHtml(para);
-                    const formatted = formatInlineMarkdown(escaped).replace(/\n/g, "<br>");
-                    htmlParts.push(`<p>${formatted}</p>`);
-                }
-            }
-        }
-
-        return htmlParts.join("");
     }
 
     function formatRelativeTime(epochMs) {
@@ -888,8 +1056,7 @@
                 bubble.textContent = m.text || "";
             } else {
                 const bodyDiv = document.createElement("div");
-                bodyDiv.className = "msg-body";
-                bodyDiv.innerHTML = renderLiteMarkdown(m.text || "");
+                renderAgentMarkdownInto(bodyDiv, m.text || "");
                 bubble.appendChild(bodyDiv);
             }
             row.appendChild(bubble);
@@ -1336,6 +1503,52 @@
         }
         renderSessionList();
     }
+
+    // Delegated interactions inside rendered Markdown (code copy button & inline file:// badges)
+    els.messageList?.addEventListener("click", async e => {
+        const copyBtn = e.target.closest(".lh-code-copy");
+        if (copyBtn) {
+            const codeEl = copyBtn.closest(".lh-code-block")?.querySelector("pre code");
+            const ok = await copyTextToClipboard(codeEl?.textContent || "");
+            if (ok) {
+                copyBtn.textContent = L.copied;
+                copyBtn.classList.add("is-copied");
+                setTimeout(() => {
+                    copyBtn.textContent = L.copy;
+                    copyBtn.classList.remove("is-copied");
+                }, 1600);
+            }
+            return;
+        }
+
+        const fileRef = e.target.closest(".lh-file-ref");
+        if (fileRef) {
+            const ok = await copyTextToClipboard(fileRef.dataset.filePath || "");
+            if (ok) {
+                fileRef.classList.add("is-copied");
+                setTimeout(() => fileRef.classList.remove("is-copied"), 1200);
+            }
+        }
+    });
+
+    els.messageList?.addEventListener("keydown", e => {
+        if (e.key !== "Enter" && e.key !== " ") {
+            return;
+        }
+        const fileRef = e.target.closest(".lh-file-ref");
+        if (fileRef) {
+            e.preventDefault();
+            fileRef.click();
+        }
+    });
+
+    // Progressive upgrade if @aiursoft/uistack-markdown-ui async bundle finishes loading after first paint
+    const markdownScriptEl = document.getElementById("lh-markdown-ui-script");
+    markdownScriptEl?.addEventListener("load", () => {
+        if (state.messages.length > 0) {
+            renderMessages(false);
+        }
+    });
 
     // Event bindings
     els.btnBack?.addEventListener("click", () => {
