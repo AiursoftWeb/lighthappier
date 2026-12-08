@@ -1,0 +1,17 @@
+[Unit]
+Description=Aiursoft LightHappier Web Application
+After=network.target
+
+[Service]
+WorkingDirectory=/usr/share/aiursoft-lighthappier
+ExecStart=/usr/bin/dotnet /usr/share/aiursoft-lighthappier/Aiursoft.LightHappier.dll --urls http://*:5000
+Restart=always
+RestartSec=10
+KillSignal=SIGINT
+SyslogIdentifier=aiursoft-lighthappier
+User=www-data
+Environment=ASPNETCORE_ENVIRONMENT=Production
+Environment=HOME=/var/lib/aiursoft-lighthappier
+
+[Install]
+WantedBy=multi-user.target

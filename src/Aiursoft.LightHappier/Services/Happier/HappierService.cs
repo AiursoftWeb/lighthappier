@@ -1,0 +1,1819 @@
+using System.Net;
+using System.Net.Http.Headers;
+using System.Security.Cryptography;
+using System.Text;
+using System.Text.RegularExpressions;
+using Aiursoft.LightHappier.Configuration;
+using Aiursoft.Scanner.Abstractions;
+using Microsoft.Extensions.Caching.Memory;
+using Microsoft.Extensions.Options;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
+
+namespace Aiursoft.LightHappier.Services.Happier;
+
+public partial class HappierService(
+    IHttpClientFactory httpClientFactory,
+    IOptions<HappierSettings> happierOptions,
+    GlobalSettingsService globalSettingsService,
+    HappierSocketRpcClient socketRpcClient,
+    IMemoryCache memoryCache,
+    ILogger<HappierService> logger) : IScopedDependency
+{
+    private static readonly IReadOnlyList<HappierBackendOptionDto> BuiltInBackends =
+    [
+        new() { Id = "agy", Label = "Antigravity" },
+        new() { Id = "codex", Label = "Codex" },
+        new() { Id = "claude", Label = "Claude Code" },
+        new() { Id = "gemini", Label = "Gemini CLI" },
+        new() { Id = "opencode", Label = "OpenCode" }
+    ];
+
+    [GeneratedRegex(@"(?is)<options>\s*(.*?)\s*</options>\s*$")]
+    private static partial Regex TrailingOptionsBlockRegex();
+
+    [GeneratedRegex(@"(?is)<option>(.*?)</option>")]
+    private static partial Regex SingleOptionItemRegex();
+
+    private sealed record ResolvedHappierConfig(
+        string ServerUrl,
+        HappierCredentials? Credentials,
+        string DefaultMachineId,
+        string DefaultDirectory,
+        string DefaultBackend,
+        string DefaultPermissionMode);
+
+    private sealed record CachedSessionMetadata(
+        string Title,
+        string Path,
+        string Host,
+        string MachineId,
+        string Backend,
+        string PermissionMode,
+        JObject? BackendTarget,
+        bool IsSystemSession);
+
+    private sealed record RawSessionRow(
+        string Id,
+        int Seq,
+        long CreatedAt,
+        long UpdatedAt,
+        bool Active,
+        long ActiveAt,
+        long? ArchivedAt,
+        bool Thinking,
+        string? LatestTurnStatus,
+        int PendingCount,
+        int PendingPermissionRequestCount,
+        int PendingUserActionRequestCount,
+        string? EncryptionMode,
+        string? DataEncryptionKey,
+        int MetadataVersion,
+        string? Metadata);
+
+    private sealed record RawTranscriptRow(
+        string Id,
+        int Seq,
+        string? LocalId,
+        long CreatedAt,
+        JObject? Content);
+
+    private sealed record RawMachineRow(
+        string Id,
+        bool Active,
+        long ActiveAt,
+        long? RevokedAt,
+        string? ReplacedByMachineId,
+        string? DataEncryptionKey,
+        string? Metadata);
+
+    public async Task<HappierStatusResponse> GetStatusAsync()
+    {
+        var cfg = await ResolveRuntimeConfigAsync();
+        var variant = cfg.Credentials?.AccountVariant switch
+        {
+            HappierEncryptionVariant.DataKey => "dataKey",
+            HappierEncryptionVariant.Legacy => "legacy",
+            HappierEncryptionVariant.Plain => "plain",
+            _ => "unconfigured"
+        };
+
+        return new HappierStatusResponse
+        {
+            Configured = cfg.Credentials is not null,
+            ServerUrl = cfg.ServerUrl,
+            EncryptionVariant = variant,
+            DefaultDirectory = cfg.DefaultDirectory,
+            DefaultBackend = cfg.DefaultBackend,
+            DefaultPermissionMode = cfg.DefaultPermissionMode
+        };
+    }
+
+    public async Task<HappierSessionListResponse> ListSessionsAsync(
+        int limit = 40,
+        bool includeArchived = false,
+        CancellationToken ct = default)
+    {
+        var cfg = await ResolveRuntimeConfigAsync();
+        if (cfg.Credentials is null)
+        {
+            return new HappierSessionListResponse
+            {
+                Configured = false,
+                ServerTimeMs = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(),
+                Sessions = []
+            };
+        }
+
+        var clampedLimit = Math.Clamp(limit, 1, 100);
+        var upstreamLimit = Math.Clamp(clampedLimit + 15, 20, 120);
+        var url = $"{cfg.ServerUrl}/v2/sessions?limit={upstreamLimit}&includeActive=true";
+
+        using var request = CreateAuthorizedRequest(HttpMethod.Get, url, cfg.Credentials.Token);
+        var client = httpClientFactory.CreateClient("Happier");
+        using var response = await client.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, ct);
+        await EnsureSuccessAsync(response, "/v2/sessions", ct);
+
+        await using var stream = await response.Content.ReadAsStreamAsync(ct);
+        var rawRows = await ReadSessionRowsStreamingAsync(stream, ct);
+
+        var summaries = new List<HappierSessionSummaryDto>(rawRows.Count);
+        foreach (var row in rawRows)
+        {
+            if (!includeArchived && row.ArchivedAt is > 0)
+            {
+                continue;
+            }
+
+            var (summary, isSystemSession) = BuildSessionSummary(cfg, row);
+            if (isSystemSession)
+            {
+                continue;
+            }
+
+            summaries.Add(summary);
+        }
+
+        var ordered = summaries
+            .OrderByDescending(s => s.Active)
+            .ThenByDescending(s => Math.Max(s.UpdatedAt, s.ActiveAt))
+            .Take(clampedLimit)
+            .ToList();
+
+        CacheRecentDirectories(ordered);
+
+        return new HappierSessionListResponse
+        {
+            Configured = true,
+            ServerTimeMs = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(),
+            Sessions = ordered
+        };
+    }
+
+    public async Task<HappierMessagesResponse> GetRecentMessagesAsync(
+        string sessionId,
+        int limit = 12,
+        int? afterSeq = null,
+        int? beforeSeq = null,
+        CancellationToken ct = default)
+    {
+        var cfg = await RequireConfiguredAsync();
+        var cleanSessionId = RequireSessionId(sessionId);
+        var clampedLimit = Math.Clamp(limit, 1, 50);
+
+        var rawSession = await FetchSingleSessionAsync(cfg, cleanSessionId, ct);
+        var (sessionSummary, _) = BuildSessionSummary(cfg, rawSession);
+        var encCtx = GetOrResolveSessionEncryptionContext(cfg.Credentials!, rawSession);
+
+        // Fast-path delta poll: when upstream session seq hasn't advanced, zero message fetches needed!
+        if (afterSeq.HasValue && rawSession.Seq <= afterSeq.Value)
+        {
+            return new HappierMessagesResponse
+            {
+                Session = sessionSummary,
+                Messages = [],
+                LatestSeq = Math.Max(afterSeq.Value, rawSession.Seq),
+                OldestSeq = null,
+                HasOlder = false
+            };
+        }
+
+        var client = httpClientFactory.CreateClient("Happier");
+        if (afterSeq.HasValue)
+        {
+            var rawDeltaRows = new List<RawTranscriptRow>();
+            var cursor = Math.Max(0, afterSeq.Value);
+            for (var pageIdx = 0; pageIdx < 3; pageIdx++)
+            {
+                var pageUrl = $"{cfg.ServerUrl}/v1/sessions/{Uri.EscapeDataString(cleanSessionId)}/messages?afterSeq={cursor}&limit=100";
+                var (rows, hasMore, nextAfterSeq) = await FetchMessagesPageAsync(client, pageUrl, cfg.Credentials!.Token, ct);
+                rawDeltaRows.AddRange(rows);
+                if (!hasMore || nextAfterSeq is null || nextAfterSeq.Value <= cursor)
+                {
+                    break;
+                }
+
+                cursor = nextAfterSeq.Value;
+            }
+
+            var orderedDelta = rawDeltaRows.OrderBy(r => r.Seq).ToList();
+            var latestSeq = orderedDelta.Count > 0
+                ? Math.Max(rawSession.Seq, orderedDelta[^1].Seq)
+                : Math.Max(rawSession.Seq, afterSeq.Value);
+            var collapsedDelta = ExtractAndCollapseMessages(orderedDelta, encCtx);
+
+            return new HappierMessagesResponse
+            {
+                Session = sessionSummary,
+                Messages = collapsedDelta,
+                LatestSeq = latestSeq,
+                OldestSeq = collapsedDelta.Count > 0 ? collapsedDelta[0].Seq : null,
+                HasOlder = false
+            };
+        }
+        else
+        {
+            var scanLimit = Math.Clamp(clampedLimit * 8, 48, 200);
+            var query = $"limit={scanLimit}";
+            if (beforeSeq.HasValue && beforeSeq.Value > 0)
+            {
+                query += $"&beforeSeq={beforeSeq.Value}";
+            }
+
+            var pageUrl = $"{cfg.ServerUrl}/v1/sessions/{Uri.EscapeDataString(cleanSessionId)}/messages?{query}";
+            var (rows, upstreamHasMore, _) = await FetchMessagesPageAsync(client, pageUrl, cfg.Credentials!.Token, ct);
+
+            var orderedAsc = rows.OrderBy(r => r.Seq).ToList();
+            var latestSeq = beforeSeq.HasValue
+                ? rawSession.Seq
+                : Math.Max(rawSession.Seq, orderedAsc.Count > 0 ? orderedAsc[^1].Seq : 0);
+
+            var allCollapsed = ExtractAndCollapseMessages(orderedAsc, encCtx);
+            var trimmed = allCollapsed.Count > clampedLimit;
+            var window = trimmed
+                ? allCollapsed.Skip(allCollapsed.Count - clampedLimit).ToList()
+                : allCollapsed;
+
+            int? oldestSeq = window.Count > 0
+                ? window[0].Seq
+                : orderedAsc.Count > 0 ? orderedAsc[0].Seq : null;
+
+            return new HappierMessagesResponse
+            {
+                Session = sessionSummary,
+                Messages = window,
+                LatestSeq = latestSeq,
+                OldestSeq = oldestSeq,
+                HasOlder = upstreamHasMore || trimmed
+            };
+        }
+    }
+
+    public async Task<HappierSendMessageResponse> SendMessageAsync(
+        string sessionId,
+        HappierSendMessageRequest input,
+        CancellationToken ct = default)
+    {
+        var cfg = await RequireConfiguredAsync();
+        var cleanSessionId = RequireSessionId(sessionId);
+        var text = input.Text.Trim();
+        if (string.IsNullOrWhiteSpace(text))
+        {
+            throw new HappierApiException("Message text cannot be empty.", "empty_message", 400);
+        }
+
+        var localId = string.IsNullOrWhiteSpace(input.LocalId)
+            ? Guid.NewGuid().ToString()
+            : input.LocalId.Trim();
+
+        var rawSession = await FetchSingleSessionAsync(cfg, cleanSessionId, ct);
+        var cachedMeta = GetOrDecryptSessionMetadata(cfg, rawSession);
+        var encCtx = GetOrResolveSessionEncryptionContext(cfg.Credentials!, rawSession);
+
+        var permissionMode = !string.IsNullOrWhiteSpace(cachedMeta.PermissionMode)
+            ? cachedMeta.PermissionMode
+            : cfg.DefaultPermissionMode;
+
+        var record = new JObject
+        {
+            ["role"] = "user",
+            ["content"] = new JObject
+            {
+                ["type"] = "text",
+                ["text"] = text
+            },
+            ["meta"] = new JObject
+            {
+                ["sentFrom"] = "cli",
+                ["source"] = "ui",
+                ["permissionMode"] = permissionMode
+            }
+        };
+
+        var pendingBody = new JObject
+        {
+            ["localId"] = localId,
+            ["messageRole"] = "user",
+            ["requestedAction"] = new JObject
+            {
+                ["v"] = 1,
+                ["kind"] = rawSession.Active ? "steer_if_active" : "send_now"
+            }
+        };
+
+        if (encCtx.Variant == HappierEncryptionVariant.Plain)
+        {
+            pendingBody["content"] = new JObject
+            {
+                ["t"] = "plain",
+                ["v"] = record
+            };
+        }
+        else
+        {
+            pendingBody["ciphertext"] = HappierCrypto.EncryptToBase64(encCtx, record);
+        }
+
+        var pendingUrl = $"{cfg.ServerUrl}/v2/sessions/{Uri.EscapeDataString(cleanSessionId)}/pending";
+        using var httpReq = CreateAuthorizedRequest(HttpMethod.Post, pendingUrl, cfg.Credentials!.Token, pendingBody);
+        var client = httpClientFactory.CreateClient("Happier");
+        using var httpResp = await client.SendAsync(httpReq, ct);
+        await EnsureSuccessAsync(httpResp, "/v2/sessions/:id/pending", ct);
+
+        var respBody = await httpResp.Content.ReadAsStringAsync(ct);
+        int? pendingCount = null;
+        if (!string.IsNullOrWhiteSpace(respBody))
+        {
+            try
+            {
+                var parsed = JObject.Parse(respBody);
+                pendingCount = parsed["pendingCount"]?.Value<int?>();
+            }
+            catch
+            {
+                // Ignore optional response fields.
+            }
+        }
+
+        var deliveryStatus = "queued";
+        if (rawSession.Active)
+        {
+            try
+            {
+                var wakeParams = encCtx.Variant == HappierEncryptionVariant.Plain
+                    ? new JObject { ["protocolVersion"] = 1 }
+                    : (JToken)new JValue(HappierCrypto.EncryptToBase64(encCtx, new JObject { ["protocolVersion"] = 1 }));
+
+                var wakeAck = await socketRpcClient.CallRpcAsync(
+                    serverUrl: cfg.ServerUrl,
+                    token: cfg.Credentials.Token,
+                    method: $"{cleanSessionId}:session.pendingQueue.wake.v1",
+                    encodedParams: wakeParams,
+                    sessionId: cleanSessionId,
+                    timeoutMs: 4000,
+                    cancellationToken: ct);
+                if (wakeAck.Ok)
+                {
+                    deliveryStatus = "woken";
+                }
+            }
+            catch (Exception ex)
+            {
+                logger.LogDebug(ex, "Best-effort pending queue wake skipped for active session {SessionId}.", cleanSessionId);
+            }
+        }
+        else if (!string.IsNullOrWhiteSpace(cachedMeta.MachineId) && !string.IsNullOrWhiteSpace(cachedMeta.Path))
+        {
+            try
+            {
+                var machines = await FetchRawMachinesAsync(cfg, ct);
+                var targetMachine = machines.FirstOrDefault(m => string.Equals(m.Id, cachedMeta.MachineId, StringComparison.Ordinal));
+                var machineEnc = HappierCrypto.ResolveMachineEncryptionContext(cfg.Credentials, targetMachine?.DataEncryptionKey);
+
+                var backendTarget = cachedMeta.BackendTarget ?? new JObject
+                {
+                    ["kind"] = "builtInAgent",
+                    ["agentId"] = !string.IsNullOrWhiteSpace(cachedMeta.Backend) ? cachedMeta.Backend : cfg.DefaultBackend
+                };
+
+                var resumePayload = new JObject
+                {
+                    ["type"] = "resume-session",
+                    ["sessionId"] = cleanSessionId,
+                    ["directory"] = cachedMeta.Path,
+                    ["backendTarget"] = backendTarget,
+                    ["approvedNewDirectoryCreation"] = true,
+                    ["initialTranscriptAfterSeq"] = Math.Max(0, rawSession.Seq)
+                };
+
+                var encodedResume = machineEnc.Variant == HappierEncryptionVariant.Plain
+                    ? (JToken)resumePayload
+                    : new JValue(HappierCrypto.EncryptToBase64(machineEnc, resumePayload));
+
+                var resumeAck = await CallMachineSpawnRpcWithFallbackAsync(
+                    cfg,
+                    cachedMeta.MachineId,
+                    encodedResume,
+                    timeoutMs: 15000,
+                    ct);
+                if (resumeAck.Ok)
+                {
+                    deliveryStatus = "resumed";
+                }
+            }
+            catch (Exception ex)
+            {
+                logger.LogWarning(ex, "Best-effort session resume failed for inactive session {SessionId}.", cleanSessionId);
+            }
+        }
+
+        return new HappierSendMessageResponse
+        {
+            Ok = true,
+            LocalId = localId,
+            DeliveryStatus = deliveryStatus,
+            PendingCount = pendingCount
+        };
+    }
+
+    public async Task<HappierSpawnTargetsResponse> ListSpawnTargetsAsync(CancellationToken ct = default)
+    {
+        var cfg = await ResolveRuntimeConfigAsync();
+        if (cfg.Credentials is null)
+        {
+            return new HappierSpawnTargetsResponse
+            {
+                Configured = false,
+                Backends = BuiltInBackends.ToList(),
+                DefaultDirectory = cfg.DefaultDirectory,
+                DefaultBackend = cfg.DefaultBackend,
+                DefaultPermissionMode = cfg.DefaultPermissionMode
+            };
+        }
+
+        var rawMachines = await FetchRawMachinesAsync(cfg, ct);
+        var machines = new List<HappierMachineDto>(rawMachines.Count);
+        foreach (var row in rawMachines)
+        {
+            if (row.RevokedAt is > 0 || !string.IsNullOrWhiteSpace(row.ReplacedByMachineId))
+            {
+                continue;
+            }
+
+            machines.Add(DecryptMachineDto(cfg.Credentials, row));
+        }
+
+        var orderedMachines = machines
+            .OrderByDescending(m => m.Active)
+            .ThenByDescending(m => m.ActiveAt)
+            .ToList();
+
+        var defaultMachineId = !string.IsNullOrWhiteSpace(cfg.DefaultMachineId) &&
+                               orderedMachines.Any(m => string.Equals(m.Id, cfg.DefaultMachineId, StringComparison.Ordinal))
+            ? cfg.DefaultMachineId
+            : orderedMachines.FirstOrDefault(m => m.Active)?.Id
+              ?? orderedMachines.FirstOrDefault()?.Id
+              ?? string.Empty;
+
+        var recentDirs = GetCachedRecentDirectories(cfg.DefaultDirectory, orderedMachines);
+
+        return new HappierSpawnTargetsResponse
+        {
+            Configured = true,
+            Machines = orderedMachines,
+            RecentDirectories = recentDirs,
+            Backends = BuiltInBackends.ToList(),
+            DefaultMachineId = defaultMachineId,
+            DefaultDirectory = cfg.DefaultDirectory,
+            DefaultBackend = cfg.DefaultBackend,
+            DefaultPermissionMode = cfg.DefaultPermissionMode
+        };
+    }
+
+    public async Task<HappierSpawnSessionResponse> SpawnSessionAsync(
+        HappierSpawnSessionRequest input,
+        CancellationToken ct = default)
+    {
+        var cfg = await RequireConfiguredAsync();
+        var directory = input.Directory.Trim();
+        if (string.IsNullOrWhiteSpace(directory))
+        {
+            throw new HappierApiException("Workspace directory is required.", "invalid_directory", 400);
+        }
+
+        var rawMachines = await FetchRawMachinesAsync(cfg, ct);
+        var validMachines = rawMachines
+            .Where(m => m.RevokedAt is null or <= 0 && string.IsNullOrWhiteSpace(m.ReplacedByMachineId))
+            .ToList();
+
+        if (validMachines.Count == 0)
+        {
+            throw new HappierApiException("No active Happier machines are registered on this account.", "no_machines", 503);
+        }
+
+        var requestedMachineId = !string.IsNullOrWhiteSpace(input.MachineId)
+            ? input.MachineId.Trim()
+            : !string.IsNullOrWhiteSpace(cfg.DefaultMachineId)
+                ? cfg.DefaultMachineId
+                : null;
+
+        var machine = !string.IsNullOrWhiteSpace(requestedMachineId)
+            ? validMachines.FirstOrDefault(m => string.Equals(m.Id, requestedMachineId, StringComparison.Ordinal))
+            : validMachines.OrderByDescending(m => m.Active).ThenByDescending(m => m.ActiveAt).FirstOrDefault();
+
+        if (machine is null)
+        {
+            throw new HappierApiException($"Machine '{requestedMachineId}' was not found.", "machine_not_found", 404);
+        }
+
+        var backend = !string.IsNullOrWhiteSpace(input.Backend)
+            ? input.Backend.Trim()
+            : cfg.DefaultBackend;
+        var permissionMode = !string.IsNullOrWhiteSpace(input.PermissionMode)
+            ? input.PermissionMode.Trim()
+            : cfg.DefaultPermissionMode;
+
+        var spawnNonce = Guid.NewGuid().ToString();
+        var nowMs = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+        var spawnPayload = new JObject
+        {
+            ["directory"] = directory,
+            ["spawnNonce"] = spawnNonce,
+            ["machineId"] = machine.Id,
+            ["backendTarget"] = new JObject
+            {
+                ["kind"] = "builtInAgent",
+                ["agentId"] = backend
+            },
+            ["permissionMode"] = permissionMode,
+            ["permissionModeUpdatedAt"] = nowMs,
+            ["approvedNewDirectoryCreation"] = true
+        };
+
+        var initialMessage = input.InitialMessage?.Trim();
+        if (!string.IsNullOrWhiteSpace(initialMessage))
+        {
+            spawnPayload["pendingFirstInput"] = new JObject
+            {
+                ["text"] = initialMessage,
+                ["localId"] = CreateSpawnPendingFirstInputLocalId(spawnNonce)
+            };
+        }
+
+        var machineEnc = HappierCrypto.ResolveMachineEncryptionContext(cfg.Credentials!, machine.DataEncryptionKey);
+        var encodedSpawn = machineEnc.Variant == HappierEncryptionVariant.Plain
+            ? (JToken)spawnPayload
+            : new JValue(HappierCrypto.EncryptToBase64(machineEnc, spawnPayload));
+
+        var rpcAck = await CallMachineSpawnRpcWithFallbackAsync(
+            cfg,
+            machine.Id,
+            encodedSpawn,
+            timeoutMs: 25000,
+            ct);
+
+        if (!rpcAck.Ok)
+        {
+            throw new HappierApiException(
+                rpcAck.Error ?? "Machine daemon failed to spawn session.",
+                rpcAck.ErrorCode ?? "spawn_rpc_failed",
+                502);
+        }
+
+        var spawnResultToken = machineEnc.Variant == HappierEncryptionVariant.Plain
+            ? ParseLooseJson(rpcAck.Result)
+            : HappierCrypto.DecryptFromBase64(machineEnc, rpcAck.Result) ?? ParseLooseJson(rpcAck.Result);
+
+        var sessionId = ExtractSpawnedSessionId(spawnResultToken, out var isPending, out var spawnError);
+        if (!string.IsNullOrWhiteSpace(spawnError))
+        {
+            throw new HappierApiException(spawnError, "spawn_rejected", 502);
+        }
+
+        if (string.IsNullOrWhiteSpace(sessionId) && isPending)
+        {
+            sessionId = await PollPendingSpawnSessionIdAsync(cfg, machine.Id, machineEnc, spawnNonce, ct);
+        }
+
+        if (string.IsNullOrWhiteSpace(sessionId))
+        {
+            throw new HappierApiException("Daemon accepted spawn request but did not return a session ID.", "spawn_missing_session_id", 502);
+        }
+
+        HappierSessionSummaryDto? createdSummary = null;
+        for (var attempt = 0; attempt < 12; attempt++)
+        {
+            try
+            {
+                var rawSession = await FetchSingleSessionAsync(cfg, sessionId, ct);
+                (createdSummary, _) = BuildSessionSummary(cfg, rawSession);
+                break;
+            }
+            catch (HappierApiException ex) when (ex.StatusCode == 404 && attempt < 11)
+            {
+                await Task.Delay(350, ct);
+            }
+        }
+
+        return new HappierSpawnSessionResponse
+        {
+            Ok = true,
+            SessionId = sessionId,
+            Session = createdSummary
+        };
+    }
+
+    public static string CreateSpawnPendingFirstInputLocalId(string spawnNonce)
+    {
+        var inputBytes = Encoding.UTF8.GetBytes($"happier:pending-first-input:v1\0{spawnNonce.Trim()}");
+        var digest = SHA256.HashData(inputBytes);
+        return $"spawn-first:{Convert.ToHexStringLower(digest)}";
+    }
+
+    public static (string CleanText, List<string> Options) ExtractTrailingOptions(string? text)
+    {
+        if (string.IsNullOrWhiteSpace(text))
+        {
+            return (string.Empty, []);
+        }
+
+        var match = TrailingOptionsBlockRegex().Match(text);
+        if (!match.Success)
+        {
+            return (text.Trim(), []);
+        }
+
+        var options = new List<string>();
+        foreach (Match item in SingleOptionItemRegex().Matches(match.Groups[1].Value))
+        {
+            var optionText = WebUtility.HtmlDecode(item.Groups[1].Value).Trim();
+            if (!string.IsNullOrWhiteSpace(optionText))
+            {
+                options.Add(optionText);
+            }
+        }
+
+        if (options.Count == 0)
+        {
+            return (text.Trim(), []);
+        }
+
+        var stripped = text[..match.Index].Trim();
+        return (stripped, options);
+    }
+
+    private async Task<HappierRpcEnvelope> CallMachineSpawnRpcWithFallbackAsync(
+        ResolvedHappierConfig cfg,
+        string machineId,
+        JToken encodedParams,
+        int timeoutMs,
+        CancellationToken ct)
+    {
+        var first = await socketRpcClient.CallRpcAsync(
+            serverUrl: cfg.ServerUrl,
+            token: cfg.Credentials!.Token,
+            method: $"{machineId}:spawn-happy-session.provider-safe.v1",
+            encodedParams: encodedParams,
+            sessionId: null,
+            timeoutMs: timeoutMs,
+            cancellationToken: ct);
+
+        if (first.Ok || !IsMethodUnavailable(first))
+        {
+            return first;
+        }
+
+        return await socketRpcClient.CallRpcAsync(
+            serverUrl: cfg.ServerUrl,
+            token: cfg.Credentials.Token,
+            method: $"{machineId}:spawn-happy-session",
+            encodedParams: encodedParams,
+            sessionId: null,
+            timeoutMs: timeoutMs,
+            cancellationToken: ct);
+    }
+
+    private static bool IsMethodUnavailable(HappierRpcEnvelope ack)
+    {
+        if (string.Equals(ack.ErrorCode, "RPC_METHOD_NOT_FOUND", StringComparison.OrdinalIgnoreCase) ||
+            string.Equals(ack.ErrorCode, "RPC_METHOD_NOT_AVAILABLE", StringComparison.OrdinalIgnoreCase))
+        {
+            return true;
+        }
+
+        return ack.Error is not null &&
+               (ack.Error.Contains("not found", StringComparison.OrdinalIgnoreCase) ||
+                ack.Error.Contains("not available", StringComparison.OrdinalIgnoreCase));
+    }
+
+    private async Task<string?> PollPendingSpawnSessionIdAsync(
+        ResolvedHappierConfig cfg,
+        string machineId,
+        HappierEncryptionContext machineEnc,
+        string spawnNonce,
+        CancellationToken ct)
+    {
+        var reqObj = new JObject { ["spawnNonce"] = spawnNonce };
+        var encodedReq = machineEnc.Variant == HappierEncryptionVariant.Plain
+            ? (JToken)reqObj
+            : new JValue(HappierCrypto.EncryptToBase64(machineEnc, reqObj));
+
+        for (var attempt = 0; attempt < 24; attempt++)
+        {
+            await Task.Delay(500, ct);
+            var ack = await socketRpcClient.CallRpcAsync(
+                serverUrl: cfg.ServerUrl,
+                token: cfg.Credentials!.Token,
+                method: $"{machineId}:daemon.spawnSession.resolve",
+                encodedParams: encodedReq,
+                sessionId: null,
+                timeoutMs: 8000,
+                cancellationToken: ct);
+
+            if (!ack.Ok)
+            {
+                if (IsMethodUnavailable(ack))
+                {
+                    return null;
+                }
+
+                continue;
+            }
+
+            var resolved = machineEnc.Variant == HappierEncryptionVariant.Plain
+                ? ParseLooseJson(ack.Result)
+                : HappierCrypto.DecryptFromBase64(machineEnc, ack.Result) ?? ParseLooseJson(ack.Result);
+
+            if (resolved is JObject obj)
+            {
+                var sid = obj["sessionId"]?.Value<string>()?.Trim();
+                if (!string.IsNullOrWhiteSpace(sid))
+                {
+                    return sid;
+                }
+
+                var status = obj["status"]?.Value<string>();
+                if (string.Equals(status, "failed", StringComparison.OrdinalIgnoreCase) ||
+                    string.Equals(obj["type"]?.Value<string>(), "error", StringComparison.OrdinalIgnoreCase))
+                {
+                    var err = obj["errorMessage"]?.Value<string>() ?? obj["error"]?.Value<string>() ?? "Daemon failed to resolve spawned session.";
+                    throw new HappierApiException(err, "spawn_resolve_failed", 502);
+                }
+            }
+        }
+
+        return null;
+    }
+
+    private static string? ExtractSpawnedSessionId(JToken? token, out bool isPending, out string? errorMessage)
+    {
+        isPending = false;
+        errorMessage = null;
+
+        if (token is not JObject obj)
+        {
+            errorMessage = "Invalid spawn response from machine daemon.";
+            return null;
+        }
+
+        var type = obj["type"]?.Value<string>();
+        var successFlag = obj["success"]?.Value<bool>();
+        var sessionId = obj["sessionId"]?.Value<string>()?.Trim();
+
+        if (!string.IsNullOrWhiteSpace(sessionId) &&
+            (string.Equals(type, "success", StringComparison.OrdinalIgnoreCase) || successFlag == true || type is null))
+        {
+            return sessionId;
+        }
+
+        var status = obj["status"]?.Value<string>();
+        var sessionIdStatus = obj["sessionIdStatus"]?.Value<string>();
+        if (string.Equals(status, "pending", StringComparison.OrdinalIgnoreCase) ||
+            string.Equals(sessionIdStatus, "pending", StringComparison.OrdinalIgnoreCase) ||
+            string.Equals(type, "success", StringComparison.OrdinalIgnoreCase))
+        {
+            isPending = true;
+            return null;
+        }
+
+        errorMessage = obj["errorMessage"]?.Value<string>()
+                       ?? obj["error"]?.Value<string>()
+                       ?? "Failed to spawn session.";
+        return null;
+    }
+
+    private static JToken? ParseLooseJson(string? raw)
+    {
+        if (string.IsNullOrWhiteSpace(raw))
+        {
+            return null;
+        }
+
+        try
+        {
+            using var stringReader = new StringReader(raw);
+            using var reader = new JsonTextReader(stringReader);
+            reader.DateParseHandling = DateParseHandling.None;
+            return JToken.Load(reader);
+        }
+        catch
+        {
+            return null;
+        }
+    }
+
+    private async Task<List<RawMachineRow>> FetchRawMachinesAsync(ResolvedHappierConfig cfg, CancellationToken ct)
+    {
+        var url = $"{cfg.ServerUrl}/v1/machines";
+        using var req = CreateAuthorizedRequest(HttpMethod.Get, url, cfg.Credentials!.Token);
+        var client = httpClientFactory.CreateClient("Happier");
+        using var resp = await client.SendAsync(req, ct);
+        await EnsureSuccessAsync(resp, "/v1/machines", ct);
+
+        var body = await resp.Content.ReadAsStringAsync(ct);
+        var token = ParseLooseJson(body);
+        var array = token switch
+        {
+            JArray arr => arr,
+            JObject obj when obj["machines"] is JArray inner => inner,
+            _ => []
+        };
+
+        var list = new List<RawMachineRow>(array.Count);
+        foreach (var item in array.OfType<JObject>())
+        {
+            var id = item["id"]?.Value<string>()?.Trim();
+            if (string.IsNullOrWhiteSpace(id))
+            {
+                continue;
+            }
+
+            list.Add(new RawMachineRow(
+                Id: id,
+                Active: item["active"]?.Value<bool>() ?? false,
+                ActiveAt: item["activeAt"]?.Value<long>() ?? 0,
+                RevokedAt: item["revokedAt"]?.Value<long?>(),
+                ReplacedByMachineId: item["replacedByMachineId"]?.Value<string>(),
+                DataEncryptionKey: item["dataEncryptionKey"]?.Value<string>(),
+                Metadata: item["metadata"]?.Type == JTokenType.String
+                    ? item["metadata"]!.Value<string>()
+                    : item["metadata"]?.ToString(Formatting.None)));
+        }
+
+        return list;
+    }
+
+    private static HappierMachineDto DecryptMachineDto(HappierCredentials credentials, RawMachineRow row)
+    {
+        var encCtx = HappierCrypto.ResolveMachineEncryptionContext(credentials, row.DataEncryptionKey);
+        var meta = HappierCrypto.DecryptFromBase64(encCtx, row.Metadata) as JObject
+                   ?? ParseLooseJson(row.Metadata) as JObject;
+
+        var host = meta?["host"]?.Value<string>()?.Trim();
+        var platform = meta?["platform"]?.Value<string>()?.Trim() ?? string.Empty;
+        var homeDir = meta?["homeDir"]?.Value<string>()?.Trim() ?? string.Empty;
+
+        return new HappierMachineDto
+        {
+            Id = row.Id,
+            Host = !string.IsNullOrWhiteSpace(host) ? host : ShortId(row.Id),
+            Platform = platform,
+            HomeDir = homeDir,
+            Active = row.Active,
+            ActiveAt = row.ActiveAt
+        };
+    }
+
+    private async Task<RawSessionRow> FetchSingleSessionAsync(
+        ResolvedHappierConfig cfg,
+        string sessionId,
+        CancellationToken ct)
+    {
+        var url = $"{cfg.ServerUrl}/v2/sessions/{Uri.EscapeDataString(sessionId)}";
+        using var req = CreateAuthorizedRequest(HttpMethod.Get, url, cfg.Credentials!.Token);
+        var client = httpClientFactory.CreateClient("Happier");
+        using var resp = await client.SendAsync(req, HttpCompletionOption.ResponseHeadersRead, ct);
+        await EnsureSuccessAsync(resp, "/v2/sessions/:id", ct);
+
+        await using var stream = await resp.Content.ReadAsStreamAsync(ct);
+        using var sr = new StreamReader(stream, Encoding.UTF8);
+        await using var reader = new JsonTextReader(sr);
+        reader.DateParseHandling = DateParseHandling.None;
+
+        RawSessionRow? found = null;
+        while (await reader.ReadAsync(ct))
+        {
+            if (reader.TokenType == JsonToken.PropertyName &&
+                string.Equals((string?)reader.Value, "session", StringComparison.Ordinal))
+            {
+                await reader.ReadAsync(ct);
+                if (reader.TokenType == JsonToken.StartObject)
+                {
+                    found = await ReadSingleSessionObjectStreamingAsync(reader, ct);
+                }
+
+                break;
+            }
+        }
+
+        return found ?? throw new HappierApiException("Session payload missing from upstream response.", "invalid_upstream_response", 502);
+    }
+
+    private static async Task<List<RawSessionRow>> ReadSessionRowsStreamingAsync(Stream stream, CancellationToken ct)
+    {
+        var rows = new List<RawSessionRow>();
+        using var sr = new StreamReader(stream, Encoding.UTF8);
+        await using var reader = new JsonTextReader(sr);
+        reader.DateParseHandling = DateParseHandling.None;
+
+        while (await reader.ReadAsync(ct))
+        {
+            if (reader.TokenType == JsonToken.PropertyName &&
+                string.Equals((string?)reader.Value, "sessions", StringComparison.Ordinal))
+            {
+                await reader.ReadAsync(ct);
+                if (reader.TokenType != JsonToken.StartArray)
+                {
+                    break;
+                }
+
+                while (await reader.ReadAsync(ct) && reader.TokenType != JsonToken.EndArray)
+                {
+                    if (reader.TokenType == JsonToken.StartObject)
+                    {
+                        var row = await ReadSingleSessionObjectStreamingAsync(reader, ct);
+                        if (!string.IsNullOrWhiteSpace(row.Id))
+                        {
+                            rows.Add(row);
+                        }
+                    }
+                }
+
+                break;
+            }
+        }
+
+        return rows;
+    }
+
+    private static async Task<RawSessionRow> ReadSingleSessionObjectStreamingAsync(JsonTextReader reader, CancellationToken ct)
+    {
+        var id = string.Empty;
+        var seq = 0;
+        long createdAt = 0;
+        long updatedAt = 0;
+        var active = false;
+        long activeAt = 0;
+        long? archivedAt = null;
+        var thinking = false;
+        string? latestTurnStatus = null;
+        var pendingCount = 0;
+        var pendingPermCount = 0;
+        var pendingActionCount = 0;
+        string? encryptionMode = null;
+        string? dataEncryptionKey = null;
+        var metadataVersion = 0;
+        string? metadata = null;
+
+        while (await reader.ReadAsync(ct) && reader.TokenType != JsonToken.EndObject)
+        {
+            if (reader.TokenType != JsonToken.PropertyName)
+            {
+                continue;
+            }
+
+            var prop = (string?)reader.Value;
+            // CRITICAL: Skip multi-megabyte agentState blobs directly in the stream without allocating strings!
+            if (string.Equals(prop, "agentState", StringComparison.Ordinal))
+            {
+                await reader.ReadAsync(ct);
+                if (reader.TokenType is JsonToken.StartObject or JsonToken.StartArray)
+                {
+                    await reader.SkipAsync(ct);
+                }
+
+                continue;
+            }
+
+            await reader.ReadAsync(ct);
+            switch (prop)
+            {
+                case "id":
+                    id = reader.Value?.ToString() ?? string.Empty;
+                    break;
+                case "seq":
+                    seq = ConvertToInt(reader.Value);
+                    break;
+                case "createdAt":
+                    createdAt = ConvertToLong(reader.Value);
+                    break;
+                case "updatedAt":
+                    updatedAt = ConvertToLong(reader.Value);
+                    break;
+                case "active":
+                    active = reader.Value is true || string.Equals(reader.Value?.ToString(), "true", StringComparison.OrdinalIgnoreCase);
+                    break;
+                case "activeAt":
+                    activeAt = ConvertToLong(reader.Value);
+                    break;
+                case "archivedAt":
+                    archivedAt = reader.TokenType == JsonToken.Null ? null : ConvertToLong(reader.Value);
+                    break;
+                case "thinking":
+                    thinking = reader.Value is true || string.Equals(reader.Value?.ToString(), "true", StringComparison.OrdinalIgnoreCase);
+                    break;
+                case "latestTurnStatus":
+                    latestTurnStatus = reader.TokenType == JsonToken.Null ? null : reader.Value?.ToString();
+                    break;
+                case "pendingCount":
+                    pendingCount = ConvertToInt(reader.Value);
+                    break;
+                case "pendingPermissionRequestCount":
+                    pendingPermCount = ConvertToInt(reader.Value);
+                    break;
+                case "pendingUserActionRequestCount":
+                    pendingActionCount = ConvertToInt(reader.Value);
+                    break;
+                case "encryptionMode":
+                    encryptionMode = reader.TokenType == JsonToken.Null ? null : reader.Value?.ToString();
+                    break;
+                case "dataEncryptionKey":
+                    dataEncryptionKey = reader.TokenType == JsonToken.Null ? null : reader.Value?.ToString();
+                    break;
+                case "metadataVersion":
+                    metadataVersion = ConvertToInt(reader.Value);
+                    break;
+                case "metadata":
+                    if (reader.TokenType == JsonToken.String)
+                    {
+                        metadata = reader.Value?.ToString();
+                    }
+                    else if (reader.TokenType == JsonToken.StartObject)
+                    {
+                        var metaObj = await JObject.LoadAsync(reader, ct);
+                        metadata = metaObj.ToString(Formatting.None);
+                    }
+
+                    break;
+                default:
+                    if (reader.TokenType is JsonToken.StartObject or JsonToken.StartArray)
+                    {
+                        await reader.SkipAsync(ct);
+                    }
+
+                    break;
+            }
+        }
+
+        return new RawSessionRow(
+            Id: id,
+            Seq: seq,
+            CreatedAt: createdAt,
+            UpdatedAt: updatedAt,
+            Active: active,
+            ActiveAt: activeAt,
+            ArchivedAt: archivedAt,
+            Thinking: thinking,
+            LatestTurnStatus: latestTurnStatus,
+            PendingCount: pendingCount,
+            PendingPermissionRequestCount: pendingPermCount,
+            PendingUserActionRequestCount: pendingActionCount,
+            EncryptionMode: encryptionMode,
+            DataEncryptionKey: dataEncryptionKey,
+            MetadataVersion: metadataVersion,
+            Metadata: metadata);
+    }
+
+    private static async Task<(List<RawTranscriptRow> Rows, bool HasMore, int? NextAfterSeq)> FetchMessagesPageAsync(
+        HttpClient client,
+        string url,
+        string token,
+        CancellationToken ct)
+    {
+        using var req = CreateAuthorizedRequest(HttpMethod.Get, url, token);
+        using var resp = await client.SendAsync(req, ct);
+        await EnsureSuccessAsync(resp, "/v1/sessions/:id/messages", ct);
+
+        var body = await resp.Content.ReadAsStringAsync(ct);
+        var page = ParseLooseJson(body) as JObject
+                   ?? throw new HappierApiException("Invalid messages response from Happier server.", "invalid_messages_page", 502);
+
+        var rawArray = page["messages"] as JArray ?? [];
+        var rows = new List<RawTranscriptRow>(rawArray.Count);
+        foreach (var item in rawArray.OfType<JObject>())
+        {
+            rows.Add(new RawTranscriptRow(
+                Id: item["id"]?.Value<string>() ?? string.Empty,
+                Seq: item["seq"]?.Value<int>() ?? 0,
+                LocalId: item["localId"]?.Value<string>(),
+                CreatedAt: item["createdAt"]?.Value<long>() ?? 0,
+                Content: item["content"] as JObject));
+        }
+
+        var hasMore = page["hasMore"]?.Value<bool>() ?? false;
+        var nextAfterSeq = page["nextAfterSeq"]?.Value<int?>();
+        return (rows, hasMore, nextAfterSeq);
+    }
+
+    private static List<HappierMessageDto> ExtractAndCollapseMessages(
+        IReadOnlyList<RawTranscriptRow> orderedRows,
+        HappierEncryptionContext encCtx)
+    {
+        var result = new List<HappierMessageDto>();
+        var pendingToolCounts = new Dictionary<string, int>(StringComparer.Ordinal);
+        var pendingToolOrder = new List<string>();
+        RawTranscriptRow? lastToolRow = null;
+
+        void FlushPendingTools()
+        {
+            if (lastToolRow is null || pendingToolOrder.Count == 0)
+            {
+                return;
+            }
+
+            var formattedTools = pendingToolOrder
+                .Select(name => pendingToolCounts.TryGetValue(name, out var count) && count > 1
+                    ? $"{name} ×{count}"
+                    : name)
+                .ToList();
+
+            result.Add(new HappierMessageDto
+            {
+                Id = $"tools-{lastToolRow.Seq}",
+                Seq = lastToolRow.Seq,
+                Role = "agent",
+                Kind = "tools",
+                Text = string.Empty,
+                Tools = formattedTools,
+                Options = [],
+                CreatedAt = lastToolRow.CreatedAt
+            });
+
+            pendingToolCounts.Clear();
+            pendingToolOrder.Clear();
+            lastToolRow = null;
+        }
+
+        void AddToolCall(RawTranscriptRow row, string toolName)
+        {
+            var clean = string.IsNullOrWhiteSpace(toolName) ? "tool" : toolName.Trim();
+            if (!pendingToolCounts.TryAdd(clean, 1))
+            {
+                pendingToolCounts[clean]++;
+            }
+            else
+            {
+                pendingToolOrder.Add(clean);
+            }
+
+            lastToolRow = row;
+        }
+
+        foreach (var row in orderedRows)
+        {
+            var decrypted = DecryptTranscriptContent(row.Content, encCtx);
+            if (decrypted is not JObject msgObj)
+            {
+                continue;
+            }
+
+            if (IsNoiseArtifactMessage(msgObj))
+            {
+                continue;
+            }
+
+            var role = msgObj["role"]?.Value<string>()?.Trim() ?? string.Empty;
+            var body = msgObj["content"];
+
+            if (string.Equals(role, "user", StringComparison.OrdinalIgnoreCase))
+            {
+                var userText = ExtractUserMessageText(body);
+                if (!string.IsNullOrWhiteSpace(userText) && !IsCliCaveatNoise(userText))
+                {
+                    FlushPendingTools();
+                    result.Add(new HappierMessageDto
+                    {
+                        Id = row.Id,
+                        Seq = row.Seq,
+                        LocalId = row.LocalId,
+                        Role = "user",
+                        Kind = "message",
+                        Text = userText,
+                        Tools = [],
+                        Options = [],
+                        CreatedAt = row.CreatedAt
+                    });
+                }
+
+                continue;
+            }
+
+            ExtractAgentItems(body, role, out var agentText, out var toolNames, out var eventText);
+
+            foreach (var tool in toolNames)
+            {
+                AddToolCall(row, tool);
+            }
+
+            if (!string.IsNullOrWhiteSpace(agentText) && !IsCliCaveatNoise(agentText))
+            {
+                FlushPendingTools();
+                var (cleanText, options) = ExtractTrailingOptions(agentText);
+                if (!string.IsNullOrWhiteSpace(cleanText) || options.Count > 0)
+                {
+                    result.Add(new HappierMessageDto
+                    {
+                        Id = row.Id,
+                        Seq = row.Seq,
+                        LocalId = row.LocalId,
+                        Role = "agent",
+                        Kind = "message",
+                        Text = cleanText,
+                        Tools = [],
+                        Options = options,
+                        CreatedAt = row.CreatedAt
+                    });
+                }
+            }
+            else if (!string.IsNullOrWhiteSpace(eventText))
+            {
+                FlushPendingTools();
+                result.Add(new HappierMessageDto
+                {
+                    Id = row.Id,
+                    Seq = row.Seq,
+                    LocalId = row.LocalId,
+                    Role = "system",
+                    Kind = "event",
+                    Text = eventText,
+                    Tools = [],
+                    Options = [],
+                    CreatedAt = row.CreatedAt
+                });
+            }
+        }
+
+        FlushPendingTools();
+        return result;
+    }
+
+    private static JToken? DecryptTranscriptContent(JObject? contentWrapper, HappierEncryptionContext encCtx)
+    {
+        if (contentWrapper is null)
+        {
+            return null;
+        }
+
+        var t = contentWrapper["t"]?.Value<string>();
+        if (string.Equals(t, "plain", StringComparison.OrdinalIgnoreCase))
+        {
+            return contentWrapper["v"];
+        }
+
+        if (string.Equals(t, "encrypted", StringComparison.OrdinalIgnoreCase))
+        {
+            var cipher = contentWrapper["c"]?.Value<string>();
+            return HappierCrypto.DecryptFromBase64(encCtx, cipher);
+        }
+
+        return contentWrapper;
+    }
+
+    private static bool IsNoiseArtifactMessage(JObject msgObj)
+    {
+        var happierKind = msgObj["meta"]?["happier"]?["kind"]?.Value<string>();
+        if (!string.IsNullOrWhiteSpace(happierKind) &&
+            (happierKind.Contains("memory", StringComparison.OrdinalIgnoreCase) ||
+             happierKind.Contains("artifact", StringComparison.OrdinalIgnoreCase) ||
+             happierKind.Contains("marker", StringComparison.OrdinalIgnoreCase)))
+        {
+            return true;
+        }
+
+        var dataObj = msgObj["content"]?["data"] as JObject;
+        if (dataObj is not null)
+        {
+            if (dataObj["isSidechain"]?.Value<bool>() == true ||
+                dataObj["isMeta"]?.Value<bool>() == true)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private static bool IsCliCaveatNoise(string text)
+    {
+        var trimmed = text.TrimStart();
+        return trimmed.StartsWith("<local-command-caveat>", StringComparison.OrdinalIgnoreCase) ||
+               trimmed.StartsWith("<command-name>", StringComparison.OrdinalIgnoreCase) ||
+               trimmed.StartsWith("<local-command-stdout>", StringComparison.OrdinalIgnoreCase);
+    }
+
+    private static string ExtractUserMessageText(JToken? body)
+    {
+        if (body is null)
+        {
+            return string.Empty;
+        }
+
+        if (body.Type == JTokenType.String)
+        {
+            return body.Value<string>()?.Trim() ?? string.Empty;
+        }
+
+        if (body is not JObject obj)
+        {
+            return string.Empty;
+        }
+
+        var type = obj["type"]?.Value<string>();
+        if (string.Equals(type, "text", StringComparison.OrdinalIgnoreCase))
+        {
+            return obj["text"]?.Value<string>()?.Trim() ?? string.Empty;
+        }
+
+        return ExtractTextBlocks(obj["content"] ?? obj["text"]);
+    }
+
+    private static void ExtractAgentItems(
+        JToken? body,
+        string role,
+        out string agentText,
+        out List<string> toolNames,
+        out string eventText)
+    {
+        agentText = string.Empty;
+        toolNames = [];
+        eventText = string.Empty;
+
+        if (body is null)
+        {
+            return;
+        }
+
+        if (body.Type == JTokenType.String)
+        {
+            agentText = body.Value<string>()?.Trim() ?? string.Empty;
+            return;
+        }
+
+        if (body is not JObject bodyObj)
+        {
+            return;
+        }
+
+        var bodyType = bodyObj["type"]?.Value<string>();
+        if (string.Equals(bodyType, "text", StringComparison.OrdinalIgnoreCase))
+        {
+            agentText = bodyObj["text"]?.Value<string>()?.Trim() ?? string.Empty;
+            return;
+        }
+
+        if (string.Equals(bodyType, "acp", StringComparison.OrdinalIgnoreCase) ||
+            string.Equals(bodyType, "codex", StringComparison.OrdinalIgnoreCase))
+        {
+            if (bodyObj["data"] is not JObject dataObj)
+            {
+                return;
+            }
+
+            var dataType = dataObj["type"]?.Value<string>();
+            if (string.Equals(dataType, "message", StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(dataType, "agent_message", StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(dataType, "text", StringComparison.OrdinalIgnoreCase))
+            {
+                agentText = (dataObj["message"]?.Value<string>() ?? dataObj["text"]?.Value<string>())?.Trim() ?? string.Empty;
+            }
+            else if (string.Equals(dataType, "tool-call", StringComparison.OrdinalIgnoreCase) ||
+                     string.Equals(dataType, "tool_call", StringComparison.OrdinalIgnoreCase) ||
+                     string.Equals(dataType, "command_execution", StringComparison.OrdinalIgnoreCase))
+            {
+                var toolName = dataObj["name"]?.Value<string>()
+                               ?? dataObj["toolName"]?.Value<string>()
+                               ?? dataObj["command"]?.Value<string>()
+                               ?? "tool";
+                toolNames.Add(ShortToolLabel(toolName));
+            }
+
+            return;
+        }
+
+        if (string.Equals(bodyType, "output", StringComparison.OrdinalIgnoreCase))
+        {
+            if (bodyObj["data"] is not JObject dataObj)
+            {
+                return;
+            }
+
+            var innerType = dataObj["type"]?.Value<string>();
+            if (string.Equals(innerType, "user", StringComparison.OrdinalIgnoreCase))
+            {
+                return;
+            }
+
+            var messageContent = dataObj["message"]?["content"] ?? dataObj["text"];
+            if (messageContent is JArray blocks)
+            {
+                var textParts = new List<string>();
+                foreach (var block in blocks.OfType<JObject>())
+                {
+                    var blockType = block["type"]?.Value<string>();
+                    if (string.Equals(blockType, "text", StringComparison.OrdinalIgnoreCase))
+                    {
+                        var part = block["text"]?.Value<string>()?.Trim();
+                        if (!string.IsNullOrWhiteSpace(part))
+                        {
+                            textParts.Add(part);
+                        }
+                    }
+                    else if (string.Equals(blockType, "tool_use", StringComparison.OrdinalIgnoreCase))
+                    {
+                        var toolName = block["name"]?.Value<string>() ?? "tool";
+                        toolNames.Add(ShortToolLabel(toolName));
+                    }
+                }
+
+                agentText = string.Join("\n\n", textParts);
+            }
+            else
+            {
+                agentText = ExtractTextBlocks(messageContent);
+            }
+
+            return;
+        }
+
+        if (string.Equals(bodyType, "event", StringComparison.OrdinalIgnoreCase) ||
+            string.Equals(role, "event", StringComparison.OrdinalIgnoreCase))
+        {
+            var evtData = bodyObj["data"] as JObject;
+            var evtType = evtData?["type"]?.Value<string>();
+            if (string.Equals(evtType, "message", StringComparison.OrdinalIgnoreCase))
+            {
+                eventText = evtData?["message"]?.Value<string>()?.Trim() ?? string.Empty;
+            }
+        }
+    }
+
+    private static string ExtractTextBlocks(JToken? token)
+    {
+        if (token is null)
+        {
+            return string.Empty;
+        }
+
+        if (token.Type == JTokenType.String)
+        {
+            return token.Value<string>()?.Trim() ?? string.Empty;
+        }
+
+        if (token is JArray array)
+        {
+            var parts = array
+                .OfType<JObject>()
+                .Where(b => string.Equals(b["type"]?.Value<string>(), "text", StringComparison.OrdinalIgnoreCase))
+                .Select(b => b["text"]?.Value<string>()?.Trim())
+                .Where(s => !string.IsNullOrWhiteSpace(s));
+            return string.Join("\n\n", parts);
+        }
+
+        return string.Empty;
+    }
+
+    private static string ShortToolLabel(string rawName)
+    {
+        var trimmed = rawName.Trim();
+        return trimmed.Length <= 40 ? trimmed : $"{trimmed[..37]}...";
+    }
+
+    private (HappierSessionSummaryDto Summary, bool IsSystemSession) BuildSessionSummary(
+        ResolvedHappierConfig cfg,
+        RawSessionRow row)
+    {
+        var meta = GetOrDecryptSessionMetadata(cfg, row);
+        var summary = new HappierSessionSummaryDto
+        {
+            Id = row.Id,
+            Title = meta.Title,
+            Path = meta.Path,
+            Host = meta.Host,
+            MachineId = meta.MachineId,
+            Backend = meta.Backend,
+            PermissionMode = meta.PermissionMode,
+            Active = row.Active,
+            Thinking = row.Thinking,
+            LatestTurnStatus = row.LatestTurnStatus,
+            PendingCount = row.PendingCount,
+            PendingAttentionCount = row.PendingPermissionRequestCount + row.PendingUserActionRequestCount,
+            Seq = row.Seq,
+            CreatedAt = row.CreatedAt,
+            UpdatedAt = row.UpdatedAt,
+            ActiveAt = row.ActiveAt,
+            Archived = row.ArchivedAt is > 0
+        };
+        return (summary, meta.IsSystemSession);
+    }
+
+    private CachedSessionMetadata GetOrDecryptSessionMetadata(ResolvedHappierConfig cfg, RawSessionRow row)
+    {
+        var cacheKey = $"happier-session-meta:{row.Id}:v{row.MetadataVersion}";
+        if (memoryCache.TryGetValue(cacheKey, out CachedSessionMetadata? cached) && cached is not null)
+        {
+            return cached;
+        }
+
+        var encCtx = GetOrResolveSessionEncryptionContext(cfg.Credentials!, row);
+        var metaObj = HappierCrypto.DecryptFromBase64(encCtx, row.Metadata) as JObject
+                      ?? ParseLooseJson(row.Metadata) as JObject;
+
+        var isSystemSession = metaObj?["systemSessionV1"] is { Type: not JTokenType.Null };
+        var path = metaObj?["path"]?.Value<string>()?.Trim() ?? string.Empty;
+        var host = metaObj?["host"]?.Value<string>()?.Trim() ?? string.Empty;
+        var machineId = metaObj?["machineId"]?.Value<string>()?.Trim() ?? string.Empty;
+        var permissionMode = metaObj?["permissionMode"]?.Value<string>()?.Trim() ?? cfg.DefaultPermissionMode;
+
+        var summaryText = metaObj?["summary"]?["text"]?.Value<string>()?.Trim()
+                          ?? metaObj?["name"]?.Value<string>()?.Trim();
+        var title = !string.IsNullOrWhiteSpace(summaryText)
+            ? summaryText
+            : !string.IsNullOrWhiteSpace(path)
+                ? GetPathTail(path)
+                : $"Session {ShortId(row.Id)}";
+
+        var backend = metaObj?["flavor"]?.Value<string>()?.Trim()
+                      ?? metaObj?["acpConfiguredBackendV1"]?["backendId"]?.Value<string>()?.Trim()
+                      ?? metaObj?["agentRuntimeDescriptorV1"]?["providerId"]?.Value<string>()?.Trim()
+                      ?? string.Empty;
+
+        JObject? backendTarget = null;
+        if (metaObj?["acpConfiguredBackendV1"]?["backendId"]?.Value<string>() is { Length: > 0 } configuredBackendId)
+        {
+            backendTarget = new JObject
+            {
+                ["kind"] = "configuredAcpBackend",
+                ["backendId"] = configuredBackendId
+            };
+        }
+        else if (!string.IsNullOrWhiteSpace(backend))
+        {
+            backendTarget = new JObject
+            {
+                ["kind"] = "builtInAgent",
+                ["agentId"] = backend
+            };
+        }
+
+        var parsed = new CachedSessionMetadata(
+            Title: title,
+            Path: path,
+            Host: host,
+            MachineId: machineId,
+            Backend: backend,
+            PermissionMode: permissionMode,
+            BackendTarget: backendTarget,
+            IsSystemSession: isSystemSession);
+
+        memoryCache.Set(cacheKey, parsed, new MemoryCacheEntryOptions
+        {
+            SlidingExpiration = TimeSpan.FromHours(6)
+        });
+
+        return parsed;
+    }
+
+    private HappierEncryptionContext GetOrResolveSessionEncryptionContext(
+        HappierCredentials credentials,
+        RawSessionRow row)
+    {
+        var cacheKey = $"happier-session-enc:{row.Id}:{row.EncryptionMode}:{row.DataEncryptionKey?.GetHashCode() ?? 0}";
+        if (memoryCache.TryGetValue(cacheKey, out HappierEncryptionContext? cached) && cached is not null)
+        {
+            return cached;
+        }
+
+        var resolved = HappierCrypto.ResolveSessionEncryptionContext(credentials, row.EncryptionMode, row.DataEncryptionKey);
+        memoryCache.Set(cacheKey, resolved, new MemoryCacheEntryOptions
+        {
+            SlidingExpiration = TimeSpan.FromHours(6)
+        });
+        return resolved;
+    }
+
+    private void CacheRecentDirectories(IEnumerable<HappierSessionSummaryDto> sessions)
+    {
+        var dirs = sessions
+            .Select(s => s.Path.Trim())
+            .Where(p => !string.IsNullOrWhiteSpace(p))
+            .Distinct(StringComparer.Ordinal)
+            .Take(12)
+            .ToList();
+        if (dirs.Count > 0)
+        {
+            memoryCache.Set("happier-recent-dirs", dirs, TimeSpan.FromHours(12));
+        }
+    }
+
+    private List<string> GetCachedRecentDirectories(string defaultDirectory, IReadOnlyList<HappierMachineDto> machines)
+    {
+        var set = new List<string>();
+        void AddDir(string? candidate)
+        {
+            var clean = candidate?.Trim();
+            if (!string.IsNullOrWhiteSpace(clean) && !set.Contains(clean, StringComparer.Ordinal))
+            {
+                set.Add(clean);
+            }
+        }
+
+        AddDir(defaultDirectory);
+        if (memoryCache.TryGetValue("happier-recent-dirs", out List<string>? cached) && cached is not null)
+        {
+            foreach (var dir in cached)
+            {
+                AddDir(dir);
+            }
+        }
+
+        foreach (var machine in machines)
+        {
+            AddDir(machine.HomeDir);
+        }
+
+        return set.Take(12).ToList();
+    }
+
+    private async Task<ResolvedHappierConfig> RequireConfiguredAsync()
+    {
+        var cfg = await ResolveRuntimeConfigAsync();
+        if (cfg.Credentials is null)
+        {
+            throw new HappierApiException(
+                "Happier credentials are not configured yet. Set Happier:AccessKeyJson in configuration or Global Settings.",
+                "happier_unconfigured",
+                503);
+        }
+
+        return cfg;
+    }
+
+    private async Task<ResolvedHappierConfig> ResolveRuntimeConfigAsync()
+    {
+        var opt = happierOptions.Value;
+
+        var globalServerUrl = await globalSettingsService.GetSettingValueAsync(SettingsMap.HappierServerUrl);
+        var serverUrl = FirstNonBlank(opt.ServerUrl, globalServerUrl, "https://happier.aiursoft.com")
+            .TrimEnd('/');
+
+        var globalAccessKeyJson = await globalSettingsService.GetSettingValueAsync(SettingsMap.HappierAccessKeyJson);
+        var accessKeyJson = FirstNonBlank(opt.AccessKeyJson, globalAccessKeyJson, string.Empty);
+
+        var credentials = HappierCrypto.TryParseCredentials(
+            accessKeyJson: accessKeyJson,
+            token: opt.Token,
+            machineKeyBase64: opt.MachineKey,
+            publicKeyBase64: opt.PublicKey,
+            legacySecretBase64: opt.LegacySecret);
+
+        var defaultMachineId = FirstNonBlank(
+            opt.DefaultMachineId,
+            await globalSettingsService.GetSettingValueAsync(SettingsMap.HappierDefaultMachineId),
+            string.Empty);
+        var defaultDirectory = FirstNonBlank(
+            opt.DefaultDirectory,
+            await globalSettingsService.GetSettingValueAsync(SettingsMap.HappierDefaultDirectory),
+            "/home/anduin");
+        var defaultBackend = FirstNonBlank(
+            opt.DefaultBackend,
+            await globalSettingsService.GetSettingValueAsync(SettingsMap.HappierDefaultBackend),
+            "agy");
+        var defaultPermissionMode = FirstNonBlank(
+            opt.DefaultPermissionMode,
+            await globalSettingsService.GetSettingValueAsync(SettingsMap.HappierDefaultPermissionMode),
+            "yolo");
+
+        return new ResolvedHappierConfig(
+            ServerUrl: serverUrl,
+            Credentials: credentials,
+            DefaultMachineId: defaultMachineId,
+            DefaultDirectory: defaultDirectory,
+            DefaultBackend: defaultBackend,
+            DefaultPermissionMode: defaultPermissionMode);
+    }
+
+    private static HttpRequestMessage CreateAuthorizedRequest(
+        HttpMethod method,
+        string url,
+        string token,
+        JToken? jsonBody = null)
+    {
+        var req = new HttpRequestMessage(method, url);
+        req.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);
+        req.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+        if (jsonBody is not null)
+        {
+            req.Content = new StringContent(jsonBody.ToString(Formatting.None), Encoding.UTF8, "application/json");
+        }
+
+        return req;
+    }
+
+    private static async Task EnsureSuccessAsync(HttpResponseMessage response, string endpointName, CancellationToken ct)
+    {
+        if (response.IsSuccessStatusCode)
+        {
+            return;
+        }
+
+        if (response.StatusCode is HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden)
+        {
+            throw new HappierApiException(
+                $"Upstream Happier server rejected credentials ({(int)response.StatusCode}) on {endpointName}.",
+                "upstream_unauthorized",
+                502);
+        }
+
+        if (response.StatusCode == HttpStatusCode.NotFound)
+        {
+            throw new HappierApiException(
+                $"Happier resource not found on {endpointName}.",
+                "not_found",
+                404);
+        }
+
+        var snippet = await response.Content.ReadAsStringAsync(ct);
+        if (snippet.Length > 240)
+        {
+            snippet = snippet[..240];
+        }
+
+        throw new HappierApiException(
+            $"Upstream Happier request to {endpointName} failed with HTTP {(int)response.StatusCode}: {snippet}",
+            "upstream_http_error",
+            502);
+    }
+
+    private static string RequireSessionId(string? sessionId)
+    {
+        var clean = sessionId?.Trim();
+        if (string.IsNullOrWhiteSpace(clean) || clean.Length > 128)
+        {
+            throw new HappierApiException("Invalid session ID.", "invalid_session_id", 400);
+        }
+
+        return clean;
+    }
+
+    private static string FirstNonBlank(params string?[] candidates)
+    {
+        foreach (var candidate in candidates)
+        {
+            if (!string.IsNullOrWhiteSpace(candidate))
+            {
+                return candidate.Trim();
+            }
+        }
+
+        return string.Empty;
+    }
+
+    private static string GetPathTail(string path)
+    {
+        var trimmed = path.Trim().TrimEnd('/', '\\');
+        if (string.IsNullOrEmpty(trimmed))
+        {
+            return "/";
+        }
+
+        var idx = trimmed.LastIndexOfAny(['/', '\\']);
+        return idx >= 0 && idx < trimmed.Length - 1 ? trimmed[(idx + 1)..] : trimmed;
+    }
+
+    private static string ShortId(string id)
+    {
+        return id.Length <= 8 ? id : id[..8];
+    }
+
+    private static int ConvertToInt(object? value)
+    {
+        return value switch
+        {
+            int i => i,
+            long l => (int)l,
+            string s when int.TryParse(s, out var parsed) => parsed,
+            _ => 0
+        };
+    }
+
+    private static long ConvertToLong(object? value)
+    {
+        return value switch
+        {
+            long l => l,
+            int i => i,
+            string s when long.TryParse(s, out var parsed) => parsed,
+            _ => 0
+        };
+    }
+}
