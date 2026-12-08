@@ -20,6 +20,9 @@ public partial class HappierService(
     IMemoryCache memoryCache,
     ILogger<HappierService> logger) : IScopedDependency
 {
+    private const string PinnedOrderCacheKey = "happier-pinned-order-map";
+    private const long TerminalActivitySkewMs = 1000;
+
     private static readonly IReadOnlyList<HappierBackendOptionDto> BuiltInBackends =
     [
         new() { Id = "agy", Label = "Antigravity" },
@@ -58,12 +61,21 @@ public partial class HappierService(
         int Seq,
         long CreatedAt,
         long UpdatedAt,
+        long? MeaningfulActivityAt,
         bool Active,
         long ActiveAt,
         long? ArchivedAt,
         bool Thinking,
+        int? LastViewedSessionSeq,
+        long? UnreadSince,
         string? LatestTurnStatus,
+        long? LatestTurnStatusObservedAt,
+        int? LatestReadyEventSeq,
+        bool HasRuntimeIssue,
+        string? RuntimeActivityState,
+        int? RuntimeActivityActiveCount,
         int PendingCount,
+        int PendingBlockedCount,
         int PendingPermissionRequestCount,
         int PendingUserActionRequestCount,
         string? EncryptionMode,
@@ -86,6 +98,11 @@ public partial class HappierService(
         string? ReplacedByMachineId,
         string? DataEncryptionKey,
         string? Metadata);
+
+    private sealed record RawPinEntry(
+        string SessionId,
+        string? SortKey,
+        long PinnedAt);
 
     public async Task<HappierStatusResponse> GetStatusAsync()
     {
@@ -110,7 +127,7 @@ public partial class HappierService(
     }
 
     public async Task<HappierSessionListResponse> ListSessionsAsync(
-        int limit = 40,
+        int limit = 60,
         bool includeArchived = false,
         CancellationToken ct = default)
     {
@@ -126,18 +143,19 @@ public partial class HappierService(
         }
 
         var clampedLimit = Math.Clamp(limit, 1, 100);
-        var upstreamLimit = Math.Clamp(clampedLimit + 15, 20, 120);
-        var url = $"{cfg.ServerUrl}/v2/sessions?limit={upstreamLimit}&includeActive=true";
+        var upstreamLimit = Math.Clamp(clampedLimit + 20, 30, 140);
 
-        using var request = CreateAuthorizedRequest(HttpMethod.Get, url, cfg.Credentials.Token);
-        var client = httpClientFactory.CreateClient("Happier");
-        using var response = await client.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, ct);
-        await EnsureSuccessAsync(response, "/v2/sessions", ct);
+        var rawRowsTask = FetchRawSessionsListAsync(cfg, upstreamLimit, ct);
+        var pinnedOrderTask = FetchPinnedSessionOrderAsync(cfg, ct);
+        await Task.WhenAll(rawRowsTask, pinnedOrderTask);
 
-        await using var stream = await response.Content.ReadAsStreamAsync(ct);
-        var rawRows = await ReadSessionRowsStreamingAsync(stream, ct);
+        var rawRows = await rawRowsTask;
+        var pinnedOrderMap = await pinnedOrderTask;
 
-        var summaries = new List<HappierSessionSummaryDto>(rawRows.Count);
+        var pinnedList = new List<HappierSessionSummaryDto>();
+        var activeList = new List<HappierSessionSummaryDto>();
+        var inactiveList = new List<HappierSessionSummaryDto>();
+
         foreach (var row in rawRows)
         {
             if (!includeArchived && row.ArchivedAt is > 0)
@@ -145,19 +163,50 @@ public partial class HappierService(
                 continue;
             }
 
-            var (summary, isSystemSession) = BuildSessionSummary(cfg, row);
+            var (summary, isSystemSession) = BuildSessionSummary(cfg, row, pinnedOrderMap);
             if (isSystemSession)
             {
                 continue;
             }
 
-            summaries.Add(summary);
+            switch (summary.Section)
+            {
+                case "pinned":
+                    pinnedList.Add(summary);
+                    break;
+                case "active":
+                    activeList.Add(summary);
+                    break;
+                default:
+                    inactiveList.Add(summary);
+                    break;
+            }
         }
 
-        var ordered = summaries
-            .OrderByDescending(s => s.Active)
-            .ThenByDescending(s => Math.Max(s.UpdatedAt, s.ActiveAt))
-            .Take(clampedLimit)
+        var orderedPinned = pinnedList
+            .OrderBy(s => GetAttentionPromotionRank(s.AttentionState))
+            .ThenByDescending(s => GetAttentionPromotionRank(s.AttentionState) < 10 ? s.MeaningfulActivityAt : 0)
+            .ThenBy(s => s.PinnedOrder ?? int.MaxValue)
+            .ThenByDescending(s => s.MeaningfulActivityAt)
+            .ToList();
+
+        var orderedActive = activeList
+            .OrderBy(s => GetAttentionPromotionRank(s.AttentionState))
+            .ThenByDescending(s => s.MeaningfulActivityAt)
+            .ThenByDescending(s => s.CreatedAt)
+            .ToList();
+
+        var orderedInactive = inactiveList
+            .OrderBy(s => GetAttentionPromotionRank(s.AttentionState))
+            .ThenByDescending(s => s.MeaningfulActivityAt)
+            .ThenByDescending(s => s.CreatedAt)
+            .ToList();
+
+        var maxTake = Math.Max(clampedLimit, orderedPinned.Count);
+        var ordered = orderedPinned
+            .Concat(orderedActive)
+            .Concat(orderedInactive)
+            .Take(maxTake)
             .ToList();
 
         CacheRecentDirectories(ordered);
@@ -168,6 +217,193 @@ public partial class HappierService(
             ServerTimeMs = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(),
             Sessions = ordered
         };
+    }
+
+    public async Task<HappierSetReadStateResponse> SetSessionReadStateAsync(
+        string sessionId,
+        HappierSetReadStateRequest input,
+        CancellationToken ct = default)
+    {
+        var cfg = await RequireConfiguredAsync();
+        var cleanSessionId = RequireSessionId(sessionId);
+
+        var rawState = input.State.Trim().ToLowerInvariant();
+        if (rawState is not ("read" or "unread"))
+        {
+            throw new HappierApiException("Read state must be 'read' or 'unread'.", "invalid_read_state", 400);
+        }
+
+        var url = $"{cfg.ServerUrl}/v2/sessions/{Uri.EscapeDataString(cleanSessionId)}/read-state";
+        var body = new JObject
+        {
+            ["state"] = rawState
+        };
+
+        using var req = CreateAuthorizedRequest(HttpMethod.Post, url, cfg.Credentials!.Token, body);
+        var client = httpClientFactory.CreateClient("Happier");
+        using var resp = await client.SendAsync(req, ct);
+        await EnsureSuccessAsync(resp, "/v2/sessions/:id/read-state", ct);
+
+        var respBody = await resp.Content.ReadAsStringAsync(ct);
+        var parsed = ParseLooseJson(respBody) as JObject;
+        var appliedState = parsed?["state"]?.Value<string>() ?? rawState;
+        var lastViewedSeq = parsed?["lastViewedSessionSeq"]?.Type is JTokenType.Integer
+            ? parsed["lastViewedSessionSeq"]!.Value<int>()
+            : (int?)null;
+
+        return new HappierSetReadStateResponse
+        {
+            Ok = true,
+            State = appliedState,
+            LastViewedSessionSeq = lastViewedSeq
+        };
+    }
+
+    public async Task<HappierSetPinResponse> SetSessionPinAsync(
+        string sessionId,
+        HappierSetPinRequest input,
+        CancellationToken ct = default)
+    {
+        var cfg = await RequireConfiguredAsync();
+        var cleanSessionId = RequireSessionId(sessionId);
+
+        var url = $"{cfg.ServerUrl}/v2/session-organization/pins/{Uri.EscapeDataString(cleanSessionId)}";
+        var body = new JObject
+        {
+            ["pinned"] = input.Pinned
+        };
+
+        using var req = CreateAuthorizedRequest(HttpMethod.Put, url, cfg.Credentials!.Token, body);
+        var client = httpClientFactory.CreateClient("Happier");
+        using var resp = await client.SendAsync(req, ct);
+        if (resp.StatusCode == HttpStatusCode.Conflict)
+        {
+            throw new HappierApiException(
+                "Maximum pinned sessions limit reached on Happier server.",
+                "pin_limit_exceeded",
+                409);
+        }
+
+        await EnsureSuccessAsync(resp, "/v2/session-organization/pins/:id", ct);
+
+        UpdateCachedPinnedOrderMap(cleanSessionId, input.Pinned);
+
+        return new HappierSetPinResponse
+        {
+            Ok = true,
+            Pinned = input.Pinned
+        };
+    }
+
+    public async Task<HappierRenameSessionResponse> RenameSessionAsync(
+        string sessionId,
+        HappierRenameSessionRequest input,
+        CancellationToken ct = default)
+    {
+        var cfg = await RequireConfiguredAsync();
+        var cleanSessionId = RequireSessionId(sessionId);
+
+        var cleanTitle = input.Title.Trim();
+        if (string.IsNullOrWhiteSpace(cleanTitle))
+        {
+            throw new HappierApiException("Session title cannot be empty.", "empty_title", 400);
+        }
+
+        var rawSession = await FetchSingleSessionAsync(cfg, cleanSessionId, ct);
+        var encCtx = GetOrResolveSessionEncryptionContext(cfg.Credentials!, rawSession);
+
+        var currentVersion = rawSession.MetadataVersion;
+        var currentMetadataRaw = rawSession.Metadata;
+        var client = httpClientFactory.CreateClient("Happier");
+        var patchUrl = $"{cfg.ServerUrl}/v2/sessions/{Uri.EscapeDataString(cleanSessionId)}";
+
+        for (var attempt = 0; attempt < 2; attempt++)
+        {
+            JObject metaObj;
+            if (string.IsNullOrWhiteSpace(currentMetadataRaw))
+            {
+                metaObj = new JObject();
+            }
+            else
+            {
+                var decrypted = HappierCrypto.DecryptFromBase64(encCtx, currentMetadataRaw) as JObject
+                                ?? ParseLooseJson(currentMetadataRaw) as JObject;
+                if (decrypted is null)
+                {
+                    throw new HappierApiException(
+                        "Failed to decrypt existing session metadata; aborting rename to prevent data loss.",
+                        "metadata_decrypt_failed",
+                        502);
+                }
+
+                metaObj = (JObject)decrypted.DeepClone();
+            }
+
+            var nowMs = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+            metaObj["summary"] = new JObject
+            {
+                ["text"] = cleanTitle,
+                ["updatedAt"] = nowMs
+            };
+
+            var ciphertext = HappierCrypto.EncryptToBase64(encCtx, metaObj);
+            var patchBody = new JObject
+            {
+                ["metadata"] = new JObject
+                {
+                    ["ciphertext"] = ciphertext,
+                    ["expectedVersion"] = currentVersion
+                }
+            };
+
+            using var patchReq = CreateAuthorizedRequest(HttpMethod.Patch, patchUrl, cfg.Credentials!.Token, patchBody);
+            using var patchResp = await client.SendAsync(patchReq, ct);
+            await EnsureSuccessAsync(patchResp, "/v2/sessions/:id", ct);
+
+            var respRaw = await patchResp.Content.ReadAsStringAsync(ct);
+            var respObj = ParseLooseJson(respRaw) as JObject;
+            if (respObj?["success"]?.Value<bool>() == true)
+            {
+                var newVersion = respObj["metadata"]?["version"]?.Value<int>() ?? (currentVersion + 1);
+                memoryCache.Remove($"happier-session-meta:{cleanSessionId}:v{currentVersion}");
+                memoryCache.Remove($"happier-session-meta:{cleanSessionId}:v{newVersion}");
+
+                return new HappierRenameSessionResponse
+                {
+                    Ok = true,
+                    Title = cleanTitle,
+                    MetadataVersion = newVersion
+                };
+            }
+
+            if (attempt == 0 &&
+                string.Equals(respObj?["error"]?.Value<string>(), "version-mismatch", StringComparison.Ordinal))
+            {
+                currentVersion = respObj?["metadata"]?["version"]?.Value<int>() ?? currentVersion;
+                if (respObj?["metadata"]?["value"] is { Type: JTokenType.String } latestVal)
+                {
+                    currentMetadataRaw = latestVal.Value<string>();
+                }
+                else
+                {
+                    var refreshed = await FetchSingleSessionAsync(cfg, cleanSessionId, ct);
+                    currentVersion = refreshed.MetadataVersion;
+                    currentMetadataRaw = refreshed.Metadata;
+                }
+
+                continue;
+            }
+
+            throw new HappierApiException(
+                "Session metadata version conflict on Happier server; please retry.",
+                "version_mismatch",
+                409);
+        }
+
+        throw new HappierApiException(
+            "Session metadata version conflict on Happier server; please retry.",
+            "version_mismatch",
+            409);
     }
 
     public async Task<HappierMessagesResponse> GetRecentMessagesAsync(
@@ -182,7 +418,7 @@ public partial class HappierService(
         var clampedLimit = Math.Clamp(limit, 1, 50);
 
         var rawSession = await FetchSingleSessionAsync(cfg, cleanSessionId, ct);
-        var (sessionSummary, _) = BuildSessionSummary(cfg, rawSession);
+        var (sessionSummary, _) = BuildSessionSummary(cfg, rawSession, GetCachedPinnedOrderMap());
         var encCtx = GetOrResolveSessionEncryptionContext(cfg.Credentials!, rawSession);
 
         // Fast-path delta poll: when upstream session seq hasn't advanced, zero message fetches needed!
@@ -601,12 +837,13 @@ public partial class HappierService(
         }
 
         HappierSessionSummaryDto? createdSummary = null;
+        var pinnedMap = GetCachedPinnedOrderMap();
         for (var attempt = 0; attempt < 12; attempt++)
         {
             try
             {
                 var rawSession = await FetchSingleSessionAsync(cfg, sessionId, ct);
-                (createdSummary, _) = BuildSessionSummary(cfg, rawSession);
+                (createdSummary, _) = BuildSessionSummary(cfg, rawSession, pinnedMap);
                 break;
             }
             catch (HappierApiException ex) when (ex.StatusCode == 404 && attempt < 11)
@@ -660,6 +897,253 @@ public partial class HappierService(
 
         var stripped = text[..match.Index].Trim();
         return (stripped, options);
+    }
+
+    private async Task<List<RawSessionRow>> FetchRawSessionsListAsync(
+        ResolvedHappierConfig cfg,
+        int upstreamLimit,
+        CancellationToken ct)
+    {
+        var url = $"{cfg.ServerUrl}/v2/sessions?limit={upstreamLimit}&includeActive=true";
+        using var request = CreateAuthorizedRequest(HttpMethod.Get, url, cfg.Credentials!.Token);
+        var client = httpClientFactory.CreateClient("Happier");
+        using var response = await client.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, ct);
+        await EnsureSuccessAsync(response, "/v2/sessions", ct);
+
+        await using var stream = await response.Content.ReadAsStreamAsync(ct);
+        return await ReadSessionRowsStreamingAsync(stream, ct);
+    }
+
+    private async Task<IReadOnlyDictionary<string, int>> FetchPinnedSessionOrderAsync(
+        ResolvedHappierConfig cfg,
+        CancellationToken ct)
+    {
+        const string orgQuery =
+            "includeFolders=false&includeTags=false&includeLabels=false&includeAllFolderAssignments=false&includeAllTagAssignments=false&includeAttentionStandings=false&includeSessionAppearances=false";
+        var url = $"{cfg.ServerUrl}/v2/session-organization?{orgQuery}";
+
+        try
+        {
+            using var req = CreateAuthorizedRequest(HttpMethod.Get, url, cfg.Credentials!.Token);
+            var client = httpClientFactory.CreateClient("Happier");
+            using var resp = await client.SendAsync(req, ct);
+            if (resp.StatusCode == HttpStatusCode.NotFound)
+            {
+                var empty = new Dictionary<string, int>(StringComparer.Ordinal);
+                memoryCache.Set(PinnedOrderCacheKey, empty, TimeSpan.FromMinutes(15));
+                return empty;
+            }
+
+            if (!resp.IsSuccessStatusCode)
+            {
+                return GetCachedPinnedOrderMap();
+            }
+
+            var rawBody = await resp.Content.ReadAsStringAsync(ct);
+            var root = ParseLooseJson(rawBody) as JObject;
+            var snapshot = root?["snapshot"] as JObject;
+            if (snapshot is null)
+            {
+                return GetCachedPinnedOrderMap();
+            }
+
+            var pinsArr = snapshot["pins"] as JArray ?? [];
+            var pins = new List<RawPinEntry>(pinsArr.Count);
+            foreach (var item in pinsArr.OfType<JObject>())
+            {
+                var sid = item["sessionId"]?.Value<string>()?.Trim();
+                if (string.IsNullOrWhiteSpace(sid))
+                {
+                    continue;
+                }
+
+                var sortKey = item["sortKey"]?.Type == JTokenType.String
+                    ? item["sortKey"]!.Value<string>()
+                    : null;
+                var pinnedAt = item["pinnedAt"]?.Value<long>() ?? 0;
+                pins.Add(new RawPinEntry(sid, sortKey, pinnedAt));
+            }
+
+            var sortedPinIds = pins
+                .OrderBy(p => string.IsNullOrEmpty(p.SortKey) ? 1 : 0)
+                .ThenBy(p => p.SortKey, StringComparer.Ordinal)
+                .ThenBy(p => p.PinnedAt)
+                .ThenBy(p => p.SessionId, StringComparer.Ordinal)
+                .Select(p => p.SessionId)
+                .ToList();
+
+            var pinnedSet = new HashSet<string>(sortedPinIds, StringComparer.Ordinal);
+            var orderArr = snapshot["orderEntries"] as JArray ?? [];
+            var explicitOrderKeys = orderArr
+                .OfType<JObject>()
+                .Where(e =>
+                    string.Equals(e["scopeKind"]?.Value<string>(), "pinned", StringComparison.OrdinalIgnoreCase) &&
+                    string.Equals(e["itemKind"]?.Value<string>(), "session", StringComparison.OrdinalIgnoreCase))
+                .OrderBy(e => e["position"]?.Value<int>() ?? int.MaxValue)
+                .Select(e => e["itemKey"]?.Value<string>()?.Trim())
+                .Where(k => !string.IsNullOrWhiteSpace(k))
+                .Select(k => k!)
+                .ToList();
+
+            var finalIds = new List<string>(sortedPinIds.Count);
+            var seen = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var key in explicitOrderKeys)
+            {
+                if (pinnedSet.Contains(key) && seen.Add(key))
+                {
+                    finalIds.Add(key);
+                }
+            }
+
+            foreach (var key in sortedPinIds)
+            {
+                if (seen.Add(key))
+                {
+                    finalIds.Add(key);
+                }
+            }
+
+            var map = new Dictionary<string, int>(finalIds.Count, StringComparer.Ordinal);
+            for (var i = 0; i < finalIds.Count; i++)
+            {
+                map[finalIds[i]] = i;
+            }
+
+            memoryCache.Set(PinnedOrderCacheKey, map, TimeSpan.FromMinutes(15));
+            return map;
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            logger.LogDebug(ex, "Skipping optional session-organization snapshot due to upstream error.");
+            return GetCachedPinnedOrderMap();
+        }
+    }
+
+    private IReadOnlyDictionary<string, int> GetCachedPinnedOrderMap()
+    {
+        if (memoryCache.TryGetValue(PinnedOrderCacheKey, out Dictionary<string, int>? cached) && cached is not null)
+        {
+            return cached;
+        }
+
+        return new Dictionary<string, int>(StringComparer.Ordinal);
+    }
+
+    private void UpdateCachedPinnedOrderMap(string sessionId, bool pinned)
+    {
+        var current = GetCachedPinnedOrderMap();
+        var updated = new Dictionary<string, int>(current, StringComparer.Ordinal);
+        if (pinned)
+        {
+            if (!updated.ContainsKey(sessionId))
+            {
+                var nextOrder = updated.Count > 0 ? updated.Values.Max() + 1 : 0;
+                updated[sessionId] = nextOrder;
+            }
+        }
+        else
+        {
+            updated.Remove(sessionId);
+        }
+
+        memoryCache.Set(PinnedOrderCacheKey, updated, TimeSpan.FromMinutes(15));
+    }
+
+    private static int GetAttentionPromotionRank(string attentionState) => attentionState switch
+    {
+        "action" => 0,
+        "permission" => 1,
+        "failed" => 2,
+        "working" => 3,
+        "ready" => 4,
+        "unread" => 5,
+        "pending" => 6,
+        _ => 10
+    };
+
+    private static (string AttentionState, bool HasUnread, long MeaningfulActivityAt) DeriveSessionAttention(RawSessionRow row)
+    {
+        var meaningfulAt = row.MeaningfulActivityAt is > 0
+            ? row.MeaningfulActivityAt.Value
+            : row.UpdatedAt > 0
+                ? row.UpdatedAt
+                : row.CreatedAt;
+
+        var isRuntimeWorking = row.Active &&
+                               row.RuntimeActivityActiveCount is > 0 &&
+                               !string.IsNullOrWhiteSpace(row.RuntimeActivityState) &&
+                               !string.Equals(row.RuntimeActivityState, "idle", StringComparison.OrdinalIgnoreCase);
+
+        var isWorking = row.Thinking ||
+                        isRuntimeWorking ||
+                        (row.Active && string.Equals(row.LatestTurnStatus, "running", StringComparison.OrdinalIgnoreCase));
+
+        var lastViewedSeq = Math.Max(0, row.LastViewedSessionSeq ?? 0);
+        var hasExplicitUnread = row.UnreadSince is > 0 ||
+                                (row.LastViewedSessionSeq.HasValue && row.Seq > row.LastViewedSessionSeq.Value);
+
+        bool hasUnseenTurnCompletion;
+        if (row.LatestReadyEventSeq.HasValue)
+        {
+            hasUnseenTurnCompletion = row.LatestReadyEventSeq.Value > lastViewedSeq;
+        }
+        else if (string.Equals(row.LatestTurnStatus, "completed", StringComparison.OrdinalIgnoreCase))
+        {
+            if (row.LatestTurnStatusObservedAt is > 0 &&
+                meaningfulAt > row.LatestTurnStatusObservedAt.Value + TerminalActivitySkewMs)
+            {
+                hasUnseenTurnCompletion = false;
+            }
+            else
+            {
+                hasUnseenTurnCompletion = row.Seq > lastViewedSeq;
+            }
+        }
+        else
+        {
+            hasUnseenTurnCompletion = false;
+        }
+
+        var isReadyForReview = !isRuntimeWorking && hasUnseenTurnCompletion;
+        var hasUnread = hasExplicitUnread || hasUnseenTurnCompletion;
+
+        string attentionState;
+        if (row.Active && (row.PendingUserActionRequestCount > 0 || row.PendingBlockedCount > 0))
+        {
+            attentionState = "action";
+        }
+        else if (row.Active && row.PendingPermissionRequestCount > 0)
+        {
+            attentionState = "permission";
+        }
+        else if (isWorking)
+        {
+            attentionState = "working";
+        }
+        else if (row.HasRuntimeIssue ||
+                 (string.Equals(row.LatestTurnStatus, "failed", StringComparison.OrdinalIgnoreCase) &&
+                  (hasExplicitUnread || row.Seq > lastViewedSeq)))
+        {
+            attentionState = "failed";
+        }
+        else if (isReadyForReview)
+        {
+            attentionState = "ready";
+        }
+        else if (hasUnread)
+        {
+            attentionState = "unread";
+        }
+        else if (row.Active && row.PendingCount > 0)
+        {
+            attentionState = "pending";
+        }
+        else
+        {
+            attentionState = "quiet";
+        }
+
+        return (attentionState, hasUnread, meaningfulAt);
     }
 
     private async Task<HappierRpcEnvelope> CallMachineSpawnRpcWithFallbackAsync(
@@ -962,12 +1446,21 @@ public partial class HappierService(
         var seq = 0;
         long createdAt = 0;
         long updatedAt = 0;
+        long? meaningfulActivityAt = null;
         var active = false;
         long activeAt = 0;
         long? archivedAt = null;
         var thinking = false;
+        int? lastViewedSessionSeq = null;
+        long? unreadSince = null;
         string? latestTurnStatus = null;
+        long? latestTurnStatusObservedAt = null;
+        int? latestReadyEventSeq = null;
+        var hasRuntimeIssue = false;
+        string? runtimeActivityState = null;
+        int? runtimeActivityActiveCount = null;
         var pendingCount = 0;
+        var pendingBlockedCount = 0;
         var pendingPermCount = 0;
         var pendingActionCount = 0;
         string? encryptionMode = null;
@@ -1010,6 +1503,9 @@ public partial class HappierService(
                 case "updatedAt":
                     updatedAt = ConvertToLong(reader.Value);
                     break;
+                case "meaningfulActivityAt":
+                    meaningfulActivityAt = reader.TokenType == JsonToken.Null ? null : ConvertToLong(reader.Value);
+                    break;
                 case "active":
                     active = reader.Value is true || string.Equals(reader.Value?.ToString(), "true", StringComparison.OrdinalIgnoreCase);
                     break;
@@ -1022,11 +1518,40 @@ public partial class HappierService(
                 case "thinking":
                     thinking = reader.Value is true || string.Equals(reader.Value?.ToString(), "true", StringComparison.OrdinalIgnoreCase);
                     break;
+                case "lastViewedSessionSeq":
+                    lastViewedSessionSeq = reader.TokenType == JsonToken.Null ? null : ConvertToInt(reader.Value);
+                    break;
+                case "unreadSince":
+                    unreadSince = reader.TokenType == JsonToken.Null ? null : ConvertToLong(reader.Value);
+                    break;
                 case "latestTurnStatus":
                     latestTurnStatus = reader.TokenType == JsonToken.Null ? null : reader.Value?.ToString();
                     break;
+                case "latestTurnStatusObservedAt":
+                    latestTurnStatusObservedAt = reader.TokenType == JsonToken.Null ? null : ConvertToLong(reader.Value);
+                    break;
+                case "latestReadyEventSeq":
+                    latestReadyEventSeq = reader.TokenType == JsonToken.Null ? null : ConvertToInt(reader.Value);
+                    break;
+                case "lastRuntimeIssue":
+                    hasRuntimeIssue = reader.TokenType != JsonToken.Null;
+                    if (reader.TokenType is JsonToken.StartObject or JsonToken.StartArray)
+                    {
+                        await reader.SkipAsync(ct);
+                    }
+
+                    break;
+                case "runtimeActivityState":
+                    runtimeActivityState = reader.TokenType == JsonToken.Null ? null : reader.Value?.ToString();
+                    break;
+                case "runtimeActivityActiveCount":
+                    runtimeActivityActiveCount = reader.TokenType == JsonToken.Null ? null : ConvertToInt(reader.Value);
+                    break;
                 case "pendingCount":
                     pendingCount = ConvertToInt(reader.Value);
+                    break;
+                case "pendingBlockedCount":
+                    pendingBlockedCount = ConvertToInt(reader.Value);
                     break;
                 case "pendingPermissionRequestCount":
                     pendingPermCount = ConvertToInt(reader.Value);
@@ -1070,12 +1595,21 @@ public partial class HappierService(
             Seq: seq,
             CreatedAt: createdAt,
             UpdatedAt: updatedAt,
+            MeaningfulActivityAt: meaningfulActivityAt,
             Active: active,
             ActiveAt: activeAt,
             ArchivedAt: archivedAt,
             Thinking: thinking,
+            LastViewedSessionSeq: lastViewedSessionSeq,
+            UnreadSince: unreadSince,
             LatestTurnStatus: latestTurnStatus,
+            LatestTurnStatusObservedAt: latestTurnStatusObservedAt,
+            LatestReadyEventSeq: latestReadyEventSeq,
+            HasRuntimeIssue: hasRuntimeIssue,
+            RuntimeActivityState: runtimeActivityState,
+            RuntimeActivityActiveCount: runtimeActivityActiveCount,
             PendingCount: pendingCount,
+            PendingBlockedCount: pendingBlockedCount,
             PendingPermissionRequestCount: pendingPermCount,
             PendingUserActionRequestCount: pendingActionCount,
             EncryptionMode: encryptionMode,
@@ -1133,7 +1667,7 @@ public partial class HappierService(
 
             var formattedTools = pendingToolOrder
                 .Select(name => pendingToolCounts.TryGetValue(name, out var count) && count > 1
-                    ? $"{name} ×{count}"
+                    ? $"{name} \u00d7{count}"
                     : name)
                 .ToList();
 
@@ -1490,9 +2024,22 @@ public partial class HappierService(
 
     private (HappierSessionSummaryDto Summary, bool IsSystemSession) BuildSessionSummary(
         ResolvedHappierConfig cfg,
-        RawSessionRow row)
+        RawSessionRow row,
+        IReadOnlyDictionary<string, int> pinnedOrderMap)
     {
         var meta = GetOrDecryptSessionMetadata(cfg, row);
+        var archived = row.ArchivedAt is > 0;
+        var pinOrder = 0;
+        var isPinned = !archived && pinnedOrderMap.TryGetValue(row.Id, out pinOrder);
+        var section = isPinned
+            ? "pinned"
+            : row.Active
+                ? "active"
+                : "inactive";
+
+        var (attentionState, hasUnread, meaningfulAt) = DeriveSessionAttention(row);
+        var isWorking = string.Equals(attentionState, "working", StringComparison.Ordinal);
+
         var summary = new HappierSessionSummaryDto
         {
             Id = row.Id,
@@ -1502,16 +2049,23 @@ public partial class HappierService(
             MachineId = meta.MachineId,
             Backend = meta.Backend,
             PermissionMode = meta.PermissionMode,
+            Section = section,
+            Pinned = isPinned,
+            PinnedOrder = isPinned ? pinOrder : null,
+            AttentionState = attentionState,
+            HasUnread = hasUnread,
+            LastViewedSessionSeq = row.LastViewedSessionSeq,
             Active = row.Active,
-            Thinking = row.Thinking,
+            Thinking = row.Thinking || isWorking,
             LatestTurnStatus = row.LatestTurnStatus,
             PendingCount = row.PendingCount,
-            PendingAttentionCount = row.PendingPermissionRequestCount + row.PendingUserActionRequestCount,
+            PendingAttentionCount = row.PendingPermissionRequestCount + row.PendingUserActionRequestCount + row.PendingBlockedCount,
             Seq = row.Seq,
             CreatedAt = row.CreatedAt,
             UpdatedAt = row.UpdatedAt,
             ActiveAt = row.ActiveAt,
-            Archived = row.ArchivedAt is > 0
+            MeaningfulActivityAt = meaningfulAt,
+            Archived = archived
         };
         return (summary, meta.IsSystemSession);
     }

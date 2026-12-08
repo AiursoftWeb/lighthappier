@@ -10,11 +10,25 @@
     const L = {
         noSessions: locEl?.dataset.noSessions || "No sessions found.",
         noMessages: locEl?.dataset.noMessages || "No messages in this window yet.",
-        thinking: locEl?.dataset.statusThinking || "Thinking",
+        sectionPinned: locEl?.dataset.sectionPinned || "Pinned",
+        sectionActive: locEl?.dataset.sectionActive || "Active",
+        sectionInactive: locEl?.dataset.sectionInactive || "Inactive",
+        pinSession: locEl?.dataset.pinSession || "Pin session",
+        unpinSession: locEl?.dataset.unpinSession || "Unpin session",
+        renameSession: locEl?.dataset.renameSession || "Rename session",
+        markRead: locEl?.dataset.markRead || "Mark as read",
+        markUnread: locEl?.dataset.markUnread || "Mark as unread",
+        moreActions: locEl?.dataset.moreActions || "Session actions",
+        thinking: locEl?.dataset.statusThinking || "Working",
+        ready: locEl?.dataset.statusReady || "Ready for review",
         online: locEl?.dataset.statusOnline || "Active",
         idle: locEl?.dataset.statusIdle || "Idle",
+        attention: locEl?.dataset.statusAttention || "Needs attention",
+        failed: locEl?.dataset.statusFailed || "Failed",
         queued: locEl?.dataset.queued || "Queued",
         sending: locEl?.dataset.sending || "Sending...",
+        saving: locEl?.dataset.saving || "Saving...",
+        save: locEl?.dataset.save || "Save",
         spawning: locEl?.dataset.spawning || "Spawning...",
         createSession: locEl?.dataset.createSession || "Create Session",
         toolsPrefix: locEl?.dataset.toolsPrefix || "Tools",
@@ -32,12 +46,15 @@
         btnEmptyNew: document.getElementById("btn-empty-new"),
         btnThemeToggle: document.getElementById("btn-theme-toggle"),
         sessionSearch: document.getElementById("session-search"),
+        btnClearSearch: document.getElementById("btn-clear-search"),
         btnRefreshSessions: document.getElementById("btn-refresh-sessions"),
         sessionList: document.getElementById("session-list"),
         chatEmptyState: document.getElementById("chat-empty-state"),
         chatActiveView: document.getElementById("chat-active-view"),
         chatStatusDot: document.getElementById("chat-status-dot"),
         chatTitle: document.getElementById("chat-title"),
+        btnRenameChat: document.getElementById("btn-rename-chat"),
+        btnPinChat: document.getElementById("btn-pin-chat"),
         chatBackendBadge: document.getElementById("chat-backend-badge"),
         chatSubtitle: document.getElementById("chat-subtitle"),
         msgLimitSelect: document.getElementById("msg-limit-select"),
@@ -50,6 +67,18 @@
         composerForm: document.getElementById("composer-form"),
         composerInput: document.getElementById("composer-input"),
         btnSendMsg: document.getElementById("btn-send-msg"),
+        rowActionMenu: document.getElementById("row-action-menu"),
+        menuBtnRename: document.getElementById("menu-btn-rename"),
+        menuBtnPin: document.getElementById("menu-btn-pin"),
+        menuLabelPin: document.getElementById("menu-label-pin"),
+        menuBtnRead: document.getElementById("menu-btn-read"),
+        menuLabelRead: document.getElementById("menu-label-read"),
+        renameDialog: document.getElementById("rename-dialog"),
+        renameForm: document.getElementById("rename-form"),
+        renameTitleInput: document.getElementById("rename-title-input"),
+        btnCloseRename: document.getElementById("btn-close-rename"),
+        btnCancelRename: document.getElementById("btn-cancel-rename"),
+        btnSubmitRename: document.getElementById("btn-submit-rename"),
         spawnDialog: document.getElementById("spawn-dialog"),
         spawnForm: document.getElementById("spawn-form"),
         btnCloseSpawn: document.getElementById("btn-close-spawn"),
@@ -63,6 +92,9 @@
         spawnInitialMsg: document.getElementById("spawn-initial-msg")
     };
 
+    const PIN_ICON_SVG = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 1 1 0 0 0 1-1V4a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v1a1 1 0 0 0 1 1 1 1 0 0 1 1 1z"/></svg>';
+    const MORE_ICON_SVG = '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>';
+
     const encoder = new TextEncoder();
     const state = {
         totalBytes: 0,
@@ -70,6 +102,10 @@
         filterQuery: "",
         activeSessionId: null,
         activeSession: null,
+        engagedSessionId: null,
+        menuSessionId: null,
+        renameSessionId: null,
+        markedReadSeq: new Map(),
         messages: [],
         optimisticMessages: [],
         latestSeq: 0,
@@ -156,6 +192,111 @@
             .replace(/'/g, "&#39;");
     }
 
+    function renderAgentIconSvg(backend) {
+        const b = String(backend || "").toLowerCase();
+        if (b === "agy" || b.includes("antigravity")) {
+            return '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5L4.5 19.5l3.3-1.6L12 9.4l4.2 8.5 3.3 1.6L12 3.5z"/></svg>';
+        }
+        if (b === "codex" || b.includes("openai")) {
+            return '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2.8 19.8 7.3 19.8 16.7 12 21.2 4.2 16.7 4.2 7.3"/><circle cx="12" cy="12" r="3.2"/></svg>';
+        }
+        if (b === "claude") {
+            return '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg>';
+        }
+        if (b === "gemini") {
+            return '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 2.8c1.4 5.2 4 7.8 9.2 9.2-5.2 1.4-7.8 4-9.2 9.2-1.4-5.2-4-7.8-9.2-9.2 5.2-1.4 7.8-4 9.2-9.2z"/></svg>';
+        }
+        return '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 8 10 12 5 16"/><line x1="12" y1="16" x2="19" y2="16"/></svg>';
+    }
+
+    function getAttentionRank(attentionState) {
+        switch (attentionState) {
+            case "action":
+                return 0;
+            case "permission":
+                return 1;
+            case "failed":
+                return 2;
+            case "working":
+                return 3;
+            case "ready":
+                return 4;
+            case "unread":
+                return 5;
+            case "pending":
+                return 6;
+            default:
+                return 10;
+        }
+    }
+
+    function getSectionRank(section) {
+        if (section === "pinned") {
+            return 0;
+        }
+        if (section === "active") {
+            return 1;
+        }
+        return 2;
+    }
+
+    function normalizeSession(s) {
+        const pinned = Boolean(s.pinned);
+        const section = pinned ? "pinned" : (s.active ? "active" : "inactive");
+        const meaningfulActivityAt = s.meaningfulActivityAt || Math.max(s.updatedAt || 0, s.createdAt || 0);
+        const attentionState = s.attentionState || (s.thinking ? "working" : "quiet");
+        const normalized = {
+            ...s,
+            pinned,
+            section,
+            meaningfulActivityAt,
+            attentionState,
+            hasUnread: Boolean(s.hasUnread)
+        };
+
+        const clientReadSeq = state.markedReadSeq.get(normalized.id);
+        if (typeof clientReadSeq === "number" && (normalized.seq || 0) <= clientReadSeq) {
+            applyLocalReadState(normalized, "read");
+        }
+        return normalized;
+    }
+
+    function sortSessionsInPlace() {
+        state.sessions.sort((a, b) => {
+            const secDiff = getSectionRank(a.section) - getSectionRank(b.section);
+            if (secDiff !== 0) {
+                return secDiff;
+            }
+
+            const rankA = getAttentionRank(a.attentionState);
+            const rankB = getAttentionRank(b.attentionState);
+            if (rankA !== rankB) {
+                return rankA - rankB;
+            }
+
+            if (a.section === "pinned") {
+                if (rankA < 10) {
+                    const actDiff = (b.meaningfulActivityAt || 0) - (a.meaningfulActivityAt || 0);
+                    if (actDiff !== 0) {
+                        return actDiff;
+                    }
+                }
+                const orderA = typeof a.pinnedOrder === "number" ? a.pinnedOrder : Number.MAX_SAFE_INTEGER;
+                const orderB = typeof b.pinnedOrder === "number" ? b.pinnedOrder : Number.MAX_SAFE_INTEGER;
+                if (orderA !== orderB) {
+                    return orderA - orderB;
+                }
+                return (b.meaningfulActivityAt || 0) - (a.meaningfulActivityAt || 0);
+            }
+
+            const actDiff = (b.meaningfulActivityAt || 0) - (a.meaningfulActivityAt || 0);
+            if (actDiff !== 0) {
+                return actDiff;
+            }
+            return (b.createdAt || 0) - (a.createdAt || 0);
+        });
+    }
+
     function formatInlineMarkdown(escapedLine) {
         let out = escapedLine.replace(/`([^`\n]+)`/g, "<code>$1</code>");
         out = out.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
@@ -214,7 +355,11 @@
         if (diffSec < 86400) {
             return `${Math.floor(diffSec / 3600)}h`;
         }
-        return `${Math.floor(diffSec / 86400)}d`;
+        const days = Math.floor(diffSec / 86400);
+        if (days < 7) {
+            return `${days}d`;
+        }
+        return `${Math.floor(days / 7)}w`;
     }
 
     function formatClockTime(epochMs) {
@@ -226,6 +371,20 @@
         } catch {
             return "";
         }
+    }
+
+    function compactPath(rawPath) {
+        const p = String(rawPath || "").trim();
+        if (!p) {
+            return "";
+        }
+        if (p === "/home/anduin") {
+            return "~";
+        }
+        if (p.startsWith("/home/anduin/")) {
+            return `~/${p.slice("/home/anduin/".length)}`;
+        }
+        return p;
     }
 
     function makeLocalId() {
@@ -250,7 +409,49 @@
         }
     }
 
+    function renderAttentionIndicatorHtml(s) {
+        const att = s.attentionState || "quiet";
+        const lastTs = s.meaningfulActivityAt || Math.max(s.updatedAt || 0, s.activeAt || 0, s.createdAt || 0);
+
+        switch (att) {
+            case "working":
+                return `<span class="lh-dot-working${s.hasUnread ? " has-unread" : ""}" data-dot="working" title="${escapeHtml(L.thinking)}"></span>`;
+            case "ready":
+                return `<span class="lh-dot lh-dot-ready" data-dot="ready" title="${escapeHtml(L.ready)}"></span>`;
+            case "unread":
+                return `<span class="lh-dot lh-dot-unread" data-dot="unread" title="Unread"></span>`;
+            case "permission":
+            case "action":
+                return `<span class="lh-dot lh-dot-warn" data-dot="warn" title="${escapeHtml(L.attention)}"></span>`;
+            case "failed":
+                return `<span class="lh-dot lh-dot-failed" data-dot="failed" title="${escapeHtml(L.failed)}"></span>`;
+            case "pending":
+                return `<span class="lh-dot lh-dot-pending" data-dot="pending" title="${escapeHtml(L.queued)}"></span>`;
+            default:
+                return `<span class="session-time">${escapeHtml(formatRelativeTime(lastTs))}</span>`;
+        }
+    }
+
+    function renderHeaderIndicatorHtml(s) {
+        const att = s.attentionState || "quiet";
+        if (att === "working" || s.thinking) {
+            return `<span class="lh-dot-working"></span>`;
+        }
+        if (att === "permission" || att === "action") {
+            return `<span class="lh-dot lh-dot-warn"></span>`;
+        }
+        if (att === "failed") {
+            return `<span class="lh-dot lh-dot-failed"></span>`;
+        }
+        if (att === "ready" || s.active) {
+            return `<span class="lh-header-dot-online"></span>`;
+        }
+        return `<span class="lh-header-dot-idle"></span>`;
+    }
+
     function renderSessionList() {
+        sortSessionsInPlace();
+
         const q = state.filterQuery.trim().toLowerCase();
         const filtered = q
             ? state.sessions.filter(s =>
@@ -265,67 +466,332 @@
             return;
         }
 
-        const frag = document.createDocumentFragment();
+        const sections = [
+            { key: "pinned", label: L.sectionPinned, items: [] },
+            { key: "active", label: L.sectionActive, items: [] },
+            { key: "inactive", label: L.sectionInactive, items: [] }
+        ];
+
         for (const s of filtered) {
-            const btn = document.createElement("button");
-            btn.type = "button";
-            btn.className = `session-item${s.id === state.activeSessionId ? " is-selected" : ""}`;
-            btn.dataset.sessionId = s.id;
-
-            const dotClass = s.thinking
-                ? "status-dot is-thinking"
-                : s.active
-                    ? "status-dot is-active"
-                    : "status-dot";
-
-            const lastTs = Math.max(s.updatedAt || 0, s.activeAt || 0, s.createdAt || 0);
-            const badges = [];
-            if (s.backend) {
-                badges.push(`<span class="lh-pill">${escapeHtml(s.backend)}</span>`);
+            if (s.section === "pinned") {
+                sections[0].items.push(s);
+            } else if (s.section === "active") {
+                sections[1].items.push(s);
+            } else {
+                sections[2].items.push(s);
             }
-            if (s.pendingAttentionCount > 0) {
-                badges.push(`<span class="lh-pill lh-pill-warn">!${s.pendingAttentionCount}</span>`);
-            } else if (s.pendingCount > 0) {
-                badges.push(`<span class="lh-pill">${L.queued} ${s.pendingCount}</span>`);
+        }
+
+        const frag = document.createDocumentFragment();
+        for (const sec of sections) {
+            if (sec.items.length === 0) {
+                continue;
             }
 
-            btn.innerHTML = `
-                <div class="session-row-top">
-                    <span class="${dotClass}"></span>
-                    <span class="session-title">${escapeHtml(s.title || s.id)}</span>
-                    <span class="session-time">${escapeHtml(formatRelativeTime(lastTs))}</span>
-                </div>
-                <div class="session-row-sub">
-                    <span class="session-path">${escapeHtml(s.path || s.host || s.id)}</span>
-                    ${badges.join("")}
-                </div>
-            `;
-            btn.addEventListener("click", () => selectSession(s.id, true));
-            frag.appendChild(btn);
+            const hdr = document.createElement("div");
+            hdr.className = "lh-section-header";
+            hdr.dataset.sectionHeader = sec.key;
+            hdr.textContent = sec.label;
+            frag.appendChild(hdr);
+
+            for (const s of sec.items) {
+                const isQuiet = (s.attentionState || "quiet") === "quiet";
+                const row = document.createElement("div");
+                row.className = `session-item ${isQuiet ? "is-quiet" : "is-emphasized"}${s.id === state.activeSessionId ? " is-selected" : ""}${s.id === state.menuSessionId ? " is-menu-open" : ""}`;
+                row.setAttribute("role", "listitem");
+                row.tabIndex = 0;
+                row.dataset.sessionId = s.id;
+                row.dataset.section = s.section;
+                row.dataset.attention = s.attentionState || "quiet";
+                row.dataset.pinned = s.pinned ? "true" : "false";
+
+                const badges = [];
+                if (s.pendingAttentionCount > 0) {
+                    badges.push(`<span class="lh-pill lh-pill-warn">!${s.pendingAttentionCount}</span>`);
+                } else if (s.pendingCount > 0) {
+                    badges.push(`<span class="lh-pill">${escapeHtml(L.queued)} ${s.pendingCount}</span>`);
+                }
+
+                const pinTitle = s.pinned ? L.unpinSession : L.pinSession;
+                const subText = compactPath(s.path) || s.host || s.id;
+
+                row.innerHTML = `
+                    <span class="session-agent-icon" title="${escapeHtml(s.backend || "agent")}">${renderAgentIconSvg(s.backend)}</span>
+                    <div class="session-main">
+                        <span class="session-title">${escapeHtml(s.title || s.id)}</span>
+                        <div class="session-row-sub">
+                            <span class="session-path">${escapeHtml(subText)}</span>
+                            ${badges.join("")}
+                        </div>
+                    </div>
+                    <div class="session-tail">
+                        <div class="session-actions">
+                            <button type="button"
+                                    class="session-action-btn session-action-pin${s.pinned ? " is-pinned" : ""}"
+                                    title="${escapeHtml(pinTitle)}"
+                                    aria-label="${escapeHtml(pinTitle)}">${PIN_ICON_SVG}</button>
+                            <button type="button"
+                                    class="session-action-btn session-action-more"
+                                    title="${escapeHtml(L.moreActions)}"
+                                    aria-label="${escapeHtml(L.moreActions)}">${MORE_ICON_SVG}</button>
+                        </div>
+                        <span class="session-indicator-slot">${renderAttentionIndicatorHtml(s)}</span>
+                    </div>
+                `;
+
+                const pinBtn = row.querySelector(".session-action-pin");
+                const moreBtn = row.querySelector(".session-action-more");
+
+                pinBtn?.addEventListener("click", e => {
+                    e.stopPropagation();
+                    closeActionMenu();
+                    toggleSessionPin(s.id);
+                });
+
+                moreBtn?.addEventListener("click", e => {
+                    e.stopPropagation();
+                    const rect = moreBtn.getBoundingClientRect();
+                    openActionMenu(s.id, rect.right, rect.bottom + 4);
+                });
+
+                row.addEventListener("contextmenu", e => {
+                    e.preventDefault();
+                    openActionMenu(s.id, e.clientX, e.clientY);
+                });
+
+                row.addEventListener("click", e => {
+                    if (e.target.closest(".session-actions")) {
+                        return;
+                    }
+                    closeActionMenu();
+                    if (state.activeSessionId === s.id) {
+                        state.engagedSessionId = s.id;
+                        if (s.hasUnread) {
+                            setSessionReadState(s.id, "read", true);
+                        }
+                        return;
+                    }
+                    selectSession(s.id, true, { markRead: true });
+                });
+
+                row.addEventListener("keydown", e => {
+                    if (e.target !== row) {
+                        return;
+                    }
+                    if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        closeActionMenu();
+                        selectSession(s.id, true, { markRead: true });
+                    }
+                });
+
+                frag.appendChild(row);
+            }
         }
 
         els.sessionList.replaceChildren(frag);
     }
 
-    function updateActiveSessionHeader(session) {
+    function openActionMenu(sessionId, anchorX, anchorY) {
+        const s = state.sessions.find(x => x.id === sessionId);
+        if (!s || !els.rowActionMenu) {
+            return;
+        }
+
+        state.menuSessionId = sessionId;
+        if (els.menuLabelPin) {
+            els.menuLabelPin.textContent = s.pinned ? L.unpinSession : L.pinSession;
+        }
+        if (els.menuLabelRead) {
+            els.menuLabelRead.textContent = s.hasUnread ? L.markRead : L.markUnread;
+        }
+
+        els.rowActionMenu.hidden = false;
+        const menuWidth = els.rowActionMenu.offsetWidth || 184;
+        const menuHeight = els.rowActionMenu.offsetHeight || 118;
+        const left = Math.max(8, Math.min(window.innerWidth - menuWidth - 8, anchorX - menuWidth + 16));
+        const top = Math.max(8, Math.min(window.innerHeight - menuHeight - 8, anchorY));
+        els.rowActionMenu.style.left = `${left}px`;
+        els.rowActionMenu.style.top = `${top}px`;
+        renderSessionList();
+    }
+
+    function closeActionMenu() {
+        if (!els.rowActionMenu || els.rowActionMenu.hidden) {
+            return;
+        }
+        els.rowActionMenu.hidden = true;
+        state.menuSessionId = null;
+        renderSessionList();
+    }
+
+    function applyLocalReadState(session, targetState) {
+        if (targetState === "read") {
+            session.hasUnread = false;
+            session.lastViewedSessionSeq = session.seq || 0;
+            if (session.attentionState === "ready" ||
+                session.attentionState === "unread" ||
+                (session.attentionState === "failed" && session.latestTurnStatus === "failed")) {
+                session.attentionState = session.thinking
+                    ? "working"
+                    : (session.active && session.pendingCount > 0 ? "pending" : "quiet");
+            }
+        } else {
+            session.hasUnread = true;
+            session.lastViewedSessionSeq = Math.max(0, (session.seq || 1) - 1);
+            if (session.attentionState === "quiet" || session.attentionState === "pending") {
+                session.attentionState = session.latestTurnStatus === "completed" ? "ready" : "unread";
+            }
+        }
+    }
+
+    async function setSessionReadState(sessionId, targetState, silent = false) {
+        const s = state.sessions.find(x => x.id === sessionId);
+        if (targetState === "read" && s) {
+            const alreadyMarkedSeq = state.markedReadSeq.get(sessionId);
+            if (!s.hasUnread && alreadyMarkedSeq === s.seq) {
+                return;
+            }
+            state.markedReadSeq.set(sessionId, s.seq || 0);
+        } else if (targetState === "unread") {
+            state.markedReadSeq.delete(sessionId);
+        }
+
+        if (s) {
+            applyLocalReadState(s, targetState);
+            if (state.activeSession && state.activeSession.id === sessionId) {
+                state.activeSession = s;
+                syncChatHeaderControls(s);
+            }
+            renderSessionList();
+        }
+
+        try {
+            await apiFetch(`/api/happier/sessions/${encodeURIComponent(sessionId)}/read-state`, {
+                method: "POST",
+                body: JSON.stringify({ state: targetState })
+            });
+        } catch (err) {
+            if (!silent) {
+                showError(err.message);
+            }
+        }
+    }
+
+    async function toggleSessionPin(sessionId) {
+        const s = state.sessions.find(x => x.id === sessionId);
+        if (!s) {
+            return;
+        }
+
+        const prevPinned = Boolean(s.pinned);
+        const prevOrder = s.pinnedOrder;
+        const prevSection = s.section;
+        const nextPinned = !prevPinned;
+
+        s.pinned = nextPinned;
+        if (nextPinned) {
+            const maxOrder = state.sessions
+                .filter(x => x.pinned && x.id !== sessionId && typeof x.pinnedOrder === "number")
+                .reduce((acc, x) => Math.max(acc, x.pinnedOrder), -1);
+            s.pinnedOrder = maxOrder + 1;
+            s.section = "pinned";
+        } else {
+            s.pinnedOrder = null;
+            s.section = s.active ? "active" : "inactive";
+        }
+
+        if (state.activeSession && state.activeSession.id === sessionId) {
+            state.activeSession = s;
+            syncChatHeaderControls(s);
+        }
+        renderSessionList();
+
+        try {
+            showError("");
+            await apiFetch(`/api/happier/sessions/${encodeURIComponent(sessionId)}/pin`, {
+                method: "POST",
+                body: JSON.stringify({ pinned: nextPinned })
+            });
+        } catch (err) {
+            s.pinned = prevPinned;
+            s.pinnedOrder = prevOrder;
+            s.section = prevSection;
+            if (state.activeSession && state.activeSession.id === sessionId) {
+                syncChatHeaderControls(s);
+            }
+            renderSessionList();
+            showError(err.message);
+        }
+    }
+
+    function openRenameDialog(sessionId) {
+        const s = state.sessions.find(x => x.id === sessionId) ||
+            (state.activeSession?.id === sessionId ? state.activeSession : null);
+        if (!s || !els.renameDialog || !els.renameTitleInput) {
+            return;
+        }
+
+        closeActionMenu();
+        state.renameSessionId = sessionId;
+        els.renameTitleInput.value = s.title || "";
+        showError("");
+        els.renameDialog.showModal();
+        els.renameTitleInput.focus();
+        els.renameTitleInput.select();
+    }
+
+    async function submitRenameSession(e) {
+        e.preventDefault();
+        const sid = state.renameSessionId;
+        const newTitle = (els.renameTitleInput?.value || "").trim();
+        if (!sid || !newTitle) {
+            return;
+        }
+
+        els.btnSubmitRename.disabled = true;
+        els.btnSubmitRename.textContent = L.saving;
+        showError("");
+
+        try {
+            const res = await apiFetch(`/api/happier/sessions/${encodeURIComponent(sid)}/rename`, {
+                method: "POST",
+                body: JSON.stringify({ title: newTitle })
+            });
+
+            const appliedTitle = res?.title || newTitle;
+            const s = state.sessions.find(x => x.id === sid);
+            if (s) {
+                s.title = appliedTitle;
+            }
+            if (state.activeSession && state.activeSession.id === sid) {
+                state.activeSession.title = appliedTitle;
+                els.chatTitle.textContent = appliedTitle;
+            }
+            els.renameDialog.close();
+            renderSessionList();
+        } catch (err) {
+            showError(err.message);
+        } finally {
+            els.btnSubmitRename.disabled = false;
+            els.btnSubmitRename.textContent = L.save;
+        }
+    }
+
+    function syncChatHeaderControls(session) {
         if (!session) {
             return;
         }
-        state.activeSession = session;
-
-        const idx = state.sessions.findIndex(x => x.id === session.id);
-        if (idx >= 0) {
-            state.sessions[idx] = session;
-        } else {
-            state.sessions.unshift(session);
-        }
 
         els.chatTitle.textContent = session.title || session.id;
-        els.chatStatusDot.className = session.thinking
-            ? "status-dot is-thinking"
-            : session.active
-                ? "status-dot is-active"
-                : "status-dot";
+        els.chatStatusDot.innerHTML = renderHeaderIndicatorHtml(session);
+
+        if (els.btnPinChat) {
+            const pinLabel = session.pinned ? L.unpinSession : L.pinSession;
+            els.btnPinChat.title = pinLabel;
+            els.btnPinChat.setAttribute("aria-label", pinLabel);
+            els.btnPinChat.classList.toggle("is-active", Boolean(session.pinned));
+        }
 
         if (session.backend) {
             els.chatBackendBadge.textContent = session.backend;
@@ -342,8 +808,36 @@
         if (session.path) {
             subParts.push(session.path);
         }
-        els.chatSubtitle.textContent = subParts.join(" · ");
+        els.chatSubtitle.textContent = subParts.join(" \u00b7 ");
         els.thinkingBar.hidden = !session.thinking;
+    }
+
+    function updateActiveSessionHeader(rawSession) {
+        if (!rawSession) {
+            return;
+        }
+
+        const idx = state.sessions.findIndex(x => x.id === rawSession.id);
+        let merged = normalizeSession(rawSession);
+        if (idx >= 0) {
+            const prev = state.sessions[idx];
+            if (rawSession.pinned === undefined) {
+                merged.pinned = prev.pinned;
+                merged.pinnedOrder = prev.pinnedOrder;
+                merged.section = prev.pinned ? "pinned" : (merged.active ? "active" : "inactive");
+            }
+            state.sessions[idx] = merged;
+        } else {
+            state.sessions.unshift(merged);
+        }
+
+        if (state.engagedSessionId === merged.id && !document.hidden && merged.hasUnread) {
+            setSessionReadState(merged.id, "read", true);
+            merged = state.sessions.find(x => x.id === merged.id) || merged;
+        }
+
+        state.activeSession = merged;
+        syncChatHeaderControls(merged);
         renderSessionList();
     }
 
@@ -372,15 +866,15 @@
 
             if (m.kind === "tools") {
                 row.className = "msg-row msg-row-tools";
-                const toolsLabel = (m.tools || []).join(" · ");
-                row.innerHTML = `<div class="tool-pill-line">⚙ ${escapeHtml(L.toolsPrefix)}: ${escapeHtml(toolsLabel)}</div>`;
+                const toolsLabel = (m.tools || []).join(" \u00b7 ");
+                row.innerHTML = `<div class="tool-pill-line">\u2699 ${escapeHtml(L.toolsPrefix)}: ${escapeHtml(toolsLabel)}</div>`;
                 frag.appendChild(row);
                 continue;
             }
 
             if (m.kind === "event" || m.role === "system") {
                 row.className = "msg-row msg-row-event";
-                row.innerHTML = `<div class="event-line">• ${escapeHtml(m.text)}</div>`;
+                row.innerHTML = `<div class="event-line">\u2022 ${escapeHtml(m.text)}</div>`;
                 frag.appendChild(row);
                 continue;
             }
@@ -433,7 +927,7 @@
     function mergeToolLists(existingTools, incomingTools) {
         const counts = new Map();
         const parseEntry = entry => {
-            const match = String(entry).match(/^(.*?)\s*×(\d+)$/);
+            const match = String(entry).match(/^(.*?)\s*\u00d7(\d+)$/);
             if (match) {
                 return { name: match[1].trim(), count: Number(match[2]) };
             }
@@ -448,7 +942,7 @@
             counts.set(name, (counts.get(name) || 0) + count);
         }
 
-        return Array.from(counts.entries()).map(([name, count]) => (count > 1 ? `${name} ×${count}` : name));
+        return Array.from(counts.entries()).map(([name, count]) => (count > 1 ? `${name} \u00d7${count}` : name));
     }
 
     function reconcileOptimisticMessages(incomingMessages) {
@@ -484,15 +978,22 @@
             if (!silent) {
                 showError("");
             }
-            const res = await apiFetch("/api/happier/sessions?limit=40");
-            state.sessions = res.sessions || [];
+            const res = await apiFetch("/api/happier/sessions?limit=60");
+            state.sessions = (res.sessions || []).map(normalizeSession);
             renderSessionList();
 
             const hashSession = readHashSessionId();
             if (!state.activeSessionId && hashSession) {
-                await selectSession(hashSession, false);
+                await selectSession(hashSession, false, { markRead: true });
             } else if (!state.activeSessionId && window.innerWidth >= 860 && state.sessions.length > 0) {
-                await selectSession(state.sessions[0].id, false);
+                // Passive desktop boot preview: show the first session without wiping its unread dot until user interacts.
+                await selectSession(state.sessions[0].id, false, { markRead: false });
+            } else if (state.activeSessionId) {
+                const updatedActive = state.sessions.find(s => s.id === state.activeSessionId);
+                if (updatedActive) {
+                    state.activeSession = updatedActive;
+                    syncChatHeaderControls(updatedActive);
+                }
             }
         } catch (err) {
             if (!silent) {
@@ -501,13 +1002,17 @@
         }
     }
 
-    async function selectSession(sessionId, pushHistory = true) {
+    async function selectSession(sessionId, pushHistory = true, options = {}) {
         if (!sessionId) {
             return;
         }
 
+        const shouldMarkRead = options.markRead !== false;
         clearTimeout(state.pollTimer);
         state.activeSessionId = sessionId;
+        if (shouldMarkRead) {
+            state.engagedSessionId = sessionId;
+        }
         state.messages = [];
         state.optimisticMessages = [];
         state.latestSeq = 0;
@@ -519,9 +1024,13 @@
 
         els.chatEmptyState.hidden = true;
         els.chatActiveView.hidden = false;
-        renderSessionList();
 
         const cached = state.sessions.find(s => s.id === sessionId);
+        if (cached && shouldMarkRead && cached.hasUnread) {
+            setSessionReadState(sessionId, "read", true);
+        }
+
+        renderSessionList();
         if (cached) {
             updateActiveSessionHeader(cached);
         }
@@ -652,6 +1161,12 @@
             return;
         }
 
+        state.engagedSessionId = sid;
+        const activeRow = state.sessions.find(s => s.id === sid);
+        if (activeRow?.hasUnread) {
+            setSessionReadState(sid, "read", true);
+        }
+
         state.sending = true;
         els.btnSendMsg.disabled = true;
         showError("");
@@ -775,17 +1290,18 @@
             els.spawnDialog.close();
 
             if (res.session) {
+                const normalized = normalizeSession(res.session);
                 const existingIdx = state.sessions.findIndex(s => s.id === res.sessionId);
                 if (existingIdx >= 0) {
-                    state.sessions[existingIdx] = res.session;
+                    state.sessions[existingIdx] = normalized;
                 } else {
-                    state.sessions.unshift(res.session);
+                    state.sessions.unshift(normalized);
                 }
             } else {
                 await loadSessions(true);
             }
 
-            await selectSession(res.sessionId, true);
+            await selectSession(res.sessionId, true, { markRead: true });
         } catch (err) {
             showError(err.message);
         } finally {
@@ -810,11 +1326,23 @@
         }
     }
 
+    function setSearchQuery(nextVal) {
+        state.filterQuery = nextVal;
+        if (els.sessionSearch && els.sessionSearch.value !== nextVal) {
+            els.sessionSearch.value = nextVal;
+        }
+        if (els.btnClearSearch) {
+            els.btnClearSearch.hidden = !nextVal;
+        }
+        renderSessionList();
+    }
+
     // Event bindings
     els.btnBack?.addEventListener("click", () => {
         document.body.dataset.mobileView = "list";
         clearTimeout(state.pollTimer);
         state.activeSessionId = null;
+        state.engagedSessionId = null;
         updateUrlHash(null, true);
         renderSessionList();
     });
@@ -822,19 +1350,103 @@
     window.addEventListener("popstate", () => {
         const sid = readHashSessionId();
         if (sid) {
-            selectSession(sid, false);
+            selectSession(sid, false, { markRead: true });
         } else {
             document.body.dataset.mobileView = "list";
             clearTimeout(state.pollTimer);
             state.activeSessionId = null;
+            state.engagedSessionId = null;
             renderSessionList();
         }
     });
 
     els.sessionSearch?.addEventListener("input", () => {
-        state.filterQuery = els.sessionSearch.value;
-        renderSessionList();
+        setSearchQuery(els.sessionSearch.value);
     });
+
+    els.sessionSearch?.addEventListener("keydown", e => {
+        if (e.key === "Escape") {
+            e.preventDefault();
+            setSearchQuery("");
+            els.sessionSearch.blur();
+        }
+    });
+
+    els.btnClearSearch?.addEventListener("click", () => {
+        setSearchQuery("");
+        els.sessionSearch?.focus();
+    });
+
+    document.addEventListener("keydown", e => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+            e.preventDefault();
+            els.sessionSearch?.focus();
+            els.sessionSearch?.select();
+            return;
+        }
+        if (e.key === "Escape" && state.menuSessionId) {
+            closeActionMenu();
+        }
+    });
+
+    document.addEventListener("click", e => {
+        if (state.menuSessionId && !e.target.closest("#row-action-menu") && !e.target.closest(".session-action-more")) {
+            closeActionMenu();
+        }
+    });
+
+    els.sessionList?.addEventListener("scroll", () => {
+        if (state.menuSessionId) {
+            closeActionMenu();
+        }
+    });
+
+    window.addEventListener("resize", () => {
+        if (state.menuSessionId) {
+            closeActionMenu();
+        }
+    });
+
+    els.menuBtnRename?.addEventListener("click", () => {
+        const sid = state.menuSessionId;
+        closeActionMenu();
+        if (sid) {
+            openRenameDialog(sid);
+        }
+    });
+
+    els.menuBtnPin?.addEventListener("click", () => {
+        const sid = state.menuSessionId;
+        closeActionMenu();
+        if (sid) {
+            toggleSessionPin(sid);
+        }
+    });
+
+    els.menuBtnRead?.addEventListener("click", () => {
+        const sid = state.menuSessionId;
+        const s = state.sessions.find(x => x.id === sid);
+        closeActionMenu();
+        if (sid && s) {
+            setSessionReadState(sid, s.hasUnread ? "read" : "unread", false);
+        }
+    });
+
+    els.btnRenameChat?.addEventListener("click", () => {
+        if (state.activeSessionId) {
+            openRenameDialog(state.activeSessionId);
+        }
+    });
+
+    els.btnPinChat?.addEventListener("click", () => {
+        if (state.activeSessionId) {
+            toggleSessionPin(state.activeSessionId);
+        }
+    });
+
+    els.btnCloseRename?.addEventListener("click", () => els.renameDialog?.close());
+    els.btnCancelRename?.addEventListener("click", () => els.renameDialog?.close());
+    els.renameForm?.addEventListener("submit", submitRenameSession);
 
     els.btnRefreshSessions?.addEventListener("click", () => loadSessions(false));
     els.btnRefreshChat?.addEventListener("click", () => fetchSessionWindow(false));
