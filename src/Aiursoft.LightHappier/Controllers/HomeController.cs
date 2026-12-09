@@ -9,6 +9,7 @@ using Aiursoft.WebTools.Attributes;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Newtonsoft.Json;
 
 namespace Aiursoft.LightHappier.Controllers;
 
@@ -54,5 +55,47 @@ public class HomeController(
         };
 
         return View(model);
+    }
+
+    [AllowAnonymous]
+    [HttpGet("/manifest.webmanifest")]
+    [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
+    public async Task<IActionResult> Manifest()
+    {
+        var projectName = await globalSettingsService.GetSettingValueAsync(SettingsMap.ProjectName);
+        var appName = string.IsNullOrWhiteSpace(projectName) ? "LightHappier" : projectName.Trim();
+        var compactCandidate = appName.StartsWith("Aiursoft ", StringComparison.OrdinalIgnoreCase) && appName.Length > 14
+            ? appName["Aiursoft ".Length..].Trim()
+            : appName;
+        var shortName = compactCandidate.Length <= 24 ? compactCandidate : compactCandidate[..24];
+        var themeCookie = Request.Cookies[ThemeController.ThemeCookieKey];
+        var preferDark = themeCookie is null || string.Equals(themeCookie, true.ToString(), StringComparison.OrdinalIgnoreCase);
+
+        var manifest = new
+        {
+            id = "/",
+            name = appName,
+            short_name = shortName,
+            description = "Ultra-lightweight web console for Happier sessions over mobile and low-bandwidth links.",
+            start_url = "/",
+            scope = "/",
+            display = "standalone",
+            orientation = "any",
+            background_color = preferDark ? "#090d16" : "#f8fafc",
+            theme_color = preferDark ? "#111827" : "#ffffff",
+            icons = new object[]
+            {
+                new { src = "/favicon.svg", sizes = "any", type = "image/svg+xml", purpose = "any" },
+                new { src = "/favicon-96x96.png", sizes = "96x96", type = "image/png", purpose = "any" },
+                new { src = "/apple-touch-icon.png", sizes = "180x180", type = "image/png", purpose = "any" },
+                new { src = "/icon-192.png", sizes = "192x192", type = "image/png", purpose = "any" },
+                new { src = "/icon-512.png", sizes = "512x512", type = "image/png", purpose = "any" },
+                new { src = "/icon-maskable-512.png", sizes = "512x512", type = "image/png", purpose = "maskable" }
+            }
+        };
+
+        return Content(
+            JsonConvert.SerializeObject(manifest, Formatting.Indented),
+            "application/manifest+json; charset=utf-8");
     }
 }

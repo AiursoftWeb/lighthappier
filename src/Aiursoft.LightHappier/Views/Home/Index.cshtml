@@ -11,8 +11,16 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" id="meta-theme-color" content="@(Model.PreferDarkTheme ? "#111827" : "#ffffff")" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="@Model.AppName" />
+    <meta name="application-name" content="@Model.AppName" />
     <title>@Model.AppName</title>
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link id="app-favicon" rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="stylesheet" href="/styles/lighthappier.css" asp-append-version="true" />
 </head>
 <body data-mobile-view="list">
@@ -108,6 +116,9 @@ else
         }
 
         <div id="error-toast" class="lh-banner lh-banner-error" hidden></div>
+        <div id="offline-banner" class="lh-banner lh-banner-warn" role="status" aria-live="polite" hidden>
+            <span>@Localizer["Offline — background polling paused. Changes will sync automatically as soon as your connection returns."]</span>
+        </div>
 
         <div class="lh-workspace">
             <aside class="lh-sidebar" aria-label="@Localizer["Sessions"]">
@@ -454,7 +465,9 @@ else
              data-model-switching="@Localizer["Switching..."]"
              data-model-pending="@Localizer["Applying on runner"]"
              data-switch-model="@Localizer["Switch runtime model"]"
-             data-apply="@Localizer["Apply"]"></div>
+             data-apply="@Localizer["Apply"]"
+             data-offline="@Localizer["Offline — waiting for connection"]"
+             data-net-tooltip="@Localizer["Total API payload transferred in this tab"]"></div>
     </div>
 
     <script id="lh-markdown-ui-script" src="~/node_modules/@@aiursoft/uistack-markdown-ui/dist/index.global.js" asp-append-version="true" async></script>
