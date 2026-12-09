@@ -143,6 +143,9 @@ public sealed class HappierMessagesResponse
     [JsonProperty("messages")]
     public List<HappierMessageDto> Messages { get; init; } = [];
 
+    [JsonProperty("pendingRequests")]
+    public List<HappierPendingRequestDto> PendingRequests { get; init; } = [];
+
     [JsonProperty("latestSeq")]
     public int LatestSeq { get; init; }
 
@@ -151,6 +154,109 @@ public sealed class HappierMessagesResponse
 
     [JsonProperty("hasOlder")]
     public bool HasOlder { get; init; }
+}
+
+public sealed class HappierPendingRequestDto
+{
+    [JsonProperty("id")]
+    public string Id { get; init; } = string.Empty;
+
+    [JsonProperty("occurrenceId", NullValueHandling = NullValueHandling.Ignore)]
+    public string? OccurrenceId { get; init; }
+
+    [JsonProperty("kind")]
+    public string Kind { get; init; } = "permission";
+
+    [JsonProperty("cardType")]
+    public string CardType { get; init; } = "permission";
+
+    [JsonProperty("tool")]
+    public string Tool { get; init; } = string.Empty;
+
+    [JsonProperty("summary")]
+    public string Summary { get; init; } = string.Empty;
+
+    [JsonProperty("detail", NullValueHandling = NullValueHandling.Ignore)]
+    public string? Detail { get; init; }
+
+    [JsonProperty("allowSessionApproval")]
+    public bool AllowSessionApproval { get; init; }
+
+    [JsonProperty("questions", NullValueHandling = NullValueHandling.Ignore)]
+    public List<HappierQuestionPromptDto>? Questions { get; init; }
+
+    [JsonProperty("createdAt")]
+    public long CreatedAt { get; init; }
+}
+
+public sealed class HappierQuestionPromptDto
+{
+    [JsonProperty("key")]
+    public string Key { get; init; } = string.Empty;
+
+    [JsonProperty("header", NullValueHandling = NullValueHandling.Ignore)]
+    public string? Header { get; init; }
+
+    [JsonProperty("question")]
+    public string Question { get; init; } = string.Empty;
+
+    [JsonProperty("multiSelect")]
+    public bool MultiSelect { get; init; }
+
+    [JsonProperty("allowsFreeform")]
+    public bool AllowsFreeform { get; init; }
+
+    [JsonProperty("freeformPlaceholder", NullValueHandling = NullValueHandling.Ignore)]
+    public string? FreeformPlaceholder { get; init; }
+
+    [JsonProperty("options")]
+    public List<HappierQuestionOptionDto> Options { get; init; } = [];
+}
+
+public sealed class HappierQuestionOptionDto
+{
+    [JsonProperty("label")]
+    public string Label { get; init; } = string.Empty;
+
+    [JsonProperty("value")]
+    public string Value { get; init; } = string.Empty;
+
+    [JsonProperty("description", NullValueHandling = NullValueHandling.Ignore)]
+    public string? Description { get; init; }
+}
+
+public sealed class HappierRespondRequestInput
+{
+    [Required]
+    [MaxLength(32)]
+    [JsonProperty("decision")]
+    public string Decision { get; set; } = string.Empty;
+
+    [MaxLength(256)]
+    [JsonProperty("occurrenceId")]
+    public string? OccurrenceId { get; set; }
+
+    [MaxLength(2048)]
+    [JsonProperty("reason")]
+    public string? Reason { get; set; }
+
+    [JsonProperty("answers")]
+    public Dictionary<string, List<string>>? Answers { get; set; }
+}
+
+public sealed class HappierRespondRequestResponse
+{
+    [JsonProperty("ok")]
+    public bool Ok { get; init; }
+
+    [JsonProperty("requestId")]
+    public string RequestId { get; init; } = string.Empty;
+
+    [JsonProperty("pendingRequests")]
+    public List<HappierPendingRequestDto> PendingRequests { get; init; } = [];
+
+    [JsonProperty("session", NullValueHandling = NullValueHandling.Ignore)]
+    public HappierSessionSummaryDto? Session { get; init; }
 }
 
 public sealed class HappierMessageDto

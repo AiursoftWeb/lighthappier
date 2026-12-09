@@ -31,6 +31,8 @@ public sealed partial class FakeHappierRelayServer : IAsyncDisposable
         public long? ArchivedAt { get; set; }
         public int MetadataVersion { get; set; } = 1;
         public required JObject PlainMetadata { get; set; }
+        public int AgentStateVersion { get; set; } = 99;
+        public JObject? PlainAgentState { get; set; }
         public required string HugeAgentState { get; init; }
         public List<JObject> Messages { get; } = [];
     }
@@ -63,6 +65,8 @@ public sealed partial class FakeHappierRelayServer : IAsyncDisposable
     public int MessagesEndpointHitCount;
     public bool SimulateProviderSafeUnsupported { get; set; }
     public bool SimulateMachineStopUnsupported { get; set; }
+    public bool SimulateStructuredQuestionV1Unsupported { get; set; }
+    public bool SimulateOccurrencePermissionV1Unsupported { get; set; }
     public bool SimulateNextPatchVersionMismatch { get; set; }
     public bool SimulateNextSocketMetadataVersionMismatch { get; set; }
     public bool SimulateSocketMetadataUnavailable { get; set; }
@@ -148,6 +152,154 @@ public sealed partial class FakeHappierRelayServer : IAsyncDisposable
         record.HasRuntimeIssue = hasRuntimeIssue;
         _sessions[id] = record;
         return record;
+    }
+
+    public void UpsertPendingPermissionRequest(
+        string sessionId,
+        string requestId,
+        string tool,
+        JToken arguments,
+        string? occurrenceId = null,
+        string? kind = null,
+        long? createdAt = null)
+    {
+        var s = _sessions[sessionId];
+        var stateObj = EnsurePlainAgentState(s);
+        var requestsObj = (JObject)stateObj["requests"]!;
+
+        var entry = new JObject
+        {
+            ["tool"] = tool,
+            ["arguments"] = arguments,
+            ["createdAt"] = createdAt ?? DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()
+        };
+        if (!string.IsNullOrWhiteSpace(occurrenceId))
+        {
+            entry["occurrenceId"] = occurrenceId;
+        }
+
+        if (!string.IsNullOrWhiteSpace(kind))
+        {
+            entry["kind"] = kind;
+        }
+
+        requestsObj[requestId] = entry;
+        s.AgentStateVersion++;
+        s.UpdatedAt = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+        RecomputePendingRequestCounts(s);
+    }
+
+    public void UpsertPendingQuestionRequest(
+        string sessionId,
+        string requestId,
+        JArray questions,
+        string? occurrenceId = null,
+        bool supportsStructuredAnswersV1 = true,
+        long? createdAt = null)
+    {
+        var s = _sessions[sessionId];
+        var stateObj = EnsurePlainAgentState(s);
+        ((JObject)stateObj["capabilities"]!)["structuredQuestionAnswersV1Supported"] = supportsStructuredAnswersV1;
+
+        var requestsObj = (JObject)stateObj["requests"]!;
+        var entry = new JObject
+        {
+            ["tool"] = "AskUserQuestion",
+            ["kind"] = "user_action",
+            ["arguments"] = new JObject
+            {
+                ["questions"] = questions
+            },
+            ["createdAt"] = createdAt ?? DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()
+        };
+        if (!string.IsNullOrWhiteSpace(occurrenceId))
+        {
+            entry["occurrenceId"] = occurrenceId;
+        }
+
+        requestsObj[requestId] = entry;
+        s.AgentStateVersion++;
+        s.UpdatedAt = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+        RecomputePendingRequestCounts(s);
+    }
+
+    private static JObject EnsurePlainAgentState(FakeSessionRecord s)
+    {
+        s.PlainAgentState ??= new JObject
+        {
+            ["capabilities"] = new JObject
+            {
+                ["structuredQuestionAnswersV1Supported"] = true
+            },
+            ["requests"] = new JObject(),
+            ["completedRequests"] = new JObject()
+        };
+        s.PlainAgentState["capabilities"] ??= new JObject
+        {
+            ["structuredQuestionAnswersV1Supported"] = true
+        };
+        s.PlainAgentState["requests"] ??= new JObject();
+        s.PlainAgentState["completedRequests"] ??= new JObject();
+        return s.PlainAgentState;
+    }
+
+    private static void RecomputePendingRequestCounts(FakeSessionRecord s)
+    {
+        if (s.PlainAgentState?["requests"] is not JObject requestsObj)
+        {
+            s.PendingPermissionRequestCount = 0;
+            s.PendingUserActionRequestCount = 0;
+            return;
+        }
+
+        var completedObj = s.PlainAgentState["completedRequests"] as JObject;
+        var perm = 0;
+        var action = 0;
+
+        foreach (var prop in requestsObj.Properties())
+        {
+            if (prop.Value is not JObject entry)
+            {
+                continue;
+            }
+
+            var occ = entry["occurrenceId"]?.Value<string>();
+            if (completedObj?[prop.Name] is JObject comp)
+            {
+                var compOcc = comp["occurrenceId"]?.Value<string>();
+                if (!string.IsNullOrWhiteSpace(occ) && !string.IsNullOrWhiteSpace(compOcc))
+                {
+                    if (string.Equals(occ, compOcc, StringComparison.Ordinal))
+                    {
+                        continue;
+                    }
+                }
+                else if (string.IsNullOrWhiteSpace(occ))
+                {
+                    continue;
+                }
+            }
+
+            var tool = entry["tool"]?.Value<string>() ?? string.Empty;
+            var kind = entry["kind"]?.Value<string>();
+            var isUserAction = string.Equals(kind, "user_action", StringComparison.Ordinal) ||
+                               string.Equals(tool, "AskUserQuestion", StringComparison.OrdinalIgnoreCase) ||
+                               string.Equals(tool, "ask_user_question", StringComparison.OrdinalIgnoreCase) ||
+                               string.Equals(tool, "ExitPlanMode", StringComparison.OrdinalIgnoreCase) ||
+                               string.Equals(tool, "exit_plan_mode", StringComparison.OrdinalIgnoreCase);
+
+            if (isUserAction)
+            {
+                action++;
+            }
+            else
+            {
+                perm++;
+            }
+        }
+
+        s.PendingPermissionRequestCount = perm;
+        s.PendingUserActionRequestCount = action;
     }
 
     public async Task StartAsync()

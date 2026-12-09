@@ -21,8 +21,23 @@
       <data name="Active" xml:space="preserve">
     <value>Active</value>
   </data>
+  <data name="Allow for session" xml:space="preserve">
+    <value>Allow for session</value>
+  </data>
+  <data name="Approval required" xml:space="preserve">
+    <value>Approval required</value>
+  </data>
+  <data name="Approve" xml:space="preserve">
+    <value>Approve</value>
+  </data>
   <data name="Create Session" xml:space="preserve">
     <value>Create Session</value>
+  </data>
+  <data name="Deny" xml:space="preserve">
+    <value>Deny</value>
+  </data>
+  <data name="Dismiss" xml:space="preserve">
+    <value>Dismiss</value>
   </data>
   <data name="Failed" xml:space="preserve">
     <value>Failed</value>
@@ -51,11 +66,17 @@
   <data name="No sessions found." xml:space="preserve">
     <value>No sessions found.</value>
   </data>
+  <data name="Permission required" xml:space="preserve">
+    <value>Permission required</value>
+  </data>
   <data name="Pin session" xml:space="preserve">
     <value>Pin session</value>
   </data>
   <data name="Pinned" xml:space="preserve">
     <value>Pinned</value>
+  </data>
+  <data name="Question from agent" xml:space="preserve">
+    <value>Question from agent</value>
   </data>
   <data name="Queued" xml:space="preserve">
     <value>Queued</value>
@@ -72,6 +93,9 @@
   <data name="Saving..." xml:space="preserve">
     <value>Saving...</value>
   </data>
+  <data name="Select or enter an answer first." xml:space="preserve">
+    <value>Select or enter an answer first.</value>
+  </data>
   <data name="Sending..." xml:space="preserve">
     <value>Sending...</value>
   </data>
@@ -81,11 +105,20 @@
   <data name="Spawning..." xml:space="preserve">
     <value>Spawning...</value>
   </data>
+  <data name="Submit answer" xml:space="preserve">
+    <value>Submit answer</value>
+  </data>
+  <data name="Submitting..." xml:space="preserve">
+    <value>Submitting...</value>
+  </data>
   <data name="Tools" xml:space="preserve">
     <value>Tools</value>
   </data>
   <data name="Total API payload transferred in this tab" xml:space="preserve">
     <value>Total API payload transferred in this tab</value>
+  </data>
+  <data name="Type a custom answer..." xml:space="preserve">
+    <value>Type a custom answer...</value>
   </data>
   <data name="Unpin session" xml:space="preserve">
     <value>Unpin session</value>

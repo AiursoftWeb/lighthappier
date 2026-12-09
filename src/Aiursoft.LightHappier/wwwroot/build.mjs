@@ -1,6 +1,9 @@
 import fs from 'fs';
 import path from 'path';
+import { fileURLToPath } from 'url';
 import vm from 'vm';
+
+process.chdir(path.dirname(fileURLToPath(import.meta.url)));
 
 const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
 const keep = pkg.keep;

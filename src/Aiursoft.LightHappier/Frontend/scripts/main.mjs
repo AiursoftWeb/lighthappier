@@ -41,6 +41,7 @@ import {
     toggleShowArchived
 } from "./chat-sync.mjs";
 import { bindAttachmentEvents } from "./attachments.mjs";
+import { clearPendingRequestsDock } from "./pending-requests.mjs";
 import { openSpawnDialog, submitSpawnSession, syncSpawnModelSuggestions } from "./spawn-dialog.mjs";
 
 function bootLightHappier() {
@@ -91,6 +92,7 @@ function bootLightHappier() {
 
     els.btnBack?.addEventListener("click", () => {
         closeAllPopovers();
+        clearPendingRequestsDock();
         document.body.dataset.mobileView = "list";
         clearTimeout(state.pollTimer);
         state.activeSessionId = null;
@@ -106,6 +108,7 @@ function bootLightHappier() {
         if (sid) {
             selectSession(sid, false, { markRead: true });
         } else {
+            clearPendingRequestsDock();
             document.body.dataset.mobileView = "list";
             clearTimeout(state.pollTimer);
             state.activeSessionId = null;

@@ -21,8 +21,23 @@
       <data name="Active" xml:space="preserve">
     <value>啟用中</value>
   </data>
+  <data name="Allow for session" xml:space="preserve">
+    <value>本工作階段始終允許</value>
+  </data>
+  <data name="Approval required" xml:space="preserve">
+    <value>需要確認操作</value>
+  </data>
+  <data name="Approve" xml:space="preserve">
+    <value>允許</value>
+  </data>
   <data name="Create Session" xml:space="preserve">
     <value>建立工作階段</value>
+  </data>
+  <data name="Deny" xml:space="preserve">
+    <value>拒絕</value>
+  </data>
+  <data name="Dismiss" xml:space="preserve">
+    <value>略過</value>
   </data>
   <data name="Failed" xml:space="preserve">
     <value>失敗</value>
@@ -51,11 +66,17 @@
   <data name="No sessions found." xml:space="preserve">
     <value>找不到任何工作階段。</value>
   </data>
+  <data name="Permission required" xml:space="preserve">
+    <value>需要權限審批</value>
+  </data>
   <data name="Pin session" xml:space="preserve">
     <value>釘選對話</value>
   </data>
   <data name="Pinned" xml:space="preserve">
     <value>已釘選</value>
+  </data>
+  <data name="Question from agent" xml:space="preserve">
+    <value>代理提問</value>
   </data>
   <data name="Queued" xml:space="preserve">
     <value>排隊中</value>
@@ -72,6 +93,9 @@
   <data name="Saving..." xml:space="preserve">
     <value>儲存中...</value>
   </data>
+  <data name="Select or enter an answer first." xml:space="preserve">
+    <value>請先選擇或輸入回答。</value>
+  </data>
   <data name="Sending..." xml:space="preserve">
     <value>傳送中...</value>
   </data>
@@ -81,11 +105,20 @@
   <data name="Spawning..." xml:space="preserve">
     <value>生成中...</value>
   </data>
+  <data name="Submit answer" xml:space="preserve">
+    <value>提交回答</value>
+  </data>
+  <data name="Submitting..." xml:space="preserve">
+    <value>提交中...</value>
+  </data>
   <data name="Tools" xml:space="preserve">
     <value>工具</value>
   </data>
   <data name="Total API payload transferred in this tab" xml:space="preserve">
     <value>此分頁已傳輸的 API 負載總量</value>
+  </data>
+  <data name="Type a custom answer..." xml:space="preserve">
+    <value>輸入自訂回答...</value>
   </data>
   <data name="Unpin session" xml:space="preserve">
     <value>取消釘選工作階段</value>

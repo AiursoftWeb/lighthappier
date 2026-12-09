@@ -238,6 +238,10 @@ public sealed partial class FakeHappierRelayServer
     private static JObject SerializeSessionJson(FakeSessionRecord s)
     {
         var encCtx = new HappierEncryptionContext(HappierEncryptionVariant.DataKey, s.Dek);
+        var encodedAgentState = s.PlainAgentState is not null
+            ? HappierCrypto.EncryptToBase64(encCtx, s.PlainAgentState)
+            : s.HugeAgentState;
+
         return new JObject
         {
             ["id"] = s.Id,
@@ -275,8 +279,8 @@ public sealed partial class FakeHappierRelayServer
             ["dataEncryptionKey"] = s.DekEnvelopeB64,
             ["metadataVersion"] = s.MetadataVersion,
             ["metadata"] = HappierCrypto.EncryptToBase64(encCtx, s.PlainMetadata),
-            ["agentStateVersion"] = 99,
-            ["agentState"] = s.HugeAgentState
+            ["agentStateVersion"] = s.AgentStateVersion,
+            ["agentState"] = encodedAgentState
         };
     }
 }

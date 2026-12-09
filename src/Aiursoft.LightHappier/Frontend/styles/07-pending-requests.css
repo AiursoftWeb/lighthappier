@@ -1,0 +1,321 @@
+/* Pending Permission, Plan Approval & Interactive Question Cards Dock */
+.lh-pending-dock {
+    flex-shrink: 0;
+    max-height: min(44vh, 340px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 8px max(14px, env(safe-area-inset-left, 0px)) 8px max(14px, env(safe-area-inset-right, 0px));
+    background: var(--bg-canvas);
+    border-top: 1px solid var(--border-subtle);
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
+}
+
+.lh-pending-inner {
+    max-width: 840px;
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.lh-req-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-left: 3px solid var(--amber);
+    border-radius: 10px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.lh-req-card.is-question {
+    border-left-color: var(--accent);
+}
+
+.lh-req-card.is-busy {
+    opacity: 0.78;
+}
+
+.lh-req-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+    min-width: 0;
+}
+
+.lh-req-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    font-weight: 650;
+    color: var(--amber);
+    min-width: 0;
+}
+
+.lh-req-badge.is-question {
+    color: var(--accent);
+}
+
+.lh-req-badge-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+    flex-shrink: 0;
+}
+
+.lh-req-tool {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 1px 6px;
+    border-radius: 5px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    color: var(--fg-secondary);
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+.lh-req-summary {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: var(--fg-primary);
+    background: var(--code-bg);
+    border: 1px solid var(--border-subtle);
+    border-radius: 7px;
+    padding: 6px 9px;
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.lh-req-detail {
+    margin: 0;
+    max-height: 110px;
+    overflow: auto;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 11.5px;
+    line-height: 1.45;
+    color: var(--fg-secondary);
+    background: var(--code-bg);
+    border: 1px solid var(--border-subtle);
+    border-radius: 7px;
+    padding: 6px 9px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    max-width: 100%;
+}
+
+/* Structured Question Blocks */
+.lh-q-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+}
+
+.lh-q-block {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.lh-q-block + .lh-q-block {
+    padding-top: 8px;
+    border-top: 1px dashed var(--border-subtle);
+}
+
+.lh-q-header {
+    font-size: 11px;
+    font-weight: 650;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--fg-quiet);
+    overflow-wrap: anywhere;
+}
+
+.lh-q-prompt {
+    font-size: 13px;
+    font-weight: 550;
+    line-height: 1.45;
+    color: var(--fg-primary);
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.lh-q-options {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.lh-q-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+    text-align: left;
+    padding: 7px 9px;
+    border-radius: 8px;
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-elevated);
+    color: var(--fg-primary);
+    font-family: inherit;
+    cursor: pointer;
+    transition: background 0.12s ease, border-color 0.12s ease;
+}
+
+.lh-q-option:hover:not(:disabled) {
+    background: var(--bg-hover);
+    border-color: var(--border-strong);
+}
+
+.lh-q-option.is-selected {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+}
+
+.lh-q-option:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.lh-q-indicator {
+    width: 15px;
+    height: 15px;
+    margin-top: 2px;
+    border: 1.5px solid var(--fg-muted);
+    background: var(--bg-surface);
+    flex-shrink: 0;
+    position: relative;
+    transition: border-color 0.12s ease, background 0.12s ease;
+}
+
+.lh-q-indicator.is-radio {
+    border-radius: 50%;
+}
+
+.lh-q-indicator.is-check {
+    border-radius: 4px;
+}
+
+.lh-q-option.is-selected .lh-q-indicator {
+    border-color: var(--accent);
+    background: var(--accent);
+}
+
+.lh-q-option.is-selected .lh-q-indicator.is-radio::after {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    border-radius: 50%;
+    background: #ffffff;
+}
+
+.lh-q-option.is-selected .lh-q-indicator.is-check::after {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: 1px;
+    width: 4px;
+    height: 8px;
+    border: solid #ffffff;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.lh-q-opt-body {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+    flex: 1;
+}
+
+.lh-q-opt-label {
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--fg-primary);
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.lh-q-opt-desc {
+    font-size: 11.5px;
+    line-height: 1.38;
+    color: var(--fg-secondary);
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.lh-q-freeform {
+    min-width: 0;
+}
+
+.lh-q-freeform-input {
+    font-size: 12.5px;
+    padding: 6px 9px;
+}
+
+.lh-q-freeform-input.is-active {
+    border-color: var(--accent);
+}
+
+.lh-req-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+}
+
+.lh-req-actions .btn {
+    max-width: 100%;
+    white-space: normal;
+    line-height: 1.25;
+    min-height: 30px;
+    height: auto;
+    padding-top: 5px;
+    padding-bottom: 5px;
+}
+
+.lh-req-btn-deny {
+    background: rgba(239, 68, 68, 0.12);
+    border-color: rgba(239, 68, 68, 0.36);
+    color: var(--red);
+}
+
+.lh-req-btn-deny:hover:not(:disabled) {
+    background: var(--red);
+    border-color: var(--red);
+    color: #ffffff;
+}
+
+@media (max-width: 480px) {
+    .lh-pending-dock {
+        max-height: min(46vh, 300px);
+        padding-top: 6px;
+        padding-bottom: 6px;
+    }
+
+    .lh-req-card {
+        padding: 9px 10px;
+    }
+}
