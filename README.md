@@ -27,6 +27,10 @@ LightHappier sits next to the Happier server, unwraps session metadata and recen
 - **Send a message**: Queue encrypted user messages via `/v2/sessions/:id/pending` and automatically wake active session runners or resume idle sessions.
 - **Spawn a new session**: Select an online Happier machine, workspace directory, and built-in agent backend (`agy`, `codex`, `claude`, `gemini`, `opencode`) over Socket.IO machine RPC.
 
+Co-locate LightHappier on the same host or Docker network as your Happier relay server (`Happier__ServerUrl=http://happier:3005` or `http://127.0.0.1:3005`) so multi-megabyte `agentState` transfers stay on local loopback while client browsers only exchange ~2 KB per refresh:
+
+![LightHappier deployment topology and link bandwidth](./topology.svg)
+
 ## Try
 
 Try a running LightHappier [here](https://happier-light.aiursoft.com). Sign in with an authorized company account.
