@@ -5,6 +5,7 @@ namespace Aiursoft.LightHappier.Services.Happier;
 public class HappierSessionProjector(HappierMetadataService metadataService) : IScopedDependency
 {
     private const long TerminalActivitySkewMs = 1000;
+    private const long InactiveOrderingBucketMs = 5 * 60_000L;
 
     internal List<HappierSessionSummaryDto> ProjectAndOrderSessions(
         ResolvedHappierConfig cfg,
@@ -56,28 +57,26 @@ public class HappierSessionProjector(HappierMetadataService metadataService) : I
         }
 
         var orderedPinned = pinnedList
-            .OrderBy(s => GetAttentionPromotionRank(s.AttentionState))
-            .ThenByDescending(s => GetAttentionPromotionRank(s.AttentionState) < 10 ? s.MeaningfulActivityAt : 0)
-            .ThenBy(s => s.PinnedOrder ?? int.MaxValue)
-            .ThenByDescending(s => s.MeaningfulActivityAt)
+            .OrderBy(s => s.PinnedOrder ?? int.MaxValue)
+            .ThenByDescending(s => s.CreatedAt)
+            .ThenBy(s => s.Id, StringComparer.Ordinal)
             .ToList();
 
         var orderedActive = activeList
-            .OrderBy(s => GetAttentionPromotionRank(s.AttentionState))
-            .ThenByDescending(s => s.MeaningfulActivityAt)
-            .ThenByDescending(s => s.CreatedAt)
+            .OrderByDescending(s => s.CreatedAt)
+            .ThenBy(s => s.Id, StringComparer.Ordinal)
             .ToList();
 
         var orderedInactive = inactiveList
-            .OrderBy(s => GetAttentionPromotionRank(s.AttentionState))
-            .ThenByDescending(s => s.MeaningfulActivityAt)
+            .OrderByDescending(s => GetInactiveUpdatedBucket(s.MeaningfulActivityAt))
             .ThenByDescending(s => s.CreatedAt)
+            .ThenBy(s => s.Id, StringComparer.Ordinal)
             .ToList();
 
         var orderedArchived = archivedList
             .OrderByDescending(s => s.ArchivedAt ?? s.MeaningfulActivityAt)
-            .ThenByDescending(s => s.MeaningfulActivityAt)
             .ThenByDescending(s => s.CreatedAt)
+            .ThenBy(s => s.Id, StringComparer.Ordinal)
             .ToList();
 
         var maxTake = Math.Max(clampedLimit, orderedPinned.Count);
@@ -154,25 +153,16 @@ public class HappierSessionProjector(HappierMetadataService metadataService) : I
         return (summary, meta.IsSystemSession);
     }
 
-    internal static int GetAttentionPromotionRank(string attentionState) => attentionState switch
-    {
-        "action" => 0,
-        "permission" => 1,
-        "failed" => 2,
-        "working" => 3,
-        "ready" => 4,
-        "unread" => 5,
-        "pending" => 6,
-        _ => 10
-    };
+    private static long GetInactiveUpdatedBucket(long meaningfulActivityAt) =>
+        meaningfulActivityAt > 0 ? meaningfulActivityAt / InactiveOrderingBucketMs : 0L;
 
     internal static (string AttentionState, bool HasUnread, long MeaningfulActivityAt) DeriveSessionAttention(RawSessionRow row)
     {
         var meaningfulAt = row.MeaningfulActivityAt is > 0
             ? row.MeaningfulActivityAt.Value
-            : row.UpdatedAt > 0
-                ? row.UpdatedAt
-                : row.CreatedAt;
+            : row.CreatedAt > 0
+                ? row.CreatedAt
+                : row.UpdatedAt;
 
         var isRuntimeWorking = row.Active &&
                                row.RuntimeActivityActiveCount is > 0 &&

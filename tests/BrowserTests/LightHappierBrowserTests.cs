@@ -169,7 +169,10 @@ public class LightHappierBrowserTests : BrowserTestBase
     [TestMethod]
     public async Task SidebarParityDotsReadStatePinRenameAndSearchInBrowser()
     {
-        _fakeRelay!.UpsertCustomSession(
+        var now = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+        // Place green-dot sess-active ABOVE blue-dot sess-working and quiet sess-active-older by CreatedAt
+        _fakeRelay!.GetSession("sess-active").CreatedAt = now - 100_000;
+        _fakeRelay.UpsertCustomSession(
             id: "sess-working",
             title: "Background Migration Worker",
             path: "/home/anduin/worker",
@@ -178,7 +181,19 @@ public class LightHappierBrowserTests : BrowserTestBase
             thinking: true,
             latestTurnStatus: "running",
             seq: 4,
-            lastViewedSessionSeq: 4);
+            lastViewedSessionSeq: 4,
+            createdAt: now - 300_000);
+        _fakeRelay.UpsertCustomSession(
+            id: "sess-active-older",
+            title: "Older Quiet Active Session",
+            path: "/home/anduin/older",
+            backend: "agy",
+            active: true,
+            thinking: false,
+            latestTurnStatus: "completed",
+            seq: 2,
+            lastViewedSessionSeq: 2,
+            createdAt: now - 500_000);
 
         await Page.SetViewportSizeAsync(1280, 800);
         await Page.GotoAsync("/Account/Login?returnUrl=%2F");
@@ -196,11 +211,16 @@ public class LightHappierBrowserTests : BrowserTestBase
         // Sidebar rows only expose a single ··· trigger instead of duplicate pin/more buttons
         await Expect(Page.Locator(".session-action-pin")).ToHaveCountAsync(0);
 
-        // 2. Dot colors & dot-first ordering:
-        //    - sess-working is first with blue spinner (data-dot="working")
-        //    - sess-active is second with green dot (data-dot="ready", preserved during passive preview)
-        //    - sess-idle is quiet with ZERO dots (count == 0) and shows relative time instead
-        await Expect(Page.Locator("#session-list .session-item").First).ToHaveAttributeAsync("data-session-id", "sess-working");
+        // 2. Dot colors & stable CreatedAt-based ordering (matching upstream Happier default attentionPromotion=off):
+        //    - sess-active is index 0 with green dot (data-dot="ready", preserved during passive preview)
+        //    - sess-working is index 1 with blue spinner (data-dot="working")
+        //    - sess-active-older is index 2 with quiet state
+        //    - sess-idle is index 3 (INACTIVE) with ZERO dots and shows relative time instead
+        var sessionRows = Page.Locator("#session-list .session-item");
+        await Expect(sessionRows.Nth(0)).ToHaveAttributeAsync("data-session-id", "sess-active");
+        await Expect(sessionRows.Nth(1)).ToHaveAttributeAsync("data-session-id", "sess-working");
+        await Expect(sessionRows.Nth(2)).ToHaveAttributeAsync("data-session-id", "sess-active-older");
+        await Expect(sessionRows.Nth(3)).ToHaveAttributeAsync("data-session-id", "sess-idle");
         await Expect(Page.Locator("[data-session-id='sess-working'] [data-dot='working']")).ToBeVisibleAsync();
 
         var activeRow = Page.Locator("[data-session-id='sess-active']");
@@ -211,22 +231,28 @@ public class LightHappierBrowserTests : BrowserTestBase
         await Expect(idleRow.Locator("[data-dot]")).ToHaveCountAsync(0);
         await Expect(idleRow.Locator(".session-time")).ToBeVisibleAsync();
 
-        // 3. Clicking sess-active clears its green dot immediately and syncs read-state upstream
+        // 3. Clicking green-dot sess-active clears its green dot immediately WITHOUT jumping to the bottom of ACTIVE!
         await activeRow.Locator(".session-main").ClickAsync();
         await Expect(Page.Locator("#chat-title")).ToHaveTextAsync("Build Aiursoft.LightHappier");
         await Expect(activeRow).ToHaveAttributeAsync("data-attention", "quiet");
         await Expect(activeRow.Locator("[data-dot]")).ToHaveCountAsync(0);
+        await Expect(sessionRows.Nth(0)).ToHaveAttributeAsync("data-session-id", "sess-active");
+        await Expect(sessionRows.Nth(1)).ToHaveAttributeAsync("data-session-id", "sess-working");
+        await Expect(sessionRows.Nth(2)).ToHaveAttributeAsync("data-session-id", "sess-active-older");
 
-        // 4. Row action menu ("···") -> Mark as unread restores the green dot
+        // 4. Row action menu ("···") -> Mark as unread restores the green dot without reordering
         await activeRow.HoverAsync();
         await activeRow.Locator(".session-action-more").ClickAsync();
         await Expect(Page.Locator("#row-action-menu")).ToBeVisibleAsync();
         await Page.Locator("#menu-btn-read").ClickAsync();
         await Expect(activeRow.Locator("[data-dot='ready']")).ToBeVisibleAsync();
+        await Expect(sessionRows.Nth(0)).ToHaveAttributeAsync("data-session-id", "sess-active");
 
-        // Clicking sess-active again marks it read and removes the green dot
+        // Clicking sess-active again marks it read, removes the green dot, and keeps exact row order
         await activeRow.Locator(".session-main").ClickAsync();
         await Expect(activeRow.Locator("[data-dot]")).ToHaveCountAsync(0);
+        await Expect(sessionRows.Nth(0)).ToHaveAttributeAsync("data-session-id", "sess-active");
+        await Expect(sessionRows.Nth(1)).ToHaveAttributeAsync("data-session-id", "sess-working");
 
         // 5. Pinning sess-idle via sidebar "···" menu hoists it into a new PINNED section at the very top
         await idleRow.HoverAsync();
@@ -265,7 +291,7 @@ public class LightHappierBrowserTests : BrowserTestBase
         await Expect(Page.Locator("#session-list .session-item").First).ToContainTextAsync("Proart Caddy Log Audit");
 
         await Page.Locator("#btn-clear-search").ClickAsync();
-        await Expect(Page.Locator("#session-list .session-item")).ToHaveCountAsync(3);
+        await Expect(Page.Locator("#session-list .session-item")).ToHaveCountAsync(4);
     }
 
     [TestMethod]
