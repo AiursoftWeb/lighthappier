@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Active" xml:space="preserve">
+    <value>Aktivno</value>
+  </data>
+  <data name="Admin Console" xml:space="preserve">
+    <value>Administracijska konzola</value>
+  </data>
+  <data name="Agent Backend" xml:space="preserve">
+    <value>Backend agenta</value>
+  </data>
+  <data name="Agent is thinking..." xml:space="preserve">
+    <value>Agent razmišlja...</value>
+  </data>
+  <data name="Back to sessions" xml:space="preserve">
+    <value>Natrag na sesije</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Odustani</value>
+  </data>
+  <data name="Clear search" xml:space="preserve">
+    <value>Očisti pretragu</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Zatvori</value>
+  </data>
+  <data name="Configure in Global Settings" xml:space="preserve">
+    <value>Podesite u globalnim postavkama</value>
+  </data>
+  <data name="Connect to your Happier sessions over mobile or low-bandwidth links in kilobytes instead of megabytes." xml:space="preserve">
+    <value>Povežite se sa svojim Happier sesijama putem mobilnih ili veza s niskom propusnošću, u kilobajtima umjesto u megabajtima.</value>
+  </data>
+  <data name="Create Session" xml:space="preserve">
+    <value>Stvori sesiju</value>
+  </data>
+  <data name="Enter session title..." xml:space="preserve">
+    <value>Unesite naslov sesije...</value>
+  </data>
+  <data name="Failed" xml:space="preserve">
+    <value>Neuspjelo</value>
+  </data>
+  <data name="Filter sessions..." xml:space="preserve">
+    <value>Filtriraj sesije...</value>
+  </data>
+  <data name="First Message (Optional)" xml:space="preserve">
+    <value>Prva poruka (neobavezno)</value>
+  </data>
+  <data name="Happier access.key is not configured yet." xml:space="preserve">
+    <value>Happier access.key još nije konfiguriran.</value>
+  </data>
+  <data name="Idle" xml:space="preserve">
+    <value>Neaktivno</value>
+  </data>
+  <data name="Inactive" xml:space="preserve">
+    <value>Neaktivno</value>
+  </data>
+  <data name="Last" xml:space="preserve">
+    <value>Zadnje</value>
+  </data>
+  <data name="Load older messages" xml:space="preserve">
+    <value>Učitaj starije poruke</value>
+  </data>
+  <data name="Loading sessions..." xml:space="preserve">
+    <value>Učitavanje sesija...</value>
+  </data>
+  <data name="Machine" xml:space="preserve">
+    <value>Računalo</value>
+  </data>
+  <data name="Mark as read" xml:space="preserve">
+    <value>Označi kao pročitano</value>
+  </data>
+  <data name="Mark as unread" xml:space="preserve">
+    <value>Označi kao nepročitano</value>
+  </data>
+  <data name="Needs attention" xml:space="preserve">
+    <value>Zahtijeva pažnju</value>
+  </data>
+  <data name="New" xml:space="preserve">
+    <value>Novo</value>
+  </data>
+  <data name="New Happier Session" xml:space="preserve">
+    <value>Nova sretnija sesija</value>
+  </data>
+  <data name="New Session" xml:space="preserve">
+    <value>Nova sesija</value>
+  </data>
+  <data name="No machines found" xml:space="preserve">
+    <value>Nema pronađenih strojeva</value>
+  </data>
+  <data name="No messages in this window yet." xml:space="preserve">
+    <value>Još nema poruka u ovom prozoru.</value>
+  </data>
+  <data name="No sessions found." xml:space="preserve">
+    <value>Nema pronađenih sesija.</value>
+  </data>
+  <data name="Number of recent messages" xml:space="preserve">
+    <value>Broj nedavnih poruka</value>
+  </data>
+  <data name="Only the last few messages are fetched on demand — zero agentState bloat." xml:space="preserve">
+    <value>Preuzimaju se samo zadnje poruke na zahtjev — nula nagomilavanja agentState stanja.</value>
+  </data>
+  <data name="Optional prompt to kick off right away..." xml:space="preserve">
+    <value>Neobavezni upit za odmah...</value>
+  </data>
+  <data name="Permission Mode" xml:space="preserve">
+    <value>Način dozvola</value>
+  </data>
+  <data name="Permission Required" xml:space="preserve">
+    <value>Potrebna dozvola</value>
+  </data>
+  <data name="Pin session" xml:space="preserve">
+    <value>Pripni sesiju</value>
+  </data>
+  <data name="Pinned" xml:space="preserve">
+    <value>Prikvačeno</value>
+  </data>
+  <data name="Queued" xml:space="preserve">
+    <value>U redu</value>
+  </data>
+  <data name="Quick Reply" xml:space="preserve">
+    <value>Brzi odgovor</value>
+  </data>
+  <data name="Ready for review" xml:space="preserve">
+    <value>Spremno za pregled</value>
+  </data>
+  <data name="Recent Messages" xml:space="preserve">
+    <value>Nedavne poruke</value>
+  </data>
+  <data name="Refresh messages" xml:space="preserve">
+    <value>Osvježi poruke</value>
+  </data>
+  <data name="Refresh sessions" xml:space="preserve">
+    <value>Osvježi sesije</value>
+  </data>
+  <data name="Rename session" xml:space="preserve">
+    <value>Preimenuj sesiju</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Spremi</value>
+  </data>
+  <data name="Saving..." xml:space="preserve">
+    <value>Spremanje...</value>
+  </data>
+  <data name="Select a session or start a new one" xml:space="preserve">
+    <value>Odaberite sesiju ili započnite novu</value>
+  </data>
+  <data name="Send" xml:space="preserve">
+    <value>Pošalji</value>
+  </data>
+  <data name="Send a message... (Enter to send, Shift+Enter for newline)" xml:space="preserve">
+    <value>Pošaljite poruku... (Enter za slanje, Shift+Enter za novi red)</value>
+  </data>
+  <data name="Sending..." xml:space="preserve">
+    <value>Slanje...</value>
+  </data>
+  <data name="Session List" xml:space="preserve">
+    <value>Popis sesija</value>
+  </data>
+  <data name="Session Title" xml:space="preserve">
+    <value>Naslov sesije</value>
+  </data>
+  <data name="Session actions" xml:space="preserve">
+    <value>Akcije sesije</value>
+  </data>
+  <data name="Sessions" xml:space="preserve">
+    <value>Sesije</value>
+  </data>
+  <data name="Sign in" xml:space="preserve">
+    <value>Prijava</value>
+  </data>
+  <data name="Sign out" xml:space="preserve">
+    <value>Odjava</value>
+  </data>
+  <data name="Signed in as" xml:space="preserve">
+    <value>Prijavljeni ste kao</value>
+  </data>
+  <data name="Spawning..." xml:space="preserve">
+    <value>Pokretanje...</value>
+  </data>
+  <data name="Start New Session" xml:space="preserve">
+    <value>Započni novu sesiju</value>
+  </data>
+  <data name="Toggle theme" xml:space="preserve">
+    <value>Promijeni temu</value>
+  </data>
+  <data name="Tools" xml:space="preserve">
+    <value>Alati</value>
+  </data>
+  <data name="Total API payload transferred in this tab" xml:space="preserve">
+    <value>Ukupni API opterećenje preneseno u ovom tabu</value>
+  </data>
+  <data name="Ultra-Light Web Console" xml:space="preserve">
+    <value>Ultralagana web konzola</value>
+  </data>
+  <data name="Unpin session" xml:space="preserve">
+    <value>Otključaj sesiju</value>
+  </data>
+  <data name="Working" xml:space="preserve">
+    <value>Radi</value>
+  </data>
+  <data name="Workspace Directory" xml:space="preserve">
+    <value>Direktorij radnog prostora</value>
+  </data>
+  <data name="Your account needs the TalkWithHappier permission to access Happier sessions." xml:space="preserve">
+    <value>Vašem računu potrebna je dozvola TalkWithHappier za pristup Happier sesijama.</value>
+  </data>
+
+</root>

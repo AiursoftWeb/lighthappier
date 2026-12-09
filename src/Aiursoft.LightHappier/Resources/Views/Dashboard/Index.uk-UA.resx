@@ -102,6 +102,9 @@
   <data name="Features a built-in file management system with automatic avatar compression." xml:space="preserve">
     <value>Містить вбудовану систему керування файлами з автоматичним стисненням аватарів.</value>
   </data>
+  <data name="Global Settings" xml:space="preserve">
+    <value>Глобальні налаштування</value>
+  </data>
   <data name="Handle recurring jobs like cleanup and synchronization with a comprehensive GUI for monitoring execution history and logs." xml:space="preserve">
     <value>Керуйте періодичними завданнями, такими як очищення та синхронізація, за допомогою комплексного графічного інтерфейсу для моніторингу історії виконання та журналів.</value>
   </data>
@@ -114,6 +117,12 @@
   <data name="Integrated File Management" xml:space="preserve">
     <value>Інтегроване управління файлами</value>
   </data>
+  <data name="LightHappier Administration" xml:space="preserve">
+    <value>Адміністрування LightHappier</value>
+  </data>
+  <data name="Manage users, roles, OIDC permissions, and upstream Happier connection settings." xml:space="preserve">
+    <value>Керування користувачами, ролями, правами доступу OIDC та налаштуваннями підключення до вихідного сервера Happier.</value>
+  </data>
   <data name="Models are validated on both client and server sides based on data annotations." xml:space="preserve">
     <value>Моделі перевіряються на клієнтській та серверній сторонах на основі анотацій даних.</value>
   </data>
@@ -123,8 +132,14 @@
   <data name="Multiple Database Support" xml:space="preserve">
     <value>Підтримка кількох баз даних</value>
   </data>
+  <data name="Open LightHappier Console" xml:space="preserve">
+    <value>Відкрити консоль LightHappier</value>
+  </data>
   <data name="OpenID Connect Integration" xml:space="preserve">
     <value>Інтеграція OpenID Connect</value>
+  </data>
+  <data name="Quick Actions" xml:space="preserve">
+    <value>Швидкі дії</value>
   </data>
   <data name="RBAC Authorization" xml:space="preserve">
     <value>Авторизація на основі ролей (RBAC)</value>

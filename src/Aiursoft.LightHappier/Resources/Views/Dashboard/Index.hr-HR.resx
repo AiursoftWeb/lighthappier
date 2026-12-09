@@ -84,6 +84,9 @@
   <data name="Features a built-in file management system with automatic avatar compression and privacy protection." xml:space="preserve">
     <value>Uključuje ugrađeni sustav za upravljanje datotekama s automatskom kompresijom avatarâ i zaštitom privatnosti.</value>
   </data>
+  <data name="Global Settings" xml:space="preserve">
+    <value>Globalna postavka</value>
+  </data>
   <data name="Handle recurring jobs like cleanup and synchronization with a comprehensive GUI for monitoring execution history and logs." xml:space="preserve">
     <value>Obradujte redovite zadatke poput čišćenja i sinkronizacije pomoću sveobuhvatnog grafičkog sučelja za praćenje povijesti izvršavanja i zapisa.</value>
   </data>
@@ -96,14 +99,26 @@
   <data name="Integrated File Management" xml:space="preserve">
     <value>Integrirano upravljanje datotekama</value>
   </data>
+  <data name="LightHappier Administration" xml:space="preserve">
+    <value>LightHappier administracija</value>
+  </data>
+  <data name="Manage users, roles, OIDC permissions, and upstream Happier connection settings." xml:space="preserve">
+    <value>Upravljajte korisnicima, ulogama, OIDC dopustima i postavkama veze s upstream Happierom.</value>
+  </data>
   <data name="Models are validated on both client and server sides based on data annotations." xml:space="preserve">
     <value>Modeli se validiraju na obje strane, klijentskoj i poslužiteljskoj, na temelju anotacija podataka.</value>
   </data>
   <data name="Multiple Database Provider Support" xml:space="preserve">
     <value>Podrška za više pružatelja baza podataka</value>
   </data>
+  <data name="Open LightHappier Console" xml:space="preserve">
+    <value>Otvori LightHappier konzolu</value>
+  </data>
   <data name="OpenID Connect Integration" xml:space="preserve">
     <value>Integracija OpenID Connecta</value>
+  </data>
+  <data name="Quick Actions" xml:space="preserve">
+    <value>Brzi postupci</value>
   </data>
   <data name="RBAC Authorization" xml:space="preserve">
     <value>RBAC autorizacija</value>

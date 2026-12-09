@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Active" xml:space="preserve">
+    <value>Aktywna</value>
+  </data>
+  <data name="Admin Console" xml:space="preserve">
+    <value>Konsola administratora</value>
+  </data>
+  <data name="Agent Backend" xml:space="preserve">
+    <value>Backend agenta</value>
+  </data>
+  <data name="Agent is thinking..." xml:space="preserve">
+    <value>Agent myśli...</value>
+  </data>
+  <data name="Back to sessions" xml:space="preserve">
+    <value>Wróć do sesji</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Anuluj</value>
+  </data>
+  <data name="Clear search" xml:space="preserve">
+    <value>Wyczyść wyszukiwanie</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Zamknij</value>
+  </data>
+  <data name="Configure in Global Settings" xml:space="preserve">
+    <value>Skonfiguruj w ustawieniach globalnych</value>
+  </data>
+  <data name="Connect to your Happier sessions over mobile or low-bandwidth links in kilobytes instead of megabytes." xml:space="preserve">
+    <value>Łącz się ze swoimi sesjami Happier przez mobilne lub nisko przepustowości łącza w kilobajtach, a nie w megabajtach.</value>
+  </data>
+  <data name="Create Session" xml:space="preserve">
+    <value>Utwórz sesję</value>
+  </data>
+  <data name="Enter session title..." xml:space="preserve">
+    <value>Wpisz tytuł sesji...</value>
+  </data>
+  <data name="Failed" xml:space="preserve">
+    <value>Niepowodzenie</value>
+  </data>
+  <data name="Filter sessions..." xml:space="preserve">
+    <value>Filtruj sesje...</value>
+  </data>
+  <data name="First Message (Optional)" xml:space="preserve">
+    <value>Pierwsza wiadomość (opcjonalnie)</value>
+  </data>
+  <data name="Happier access.key is not configured yet." xml:space="preserve">
+    <value>Happier access.key nie jest jeszcze skonfigurowany.</value>
+  </data>
+  <data name="Idle" xml:space="preserve">
+    <value>Bezczynny</value>
+  </data>
+  <data name="Inactive" xml:space="preserve">
+    <value>Nieaktywne</value>
+  </data>
+  <data name="Last" xml:space="preserve">
+    <value>Ostatnie</value>
+  </data>
+  <data name="Load older messages" xml:space="preserve">
+    <value>Wczytaj starsze wiadomości</value>
+  </data>
+  <data name="Loading sessions..." xml:space="preserve">
+    <value>Ładowanie sesji...</value>
+  </data>
+  <data name="Machine" xml:space="preserve">
+    <value>Maszyna</value>
+  </data>
+  <data name="Mark as read" xml:space="preserve">
+    <value>Oznacz jako przeczytane</value>
+  </data>
+  <data name="Mark as unread" xml:space="preserve">
+    <value>Oznacz jako nieprzeczytane</value>
+  </data>
+  <data name="Needs attention" xml:space="preserve">
+    <value>Wymaga uwagi</value>
+  </data>
+  <data name="New" xml:space="preserve">
+    <value>Nowy</value>
+  </data>
+  <data name="New Happier Session" xml:space="preserve">
+    <value>Nowa szczęśliwsza sesja</value>
+  </data>
+  <data name="New Session" xml:space="preserve">
+    <value>Nowa sesja</value>
+  </data>
+  <data name="No machines found" xml:space="preserve">
+    <value>Nie znaleziono maszyn</value>
+  </data>
+  <data name="No messages in this window yet." xml:space="preserve">
+    <value>Brak wiadomości w tym oknie.</value>
+  </data>
+  <data name="No sessions found." xml:space="preserve">
+    <value>Nie znaleziono sesji.</value>
+  </data>
+  <data name="Number of recent messages" xml:space="preserve">
+    <value>Liczba ostatnich wiadomości</value>
+  </data>
+  <data name="Only the last few messages are fetched on demand — zero agentState bloat." xml:space="preserve">
+    <value>Pobierane są tylko ostatnie wiadomości na żądanie — zero bloatu agentState.</value>
+  </data>
+  <data name="Optional prompt to kick off right away..." xml:space="preserve">
+    <value>Opcjonalny prompt, aby natychmiast rozpocząć...</value>
+  </data>
+  <data name="Permission Mode" xml:space="preserve">
+    <value>Tryb uprawnień</value>
+  </data>
+  <data name="Permission Required" xml:space="preserve">
+    <value>Wymagane uprawnienia</value>
+  </data>
+  <data name="Pin session" xml:space="preserve">
+    <value>Przypnij sesję</value>
+  </data>
+  <data name="Pinned" xml:space="preserve">
+    <value>Przypięte</value>
+  </data>
+  <data name="Queued" xml:space="preserve">
+    <value>W kolejce</value>
+  </data>
+  <data name="Quick Reply" xml:space="preserve">
+    <value>Szybka odpowiedź</value>
+  </data>
+  <data name="Ready for review" xml:space="preserve">
+    <value>Gotowe do przeglądu</value>
+  </data>
+  <data name="Recent Messages" xml:space="preserve">
+    <value>Ostatnie wiadomości</value>
+  </data>
+  <data name="Refresh messages" xml:space="preserve">
+    <value>Odśwież wiadomości</value>
+  </data>
+  <data name="Refresh sessions" xml:space="preserve">
+    <value>Odśwież sesje</value>
+  </data>
+  <data name="Rename session" xml:space="preserve">
+    <value>Zmień nazwę sesji</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Zapisz</value>
+  </data>
+  <data name="Saving..." xml:space="preserve">
+    <value>Zapisywanie...</value>
+  </data>
+  <data name="Select a session or start a new one" xml:space="preserve">
+    <value>Wybierz sesję lub rozpocznij nową</value>
+  </data>
+  <data name="Send" xml:space="preserve">
+    <value>Wyślij</value>
+  </data>
+  <data name="Send a message... (Enter to send, Shift+Enter for newline)" xml:space="preserve">
+    <value>Wyślij wiadomość... (Enter aby wysłać, Shift+Enter dla nowej linii)</value>
+  </data>
+  <data name="Sending..." xml:space="preserve">
+    <value>Wysyłanie...</value>
+  </data>
+  <data name="Session List" xml:space="preserve">
+    <value>Lista sesji</value>
+  </data>
+  <data name="Session Title" xml:space="preserve">
+    <value>Tytuł sesji</value>
+  </data>
+  <data name="Session actions" xml:space="preserve">
+    <value>Akcje sesji</value>
+  </data>
+  <data name="Sessions" xml:space="preserve">
+    <value>Sesje</value>
+  </data>
+  <data name="Sign in" xml:space="preserve">
+    <value>Zaloguj się</value>
+  </data>
+  <data name="Sign out" xml:space="preserve">
+    <value>Wyloguj się</value>
+  </data>
+  <data name="Signed in as" xml:space="preserve">
+    <value>Zalogowano jako</value>
+  </data>
+  <data name="Spawning..." xml:space="preserve">
+    <value>Tworzenie...</value>
+  </data>
+  <data name="Start New Session" xml:space="preserve">
+    <value>Rozpocznij nową sesję</value>
+  </data>
+  <data name="Toggle theme" xml:space="preserve">
+    <value>Przełącz motyw</value>
+  </data>
+  <data name="Tools" xml:space="preserve">
+    <value>Narzędzia</value>
+  </data>
+  <data name="Total API payload transferred in this tab" xml:space="preserve">
+    <value>Łączny rozmiar obciążenia API przeniesiony w tej karcie</value>
+  </data>
+  <data name="Ultra-Light Web Console" xml:space="preserve">
+    <value>Ultra-lekkie konsola WWW</value>
+  </data>
+  <data name="Unpin session" xml:space="preserve">
+    <value>Odepnij sesję</value>
+  </data>
+  <data name="Working" xml:space="preserve">
+    <value>Pracuje</value>
+  </data>
+  <data name="Workspace Directory" xml:space="preserve">
+    <value>Katalog roboczy</value>
+  </data>
+  <data name="Your account needs the TalkWithHappier permission to access Happier sessions." xml:space="preserve">
+    <value>Twoje konto wymaga uprawnień TalkWithHappier, aby uzyskać dostęp do sesji Happier.</value>
+  </data>
+
+</root>
