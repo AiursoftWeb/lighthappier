@@ -33,11 +33,23 @@
   <data name="Allow users to adjust their nickname in the profile management page." xml:space="preserve">
     <value>Izinkan pengguna menyesuaikan nama panggilan mereka di halaman pengelolaan profil.</value>
   </data>
+  <data name="Base URL of the upstream Happier relay server (for example http://relay:3005 or https://happier.aiursoft.com)." xml:space="preserve">
+    <value>URL dasar dari server relay Happier upstream (misalnya http://relay:3005 atau https://happier.aiursoft.com).</value>
+  </data>
   <data name="Brand Home URL" xml:space="preserve">
     <value>URL Halaman Utama Merek</value>
   </data>
   <data name="Brand Name" xml:space="preserve">
     <value>Nama Merek</value>
+  </data>
+  <data name="Default built-in agent backend when starting a new session (for example agy, codex, claude, gemini, or opencode)." xml:space="preserve">
+    <value>Backend agen bawaan default saat memulai sesi baru (misalnya agy, codex, claude, gemini, atau opencode).</value>
+  </data>
+  <data name="Default permission mode when starting a new session (for example yolo or default)." xml:space="preserve">
+    <value>Mode izin default saat memulai sesi baru (misalnya yolo atau default).</value>
+  </data>
+  <data name="Default workspace directory pre-filled when starting a new session." xml:space="preserve">
+    <value>Direktori workspace default yang diisi otomatis saat memulai sesi baru.</value>
   </data>
   <data name="Dummy Choice" xml:space="preserve">
     <value>Pilihan Contoh</value>
@@ -45,8 +57,32 @@
   <data name="Dummy Number" xml:space="preserve">
     <value>Nomor Palsu</value>
   </data>
+  <data name="Happier Access Key JSON" xml:space="preserve">
+    <value>JSON Kunci Akses Happier</value>
+  </data>
+  <data name="Happier Default Backend" xml:space="preserve">
+    <value>Happier Backend Bawaan</value>
+  </data>
+  <data name="Happier Default Directory" xml:space="preserve">
+    <value>Direktori Default Happier</value>
+  </data>
+  <data name="Happier Default Machine ID" xml:space="preserve">
+    <value>ID Mesin Default Happier</value>
+  </data>
+  <data name="Happier Default Permission Mode" xml:space="preserve">
+    <value>Mode Izin Default Happier</value>
+  </data>
+  <data name="Happier Server URL" xml:space="preserve">
+    <value>URL Server Happier</value>
+  </data>
   <data name="ICP Number" xml:space="preserve">
     <value>Nomor ICP</value>
+  </data>
+  <data name="JSON content of Happier access.key containing token and account encryption material. Stored encrypted at rest." xml:space="preserve">
+    <value>Konten JSON dari Happier access.key yang berisi token dan materi enkripsi akun. Disimpan terenkripsi saat tidak aktif.</value>
+  </data>
+  <data name="Optional preferred Happier machine ID when starting a new session. Leave empty to auto-select the active machine." xml:space="preserve">
+    <value>ID mesin Happier yang diinginkan secara opsional saat memulai sesi baru. Biarkan kosong untuk memilih secara otomatis mesin yang aktif.</value>
   </data>
   <data name="Project Logo" xml:space="preserve">
     <value>Logo Proyek</value>

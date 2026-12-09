@@ -39,6 +39,9 @@
   <data name="Allows the permanent deletion of user accounts." xml:space="preserve">
     <value>Permite ștergerea permanentă a conturilor de utilizator.</value>
   </data>
+  <data name="Allows viewing all Happier sessions, reading recent messages, sending messages, and starting new sessions." xml:space="preserve">
+    <value>Permite vizualizarea tuturor sesiunilor Happier, citirea mesajelor recente, trimiterea mesajelor și începerea de noi sesiuni.</value>
+  </data>
   <data name="Allows viewing and modifying global application settings." xml:space="preserve">
     <value>Permite vizualizarea și modificarea setărilor globale ale aplicației.</value>
   </data>
@@ -95,6 +98,9 @@
   </data>
   <data name="Reboot This App" xml:space="preserve">
     <value>Repornește această aplicație</value>
+  </data>
+  <data name="Talk With Happier" xml:space="preserve">
+    <value>Discută cu Happier</value>
   </data>
   <data name="View Background Jobs" xml:space="preserve">
     <value>Vizualizează sarcinile în fundal</value>

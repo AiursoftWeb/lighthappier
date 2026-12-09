@@ -102,6 +102,9 @@
   <data name="Features a built-in file management system with automatic avatar compression." xml:space="preserve">
     <value>내장된 파일 관리 시스템과 자동 아바타 압축 기능을 제공합니다.</value>
   </data>
+  <data name="Global Settings" xml:space="preserve">
+    <value>전역 설정</value>
+  </data>
   <data name="Handle recurring jobs like cleanup and synchronization with a comprehensive GUI for monitoring execution history and logs." xml:space="preserve">
     <value>정기적인 작업(예: 정리 및 동기화)을 처리하고 실행 이력 및 로그를 모니터링할 수 있는 포괄적인 GUI를 통해 관리하세요.</value>
   </data>
@@ -114,6 +117,12 @@
   <data name="Integrated File Management" xml:space="preserve">
     <value>통합 파일 관리</value>
   </data>
+  <data name="LightHappier Administration" xml:space="preserve">
+    <value>LightHappier 관리</value>
+  </data>
+  <data name="Manage users, roles, OIDC permissions, and upstream Happier connection settings." xml:space="preserve">
+    <value>사용자, 역할, OIDC 권한 및 상류 Happier 연결 설정을 관리합니다.</value>
+  </data>
   <data name="Models are validated on both client and server sides based on data annotations." xml:space="preserve">
     <value>모델은 데이터 주석에 기반하여 클라이언트 및 서버 양쪽에서 검증됩니다.</value>
   </data>
@@ -123,8 +132,14 @@
   <data name="Multiple Database Support" xml:space="preserve">
     <value>다중 데이터베이스 지원</value>
   </data>
+  <data name="Open LightHappier Console" xml:space="preserve">
+    <value>LightHappier 콘솔 열기</value>
+  </data>
   <data name="OpenID Connect Integration" xml:space="preserve">
     <value>OpenID Connect 연동</value>
+  </data>
+  <data name="Quick Actions" xml:space="preserve">
+    <value>빠른 작업</value>
   </data>
   <data name="RBAC Authorization" xml:space="preserve">
     <value>RBAC 인증</value>

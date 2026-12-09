@@ -33,11 +33,23 @@
   <data name="Allow users to adjust their nickname in the profile management page." xml:space="preserve">
     <value>允许用户在个人资料管理页面调整其昵称。</value>
   </data>
+  <data name="Base URL of the upstream Happier relay server (for example http://relay:3005 or https://happier.aiursoft.com)." xml:space="preserve">
+    <value>上游 Happier 中继服务器的基础 URL（例如 http://relay:3005 或 https://happier.aiursoft.com）。</value>
+  </data>
   <data name="Brand Home URL" xml:space="preserve">
     <value>品牌主页链接</value>
   </data>
   <data name="Brand Name" xml:space="preserve">
     <value>品牌名称</value>
+  </data>
+  <data name="Default built-in agent backend when starting a new session (for example agy, codex, claude, gemini, or opencode)." xml:space="preserve">
+    <value>启动新会话时默认使用的内置代理后端（例如 agy、codex、claude、gemini 或 opencode）。</value>
+  </data>
+  <data name="Default permission mode when starting a new session (for example yolo or default)." xml:space="preserve">
+    <value>启动新会话时的默认权限模式（例如 yolo 或 default）。</value>
+  </data>
+  <data name="Default workspace directory pre-filled when starting a new session." xml:space="preserve">
+    <value>启动新会话时预填的默认工作区目录。</value>
   </data>
   <data name="Dummy Choice" xml:space="preserve">
     <value>示例选项</value>
@@ -45,8 +57,32 @@
   <data name="Dummy Number" xml:space="preserve">
     <value>占位数字</value>
   </data>
+  <data name="Happier Access Key JSON" xml:space="preserve">
+    <value>Happier 访问密钥 JSON</value>
+  </data>
+  <data name="Happier Default Backend" xml:space="preserve">
+    <value>Happier 默认后端</value>
+  </data>
+  <data name="Happier Default Directory" xml:space="preserve">
+    <value>Happier 默认目录</value>
+  </data>
+  <data name="Happier Default Machine ID" xml:space="preserve">
+    <value>Happier 默认机器 ID</value>
+  </data>
+  <data name="Happier Default Permission Mode" xml:space="preserve">
+    <value>Happier 默认权限模式</value>
+  </data>
+  <data name="Happier Server URL" xml:space="preserve">
+    <value>Happier 服务器 URL</value>
+  </data>
   <data name="ICP Number" xml:space="preserve">
     <value>ICP 备案号</value>
+  </data>
+  <data name="JSON content of Happier access.key containing token and account encryption material. Stored encrypted at rest." xml:space="preserve">
+    <value>Happier access.key 的 JSON 内容，包含令牌和账户加密材料。静态存储时已加密。</value>
+  </data>
+  <data name="Optional preferred Happier machine ID when starting a new session. Leave empty to auto-select the active machine." xml:space="preserve">
+    <value>启动新会话时可选的指定 Happier 机器 ID。留空以自动选择当前活动的机器。</value>
   </data>
   <data name="Project Logo" xml:space="preserve">
     <value>项目标志</value>

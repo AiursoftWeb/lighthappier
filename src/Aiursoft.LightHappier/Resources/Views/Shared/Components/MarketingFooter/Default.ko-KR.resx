@@ -21,6 +21,9 @@
       <data name="Aiursoft" xml:space="preserve">
     <value>Aiursoft</value>
   </data>
+  <data name="Aiursoft LightHappier - An ultra-lightweight web console for Happier sessions over low-bandwidth networks." xml:space="preserve">
+    <value>Aiursoft LightHappier - 저대역폭 네트워크에서 Happier 세션을 위한 초경량 웹 콘솔</value>
+  </data>
   <data name="Aiursoft Template - A modern, feature-rich, and highly extensible foundation for your next web application." xml:space="preserve">
     <value>Aiursoft Template - 현대적이고 기능이 풍부하며 확장성이 뛰어난 웹 애플리케이션 기반 플랫폼입니다.</value>
   </data>

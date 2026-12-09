@@ -33,11 +33,23 @@
   <data name="Allow users to adjust their nickname in the profile management page." xml:space="preserve">
     <value>Дозволити користувачам змінювати свій прізвисько на сторінці керування профілем.</value>
   </data>
+  <data name="Base URL of the upstream Happier relay server (for example http://relay:3005 or https://happier.aiursoft.com)." xml:space="preserve">
+    <value>Базовий URL вихідного релейного сервера Happier (наприклад, http://relay:3005 або https://happier.aiursoft.com).</value>
+  </data>
   <data name="Brand Home URL" xml:space="preserve">
     <value>URL домашньої сторінки бренду</value>
   </data>
   <data name="Brand Name" xml:space="preserve">
     <value>Назва бренду</value>
+  </data>
+  <data name="Default built-in agent backend when starting a new session (for example agy, codex, claude, gemini, or opencode)." xml:space="preserve">
+    <value>Типовий вбудований агентський бекенд при старті нової сесії (наприклад, agy, codex, claude, gemini або opencode).</value>
+  </data>
+  <data name="Default permission mode when starting a new session (for example yolo or default)." xml:space="preserve">
+    <value>Типовий режим дозволів при запуску нової сесії (наприклад, yolo або default).</value>
+  </data>
+  <data name="Default workspace directory pre-filled when starting a new session." xml:space="preserve">
+    <value>Типовий робочий каталог, який автоматично заповнюється при старті нової сесії.</value>
   </data>
   <data name="Dummy Choice" xml:space="preserve">
     <value>Спростована вибірка</value>
@@ -45,8 +57,32 @@
   <data name="Dummy Number" xml:space="preserve">
     <value>Псевдонім</value>
   </data>
+  <data name="Happier Access Key JSON" xml:space="preserve">
+    <value>JSON ключа доступу Happier</value>
+  </data>
+  <data name="Happier Default Backend" xml:space="preserve">
+    <value>Happier Типовий бекенд</value>
+  </data>
+  <data name="Happier Default Directory" xml:space="preserve">
+    <value>Типовий каталог Happier</value>
+  </data>
+  <data name="Happier Default Machine ID" xml:space="preserve">
+    <value>Happier ID за замовчуванням</value>
+  </data>
+  <data name="Happier Default Permission Mode" xml:space="preserve">
+    <value>Типовий режим дозволу Happier</value>
+  </data>
+  <data name="Happier Server URL" xml:space="preserve">
+    <value>URL сервера Happier</value>
+  </data>
   <data name="ICP Number" xml:space="preserve">
     <value>Номер ICP</value>
+  </data>
+  <data name="JSON content of Happier access.key containing token and account encryption material. Stored encrypted at rest." xml:space="preserve">
+    <value>JSON-місткість файлу access.key Happier, що містить токен та матеріали шифрування акаунту. Зберігається у зашифрованому стані.</value>
+  </data>
+  <data name="Optional preferred Happier machine ID when starting a new session. Leave empty to auto-select the active machine." xml:space="preserve">
+    <value>Необов&apos;язковий бажаний ID машини Happier при запуску нової сесії. Залиште порожнім для автоматичного вибору активної машини.</value>
   </data>
   <data name="Project Logo" xml:space="preserve">
     <value>Логотип проекту</value>

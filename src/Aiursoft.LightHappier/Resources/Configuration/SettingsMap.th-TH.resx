@@ -33,11 +33,23 @@
   <data name="Allow users to adjust their nickname in the profile management page." xml:space="preserve">
     <value>อนุญาตให้ผู้ใช้ปรับชื่อเล่นของตนเองได้ในหน้าจัดการโปรไฟล์</value>
   </data>
+  <data name="Base URL of the upstream Happier relay server (for example http://relay:3005 or https://happier.aiursoft.com)." xml:space="preserve">
+    <value>URL พื้นฐานของเซิร์ฟเวอร์ relay Happier ด้านต้นทาง (ตัวอย่างเช่น http://relay:3005 หรือ https://happier.aiursoft.com)</value>
+  </data>
   <data name="Brand Home URL" xml:space="preserve">
     <value>URL หน้าหลักของแบรนด์</value>
   </data>
   <data name="Brand Name" xml:space="preserve">
     <value>ชื่อแบรนด์</value>
+  </data>
+  <data name="Default built-in agent backend when starting a new session (for example agy, codex, claude, gemini, or opencode)." xml:space="preserve">
+    <value>ตัวเริ่มต้นสำหรับ backend ของ agent ที่สร้างไว้ภายในเมื่อเริ่มต้นเซสชันใหม่ (เช่น agy, codex, claude, gemini หรือ opencode)</value>
+  </data>
+  <data name="Default permission mode when starting a new session (for example yolo or default)." xml:space="preserve">
+    <value>โหมดการอนุญาตเริ่มต้นเมื่อเริ่มเซสชันใหม่ (ตัวอย่างเช่น yolo หรือ default)</value>
+  </data>
+  <data name="Default workspace directory pre-filled when starting a new session." xml:space="preserve">
+    <value>ไดเรกทอรีพื้นที่ทำงานเริ่มต้นที่กรอกไว้ล่วงหน้าเมื่อเริ่มเซสชันใหม่</value>
   </data>
   <data name="Dummy Choice" xml:space="preserve">
     <value>ตัวเลือกจำลอง</value>
@@ -45,8 +57,32 @@
   <data name="Dummy Number" xml:space="preserve">
     <value>หมายเลขตัวอย่าง</value>
   </data>
+  <data name="Happier Access Key JSON" xml:space="preserve">
+    <value>JSON ของคีย์การเข้าถึง Happier</value>
+  </data>
+  <data name="Happier Default Backend" xml:space="preserve">
+    <value>Happier Backend เริ่มต้น</value>
+  </data>
+  <data name="Happier Default Directory" xml:space="preserve">
+    <value>Happier Default Directory</value>
+  </data>
+  <data name="Happier Default Machine ID" xml:space="preserve">
+    <value>Happier Default Machine ID</value>
+  </data>
+  <data name="Happier Default Permission Mode" xml:space="preserve">
+    <value>โหมดสิทธิ์การเข้าถึงเริ่มต้นของ Happier</value>
+  </data>
+  <data name="Happier Server URL" xml:space="preserve">
+    <value>URL ของเซิร์ฟเวอร์ Happier</value>
+  </data>
   <data name="ICP Number" xml:space="preserve">
     <value>เลขที่ ICP</value>
+  </data>
+  <data name="JSON content of Happier access.key containing token and account encryption material. Stored encrypted at rest." xml:space="preserve">
+    <value>เนื้อหา JSON ของ Happier access.key ซึ่งประกอบด้วยโทเคนและข้อมูลการเข้ารหัสบัญชี ถูกเก็บรักษาไว้ด้วยการเข้ารหัสเมื่อไม่มีการใช้งาน</value>
+  </data>
+  <data name="Optional preferred Happier machine ID when starting a new session. Leave empty to auto-select the active machine." xml:space="preserve">
+    <value>Machine ID ของ Happier ที่ต้องการ (ไม่บังคับ) เมื่อเริ่มเซสชันใหม่ ปล่อยว่างไว้เพื่อเลือกเครื่องที่ใช้งานอยู่โดยอัตโนมัติ</value>
   </data>
   <data name="Project Logo" xml:space="preserve">
     <value>โลโก้โครงการ</value>

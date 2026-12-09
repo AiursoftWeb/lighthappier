@@ -33,11 +33,23 @@
   <data name="Allow users to adjust their nickname in the profile management page." xml:space="preserve">
     <value>تمكين المستخدمين من تعديل اسمهم المستعار في صفحة إدارة الملف الشخصي.</value>
   </data>
+  <data name="Base URL of the upstream Happier relay server (for example http://relay:3005 or https://happier.aiursoft.com)." xml:space="preserve">
+    <value>عنوان URL الأساسي لخادم Happier الوسيط (على سبيل المثال http://relay:3005 أو https://happier.aiursoft.com).</value>
+  </data>
   <data name="Brand Home URL" xml:space="preserve">
     <value>عنوان URL الصفحة الرئيسية للعلامة التجارية</value>
   </data>
   <data name="Brand Name" xml:space="preserve">
     <value>اسم العلامة التجارية</value>
+  </data>
+  <data name="Default built-in agent backend when starting a new session (for example agy, codex, claude, gemini, or opencode)." xml:space="preserve">
+    <value>خادم الوكيل المدمج الافتراضي عند بدء جلسة جديدة (على سبيل المثال agy أو codex أو claude أو gemini أو opencode).</value>
+  </data>
+  <data name="Default permission mode when starting a new session (for example yolo or default)." xml:space="preserve">
+    <value>وضع الأذونات الافتراضي عند بدء جلسة جديدة (على سبيل المثال yolo أو default).</value>
+  </data>
+  <data name="Default workspace directory pre-filled when starting a new session." xml:space="preserve">
+    <value>مجلد مساحة العمل الافتراضي الذي يُعبأ مسبقًا عند بدء جلسة جديدة.</value>
   </data>
   <data name="Dummy Choice" xml:space="preserve">
     <value>اختيار تجريبي</value>
@@ -45,8 +57,32 @@
   <data name="Dummy Number" xml:space="preserve">
     <value>رقم افتراضي</value>
   </data>
+  <data name="Happier Access Key JSON" xml:space="preserve">
+    <value>مفتاح وصول Happier بصيغة JSON</value>
+  </data>
+  <data name="Happier Default Backend" xml:space="preserve">
+    <value>الواجهة الخلفية الافتراضية لحظّير</value>
+  </data>
+  <data name="Happier Default Directory" xml:space="preserve">
+    <value>الافتراضي للمجلد Happier</value>
+  </data>
+  <data name="Happier Default Machine ID" xml:space="preserve">
+    <value>معرف الجهاز الافتراضي لـ Happier</value>
+  </data>
+  <data name="Happier Default Permission Mode" xml:space="preserve">
+    <value>وضع الصلاحيات الافتراضي في Happier</value>
+  </data>
+  <data name="Happier Server URL" xml:space="preserve">
+    <value>رابط خادم Happier</value>
+  </data>
   <data name="ICP Number" xml:space="preserve">
     <value>رقم ICP</value>
+  </data>
+  <data name="JSON content of Happier access.key containing token and account encryption material. Stored encrypted at rest." xml:space="preserve">
+    <value>محتوى JSON لملف Happier access.key الذي يحتوي على رمز الحساب ومواد تشفير الحساب. يُخزَّن مشفَّرًا أثناء السكون.</value>
+  </data>
+  <data name="Optional preferred Happier machine ID when starting a new session. Leave empty to auto-select the active machine." xml:space="preserve">
+    <value>معرف الجهاز المفضل اختياريًا لـ Happier عند بدء جلسة جديدة. اتركه فارغًا لاختيار الجهاز النشط تلقائيًا.</value>
   </data>
   <data name="Project Logo" xml:space="preserve">
     <value>شعار المشروع</value>

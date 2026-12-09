@@ -33,11 +33,23 @@
   <data name="Allow users to adjust their nickname in the profile management page." xml:space="preserve">
     <value>Salli käyttäjien muuttaa nimimerkkiään profiilin hallintasivulla.</value>
   </data>
+  <data name="Base URL of the upstream Happier relay server (for example http://relay:3005 or https://happier.aiursoft.com)." xml:space="preserve">
+    <value>Ylävirtaisen Happier-välityspalvelimen perus-URL (esimerkiksi http://relay:3005 tai https://happier.aiursoft.com).</value>
+  </data>
   <data name="Brand Home URL" xml:space="preserve">
     <value>Brändin kotisivun URL</value>
   </data>
   <data name="Brand Name" xml:space="preserve">
     <value>Brändin nimi</value>
+  </data>
+  <data name="Default built-in agent backend when starting a new session (for example agy, codex, claude, gemini, or opencode)." xml:space="preserve">
+    <value>Oletusarvoinen sisäänrakennettu agentin taustapää uuden istunnon käynnistettäessä (esimerkiksi agy, codex, claude, gemini tai opencode).</value>
+  </data>
+  <data name="Default permission mode when starting a new session (for example yolo or default)." xml:space="preserve">
+    <value>Oletusvaltuustila uuden istunnon käynnistettäessä (esimerkiksi yolo tai default).</value>
+  </data>
+  <data name="Default workspace directory pre-filled when starting a new session." xml:space="preserve">
+    <value>Oletustyötilakansio, joka esitäytetään uuden istunnon käynnistettäessä.</value>
   </data>
   <data name="Dummy Choice" xml:space="preserve">
     <value>Väliaikainen valinta</value>
@@ -45,8 +57,32 @@
   <data name="Dummy Number" xml:space="preserve">
     <value>Väliaikainen luku</value>
   </data>
+  <data name="Happier Access Key JSON" xml:space="preserve">
+    <value>Happier-pääsyavaimen JSON</value>
+  </data>
+  <data name="Happier Default Backend" xml:space="preserve">
+    <value>Happier-nollausa taustapää</value>
+  </data>
+  <data name="Happier Default Directory" xml:space="preserve">
+    <value>Happier Oletuskansio</value>
+  </data>
+  <data name="Happier Default Machine ID" xml:space="preserve">
+    <value>Happier Oletuskoneen tunnus</value>
+  </data>
+  <data name="Happier Default Permission Mode" xml:space="preserve">
+    <value>Happier:n oletusvaltuustila</value>
+  </data>
+  <data name="Happier Server URL" xml:space="preserve">
+    <value>Happier-palvelimen URL</value>
+  </data>
   <data name="ICP Number" xml:space="preserve">
     <value>ICP-numero</value>
+  </data>
+  <data name="JSON content of Happier access.key containing token and account encryption material. Stored encrypted at rest." xml:space="preserve">
+    <value>Happier access.key -tiedoston JSON-sisältö, joka sisältää tokenin ja tilin salauksen materiaalit. Tallennettu salattuna levolla.</value>
+  </data>
+  <data name="Optional preferred Happier machine ID when starting a new session. Leave empty to auto-select the active machine." xml:space="preserve">
+    <value>Valinnainen ensisijainen Happier-koneen ID uuden istunnon käynnistettäessä. Jätä tyhjäksi valitaksesi automaattisesti aktiivisen koneen.</value>
   </data>
   <data name="Project Logo" xml:space="preserve">
     <value>Projektin logo</value>
