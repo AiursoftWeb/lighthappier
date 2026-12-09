@@ -36,10 +36,11 @@ import {
     scheduleNextListSync,
     scheduleNextPoll,
     selectSession,
-    sendMessageText,
+    submitComposer,
     toggleSessionArchive,
     toggleShowArchived
 } from "./chat-sync.mjs";
+import { bindAttachmentEvents } from "./attachments.mjs";
 import { openSpawnDialog, submitSpawnSession, syncSpawnModelSuggestions } from "./spawn-dialog.mjs";
 
 function bootLightHappier() {
@@ -302,24 +303,19 @@ function bootLightHappier() {
     els.btnRefreshSessions?.addEventListener("click", () => loadSessions(false));
     els.btnLoadOlder?.addEventListener("click", loadOlderMessages);
     els.btnAbortSession?.addEventListener("click", abortActiveSession);
+    bindAttachmentEvents();
 
     els.composerInput?.addEventListener("input", autoGrowComposer);
     els.composerInput?.addEventListener("keydown", e => {
         if (e.key === "Enter" && !e.shiftKey && !e.isComposing) {
             e.preventDefault();
-            const val = els.composerInput.value;
-            els.composerInput.value = "";
-            autoGrowComposer();
-            sendMessageText(val);
+            submitComposer();
         }
     });
 
     els.composerForm?.addEventListener("submit", e => {
         e.preventDefault();
-        const val = els.composerInput.value;
-        els.composerInput.value = "";
-        autoGrowComposer();
-        sendMessageText(val);
+        submitComposer();
     });
 
     els.btnNewSession?.addEventListener("click", openSpawnDialog);

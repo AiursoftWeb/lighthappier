@@ -107,3 +107,21 @@
         </div>
     </form>
 </dialog>
+
+<dialog id="image-preview-dialog" class="lh-dialog lh-image-dialog">
+    <div class="lh-dialog-card lh-image-dialog-card">
+        <div class="lh-dialog-header">
+            <div class="lh-image-dialog-meta">
+                <h3 id="preview-dialog-title">@Localizer["Image Preview"]</h3>
+                <span id="preview-dialog-size" class="lh-image-dialog-size"></span>
+            </div>
+            <div class="lh-image-dialog-actions">
+                <a id="preview-download-link" class="btn btn-ghost btn-sm" download>@Localizer["Download"]</a>
+                <button type="button" id="btn-close-preview" class="icon-btn" aria-label="@Localizer["Close"]">&#10005;</button>
+            </div>
+        </div>
+        <div class="lh-image-dialog-body">
+            <img id="preview-dialog-img" class="lh-image-dialog-img" alt="" />
+        </div>
+    </div>
+</dialog>

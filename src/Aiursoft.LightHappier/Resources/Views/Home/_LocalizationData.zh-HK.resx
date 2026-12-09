@@ -94,4 +94,29 @@
     <value>處理中</value>
   </data>
 
+  <data name="Attach images (paste, drop, or pick)" xml:space="preserve">
+    <value>附加圖片（支援貼上截圖、拖放或揀選檔案）</value>
+  </data>
+  <data name="Remove image" xml:space="preserve">
+    <value>移除圖片</value>
+  </data>
+  <data name="Uploading images..." xml:space="preserve">
+    <value>正在上載圖片...</value>
+  </data>
+  <data name="Tap to preview" xml:space="preserve">
+    <value>點擊預覽</value>
+  </data>
+  <data name="Loading preview..." xml:space="preserve">
+    <value>正在載入預覽...</value>
+  </data>
+  <data name="Each image must be 10 MB or smaller." xml:space="preserve">
+    <value>每張圖片大細唔可以超過 10 MB。</value>
+  </data>
+  <data name="You can attach up to 6 images per message." xml:space="preserve">
+    <value>每條訊息最多可以附加 6 張圖片。</value>
+  </data>
+  <data name="Only PNG, JPEG, WebP, and GIF images are supported." xml:space="preserve">
+    <value>只支援 PNG、JPEG、WebP 同 GIF 格式嘅圖片。</value>
+  </data>
+
 </root>

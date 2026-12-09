@@ -125,22 +125,27 @@ public static partial class HappierTranscriptExtractor
 
             if (string.Equals(role, "user", StringComparison.OrdinalIgnoreCase))
             {
-                var userText = ExtractUserMessageText(body);
-                if (!string.IsNullOrWhiteSpace(userText) && !IsCliCaveatNoise(userText))
+                var rawUserText = ExtractUserMessageText(body);
+                if (!IsCliCaveatNoise(rawUserText))
                 {
-                    FlushPendingTools();
-                    result.Add(new HappierMessageDto
+                    var (cleanUserText, userAttachments) = HappierAttachmentService.ExtractUserMessageAndAttachments(msgObj);
+                    if (!string.IsNullOrWhiteSpace(cleanUserText) || userAttachments.Count > 0)
                     {
-                        Id = row.Id,
-                        Seq = row.Seq,
-                        LocalId = row.LocalId,
-                        Role = "user",
-                        Kind = "message",
-                        Text = userText,
-                        Tools = [],
-                        Options = [],
-                        CreatedAt = row.CreatedAt
-                    });
+                        FlushPendingTools();
+                        result.Add(new HappierMessageDto
+                        {
+                            Id = row.Id,
+                            Seq = row.Seq,
+                            LocalId = row.LocalId,
+                            Role = "user",
+                            Kind = "message",
+                            Text = cleanUserText,
+                            Tools = [],
+                            Options = [],
+                            Attachments = userAttachments.Count > 0 ? userAttachments : null,
+                            CreatedAt = row.CreatedAt
+                        });
+                    }
                 }
 
                 continue;
@@ -249,7 +254,7 @@ public static partial class HappierTranscriptExtractor
                trimmed.StartsWith("<local-command-stdout>", StringComparison.OrdinalIgnoreCase);
     }
 
-    private static string ExtractUserMessageText(JToken? body)
+    internal static string ExtractUserMessageText(JToken? body)
     {
         if (body is null)
         {

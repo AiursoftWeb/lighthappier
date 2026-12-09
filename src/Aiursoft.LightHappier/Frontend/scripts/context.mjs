@@ -46,7 +46,15 @@ export const L = {
     switchModel: locEl?.dataset.switchModel || "Switch runtime model",
     apply: locEl?.dataset.apply || "Apply",
     offline: locEl?.dataset.offline || "Offline — waiting for connection",
-    netTooltip: locEl?.dataset.netTooltip || "Total API payload transferred in this tab"
+    netTooltip: locEl?.dataset.netTooltip || "Total API payload transferred in this tab",
+    attachImages: locEl?.dataset.attachImages || "Attach images (paste, drop, or pick)",
+    removeImage: locEl?.dataset.removeImage || "Remove image",
+    uploadingImages: locEl?.dataset.uploadingImages || "Uploading images...",
+    tapToPreview: locEl?.dataset.tapToPreview || "Tap to preview",
+    loadingPreview: locEl?.dataset.loadingPreview || "Loading preview...",
+    imageTooLarge: locEl?.dataset.imageTooLarge || "Each image must be 10 MB or smaller.",
+    tooManyImages: locEl?.dataset.tooManyImages || "You can attach up to 6 images per message.",
+    unsupportedImage: locEl?.dataset.unsupportedImage || "Only PNG, JPEG, WebP, and GIF images are supported."
 };
 
 const csrfInput = document.querySelector('#csrf-form input[name="__RequestVerificationToken"]');
@@ -103,10 +111,20 @@ export const els = {
     messageList: document.getElementById("message-list"),
     thinkingBar: document.getElementById("thinking-bar"),
     composerForm: document.getElementById("composer-form"),
+    composerAttachments: document.getElementById("composer-attachments"),
+    composerFileInput: document.getElementById("composer-file-input"),
+    btnAttachImage: document.getElementById("btn-attach-image"),
+    attachCountBadge: document.getElementById("attach-count-badge"),
     composerInput: document.getElementById("composer-input"),
     btnAbortSession: document.getElementById("btn-abort-session"),
     abortBtnLabel: document.getElementById("abort-btn-label"),
     btnSendMsg: document.getElementById("btn-send-msg"),
+    imagePreviewDialog: document.getElementById("image-preview-dialog"),
+    previewDialogTitle: document.getElementById("preview-dialog-title"),
+    previewDialogSize: document.getElementById("preview-dialog-size"),
+    previewDownloadLink: document.getElementById("preview-download-link"),
+    btnClosePreview: document.getElementById("btn-close-preview"),
+    previewDialogImg: document.getElementById("preview-dialog-img"),
     rowActionMenu: document.getElementById("row-action-menu"),
     menuBtnRename: document.getElementById("menu-btn-rename"),
     menuBtnPin: document.getElementById("menu-btn-pin"),
@@ -145,6 +163,10 @@ export const els = {
 export const MORE_ICON_SVG = '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>';
 export const CHECK_ICON_SVG = '<svg class="lh-model-option-check" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
 export const EDIT_ICON_SVG = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
+export const IMAGE_ICON_SVG = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2.5"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>';
+export const MAX_ATTACHMENT_BYTES = 10 * 1024 * 1024;
+export const MAX_ATTACHMENTS_PER_MSG = 6;
+export const SUPPORTED_IMAGE_MIMES = new Set(["image/png", "image/jpeg", "image/webp", "image/gif"]);
 
 export const state = {
     totalBytes: 0,
@@ -166,6 +188,11 @@ export const state = {
     markedReadSeq: new Map(),
     messages: [],
     optimisticMessages: [],
+    stagedBySession: new Map(),
+    localAttachmentBlobUrls: new Map(),
+    inFlightAttachmentLoads: new Map(),
+    pasteSeq: 0,
+    dragDepth: 0,
     latestSeq: 0,
     oldestSeq: null,
     hasOlder: false,
@@ -194,5 +221,6 @@ export const syncState = {
 
 export const hooks = {
     renderSessionList: null,
-    selectSession: null
+    selectSession: null,
+    renderMessages: null
 };

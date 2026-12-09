@@ -106,4 +106,20 @@
     <value>您的帳戶需要 TalkWithHappier 權限才能存取 Happier 會話。</value>
   </data>
 
+  <data name="Staged image attachments" xml:space="preserve">
+    <value>待傳送嘅圖片附件</value>
+  </data>
+  <data name="Attach images (paste, drop, or pick)" xml:space="preserve">
+    <value>附加圖片（支援貼上截圖、拖放或揀選檔案）</value>
+  </data>
+  <data name="Send a message or paste screenshot... (Enter to send, Shift+Enter for newline)" xml:space="preserve">
+    <value>傳送訊息或貼上截圖...（Enter 傳送，Shift+Enter 換行）</value>
+  </data>
+  <data name="Stop current response" xml:space="preserve">
+    <value>停止目前回應</value>
+  </data>
+  <data name="Stop" xml:space="preserve">
+    <value>停止</value>
+  </data>
+
 </root>

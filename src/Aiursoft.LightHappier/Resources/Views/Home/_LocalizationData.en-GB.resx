@@ -94,4 +94,29 @@
     <value>Working</value>
   </data>
 
+  <data name="Attach images (paste, drop, or pick)" xml:space="preserve">
+    <value>Attach images (paste, drop, or pick)</value>
+  </data>
+  <data name="Remove image" xml:space="preserve">
+    <value>Remove image</value>
+  </data>
+  <data name="Uploading images..." xml:space="preserve">
+    <value>Uploading images...</value>
+  </data>
+  <data name="Tap to preview" xml:space="preserve">
+    <value>Tap to preview</value>
+  </data>
+  <data name="Loading preview..." xml:space="preserve">
+    <value>Loading preview...</value>
+  </data>
+  <data name="Each image must be 10 MB or smaller." xml:space="preserve">
+    <value>Each image must be 10 MB or smaller.</value>
+  </data>
+  <data name="You can attach up to 6 images per message." xml:space="preserve">
+    <value>You can attach up to 6 images per message.</value>
+  </data>
+  <data name="Only PNG, JPEG, WebP, and GIF images are supported." xml:space="preserve">
+    <value>Only PNG, JPEG, WebP, and GIF images are supported.</value>
+  </data>
+
 </root>

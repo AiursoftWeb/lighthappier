@@ -216,23 +216,44 @@ else
                     </div>
 
                     <form id="composer-form" class="lh-composer">
-                        <textarea id="composer-input"
-                                  class="lh-textarea"
-                                  rows="1"
-                                  maxlength="65536"
-                                  placeholder="@Localizer["Send a message... (Enter to send, Shift+Enter for newline)"]"></textarea>
-                        <button type="button"
-                                id="btn-abort-session"
-                                class="btn lh-stop-btn"
-                                title="@Localizer["Stop current response"]"
-                                aria-label="@Localizer["Stop current response"]"
-                                hidden>
-                            <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2.5"/></svg>
-                            <span id="abort-btn-label">@Localizer["Stop"]</span>
-                        </button>
-                        <button type="submit" id="btn-send-msg" class="btn btn-primary lh-send-btn">
-                            <span>@Localizer["Send"]</span>
-                        </button>
+                        <div class="lh-composer-inner">
+                            <div id="composer-attachments"
+                                 class="lh-staged-strip"
+                                 aria-label="@Localizer["Staged image attachments"]"
+                                 hidden></div>
+                            <div class="lh-composer-row">
+                                <input type="file"
+                                       id="composer-file-input"
+                                       accept="image/png,image/jpeg,image/webp,image/gif"
+                                       multiple
+                                       hidden />
+                                <button type="button"
+                                        id="btn-attach-image"
+                                        class="icon-btn lh-attach-btn"
+                                        title="@Localizer["Attach images (paste, drop, or pick)"]"
+                                        aria-label="@Localizer["Attach images (paste, drop, or pick)"]">
+                                    <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2.5"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                                    <span id="attach-count-badge" class="lh-attach-count" hidden>0</span>
+                                </button>
+                                <textarea id="composer-input"
+                                          class="lh-textarea"
+                                          rows="1"
+                                          maxlength="65536"
+                                          placeholder="@Localizer["Send a message or paste screenshot... (Enter to send, Shift+Enter for newline)"]"></textarea>
+                                <button type="button"
+                                        id="btn-abort-session"
+                                        class="btn lh-stop-btn"
+                                        title="@Localizer["Stop current response"]"
+                                        aria-label="@Localizer["Stop current response"]"
+                                        hidden>
+                                    <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2.5"/></svg>
+                                    <span id="abort-btn-label">@Localizer["Stop"]</span>
+                                </button>
+                                <button type="submit" id="btn-send-msg" class="btn btn-primary lh-send-btn">
+                                    <span>@Localizer["Send"]</span>
+                                </button>
+                            </div>
+                        </div>
                     </form>
                 </section>
             </main>
