@@ -4,6 +4,8 @@ using Aiursoft.LightHappier.Services.Happier;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 
+using Aiursoft.LightHappier.Tests.FakeRelay;
+
 namespace Aiursoft.LightHappier.Tests.IntegrationTests;
 
 [TestClass]

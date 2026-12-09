@@ -1,0 +1,109 @@
+@model Aiursoft.LightHappier.Models.HomeViewModels.IndexViewModel
+
+<dialog id="rename-dialog" class="lh-dialog">
+    <form id="rename-form" method="dialog" class="lh-dialog-card">
+        <div class="lh-dialog-header">
+            <h3>@Localizer["Rename Session"]</h3>
+            <button type="button" id="btn-close-rename" class="icon-btn" aria-label="@Localizer["Close"]">&#10005;</button>
+        </div>
+        <div class="lh-dialog-body">
+            <label class="lh-field">
+                <span>@Localizer["Session Title"]</span>
+                <input type="text"
+                       id="rename-title-input"
+                       class="lh-input"
+                       maxlength="512"
+                       placeholder="@Localizer["Enter session title..."]"
+                       required />
+            </label>
+        </div>
+        <div class="lh-dialog-footer">
+            <button type="button" id="btn-cancel-rename" class="btn btn-ghost">@Localizer["Cancel"]</button>
+            <button type="submit" id="btn-submit-rename" class="btn btn-primary">@Localizer["Save"]</button>
+        </div>
+    </form>
+</dialog>
+
+<dialog id="model-dialog" class="lh-dialog">
+    <form id="model-form" method="dialog" class="lh-dialog-card">
+        <div class="lh-dialog-header">
+            <h3>@Localizer["Switch Runtime Model"]</h3>
+            <button type="button" id="btn-close-model" class="icon-btn" aria-label="@Localizer["Close"]">&#10005;</button>
+        </div>
+        <div class="lh-dialog-body">
+            <label class="lh-field">
+                <span>@Localizer["Model ID"]</span>
+                <input type="text"
+                       id="custom-model-input"
+                       class="lh-input"
+                       maxlength="128"
+                       placeholder="@Localizer["e.g. carbon, neon, claude-sonnet-4-6 (blank for Default)"]" />
+            </label>
+        </div>
+        <div class="lh-dialog-footer">
+            <button type="button" id="btn-cancel-model" class="btn btn-ghost">@Localizer["Cancel"]</button>
+            <button type="submit" id="btn-submit-model" class="btn btn-primary">@Localizer["Apply"]</button>
+        </div>
+    </form>
+</dialog>
+
+<dialog id="spawn-dialog" class="lh-dialog">
+    <form id="spawn-form" method="dialog" class="lh-dialog-card">
+        <div class="lh-dialog-header">
+            <h3>@Localizer["New Happier Session"]</h3>
+            <button type="button" id="btn-close-spawn" class="icon-btn" aria-label="@Localizer["Close"]">&#10005;</button>
+        </div>
+        <div class="lh-dialog-body">
+            <label class="lh-field">
+                <span>@Localizer["Machine"]</span>
+                <select id="spawn-machine" class="lh-select" required></select>
+            </label>
+            <label class="lh-field">
+                <span>@Localizer["Workspace Directory"]</span>
+                <input type="text"
+                       id="spawn-directory"
+                       class="lh-input"
+                       list="recent-dirs-list"
+                       value="@Model.DefaultDirectory"
+                       required />
+                <datalist id="recent-dirs-list"></datalist>
+            </label>
+            <div class="lh-field-grid">
+                <label class="lh-field">
+                    <span>@Localizer["Agent Backend"]</span>
+                    <select id="spawn-backend" class="lh-select"></select>
+                </label>
+                <label class="lh-field">
+                    <span>@Localizer["Permission Mode"]</span>
+                    <select id="spawn-perm" class="lh-select">
+                        <option value="yolo">yolo</option>
+                        <option value="default">default</option>
+                        <option value="safe-yolo">safe-yolo</option>
+                        <option value="read-only">read-only</option>
+                    </select>
+                </label>
+            </div>
+            <label class="lh-field">
+                <span>@Localizer["Model (Optional)"]</span>
+                <input type="text"
+                       id="spawn-model"
+                       class="lh-input"
+                       list="spawn-models-list"
+                       maxlength="128"
+                       placeholder="@Localizer["Default (or pick / type e.g. neon, carbon)"]" />
+                <datalist id="spawn-models-list"></datalist>
+            </label>
+            <label class="lh-field">
+                <span>@Localizer["First Message (Optional)"]</span>
+                <textarea id="spawn-initial-msg"
+                          class="lh-textarea"
+                          rows="3"
+                          placeholder="@Localizer["Optional prompt to kick off right away..."]"></textarea>
+            </label>
+        </div>
+        <div class="lh-dialog-footer">
+            <button type="button" id="btn-cancel-spawn" class="btn btn-ghost">@Localizer["Cancel"]</button>
+            <button type="submit" id="btn-submit-spawn" class="btn btn-primary">@Localizer["Create Session"]</button>
+        </div>
+    </form>
+</dialog>

@@ -1,0 +1,202 @@
+import { csrfToken, els, L, offlineBannerEl, state } from "./context.mjs";
+
+const encoder = new TextEncoder();
+
+export function formatTransferredBytes(bytes) {
+    if (bytes < 1024 * 1024) {
+        return `${(bytes / 1024).toFixed(1)} KB`;
+    }
+    return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+}
+
+export function addTransferredBytes(rawText) {
+    if (!rawText) {
+        return;
+    }
+    state.totalBytes += encoder.encode(rawText).length;
+    if (els.netBadge) {
+        els.netBadge.textContent = formatTransferredBytes(state.totalBytes);
+    }
+}
+
+export function showError(msg) {
+    if (!els.errorToast) {
+        return;
+    }
+    if (!msg) {
+        els.errorToast.hidden = true;
+        els.errorToast.textContent = "";
+        return;
+    }
+    els.errorToast.textContent = msg;
+    els.errorToast.hidden = false;
+}
+
+export async function apiFetch(path, options = {}) {
+    const headers = {
+        Accept: "application/json",
+        ...(options.headers || {})
+    };
+    if (options.method && options.method !== "GET") {
+        headers["Content-Type"] = "application/json";
+        if (csrfToken) {
+            headers.RequestVerificationToken = csrfToken;
+        }
+    }
+
+    const resp = await fetch(path, {
+        credentials: "same-origin",
+        ...options,
+        headers
+    });
+
+    const raw = await resp.text();
+    addTransferredBytes(raw);
+
+    let data = null;
+    if (raw) {
+        try {
+            data = JSON.parse(raw);
+        } catch {
+            data = null;
+        }
+    }
+
+    if (!resp.ok) {
+        const errMsg = data?.error || `HTTP ${resp.status}`;
+        throw new Error(errMsg);
+    }
+
+    return data;
+}
+
+export function escapeHtml(str) {
+    return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+}
+
+export async function copyTextToClipboard(text) {
+    if (!text) {
+        return false;
+    }
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        try {
+            await navigator.clipboard.writeText(text);
+            return true;
+        } catch {
+            // Fall back to execCommand when Clipboard API permission is restricted.
+        }
+    }
+    try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        const copied = document.execCommand("copy");
+        ta.remove();
+        return copied;
+    } catch {
+        return false;
+    }
+}
+
+export function flashCopyFeedback(btnEl) {
+    if (!btnEl) {
+        return;
+    }
+    btnEl.textContent = L.copied;
+    btnEl.classList.add("is-copied");
+    setTimeout(() => {
+        btnEl.textContent = L.copy;
+        btnEl.classList.remove("is-copied");
+    }, 1400);
+}
+
+export function formatRelativeTime(epochMs) {
+    if (!epochMs) {
+        return "";
+    }
+    const diffSec = Math.max(0, Math.floor((Date.now() - epochMs) / 1000));
+    if (diffSec < 45) {
+        return "now";
+    }
+    if (diffSec < 3600) {
+        return `${Math.floor(diffSec / 60)}m`;
+    }
+    if (diffSec < 86400) {
+        return `${Math.floor(diffSec / 3600)}h`;
+    }
+    const days = Math.floor(diffSec / 86400);
+    if (days < 7) {
+        return `${days}d`;
+    }
+    return `${Math.floor(days / 7)}w`;
+}
+
+export function formatClockTime(epochMs) {
+    if (!epochMs) {
+        return "";
+    }
+    try {
+        return new Date(epochMs).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    } catch {
+        return "";
+    }
+}
+
+export function compactPath(rawPath) {
+    const p = String(rawPath || "").trim();
+    if (!p) {
+        return "";
+    }
+    if (p === "/home/anduin") {
+        return "~";
+    }
+    if (p.startsWith("/home/anduin/")) {
+        return `~/${p.slice("/home/anduin/".length)}`;
+    }
+    return p;
+}
+
+export function makeLocalId() {
+    if (window.crypto && typeof window.crypto.randomUUID === "function") {
+        return window.crypto.randomUUID();
+    }
+    return `lh-${Date.now()}-${Math.random().toString(16).slice(2, 10)}`;
+}
+
+export function readHashSessionId() {
+    const hash = window.location.hash || "";
+    const m = hash.match(/session=([^&]+)/);
+    return m ? decodeURIComponent(m[1]) : null;
+}
+
+export function updateUrlHash(sessionId, push = true) {
+    const target = sessionId ? `#session=${encodeURIComponent(sessionId)}` : window.location.pathname;
+    if (push) {
+        window.history.pushState({ sessionId }, "", target);
+    } else {
+        window.history.replaceState({ sessionId }, "", target);
+    }
+}
+
+export function isBrowserOffline() {
+    return navigator.onLine === false;
+}
+
+export function updateOfflineUi(offline) {
+    if (offlineBannerEl) {
+        offlineBannerEl.hidden = !offline;
+    }
+    if (els.netBadge) {
+        els.netBadge.classList.toggle("is-offline", offline);
+        els.netBadge.title = offline ? L.offline : L.netTooltip;
+    }
+}

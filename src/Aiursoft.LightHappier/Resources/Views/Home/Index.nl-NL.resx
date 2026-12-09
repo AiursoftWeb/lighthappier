@@ -18,14 +18,8 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Active" xml:space="preserve">
-    <value>Actief</value>
-  </data>
   <data name="Admin Console" xml:space="preserve">
     <value>Beheerconsole</value>
-  </data>
-  <data name="Agent Backend" xml:space="preserve">
-    <value>Agent Backend</value>
   </data>
   <data name="Agent is thinking..." xml:space="preserve">
     <value>Agent denkt na...</value>
@@ -33,14 +27,8 @@
   <data name="Back to sessions" xml:space="preserve">
     <value>Terug naar sessies</value>
   </data>
-  <data name="Cancel" xml:space="preserve">
-    <value>Annuleren</value>
-  </data>
   <data name="Clear search" xml:space="preserve">
     <value>Zoekopdracht wissen</value>
-  </data>
-  <data name="Close" xml:space="preserve">
-    <value>Sluiten</value>
   </data>
   <data name="Configure in Global Settings" xml:space="preserve">
     <value>Configureren in globale instellingen</value>
@@ -48,32 +36,11 @@
   <data name="Connect to your Happier sessions over mobile or low-bandwidth links in kilobytes instead of megabytes." xml:space="preserve">
     <value>Verbind je Happier-sessies via mobiele of lage-bandbreedteverbindingen in kilobytes in plaats van megabytes.</value>
   </data>
-  <data name="Create Session" xml:space="preserve">
-    <value>Sessie maken</value>
-  </data>
-  <data name="Enter session title..." xml:space="preserve">
-    <value>Sessietitel invoeren...</value>
-  </data>
-  <data name="Failed" xml:space="preserve">
-    <value>Mislukt</value>
-  </data>
   <data name="Filter sessions..." xml:space="preserve">
     <value>Sessies filteren...</value>
   </data>
-  <data name="First Message (Optional)" xml:space="preserve">
-    <value>Eerste bericht (optioneel)</value>
-  </data>
   <data name="Happier access.key is not configured yet." xml:space="preserve">
     <value>Happier access.key is nog niet geconfigureerd.</value>
-  </data>
-  <data name="Idle" xml:space="preserve">
-    <value>Inactief</value>
-  </data>
-  <data name="Inactive" xml:space="preserve">
-    <value>Inactief</value>
-  </data>
-  <data name="Last" xml:space="preserve">
-    <value>Laatste</value>
   </data>
   <data name="Load older messages" xml:space="preserve">
     <value>Oudere berichten laden</value>
@@ -81,83 +48,26 @@
   <data name="Loading sessions..." xml:space="preserve">
     <value>Sessies laden...</value>
   </data>
-  <data name="Machine" xml:space="preserve">
-    <value>Machine</value>
-  </data>
-  <data name="Mark as read" xml:space="preserve">
-    <value>Markeer als gelezen</value>
-  </data>
-  <data name="Mark as unread" xml:space="preserve">
-    <value>Markeer als ongelezen</value>
-  </data>
-  <data name="Needs attention" xml:space="preserve">
-    <value>Vereist aandacht</value>
-  </data>
   <data name="New" xml:space="preserve">
     <value>Nieuw</value>
-  </data>
-  <data name="New Happier Session" xml:space="preserve">
-    <value>Nieuw Happier-sessie</value>
   </data>
   <data name="New Session" xml:space="preserve">
     <value>Nieuwe sessie</value>
   </data>
-  <data name="No machines found" xml:space="preserve">
-    <value>Geen machines gevonden</value>
-  </data>
-  <data name="No messages in this window yet." xml:space="preserve">
-    <value>Nog geen berichten in dit venster.</value>
-  </data>
-  <data name="No sessions found." xml:space="preserve">
-    <value>Geen sessies gevonden.</value>
-  </data>
-  <data name="Number of recent messages" xml:space="preserve">
-    <value>Aantal recente berichten</value>
-  </data>
   <data name="Only the last few messages are fetched on demand — zero agentState bloat." xml:space="preserve">
     <value>Alleen de laatste berichten worden op aanvraag opgehaald — nul agentState-opbolling.</value>
-  </data>
-  <data name="Optional prompt to kick off right away..." xml:space="preserve">
-    <value>Optionele prompt om direct te starten...</value>
-  </data>
-  <data name="Permission Mode" xml:space="preserve">
-    <value>Permissiemodus</value>
   </data>
   <data name="Permission Required" xml:space="preserve">
     <value>Toegang vereist</value>
   </data>
-  <data name="Pin session" xml:space="preserve">
-    <value>Sessie vastmaken</value>
-  </data>
-  <data name="Pinned" xml:space="preserve">
-    <value>Vastgezet</value>
-  </data>
-  <data name="Queued" xml:space="preserve">
-    <value>In de wachtrij</value>
-  </data>
   <data name="Quick Reply" xml:space="preserve">
     <value>Snelle reactie</value>
-  </data>
-  <data name="Ready for review" xml:space="preserve">
-    <value>Klaar voor controle</value>
   </data>
   <data name="Recent Messages" xml:space="preserve">
     <value>Recente berichten</value>
   </data>
-  <data name="Refresh messages" xml:space="preserve">
-    <value>Berichten vernieuwen</value>
-  </data>
   <data name="Refresh sessions" xml:space="preserve">
     <value>Sessies vernieuwen</value>
-  </data>
-  <data name="Rename session" xml:space="preserve">
-    <value>Sessie hernoemen</value>
-  </data>
-  <data name="Save" xml:space="preserve">
-    <value>Opslaan</value>
-  </data>
-  <data name="Saving..." xml:space="preserve">
-    <value>Opslaan...</value>
   </data>
   <data name="Select a session or start a new one" xml:space="preserve">
     <value>Selecteer een sessie of start er een nieuwe</value>
@@ -168,14 +78,8 @@
   <data name="Send a message... (Enter to send, Shift+Enter for newline)" xml:space="preserve">
     <value>Stuur een bericht... (Enter om te verzenden, Shift+Enter voor nieuwe regel)</value>
   </data>
-  <data name="Sending..." xml:space="preserve">
-    <value>Verzenden...</value>
-  </data>
   <data name="Session List" xml:space="preserve">
     <value>Sessielijst</value>
-  </data>
-  <data name="Session Title" xml:space="preserve">
-    <value>Sessietitel</value>
   </data>
   <data name="Session actions" xml:space="preserve">
     <value>Sessieacties</value>
@@ -192,32 +96,11 @@
   <data name="Signed in as" xml:space="preserve">
     <value>Ingelogd als</value>
   </data>
-  <data name="Spawning..." xml:space="preserve">
-    <value>Genereren...</value>
-  </data>
   <data name="Start New Session" xml:space="preserve">
     <value>Nieuwe sessie starten</value>
   </data>
-  <data name="Toggle theme" xml:space="preserve">
-    <value>Thema wisselen</value>
-  </data>
-  <data name="Tools" xml:space="preserve">
-    <value>Tools</value>
-  </data>
-  <data name="Total API payload transferred in this tab" xml:space="preserve">
-    <value>Totaal overgedragen API-payload in dit tabblad</value>
-  </data>
   <data name="Ultra-Light Web Console" xml:space="preserve">
     <value>Ultralicht webconsole</value>
-  </data>
-  <data name="Unpin session" xml:space="preserve">
-    <value>Sessie losmaken</value>
-  </data>
-  <data name="Working" xml:space="preserve">
-    <value>Bezig</value>
-  </data>
-  <data name="Workspace Directory" xml:space="preserve">
-    <value>Werkruimtedirectory</value>
   </data>
   <data name="Your account needs the TalkWithHappier permission to access Happier sessions." xml:space="preserve">
     <value>Uw account heeft de TalkWithHappier-permissie nodig om toegang te krijgen tot Happier-sessies.</value>

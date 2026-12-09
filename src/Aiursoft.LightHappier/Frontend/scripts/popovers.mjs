@@ -1,0 +1,262 @@
+import { els, hooks, L, state } from "./context.mjs";
+import { formatTransferredBytes } from "./api.mjs";
+import { formatSessionStatusLabel, renderHeaderIndicatorHtml } from "./badges.mjs";
+import { resolveAvailableModels } from "./session-model.mjs";
+
+export function positionFloatingMenu(menuEl, anchorRect, alignRight = true) {
+    if (!menuEl || !anchorRect) {
+        return;
+    }
+    const menuWidth = menuEl.offsetWidth || 200;
+    const menuHeight = menuEl.offsetHeight || 160;
+    const desiredLeft = alignRight ? anchorRect.right - menuWidth : anchorRect.left;
+    const left = Math.max(8, Math.min(window.innerWidth - menuWidth - 8, desiredLeft));
+    const top = Math.max(8, Math.min(window.innerHeight - menuHeight - 8, anchorRect.bottom + 5));
+    menuEl.style.left = `${left}px`;
+    menuEl.style.top = `${top}px`;
+}
+
+export function closeAllPopovers(except = null) {
+    if (except !== "topbar" && state.topbarMenuOpen) {
+        state.topbarMenuOpen = false;
+        if (els.topbarMenu) {
+            els.topbarMenu.hidden = true;
+        }
+        els.btnTopbarMenu?.setAttribute("aria-expanded", "false");
+    }
+
+    if (except !== "row" && state.menuSessionId) {
+        state.menuSessionId = null;
+        if (els.rowActionMenu) {
+            els.rowActionMenu.hidden = true;
+        }
+        hooks.renderSessionList?.();
+    }
+
+    if (except !== "model" && state.modelMenuOpen) {
+        state.modelMenuOpen = false;
+        if (els.modelPickerMenu) {
+            els.modelPickerMenu.hidden = true;
+        }
+        els.btnModelPicker?.setAttribute("aria-expanded", "false");
+    }
+
+    if (except !== "info" && state.infoPopoverOpen) {
+        state.infoPopoverOpen = false;
+        if (els.sessionInfoPopover) {
+            els.sessionInfoPopover.hidden = true;
+        }
+        els.btnSessionInfo?.setAttribute("aria-expanded", "false");
+    }
+
+    if (except !== "chat" && state.chatMenuOpen) {
+        state.chatMenuOpen = false;
+        if (els.chatActionMenu) {
+            els.chatActionMenu.hidden = true;
+        }
+        els.btnChatActions?.setAttribute("aria-expanded", "false");
+    }
+}
+
+export function toggleTopbarMenu() {
+    if (!els.topbarMenu || !els.btnTopbarMenu) {
+        return;
+    }
+    if (state.topbarMenuOpen) {
+        closeAllPopovers();
+        return;
+    }
+    closeAllPopovers("topbar");
+    els.topbarMenu.hidden = false;
+    state.topbarMenuOpen = true;
+    els.btnTopbarMenu.setAttribute("aria-expanded", "true");
+    positionFloatingMenu(els.topbarMenu, els.btnTopbarMenu.getBoundingClientRect(), true);
+}
+
+export function populateSessionInfoPopover(session) {
+    if (!session || !els.sessionInfoPopover) {
+        return;
+    }
+    if (els.infoStatus) {
+        els.infoStatus.textContent = formatSessionStatusLabel(session);
+    }
+    if (els.infoBackend) {
+        els.infoBackend.textContent = session.backend || "\u2014";
+    }
+    if (els.infoModel) {
+        const currentId = String(session.currentModelId || "").trim();
+        const models = resolveAvailableModels(session);
+        const matched = currentId ? models.find(m => m.id === currentId) : null;
+        if (currentId) {
+            let modelText = matched?.name && matched.name.toLowerCase() !== currentId.toLowerCase()
+                ? `${matched.name} (${currentId})`
+                : currentId;
+            if (session.modelPendingSync) {
+                modelText += ` \u00b7 ${L.modelPending}`;
+            }
+            els.infoModel.textContent = modelText;
+        } else {
+            els.infoModel.textContent = L.modelDefault;
+        }
+    }
+    if (els.infoRowHost && els.infoHost) {
+        if (session.host) {
+            els.infoRowHost.hidden = false;
+            els.infoHost.textContent = session.host;
+        } else {
+            els.infoRowHost.hidden = true;
+        }
+    }
+    if (els.infoRowPath && els.infoPath) {
+        if (session.path) {
+            els.infoRowPath.hidden = false;
+            els.infoPath.textContent = session.path;
+        } else {
+            els.infoRowPath.hidden = true;
+        }
+    }
+    if (els.infoSessionId) {
+        els.infoSessionId.textContent = session.id || "\u2014";
+    }
+    if (els.netBadge) {
+        els.netBadge.textContent = formatTransferredBytes(state.totalBytes);
+    }
+}
+
+export function toggleSessionInfoPopover() {
+    const session = state.activeSession;
+    if (!session || !els.sessionInfoPopover || !els.btnSessionInfo) {
+        return;
+    }
+    if (state.infoPopoverOpen) {
+        closeAllPopovers();
+        return;
+    }
+    closeAllPopovers("info");
+    populateSessionInfoPopover(session);
+    els.sessionInfoPopover.hidden = false;
+    state.infoPopoverOpen = true;
+    els.btnSessionInfo.setAttribute("aria-expanded", "true");
+    positionFloatingMenu(els.sessionInfoPopover, els.btnSessionInfo.getBoundingClientRect(), true);
+}
+
+export function syncChatActionMenuState(session) {
+    if (!session) {
+        return;
+    }
+    if (els.chatMenuPin) {
+        els.chatMenuPin.hidden = Boolean(session.archived);
+    }
+    if (els.chatMenuLabelPin) {
+        els.chatMenuLabelPin.textContent = session.pinned ? L.unpinSession : L.pinSession;
+    }
+    if (els.chatMenuRead) {
+        els.chatMenuRead.hidden = Boolean(session.archived);
+    }
+    if (els.chatMenuLabelRead) {
+        els.chatMenuLabelRead.textContent = session.hasUnread ? L.markRead : L.markUnread;
+    }
+    if (els.chatMenuLabelArchive) {
+        els.chatMenuLabelArchive.textContent = session.archived ? L.unarchiveSession : L.archiveSession;
+    }
+    if (els.chatMenuArchive) {
+        els.chatMenuArchive.disabled = state.archivingSessionIds.has(session.id);
+    }
+    for (const pill of els.windowLimitPills) {
+        const limitVal = Number(pill.dataset.msgLimit || 0);
+        pill.classList.toggle("is-active", limitVal === state.messageLimit);
+    }
+}
+
+export function toggleChatActionMenu() {
+    const session = state.activeSession;
+    if (!session || !els.chatActionMenu || !els.btnChatActions) {
+        return;
+    }
+    if (state.chatMenuOpen) {
+        closeAllPopovers();
+        return;
+    }
+    closeAllPopovers("chat");
+    syncChatActionMenuState(session);
+    els.chatActionMenu.hidden = false;
+    state.chatMenuOpen = true;
+    els.btnChatActions.setAttribute("aria-expanded", "true");
+    positionFloatingMenu(els.chatActionMenu, els.btnChatActions.getBoundingClientRect(), true);
+}
+
+export function syncChatHeaderControls(session) {
+    if (!session) {
+        return;
+    }
+
+    els.chatTitle.textContent = session.title || session.id;
+    els.chatStatusDot.innerHTML = renderHeaderIndicatorHtml(session);
+
+    if (els.btnModelPicker && els.chatModelLabel) {
+        const currentId = String(session.currentModelId || "").trim();
+        const models = resolveAvailableModels(session);
+        const matched = currentId ? models.find(m => m.id === currentId) : null;
+        const displayLabel = state.switchingModel
+            ? L.modelSwitching
+            : (matched?.name || currentId || L.modelDefault);
+
+        els.chatModelLabel.textContent = displayLabel;
+        els.btnModelPicker.dataset.modelId = currentId;
+        els.btnModelPicker.dataset.modelPending = session.modelPendingSync ? "true" : "false";
+        els.btnModelPicker.classList.toggle("is-custom", Boolean(currentId));
+        els.btnModelPicker.classList.toggle("is-pending", Boolean(session.modelPendingSync));
+
+        if (els.chatModelSync) {
+            els.chatModelSync.hidden = !session.modelPendingSync;
+        }
+
+        const tooltip = currentId
+            ? `${L.switchModel} (${currentId}${session.modelPendingSync ? ` \u00b7 ${L.modelPending}` : ""})`
+            : L.switchModel;
+        els.btnModelPicker.title = tooltip;
+    }
+
+    if (state.infoPopoverOpen) {
+        populateSessionInfoPopover(session);
+    }
+    if (state.chatMenuOpen) {
+        syncChatActionMenuState(session);
+    }
+
+    const isWorking = Boolean(session.thinking || session.attentionState === "working");
+    if (els.btnAbortSession) {
+        els.btnAbortSession.hidden = !(isWorking || state.aborting);
+        els.btnAbortSession.disabled = state.aborting;
+    }
+    if (els.abortBtnLabel) {
+        els.abortBtnLabel.textContent = state.aborting ? L.stopping : L.stop;
+    }
+
+    els.thinkingBar.hidden = !session.thinking;
+}
+
+export function syncThemeColorMeta(theme) {
+    const themeMeta = document.getElementById("meta-theme-color");
+    if (themeMeta) {
+        themeMeta.setAttribute("content", theme === "dark" ? "#111827" : "#ffffff");
+    }
+}
+
+export async function toggleTheme() {
+    closeAllPopovers();
+    const html = document.documentElement;
+    const nextTheme = html.dataset.theme === "dark" ? "light" : "dark";
+    html.dataset.theme = nextTheme;
+    syncThemeColorMeta(nextTheme);
+    try {
+        await fetch("/api/switch-theme", {
+            method: "POST",
+            credentials: "same-origin",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ Theme: nextTheme })
+        });
+    } catch {
+        // Theme still applies locally.
+    }
+}

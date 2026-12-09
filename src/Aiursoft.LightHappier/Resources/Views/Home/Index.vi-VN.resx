@@ -18,14 +18,8 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Active" xml:space="preserve">
-    <value>Đang hoạt động</value>
-  </data>
   <data name="Admin Console" xml:space="preserve">
     <value>Bảng điều khiển quản trị</value>
-  </data>
-  <data name="Agent Backend" xml:space="preserve">
-    <value>Nền tảng Agent</value>
   </data>
   <data name="Agent is thinking..." xml:space="preserve">
     <value>Trợ lý đang suy nghĩ...</value>
@@ -33,14 +27,8 @@
   <data name="Back to sessions" xml:space="preserve">
     <value>Quay lại các phiên</value>
   </data>
-  <data name="Cancel" xml:space="preserve">
-    <value>Hủy</value>
-  </data>
   <data name="Clear search" xml:space="preserve">
     <value>Xóa tìm kiếm</value>
-  </data>
-  <data name="Close" xml:space="preserve">
-    <value>Đóng</value>
   </data>
   <data name="Configure in Global Settings" xml:space="preserve">
     <value>Cấu hình trong Cài đặt toàn cục</value>
@@ -48,32 +36,11 @@
   <data name="Connect to your Happier sessions over mobile or low-bandwidth links in kilobytes instead of megabytes." xml:space="preserve">
     <value>Kết nối các phiên Happier của bạn qua mạng di động hoặc kết nối băng thông thấp chỉ với kilobyte thay vì megabyte.</value>
   </data>
-  <data name="Create Session" xml:space="preserve">
-    <value>Tạo phiên</value>
-  </data>
-  <data name="Enter session title..." xml:space="preserve">
-    <value>Nhập tiêu đề phiên...</value>
-  </data>
-  <data name="Failed" xml:space="preserve">
-    <value>Thất bại</value>
-  </data>
   <data name="Filter sessions..." xml:space="preserve">
     <value>Lọc phiên...</value>
   </data>
-  <data name="First Message (Optional)" xml:space="preserve">
-    <value>Tin nhắn đầu tiên (Tùy chọn)</value>
-  </data>
   <data name="Happier access.key is not configured yet." xml:space="preserve">
     <value>Chưa cấu hình access.key của Happier.</value>
-  </data>
-  <data name="Idle" xml:space="preserve">
-    <value>Nghỉ ngơi</value>
-  </data>
-  <data name="Inactive" xml:space="preserve">
-    <value>Không hoạt động</value>
-  </data>
-  <data name="Last" xml:space="preserve">
-    <value>Gần đây</value>
   </data>
   <data name="Load older messages" xml:space="preserve">
     <value>Tải tin nhắn cũ hơn</value>
@@ -81,83 +48,26 @@
   <data name="Loading sessions..." xml:space="preserve">
     <value>Đang tải các phiên...</value>
   </data>
-  <data name="Machine" xml:space="preserve">
-    <value>Máy</value>
-  </data>
-  <data name="Mark as read" xml:space="preserve">
-    <value>Đánh dấu đã đọc</value>
-  </data>
-  <data name="Mark as unread" xml:space="preserve">
-    <value>Đánh dấu là chưa đọc</value>
-  </data>
-  <data name="Needs attention" xml:space="preserve">
-    <value>Cần chú ý</value>
-  </data>
   <data name="New" xml:space="preserve">
     <value>Mới</value>
-  </data>
-  <data name="New Happier Session" xml:space="preserve">
-    <value>Phiên làm việc mới hạnh phúc hơn</value>
   </data>
   <data name="New Session" xml:space="preserve">
     <value>Phiên mới</value>
   </data>
-  <data name="No machines found" xml:space="preserve">
-    <value>Không tìm thấy máy nào</value>
-  </data>
-  <data name="No messages in this window yet." xml:space="preserve">
-    <value>Chưa có thông báo nào trong cửa sổ này.</value>
-  </data>
-  <data name="No sessions found." xml:space="preserve">
-    <value>Không tìm thấy phiên nào.</value>
-  </data>
-  <data name="Number of recent messages" xml:space="preserve">
-    <value>Số lượng tin nhắn gần đây</value>
-  </data>
   <data name="Only the last few messages are fetched on demand — zero agentState bloat." xml:space="preserve">
     <value>Chỉ một vài tin nhắn gần nhất được tải theo yêu cầu — không có sự phình to của agentState.</value>
-  </data>
-  <data name="Optional prompt to kick off right away..." xml:space="preserve">
-    <value>Lời nhắc tùy chọn để bắt đầu ngay...</value>
-  </data>
-  <data name="Permission Mode" xml:space="preserve">
-    <value>Chế độ quyền</value>
   </data>
   <data name="Permission Required" xml:space="preserve">
     <value>Cần quyền</value>
   </data>
-  <data name="Pin session" xml:space="preserve">
-    <value>Ghim phiên</value>
-  </data>
-  <data name="Pinned" xml:space="preserve">
-    <value>Đã ghim</value>
-  </data>
-  <data name="Queued" xml:space="preserve">
-    <value>Đang xếp hàng</value>
-  </data>
   <data name="Quick Reply" xml:space="preserve">
     <value>Phản hồi nhanh</value>
-  </data>
-  <data name="Ready for review" xml:space="preserve">
-    <value>Sẵn sàng để xem xét</value>
   </data>
   <data name="Recent Messages" xml:space="preserve">
     <value>Tin nhắn gần đây</value>
   </data>
-  <data name="Refresh messages" xml:space="preserve">
-    <value>Làm mới tin nhắn</value>
-  </data>
   <data name="Refresh sessions" xml:space="preserve">
     <value>Làm mới các phiên</value>
-  </data>
-  <data name="Rename session" xml:space="preserve">
-    <value>Đổi tên phiên</value>
-  </data>
-  <data name="Save" xml:space="preserve">
-    <value>Lưu</value>
-  </data>
-  <data name="Saving..." xml:space="preserve">
-    <value>Đang lưu...</value>
   </data>
   <data name="Select a session or start a new one" xml:space="preserve">
     <value>Chọn một phiên hoặc bắt đầu phiên mới</value>
@@ -168,14 +78,8 @@
   <data name="Send a message... (Enter to send, Shift+Enter for newline)" xml:space="preserve">
     <value>Gửi một tin nhắn... (Enter để gửi, Shift+Enter để xuống dòng)</value>
   </data>
-  <data name="Sending..." xml:space="preserve">
-    <value>Đang gửi...</value>
-  </data>
   <data name="Session List" xml:space="preserve">
     <value>Danh sách phiên</value>
-  </data>
-  <data name="Session Title" xml:space="preserve">
-    <value>Tiêu đề phiên</value>
   </data>
   <data name="Session actions" xml:space="preserve">
     <value>Thao tác phiên</value>
@@ -192,32 +96,11 @@
   <data name="Signed in as" xml:space="preserve">
     <value>Đã đăng nhập với tư cách</value>
   </data>
-  <data name="Spawning..." xml:space="preserve">
-    <value>Đang tạo...</value>
-  </data>
   <data name="Start New Session" xml:space="preserve">
     <value>Bắt đầu phiên mới</value>
   </data>
-  <data name="Toggle theme" xml:space="preserve">
-    <value>Chuyển đổi giao diện</value>
-  </data>
-  <data name="Tools" xml:space="preserve">
-    <value>Công cụ</value>
-  </data>
-  <data name="Total API payload transferred in this tab" xml:space="preserve">
-    <value>Tổng tải trọng API đã truyền trong tab này</value>
-  </data>
   <data name="Ultra-Light Web Console" xml:space="preserve">
     <value>Bảng điều khiển Web siêu nhẹ</value>
-  </data>
-  <data name="Unpin session" xml:space="preserve">
-    <value>Bỏ ghim phiên</value>
-  </data>
-  <data name="Working" xml:space="preserve">
-    <value>Đang xử lý</value>
-  </data>
-  <data name="Workspace Directory" xml:space="preserve">
-    <value>Thư mục làm việc</value>
   </data>
   <data name="Your account needs the TalkWithHappier permission to access Happier sessions." xml:space="preserve">
     <value>Tài khoản của bạn cần quyền TalkWithHappier để truy cập các phiên Happier.</value>

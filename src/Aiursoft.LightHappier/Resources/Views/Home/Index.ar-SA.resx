@@ -18,14 +18,8 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Active" xml:space="preserve">
-    <value>نشط</value>
-  </data>
   <data name="Admin Console" xml:space="preserve">
     <value>وحدة تحكم المسؤول</value>
-  </data>
-  <data name="Agent Backend" xml:space="preserve">
-    <value>الواجهة الخلفية للوكيل</value>
   </data>
   <data name="Agent is thinking..." xml:space="preserve">
     <value>الوكيل يفكّر...</value>
@@ -33,14 +27,8 @@
   <data name="Back to sessions" xml:space="preserve">
     <value>العودة إلى الجلسات</value>
   </data>
-  <data name="Cancel" xml:space="preserve">
-    <value>إلغاء</value>
-  </data>
   <data name="Clear search" xml:space="preserve">
     <value>مسح البحث</value>
-  </data>
-  <data name="Close" xml:space="preserve">
-    <value>إغلاق</value>
   </data>
   <data name="Configure in Global Settings" xml:space="preserve">
     <value>إعداد في الإعدادات العامة</value>
@@ -48,32 +36,11 @@
   <data name="Connect to your Happier sessions over mobile or low-bandwidth links in kilobytes instead of megabytes." xml:space="preserve">
     <value>اتصل بجلسات Happier عبر الجوال أو اتصالات النطاق الترددي المنخفض بالكيلوبايت بدلاً من الميغابايت.</value>
   </data>
-  <data name="Create Session" xml:space="preserve">
-    <value>إنشاء جلسة</value>
-  </data>
-  <data name="Enter session title..." xml:space="preserve">
-    <value>أدخل عنوان الجلسة...</value>
-  </data>
-  <data name="Failed" xml:space="preserve">
-    <value>فشل</value>
-  </data>
   <data name="Filter sessions..." xml:space="preserve">
     <value>تصفية الجلسات...</value>
   </data>
-  <data name="First Message (Optional)" xml:space="preserve">
-    <value>الرسالة الأولى (اختياري)</value>
-  </data>
   <data name="Happier access.key is not configured yet." xml:space="preserve">
     <value>لم يتم تكوين Happier access.key بعد.</value>
-  </data>
-  <data name="Idle" xml:space="preserve">
-    <value>خامل</value>
-  </data>
-  <data name="Inactive" xml:space="preserve">
-    <value>غير نشط</value>
-  </data>
-  <data name="Last" xml:space="preserve">
-    <value>آخر</value>
   </data>
   <data name="Load older messages" xml:space="preserve">
     <value>تحميل الرسائل الأقدم</value>
@@ -81,83 +48,26 @@
   <data name="Loading sessions..." xml:space="preserve">
     <value>جارٍ تحميل الجلسات...</value>
   </data>
-  <data name="Machine" xml:space="preserve">
-    <value>الجهاز</value>
-  </data>
-  <data name="Mark as read" xml:space="preserve">
-    <value>تعليم كمقروء</value>
-  </data>
-  <data name="Mark as unread" xml:space="preserve">
-    <value>تعيين كغير مقروء</value>
-  </data>
-  <data name="Needs attention" xml:space="preserve">
-    <value>تحتاج إلى انتباه</value>
-  </data>
   <data name="New" xml:space="preserve">
     <value>جديد</value>
-  </data>
-  <data name="New Happier Session" xml:space="preserve">
-    <value>جلسة جديدة أكثر سعادة</value>
   </data>
   <data name="New Session" xml:space="preserve">
     <value>جلسة جديدة</value>
   </data>
-  <data name="No machines found" xml:space="preserve">
-    <value>لم يتم العثور على أجهزة</value>
-  </data>
-  <data name="No messages in this window yet." xml:space="preserve">
-    <value>لا توجد رسائل في هذا النافذة بعد.</value>
-  </data>
-  <data name="No sessions found." xml:space="preserve">
-    <value>لم يتم العثور على جلسات.</value>
-  </data>
-  <data name="Number of recent messages" xml:space="preserve">
-    <value>عدد الرسائل الأخيرة</value>
-  </data>
   <data name="Only the last few messages are fetched on demand — zero agentState bloat." xml:space="preserve">
     <value>يتم جلب آخر بضع رسائل عند الطلب فقط — بدون أي تضخم في agentState.</value>
-  </data>
-  <data name="Optional prompt to kick off right away..." xml:space="preserve">
-    <value>موجّه اختياري للبدء على الفور...</value>
-  </data>
-  <data name="Permission Mode" xml:space="preserve">
-    <value>وضع الصلاحيات</value>
   </data>
   <data name="Permission Required" xml:space="preserve">
     <value>مطلوب إذن</value>
   </data>
-  <data name="Pin session" xml:space="preserve">
-    <value>تثبيت الجلسة</value>
-  </data>
-  <data name="Pinned" xml:space="preserve">
-    <value>مثبّت</value>
-  </data>
-  <data name="Queued" xml:space="preserve">
-    <value>في قائمة الانتظار</value>
-  </data>
   <data name="Quick Reply" xml:space="preserve">
     <value>رد سريع</value>
-  </data>
-  <data name="Ready for review" xml:space="preserve">
-    <value>جاهز للمراجعة</value>
   </data>
   <data name="Recent Messages" xml:space="preserve">
     <value>الرسائل الأخيرة</value>
   </data>
-  <data name="Refresh messages" xml:space="preserve">
-    <value>تحديث الرسائل</value>
-  </data>
   <data name="Refresh sessions" xml:space="preserve">
     <value>تحديث الجلسات</value>
-  </data>
-  <data name="Rename session" xml:space="preserve">
-    <value>إعادة تسمية الجلسة</value>
-  </data>
-  <data name="Save" xml:space="preserve">
-    <value>حفظ</value>
-  </data>
-  <data name="Saving..." xml:space="preserve">
-    <value>جارٍ الحفظ...</value>
   </data>
   <data name="Select a session or start a new one" xml:space="preserve">
     <value>اختر جلسة أو ابدأ جلسة جديدة</value>
@@ -168,14 +78,8 @@
   <data name="Send a message... (Enter to send, Shift+Enter for newline)" xml:space="preserve">
     <value>أرسل رسالة... (Enter للإرسال، Shift+Enter لسطر جديد)</value>
   </data>
-  <data name="Sending..." xml:space="preserve">
-    <value>جارٍ الإرسال...</value>
-  </data>
   <data name="Session List" xml:space="preserve">
     <value>قائمة الجلسات</value>
-  </data>
-  <data name="Session Title" xml:space="preserve">
-    <value>عنوان الجلسة</value>
   </data>
   <data name="Session actions" xml:space="preserve">
     <value>إجراءات الجلسة</value>
@@ -192,32 +96,11 @@
   <data name="Signed in as" xml:space="preserve">
     <value>تم تسجيل الدخول باسم</value>
   </data>
-  <data name="Spawning..." xml:space="preserve">
-    <value>جارٍ الإنشاء...</value>
-  </data>
   <data name="Start New Session" xml:space="preserve">
     <value>بدء جلسة جديدة</value>
   </data>
-  <data name="Toggle theme" xml:space="preserve">
-    <value>تبديل السمة</value>
-  </data>
-  <data name="Tools" xml:space="preserve">
-    <value>الأدوات</value>
-  </data>
-  <data name="Total API payload transferred in this tab" xml:space="preserve">
-    <value>إجمالي حمولة API المنقولة في هذا التبويب</value>
-  </data>
   <data name="Ultra-Light Web Console" xml:space="preserve">
     <value>وحدة تحكم ويب خفيفة للغاية</value>
-  </data>
-  <data name="Unpin session" xml:space="preserve">
-    <value>إلغاء تثبيت الجلسة</value>
-  </data>
-  <data name="Working" xml:space="preserve">
-    <value>قيد العمل</value>
-  </data>
-  <data name="Workspace Directory" xml:space="preserve">
-    <value>مجلد مساحة العمل</value>
   </data>
   <data name="Your account needs the TalkWithHappier permission to access Happier sessions." xml:space="preserve">
     <value>يتطلب حسابك إذن TalkWithHappier للوصول إلى جلسات Happier.</value>

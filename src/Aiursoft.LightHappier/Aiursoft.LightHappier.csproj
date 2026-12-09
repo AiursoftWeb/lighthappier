@@ -31,14 +31,22 @@
     <ProjectReference Include="..\Aiursoft.LightHappier.MySql\Aiursoft.LightHappier.MySql.csproj" />
     <ProjectReference Include="..\Aiursoft.LightHappier.Sqlite\Aiursoft.LightHappier.Sqlite.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <Content Remove="Frontend/**/*" />
+    <None Include="Frontend/**/*" />
+  </ItemGroup>
   <Target Name="PrepareFrontendResources" BeforeTargets="AssignTargetPaths" Condition="'$(DesignTimeBuild)' != 'true'">
-    <!-- Docker supplies the slimmed assets from its Node build stage. -->
+    <!-- Docker supplies the slimmed and bundled assets from its Node build stage. -->
     <Exec Command="npm ci" WorkingDirectory="$(MSBuildProjectDirectory)/wwwroot" Condition="'$(SkipFrontendBuild)' != 'true'" />
     <Exec Command="npm run build" WorkingDirectory="$(MSBuildProjectDirectory)/wwwroot" Condition="'$(SkipFrontendBuild)' != 'true'" />
-    <Error Condition="!Exists('wwwroot/node_modules/@aiursoft/uistack/dist/css/app.css') Or !Exists('wwwroot/node_modules/@aiursoft/uistack/dist/js/app.js')" Text="The UIStack npm assets are missing. Prepare the frontend before skipping its build."></Error>
+    <Error Condition="!Exists('wwwroot/node_modules/@aiursoft/uistack/dist/css/app.css') Or !Exists('wwwroot/node_modules/@aiursoft/uistack/dist/js/app.js') Or !Exists('wwwroot/scripts/lighthappier.min.js') Or !Exists('wwwroot/styles/lighthappier.min.css')" Text="The frontend assets are missing. Prepare the frontend before skipping its build."></Error>
     <ItemGroup>
       <Content Remove="wwwroot/node_modules/**/*" />
+      <Content Remove="wwwroot/scripts/lighthappier.min.js" />
+      <Content Remove="wwwroot/styles/lighthappier.min.css" />
       <Content Include="wwwroot/node_modules/**/*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+      <Content Include="wwwroot/scripts/lighthappier.min.js" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+      <Content Include="wwwroot/styles/lighthappier.min.css" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     </ItemGroup>
   </Target>
 </Project>

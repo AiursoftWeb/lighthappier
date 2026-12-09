@@ -11,7 +11,8 @@ WORKDIR /src
 COPY ${CSPROJ_PATH}wwwroot/package.json ${CSPROJ_PATH}wwwroot/package-lock.json ${CSPROJ_PATH}wwwroot/.npmrc* /src/${CSPROJ_PATH}wwwroot/
 RUN npm ci --registry "$NPM_REGISTRY" --prefix "${CSPROJ_PATH}wwwroot" --loglevel verbose
 
-# Build frontend (slims node_modules to only "keep" declared packages)
+# Build frontend (slims node_modules and bundles modular Frontend/scripts + Frontend/styles)
+COPY ${CSPROJ_PATH}Frontend /src/${CSPROJ_PATH}Frontend
 COPY ${CSPROJ_PATH}wwwroot/build.mjs /src/${CSPROJ_PATH}wwwroot/build.mjs
 RUN npm run build --prefix "${CSPROJ_PATH}wwwroot"
 
@@ -25,8 +26,10 @@ ARG NUGET_SOURCE=https://api.nuget.org/v3/index.json
 
 WORKDIR /src
 COPY . .
-# Copy node_modules from npm-env
+# Copy built frontend assets from npm-env
 COPY --from=npm-env /src/${CSPROJ_PATH}wwwroot/node_modules /src/${CSPROJ_PATH}wwwroot/node_modules
+COPY --from=npm-env /src/${CSPROJ_PATH}wwwroot/scripts/lighthappier.min.js /src/${CSPROJ_PATH}wwwroot/scripts/lighthappier.min.js
+COPY --from=npm-env /src/${CSPROJ_PATH}wwwroot/styles/lighthappier.min.css /src/${CSPROJ_PATH}wwwroot/styles/lighthappier.min.css
 
 # Build
 RUN if [ "$TARGETARCH" = "arm64" ]; then \

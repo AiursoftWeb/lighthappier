@@ -18,14 +18,8 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Active" xml:space="preserve">
-    <value>アクティブ</value>
-  </data>
   <data name="Admin Console" xml:space="preserve">
     <value>管理コンソール</value>
-  </data>
-  <data name="Agent Backend" xml:space="preserve">
-    <value>エージェントバックエンド</value>
   </data>
   <data name="Agent is thinking..." xml:space="preserve">
     <value>エージェントが考え中...</value>
@@ -33,14 +27,8 @@
   <data name="Back to sessions" xml:space="preserve">
     <value>セッションに戻る</value>
   </data>
-  <data name="Cancel" xml:space="preserve">
-    <value>キャンセル</value>
-  </data>
   <data name="Clear search" xml:space="preserve">
     <value>検索をクリア</value>
-  </data>
-  <data name="Close" xml:space="preserve">
-    <value>閉じる</value>
   </data>
   <data name="Configure in Global Settings" xml:space="preserve">
     <value>グローバル設定で設定する</value>
@@ -48,32 +36,11 @@
   <data name="Connect to your Happier sessions over mobile or low-bandwidth links in kilobytes instead of megabytes." xml:space="preserve">
     <value>モバイルや低帯域の回線でも、メガバイトではなくキロバイト単位でHappierセッションに接続できます。</value>
   </data>
-  <data name="Create Session" xml:space="preserve">
-    <value>セッションを作成</value>
-  </data>
-  <data name="Enter session title..." xml:space="preserve">
-    <value>セッションタイトルを入力...</value>
-  </data>
-  <data name="Failed" xml:space="preserve">
-    <value>失敗</value>
-  </data>
   <data name="Filter sessions..." xml:space="preserve">
     <value>セッションをフィルタ...</value>
   </data>
-  <data name="First Message (Optional)" xml:space="preserve">
-    <value>最初のメッセージ（任意）</value>
-  </data>
   <data name="Happier access.key is not configured yet." xml:space="preserve">
     <value>Happier access.key がまだ設定されていません。</value>
-  </data>
-  <data name="Idle" xml:space="preserve">
-    <value>アイドル</value>
-  </data>
-  <data name="Inactive" xml:space="preserve">
-    <value>非アクティブ</value>
-  </data>
-  <data name="Last" xml:space="preserve">
-    <value>直近</value>
   </data>
   <data name="Load older messages" xml:space="preserve">
     <value>古いメッセージを読み込む</value>
@@ -81,83 +48,26 @@
   <data name="Loading sessions..." xml:space="preserve">
     <value>セッションを読み込み中...</value>
   </data>
-  <data name="Machine" xml:space="preserve">
-    <value>マシン</value>
-  </data>
-  <data name="Mark as read" xml:space="preserve">
-    <value>既読にする</value>
-  </data>
-  <data name="Mark as unread" xml:space="preserve">
-    <value>未読にする</value>
-  </data>
-  <data name="Needs attention" xml:space="preserve">
-    <value>対応が必要です</value>
-  </data>
   <data name="New" xml:space="preserve">
     <value>新規</value>
-  </data>
-  <data name="New Happier Session" xml:space="preserve">
-    <value>新しいセッションを作成</value>
   </data>
   <data name="New Session" xml:space="preserve">
     <value>新しいセッション</value>
   </data>
-  <data name="No machines found" xml:space="preserve">
-    <value>マシンが見つかりません</value>
-  </data>
-  <data name="No messages in this window yet." xml:space="preserve">
-    <value>このウィンドウにはまだメッセージがありません。</value>
-  </data>
-  <data name="No sessions found." xml:space="preserve">
-    <value>セッションが見つかりません。</value>
-  </data>
-  <data name="Number of recent messages" xml:space="preserve">
-    <value>最近のメッセージ数</value>
-  </data>
   <data name="Only the last few messages are fetched on demand — zero agentState bloat." xml:space="preserve">
     <value>直近のメッセージのみオンデマンドで取得されます — agentStateの肥大化ゼロ。</value>
-  </data>
-  <data name="Optional prompt to kick off right away..." xml:space="preserve">
-    <value>すぐ開始するための任意のプロンプト...</value>
-  </data>
-  <data name="Permission Mode" xml:space="preserve">
-    <value>権限モード</value>
   </data>
   <data name="Permission Required" xml:space="preserve">
     <value>権限が必要です</value>
   </data>
-  <data name="Pin session" xml:space="preserve">
-    <value>セッションをピン留め</value>
-  </data>
-  <data name="Pinned" xml:space="preserve">
-    <value>ピン留め済み</value>
-  </data>
-  <data name="Queued" xml:space="preserve">
-    <value>キュー中</value>
-  </data>
   <data name="Quick Reply" xml:space="preserve">
     <value>クイックリプライ</value>
-  </data>
-  <data name="Ready for review" xml:space="preserve">
-    <value>レビュー待ち</value>
   </data>
   <data name="Recent Messages" xml:space="preserve">
     <value>最近のメッセージ</value>
   </data>
-  <data name="Refresh messages" xml:space="preserve">
-    <value>メッセージを更新</value>
-  </data>
   <data name="Refresh sessions" xml:space="preserve">
     <value>セッションを更新</value>
-  </data>
-  <data name="Rename session" xml:space="preserve">
-    <value>セッションの名前を変更</value>
-  </data>
-  <data name="Save" xml:space="preserve">
-    <value>保存</value>
-  </data>
-  <data name="Saving..." xml:space="preserve">
-    <value>保存中...</value>
   </data>
   <data name="Select a session or start a new one" xml:space="preserve">
     <value>セッションを選択するか、新しいセッションを開始してください</value>
@@ -168,14 +78,8 @@
   <data name="Send a message... (Enter to send, Shift+Enter for newline)" xml:space="preserve">
     <value>メッセージを送信...（Enterで送信、Shift+Enterで改行）</value>
   </data>
-  <data name="Sending..." xml:space="preserve">
-    <value>送信中...</value>
-  </data>
   <data name="Session List" xml:space="preserve">
     <value>セッション一覧</value>
-  </data>
-  <data name="Session Title" xml:space="preserve">
-    <value>セッションタイトル</value>
   </data>
   <data name="Session actions" xml:space="preserve">
     <value>セッション操作</value>
@@ -192,32 +96,11 @@
   <data name="Signed in as" xml:space="preserve">
     <value>ログイン中：</value>
   </data>
-  <data name="Spawning..." xml:space="preserve">
-    <value>生成中...</value>
-  </data>
   <data name="Start New Session" xml:space="preserve">
     <value>新しいセッションを開始</value>
   </data>
-  <data name="Toggle theme" xml:space="preserve">
-    <value>テーマの切り替え</value>
-  </data>
-  <data name="Tools" xml:space="preserve">
-    <value>ツール</value>
-  </data>
-  <data name="Total API payload transferred in this tab" xml:space="preserve">
-    <value>このタブで転送されたAPIペイロードの合計</value>
-  </data>
   <data name="Ultra-Light Web Console" xml:space="preserve">
     <value>超軽量 Web コンソール</value>
-  </data>
-  <data name="Unpin session" xml:space="preserve">
-    <value>ピン留めを解除</value>
-  </data>
-  <data name="Working" xml:space="preserve">
-    <value>処理中</value>
-  </data>
-  <data name="Workspace Directory" xml:space="preserve">
-    <value>ワークスペースディレクトリ</value>
   </data>
   <data name="Your account needs the TalkWithHappier permission to access Happier sessions." xml:space="preserve">
     <value>Happierセッションにアクセスするには、アカウントにTalkWithHappier権限が必要です。</value>

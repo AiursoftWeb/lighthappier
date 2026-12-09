@@ -18,14 +18,8 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Active" xml:space="preserve">
-    <value>ใช้งานอยู่</value>
-  </data>
   <data name="Admin Console" xml:space="preserve">
     <value>คอนโซลผู้ดูแลระบบ</value>
-  </data>
-  <data name="Agent Backend" xml:space="preserve">
-    <value>Agent Backend</value>
   </data>
   <data name="Agent is thinking..." xml:space="preserve">
     <value>เอเจนต์กำลังคิด...</value>
@@ -33,14 +27,8 @@
   <data name="Back to sessions" xml:space="preserve">
     <value>กลับไปยังเซสชัน</value>
   </data>
-  <data name="Cancel" xml:space="preserve">
-    <value>ยกเลิก</value>
-  </data>
   <data name="Clear search" xml:space="preserve">
     <value>ล้างการค้นหา</value>
-  </data>
-  <data name="Close" xml:space="preserve">
-    <value>ปิด</value>
   </data>
   <data name="Configure in Global Settings" xml:space="preserve">
     <value>ตั้งค่าในการตั้งค่าทั่วโลก</value>
@@ -48,32 +36,11 @@
   <data name="Connect to your Happier sessions over mobile or low-bandwidth links in kilobytes instead of megabytes." xml:space="preserve">
     <value>เชื่อมต่อเซสชัน Happier ของคุณผ่านมือถือหรือเครือข่ายความเร็วต่ำ ด้วยขนาดข้อมูลเพียงกิโลไบต์แทนเมกะไบต์</value>
   </data>
-  <data name="Create Session" xml:space="preserve">
-    <value>สร้างเซสชัน</value>
-  </data>
-  <data name="Enter session title..." xml:space="preserve">
-    <value>กรอกชื่อเซสชัน...</value>
-  </data>
-  <data name="Failed" xml:space="preserve">
-    <value>ล้มเหลว</value>
-  </data>
   <data name="Filter sessions..." xml:space="preserve">
     <value>กรองเซสชัน...</value>
   </data>
-  <data name="First Message (Optional)" xml:space="preserve">
-    <value>ข้อความแรก (ไม่บังคับ)</value>
-  </data>
   <data name="Happier access.key is not configured yet." xml:space="preserve">
     <value>Happier access.key ยังไม่ได้ตั้งค่า</value>
-  </data>
-  <data name="Idle" xml:space="preserve">
-    <value>ว่าง</value>
-  </data>
-  <data name="Inactive" xml:space="preserve">
-    <value>ไม่ใช้งาน</value>
-  </data>
-  <data name="Last" xml:space="preserve">
-    <value>ล่าสุด</value>
   </data>
   <data name="Load older messages" xml:space="preserve">
     <value>โหลดข้อความก่อนหน้า</value>
@@ -81,83 +48,26 @@
   <data name="Loading sessions..." xml:space="preserve">
     <value>กำลังโหลดเซสชัน...</value>
   </data>
-  <data name="Machine" xml:space="preserve">
-    <value>เครื่อง</value>
-  </data>
-  <data name="Mark as read" xml:space="preserve">
-    <value>ทำเครื่องหมายว่าอ่านแล้ว</value>
-  </data>
-  <data name="Mark as unread" xml:space="preserve">
-    <value>ทำเครื่องหมายว่ายังไม่ได้อ่าน</value>
-  </data>
-  <data name="Needs attention" xml:space="preserve">
-    <value>ต้องการความสนใจ</value>
-  </data>
   <data name="New" xml:space="preserve">
     <value>ใหม่</value>
-  </data>
-  <data name="New Happier Session" xml:space="preserve">
-    <value>เซสชันใหม่ที่มีความสุขมากขึ้น</value>
   </data>
   <data name="New Session" xml:space="preserve">
     <value>เซสชันใหม่</value>
   </data>
-  <data name="No machines found" xml:space="preserve">
-    <value>ไม่พบเครื่อง</value>
-  </data>
-  <data name="No messages in this window yet." xml:space="preserve">
-    <value>ยังไม่มีข้อความในหน้าต่างนี้</value>
-  </data>
-  <data name="No sessions found." xml:space="preserve">
-    <value>ไม่พบเซสชัน</value>
-  </data>
-  <data name="Number of recent messages" xml:space="preserve">
-    <value>จำนวนข้อความล่าสุด</value>
-  </data>
   <data name="Only the last few messages are fetched on demand — zero agentState bloat." xml:space="preserve">
     <value>ดึงเฉพาะข้อความล่าสุดไม่กี่ข้อความตามความต้องการ — ไม่มีการบวมของ agentState เลย</value>
-  </data>
-  <data name="Optional prompt to kick off right away..." xml:space="preserve">
-    <value>คำสั่งเริ่มต้น (ไม่บังคับ) เพื่อเริ่มใช้งานทันที...</value>
-  </data>
-  <data name="Permission Mode" xml:space="preserve">
-    <value>โหมดการอนุญาต</value>
   </data>
   <data name="Permission Required" xml:space="preserve">
     <value>ต้องได้รับอนุญาต</value>
   </data>
-  <data name="Pin session" xml:space="preserve">
-    <value>ปักหมุดเซสชัน</value>
-  </data>
-  <data name="Pinned" xml:space="preserve">
-    <value>ปักหมุด</value>
-  </data>
-  <data name="Queued" xml:space="preserve">
-    <value>อยู่ในคิว</value>
-  </data>
   <data name="Quick Reply" xml:space="preserve">
     <value>ตอบกลับด่วน</value>
-  </data>
-  <data name="Ready for review" xml:space="preserve">
-    <value>พร้อมสำหรับตรวจสอบ</value>
   </data>
   <data name="Recent Messages" xml:space="preserve">
     <value>ข้อความล่าสุด</value>
   </data>
-  <data name="Refresh messages" xml:space="preserve">
-    <value>รีเฟรชข้อความ</value>
-  </data>
   <data name="Refresh sessions" xml:space="preserve">
     <value>รีเฟรชเซสชัน</value>
-  </data>
-  <data name="Rename session" xml:space="preserve">
-    <value>เปลี่ยนชื่อเซสชัน</value>
-  </data>
-  <data name="Save" xml:space="preserve">
-    <value>บันทึก</value>
-  </data>
-  <data name="Saving..." xml:space="preserve">
-    <value>กำลังบันทึก...</value>
   </data>
   <data name="Select a session or start a new one" xml:space="preserve">
     <value>เลือกเซสชันหรือเริ่มเซสชันใหม่</value>
@@ -168,14 +78,8 @@
   <data name="Send a message... (Enter to send, Shift+Enter for newline)" xml:space="preserve">
     <value>ส่งข้อความ... (กด Enter เพื่อส่ง, Shift+Enter เพื่อขึ้นบรรทัดใหม่)</value>
   </data>
-  <data name="Sending..." xml:space="preserve">
-    <value>กำลังส่ง...</value>
-  </data>
   <data name="Session List" xml:space="preserve">
     <value>รายการเซสชัน</value>
-  </data>
-  <data name="Session Title" xml:space="preserve">
-    <value>ชื่อเซสชัน</value>
   </data>
   <data name="Session actions" xml:space="preserve">
     <value>การดำเนินการเซสชัน</value>
@@ -192,32 +96,11 @@
   <data name="Signed in as" xml:space="preserve">
     <value>เข้าสู่ระบบเป็น</value>
   </data>
-  <data name="Spawning..." xml:space="preserve">
-    <value>กำลังสร้าง...</value>
-  </data>
   <data name="Start New Session" xml:space="preserve">
     <value>เริ่มเซสชันใหม่</value>
   </data>
-  <data name="Toggle theme" xml:space="preserve">
-    <value>สลับธีม</value>
-  </data>
-  <data name="Tools" xml:space="preserve">
-    <value>เครื่องมือ</value>
-  </data>
-  <data name="Total API payload transferred in this tab" xml:space="preserve">
-    <value>ปริมาณ API payload ทั้งหมดที่ส่งในแท็บนี้</value>
-  </data>
   <data name="Ultra-Light Web Console" xml:space="preserve">
     <value>คอนโซลเว็บน้ำหนักเบาพิเศษ</value>
-  </data>
-  <data name="Unpin session" xml:space="preserve">
-    <value>เลิกปักหมุดเซสชัน</value>
-  </data>
-  <data name="Working" xml:space="preserve">
-    <value>กำลังทำงาน</value>
-  </data>
-  <data name="Workspace Directory" xml:space="preserve">
-    <value>ไดเรกทอรีพื้นที่ทำงาน</value>
   </data>
   <data name="Your account needs the TalkWithHappier permission to access Happier sessions." xml:space="preserve">
     <value>บัญชีของคุณต้องได้รับสิทธิ์ TalkWithHappier เพื่อเข้าถึงเซสชัน Happier</value>
