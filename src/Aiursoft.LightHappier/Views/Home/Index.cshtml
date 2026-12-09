@@ -140,7 +140,7 @@ else
                 <div id="chat-empty-state" class="lh-chat-placeholder">
                     <div class="lh-placeholder-card">
                         <h2>@Localizer["Select a session or start a new one"]</h2>
-                        <p>@Localizer["Only the last few messages are fetched on demand — zero agentState bloat."]</p>
+                        <p>@Localizer["Only the last few messages are fetched on demand \u2014 zero agentState bloat."]</p>
                         <button type="button" id="btn-empty-new" class="btn btn-primary">@Localizer["Start New Session"]</button>
                     </div>
                 </div>
@@ -166,6 +166,17 @@ else
                                     <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 1 1 0 0 0 1-1V4a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v1a1 1 0 0 0 1 1 1 1 0 0 1 1 1z"/></svg>
                                 </button>
                                 <span id="chat-backend-badge" class="lh-pill" hidden></span>
+                                <button type="button"
+                                        id="btn-model-picker"
+                                        class="lh-model-pill"
+                                        title="@Localizer["Switch runtime model"]"
+                                        aria-label="@Localizer["Switch runtime model"]"
+                                        aria-haspopup="menu"
+                                        aria-expanded="false">
+                                    <span id="chat-model-label" class="lh-model-pill-label">@Localizer["Default"]</span>
+                                    <span id="chat-model-sync" class="lh-model-sync-dot" hidden title="@Localizer["Applying on runner"]"></span>
+                                    <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                                </button>
                             </div>
                             <div id="chat-subtitle" class="lh-chat-subtitle"></div>
                         </div>
@@ -223,6 +234,8 @@ else
             </button>
         </div>
 
+        <div id="model-picker-menu" class="lh-action-menu lh-model-menu" role="menu" hidden></div>
+
         <dialog id="rename-dialog" class="lh-dialog">
             <form id="rename-form" method="dialog" class="lh-dialog-card">
                 <div class="lh-dialog-header">
@@ -243,6 +256,29 @@ else
                 <div class="lh-dialog-footer">
                     <button type="button" id="btn-cancel-rename" class="btn btn-ghost">@Localizer["Cancel"]</button>
                     <button type="submit" id="btn-submit-rename" class="btn btn-primary">@Localizer["Save"]</button>
+                </div>
+            </form>
+        </dialog>
+
+        <dialog id="model-dialog" class="lh-dialog">
+            <form id="model-form" method="dialog" class="lh-dialog-card">
+                <div class="lh-dialog-header">
+                    <h3>@Localizer["Switch Runtime Model"]</h3>
+                    <button type="button" id="btn-close-model" class="icon-btn" aria-label="@Localizer["Close"]">&#10005;</button>
+                </div>
+                <div class="lh-dialog-body">
+                    <label class="lh-field">
+                        <span>@Localizer["Model ID"]</span>
+                        <input type="text"
+                               id="custom-model-input"
+                               class="lh-input"
+                               maxlength="128"
+                               placeholder="@Localizer["e.g. carbon, neon, claude-sonnet-4-6 (blank for Default)"]" />
+                    </label>
+                </div>
+                <div class="lh-dialog-footer">
+                    <button type="button" id="btn-cancel-model" class="btn btn-ghost">@Localizer["Cancel"]</button>
+                    <button type="submit" id="btn-submit-model" class="btn btn-primary">@Localizer["Apply"]</button>
                 </div>
             </form>
         </dialog>
@@ -283,6 +319,16 @@ else
                             </select>
                         </label>
                     </div>
+                    <label class="lh-field">
+                        <span>@Localizer["Model (Optional)"]</span>
+                        <input type="text"
+                               id="spawn-model"
+                               class="lh-input"
+                               list="spawn-models-list"
+                               maxlength="128"
+                               placeholder="@Localizer["Default (or pick / type e.g. neon, carbon)"]" />
+                        <datalist id="spawn-models-list"></datalist>
+                    </label>
                     <label class="lh-field">
                         <span>@Localizer["First Message (Optional)"]</span>
                         <textarea id="spawn-initial-msg"
@@ -326,7 +372,14 @@ else
              data-tools-prefix="@Localizer["Tools"]"
              data-no-machines="@Localizer["No machines found"]"
              data-copy="@Localizer["Copy"]"
-             data-copied="@Localizer["Copied"]"></div>
+             data-copied="@Localizer["Copied"]"
+             data-model-default="@Localizer["Default"]"
+             data-model-default-desc="@Localizer["Use backend default model"]"
+             data-model-custom="@Localizer["Custom model..."]"
+             data-model-switching="@Localizer["Switching..."]"
+             data-model-pending="@Localizer["Applying on runner"]"
+             data-switch-model="@Localizer["Switch runtime model"]"
+             data-apply="@Localizer["Apply"]"></div>
     </div>
 
     <script id="lh-markdown-ui-script" src="~/node_modules/@@aiursoft/uistack-markdown-ui/dist/index.global.js" asp-append-version="true" async></script>

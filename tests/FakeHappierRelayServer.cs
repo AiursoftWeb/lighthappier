@@ -40,6 +40,11 @@ public sealed class FakeHappierRelayServer : IAsyncDisposable
     public sealed record RecordedRpcCall(string Method, string? SessionId, JToken? DecryptedParams);
     public sealed record RecordedReadStateCall(string SessionId, string State, int? ResultingLastViewedSeq);
     public sealed record RecordedPinCall(string SessionId, bool Pinned);
+    public sealed record RecordedMetadataSocketCall(
+        string SessionId,
+        int ExpectedVersion,
+        int ResultingVersion,
+        JObject DecryptedMetadata);
 
     private sealed record FakePinRecord(string? SortKey, long PinnedAt);
 
@@ -56,11 +61,15 @@ public sealed class FakeHappierRelayServer : IAsyncDisposable
     public int MessagesEndpointHitCount;
     public bool SimulateProviderSafeUnsupported { get; set; }
     public bool SimulateNextPatchVersionMismatch { get; set; }
+    public bool SimulateNextSocketMetadataVersionMismatch { get; set; }
+    public bool SimulateSocketMetadataUnavailable { get; set; }
+    public bool SimulateRunnerImmediateModelApply { get; set; } = true;
     public List<string> ExplicitPinnedOrder { get; } = [];
     public ConcurrentQueue<JObject> ReceivedPendingRecords { get; } = new();
     public ConcurrentQueue<RecordedRpcCall> RpcCalls { get; } = new();
     public ConcurrentQueue<RecordedReadStateCall> ReadStateCalls { get; } = new();
     public ConcurrentQueue<RecordedPinCall> PinCalls { get; } = new();
+    public ConcurrentQueue<RecordedMetadataSocketCall> MetadataSocketCalls { get; } = new();
 
     public FakeHappierRelayServer()
     {
@@ -531,7 +540,94 @@ public sealed class FakeHappierRelayServer : IAsyncDisposable
             if (frame.StartsWith("421", StringComparison.Ordinal))
             {
                 var arr = JArray.Parse(frame[3..]);
+                var eventName = arr[0].Value<string>();
                 var reqPayload = (JObject)arr[1];
+
+                if (string.Equals(eventName, "update-metadata", StringComparison.Ordinal))
+                {
+                    if (SimulateSocketMetadataUnavailable)
+                    {
+                        var errAck = new JArray(new JObject { ["result"] = "error" });
+                        await SendFrameAsync(ws, $"431{errAck.ToString(Formatting.None)}", ct);
+                        continue;
+                    }
+
+                    var sid = reqPayload["sid"]?.Value<string>() ?? connectedSessionId ?? string.Empty;
+                    if (!_sessions.TryGetValue(sid, out var s))
+                    {
+                        var notFoundAck = new JArray(new JObject { ["result"] = "error" });
+                        await SendFrameAsync(ws, $"431{notFoundAck.ToString(Formatting.None)}", ct);
+                        continue;
+                    }
+
+                    var sEnc = new HappierEncryptionContext(HappierEncryptionVariant.DataKey, s.Dek);
+                    if (SimulateNextSocketMetadataVersionMismatch)
+                    {
+                        SimulateNextSocketMetadataVersionMismatch = false;
+                        s.PlainMetadata["concurrentRunnerNote"] = "preserved-across-socket-retry";
+                        s.MetadataVersion++;
+                    }
+
+                    var expectedVersion = reqPayload["expectedVersion"]?.Value<int>() ?? -1;
+                    if (expectedVersion != s.MetadataVersion)
+                    {
+                        var mismatchAck = new JArray(new JObject
+                        {
+                            ["result"] = "version-mismatch",
+                            ["version"] = s.MetadataVersion,
+                            ["metadata"] = HappierCrypto.EncryptToBase64(sEnc, s.PlainMetadata)
+                        });
+                        await SendFrameAsync(ws, $"431{mismatchAck.ToString(Formatting.None)}", ct);
+                        continue;
+                    }
+
+                    var cipher = reqPayload["metadata"]?.Value<string>();
+                    var decrypted = HappierCrypto.DecryptFromBase64(sEnc, cipher) as JObject;
+                    Assert.IsNotNull(decrypted, "Socket.IO update-metadata ciphertext failed AES-256-GCM decryption.");
+
+                    if (SimulateRunnerImmediateModelApply &&
+                        s.Active &&
+                        decrypted["modelOverrideV1"] is JObject overrideObj)
+                    {
+                        var desiredModel = overrideObj["modelId"]?.Type == JTokenType.String
+                            ? overrideObj["modelId"]!.Value<string>()
+                            : null;
+                        var ovTs = overrideObj["updatedAt"]?.Value<long>() ?? DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+                        if (!string.IsNullOrWhiteSpace(desiredModel))
+                        {
+                            if (decrypted["sessionModelsV1"] is JObject sm)
+                            {
+                                sm["currentModelId"] = desiredModel;
+                                sm["updatedAt"] = ovTs + 1;
+                            }
+
+                            decrypted["sessionAppliedModelV1"] = new JObject
+                            {
+                                ["v"] = 1,
+                                ["updatedAt"] = ovTs + 1,
+                                ["modelId"] = desiredModel
+                            };
+                        }
+                    }
+
+                    s.PlainMetadata = decrypted;
+                    s.MetadataVersion++;
+                    MetadataSocketCalls.Enqueue(new RecordedMetadataSocketCall(
+                        sid,
+                        expectedVersion,
+                        s.MetadataVersion,
+                        (JObject)decrypted.DeepClone()));
+
+                    var successAck = new JArray(new JObject
+                    {
+                        ["result"] = "success",
+                        ["version"] = s.MetadataVersion,
+                        ["metadata"] = HappierCrypto.EncryptToBase64(sEnc, s.PlainMetadata)
+                    });
+                    await SendFrameAsync(ws, $"431{successAck.ToString(Formatting.None)}", ct);
+                    continue;
+                }
+
                 var method = reqPayload["method"]!.Value<string>()!;
                 var rawParams = reqPayload["params"]?.Value<string>();
 
@@ -573,6 +669,16 @@ public sealed class FakeHappierRelayServer : IAsyncDisposable
                         if (_sessions.TryGetValue(resumeSid, out var resumed))
                         {
                             resumed.Active = true;
+                            if (decSpawn["modelId"]?.Value<string>() is { Length: > 0 } resumedModelId)
+                            {
+                                var resumedTs = decSpawn["modelUpdatedAt"]?.Value<long>() ?? DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+                                resumed.PlainMetadata["sessionAppliedModelV1"] = new JObject
+                                {
+                                    ["v"] = 1,
+                                    ["updatedAt"] = resumedTs,
+                                    ["modelId"] = resumedModelId
+                                };
+                            }
                         }
 
                         var resumeRes = HappierCrypto.EncryptToBase64(
@@ -588,6 +694,7 @@ public sealed class FakeHappierRelayServer : IAsyncDisposable
                     var backend = decSpawn?["backendTarget"]?["agentId"]?.Value<string>() ?? "agy";
                     var firstText = decSpawn?["pendingFirstInput"]?["text"]?.Value<string>();
                     var firstLocalId = decSpawn?["pendingFirstInput"]?["localId"]?.Value<string>();
+                    var spawnModelId = decSpawn?["modelId"]?.Value<string>();
 
                     var spawned = CreateSessionRecord(
                         id: newSid,
@@ -596,6 +703,23 @@ public sealed class FakeHappierRelayServer : IAsyncDisposable
                         backend: backend,
                         active: true,
                         thinking: !string.IsNullOrWhiteSpace(firstText));
+
+                    if (!string.IsNullOrWhiteSpace(spawnModelId))
+                    {
+                        var spawnModelTs = decSpawn?["modelUpdatedAt"]?.Value<long>() ?? DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+                        spawned.PlainMetadata["modelOverrideV1"] = new JObject
+                        {
+                            ["v"] = 1,
+                            ["updatedAt"] = spawnModelTs,
+                            ["modelId"] = spawnModelId
+                        };
+                        spawned.PlainMetadata["sessionAppliedModelV1"] = new JObject
+                        {
+                            ["v"] = 1,
+                            ["updatedAt"] = spawnModelTs,
+                            ["modelId"] = spawnModelId
+                        };
+                    }
 
                     if (!string.IsNullOrWhiteSpace(firstText))
                     {
@@ -637,6 +761,33 @@ public sealed class FakeHappierRelayServer : IAsyncDisposable
             active: true,
             thinking: false,
             agentStateBytes: 512 * 1024);
+
+        active.PlainMetadata["sessionModelsV1"] = new JObject
+        {
+            ["v"] = 1,
+            ["provider"] = "agy",
+            ["updatedAt"] = active.UpdatedAt,
+            ["currentModelId"] = "neon",
+            ["availableModels"] = new JArray
+            {
+                new JObject
+                {
+                    ["id"] = "neon",
+                    ["name"] = "Neon",
+                    ["description"] = "Fast agentic reasoning model",
+                    ["modelOptions"] = new JArray
+                    {
+                        new JObject { ["id"] = "reasoning_effort", ["name"] = "Reasoning Effort" }
+                    }
+                },
+                new JObject
+                {
+                    ["id"] = "carbon",
+                    ["name"] = "Carbon",
+                    ["description"] = "Deep synthesis & architecture model"
+                }
+            }
+        };
 
         // 1. CLI caveat noise (must be filtered out)
         AppendEncryptedMessage(active, new JObject

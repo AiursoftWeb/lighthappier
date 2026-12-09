@@ -59,6 +59,15 @@ public sealed class HappierSessionSummaryDto
     [JsonProperty("permissionMode")]
     public string PermissionMode { get; init; } = string.Empty;
 
+    [JsonProperty("currentModelId", NullValueHandling = NullValueHandling.Ignore)]
+    public string? CurrentModelId { get; init; }
+
+    [JsonProperty("modelPendingSync", DefaultValueHandling = DefaultValueHandling.Ignore)]
+    public bool ModelPendingSync { get; init; }
+
+    [JsonProperty("availableModels", NullValueHandling = NullValueHandling.Ignore)]
+    public List<HappierModelOptionDto>? AvailableModels { get; init; }
+
     [JsonProperty("section")]
     public string Section { get; init; } = "inactive";
 
@@ -109,6 +118,18 @@ public sealed class HappierSessionSummaryDto
 
     [JsonProperty("archived")]
     public bool Archived { get; init; }
+}
+
+public sealed class HappierModelOptionDto
+{
+    [JsonProperty("id")]
+    public string Id { get; init; } = string.Empty;
+
+    [JsonProperty("name")]
+    public string Name { get; init; } = string.Empty;
+
+    [JsonProperty("description", NullValueHandling = NullValueHandling.Ignore)]
+    public string? Description { get; init; }
 }
 
 public sealed class HappierMessagesResponse
@@ -241,6 +262,34 @@ public sealed class HappierRenameSessionResponse
     public int MetadataVersion { get; init; }
 }
 
+public sealed class HappierSetModelRequest
+{
+    [MaxLength(128)]
+    [JsonProperty("modelId")]
+    public string? ModelId { get; set; }
+}
+
+public sealed class HappierSetModelResponse
+{
+    [JsonProperty("ok")]
+    public bool Ok { get; init; }
+
+    [JsonProperty("currentModelId")]
+    public string? CurrentModelId { get; init; }
+
+    [JsonProperty("modelPendingSync")]
+    public bool ModelPendingSync { get; init; }
+
+    [JsonProperty("transport")]
+    public string Transport { get; init; } = "socket";
+
+    [JsonProperty("metadataVersion")]
+    public int MetadataVersion { get; init; }
+
+    [JsonProperty("session", NullValueHandling = NullValueHandling.Ignore)]
+    public HappierSessionSummaryDto? Session { get; init; }
+}
+
 public sealed class HappierSpawnTargetsResponse
 {
     [JsonProperty("configured")]
@@ -254,6 +303,9 @@ public sealed class HappierSpawnTargetsResponse
 
     [JsonProperty("backends")]
     public List<HappierBackendOptionDto> Backends { get; init; } = [];
+
+    [JsonProperty("modelsByBackend")]
+    public Dictionary<string, List<HappierModelOptionDto>> ModelsByBackend { get; init; } = new(StringComparer.Ordinal);
 
     [JsonProperty("defaultMachineId")]
     public string DefaultMachineId { get; init; } = string.Empty;
@@ -317,6 +369,10 @@ public sealed class HappierSpawnSessionRequest
     [JsonProperty("permissionMode")]
     public string? PermissionMode { get; set; }
 
+    [MaxLength(128)]
+    [JsonProperty("modelId")]
+    public string? ModelId { get; set; }
+
     [MaxLength(65536)]
     [JsonProperty("initialMessage")]
     public string? InitialMessage { get; set; }
@@ -352,6 +408,15 @@ public sealed class HappierRpcEnvelope
     public string? Error { get; init; }
 
     public string? ErrorCode { get; init; }
+}
+
+public sealed class HappierMetadataUpdateAck
+{
+    public string Result { get; init; } = string.Empty;
+
+    public int? Version { get; init; }
+
+    public string? Metadata { get; init; }
 }
 
 public sealed class HappierApiException(string message, string code, int statusCode)

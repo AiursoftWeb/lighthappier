@@ -73,7 +73,33 @@ public class LightHappierBrowserTests : BrowserTestBase
         await Expect(Page.Locator("#session-list .session-item").First).ToContainTextAsync("Build Aiursoft.LightHappier");
         await Expect(Page.Locator("#chat-title")).ToHaveTextAsync("Build Aiursoft.LightHappier");
 
-        // 2. Last N messages, collapsed tool summary, rich @aiursoft/uistack-markdown-ui GFM rendering, and <options> chips
+        // 2. Runtime model picker displays discovered active model ("Neon") and switches neon -> carbon live over E2EE Socket.IO
+        var modelPickerBtn = Page.Locator("#btn-model-picker");
+        await Expect(modelPickerBtn).ToHaveAttributeAsync("data-model-id", "neon");
+        await Expect(Page.Locator("#chat-model-label")).ToHaveTextAsync("Neon");
+
+        await modelPickerBtn.ClickAsync();
+        var modelMenu = Page.Locator("#model-picker-menu");
+        await Expect(modelMenu).ToBeVisibleAsync();
+        await Expect(modelMenu.Locator("[data-model-option='neon']")).ToHaveAttributeAsync("aria-checked", "true");
+        await modelMenu.Locator("[data-model-option='carbon']").ClickAsync();
+
+        await Expect(modelPickerBtn).ToHaveAttributeAsync("data-model-id", "carbon");
+        await Expect(Page.Locator("#chat-model-label")).ToHaveTextAsync("Carbon");
+        Assert.AreEqual(
+            "carbon",
+            _fakeRelay!.GetSession("sess-active").PlainMetadata["modelOverrideV1"]?["modelId"]?.Value<string>());
+
+        // Custom model dialog allows entering an arbitrary model ID as well
+        await modelPickerBtn.ClickAsync();
+        await modelMenu.Locator("[data-model-custom='true']").ClickAsync();
+        await Expect(Page.Locator("#model-dialog")).ToBeVisibleAsync();
+        await Page.Locator("#custom-model-input").FillAsync("neon");
+        await Page.Locator("#btn-submit-model").ClickAsync();
+        await Expect(modelPickerBtn).ToHaveAttributeAsync("data-model-id", "neon");
+        await Expect(Page.Locator("#chat-model-label")).ToHaveTextAsync("Neon");
+
+        // 3. Last N messages, collapsed tool summary, rich @aiursoft/uistack-markdown-ui GFM rendering, and <options> chips
         await Expect(Page.Locator(".tool-pill-line")).ToContainTextAsync("run_command \u00d72");
         var mdBody = Page.Locator(".msg-row-agent .msg-body.markdown-content").First;
         await Expect(mdBody.Locator("h3")).ToHaveTextAsync("Root Cause Analysis");
@@ -95,20 +121,23 @@ public class LightHappierBrowserTests : BrowserTestBase
             await Page.ScreenshotAsync(new() { Path = screenshotTarget });
         }
 
-        // 3. Tapping an <options> chip sends a message immediately
+        // 4. Tapping an <options> chip sends a message immediately
         await runTestsChip.ClickAsync();
         await Expect(Page.Locator(".msg-row-user .msg-bubble").Last).ToHaveTextAsync("Run tests");
 
-        // 4. Spawning a new session via the dialog modal
+        // 5. Spawning a new session via the dialog modal (with optional modelId)
         await Page.Locator("#btn-new-session").ClickAsync();
         await Expect(Page.Locator("#spawn-dialog")).ToBeVisibleAsync();
         await Expect(Page.Locator("#spawn-machine option").First).ToContainTextAsync("proart-worker");
 
         await Page.Locator("#spawn-directory").FillAsync("/home/anduin/new-work");
+        await Page.Locator("#spawn-model").FillAsync("carbon");
         await Page.Locator("#spawn-initial-msg").FillAsync("Hello from Playwright!");
         await Page.Locator("#btn-submit-spawn").ClickAsync();
 
         await Expect(Page.Locator("#chat-title")).ToContainTextAsync("Spawned in new-work");
+        await Expect(Page.Locator("#btn-model-picker")).ToHaveAttributeAsync("data-model-id", "carbon");
+        await Expect(Page.Locator("#chat-model-label")).ToHaveTextAsync("Carbon");
         await Expect(Page.Locator(".msg-row-user .msg-bubble").First).ToHaveTextAsync("Hello from Playwright!");
     }
 

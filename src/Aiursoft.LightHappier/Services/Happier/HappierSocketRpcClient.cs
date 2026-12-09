@@ -58,6 +58,18 @@ public class HappierSocketRpcClient(ILogger<HappierSocketRpcClient> logger) : IS
         return $"42{ackId}{args.ToString(Formatting.None)}";
     }
 
+    public static string BuildUpdateMetadataPacket(int ackId, string sessionId, int expectedVersion, string metadataWirePayload)
+    {
+        var payload = new JObject
+        {
+            ["sid"] = sessionId,
+            ["expectedVersion"] = expectedVersion,
+            ["metadata"] = metadataWirePayload
+        };
+        var args = new JArray("update-metadata", payload);
+        return $"42{ackId}{args.ToString(Formatting.None)}";
+    }
+
     public static HappierRpcEnvelope? TryParseRpcAckPacket(string packet, int expectedAckId)
     {
         var prefix = $"43{expectedAckId}";
@@ -97,6 +109,36 @@ public class HappierSocketRpcClient(ILogger<HappierSocketRpcClient> logger) : IS
         };
     }
 
+    public static HappierMetadataUpdateAck? TryParseUpdateMetadataAckPacket(string packet, int expectedAckId)
+    {
+        var prefix = $"43{expectedAckId}";
+        if (!packet.StartsWith(prefix, StringComparison.Ordinal))
+        {
+            return null;
+        }
+
+        var jsonPayload = packet[prefix.Length..].Trim();
+        if (string.IsNullOrEmpty(jsonPayload))
+        {
+            return new HappierMetadataUpdateAck { Result = "empty_ack" };
+        }
+
+        var array = JArray.Parse(jsonPayload);
+        if (array.Count == 0 || array[0] is not JObject first)
+        {
+            return new HappierMetadataUpdateAck { Result = "invalid_ack" };
+        }
+
+        return new HappierMetadataUpdateAck
+        {
+            Result = first["result"]?.Value<string>() ?? string.Empty,
+            Version = first["version"]?.Value<int?>(),
+            Metadata = first["metadata"]?.Type == JTokenType.String
+                ? first["metadata"]!.Value<string>()
+                : first["metadata"]?.ToString(Formatting.None)
+        };
+    }
+
     public static string? TryParseConnectErrorPacket(string packet)
     {
         if (!packet.StartsWith("44", StringComparison.Ordinal))
@@ -129,6 +171,50 @@ public class HappierSocketRpcClient(ILogger<HappierSocketRpcClient> logger) : IS
         string? sessionId = null,
         int timeoutMs = 20000,
         CancellationToken cancellationToken = default)
+    {
+        var rpcPacket = BuildRpcCallPacket(AckId, method, encodedParams, timeoutMs);
+        return await ExchangeSingleAckAsync(
+            serverUrl: serverUrl,
+            token: token,
+            sessionId: sessionId,
+            outboundPacket: rpcPacket,
+            ackParser: frame => TryParseRpcAckPacket(frame, AckId),
+            operationLabel: method,
+            timeoutMs: timeoutMs,
+            cancellationToken: cancellationToken);
+    }
+
+    public virtual async Task<HappierMetadataUpdateAck> EmitUpdateMetadataAsync(
+        string serverUrl,
+        string token,
+        string sessionId,
+        int expectedVersion,
+        string metadataWirePayload,
+        int timeoutMs = 6000,
+        CancellationToken cancellationToken = default)
+    {
+        var packet = BuildUpdateMetadataPacket(AckId, sessionId, expectedVersion, metadataWirePayload);
+        return await ExchangeSingleAckAsync(
+            serverUrl: serverUrl,
+            token: token,
+            sessionId: sessionId,
+            outboundPacket: packet,
+            ackParser: frame => TryParseUpdateMetadataAckPacket(frame, AckId),
+            operationLabel: "update-metadata",
+            timeoutMs: timeoutMs,
+            cancellationToken: cancellationToken);
+    }
+
+    private async Task<TAck> ExchangeSingleAckAsync<TAck>(
+        string serverUrl,
+        string token,
+        string? sessionId,
+        string outboundPacket,
+        Func<string, TAck?> ackParser,
+        string operationLabel,
+        int timeoutMs,
+        CancellationToken cancellationToken)
+        where TAck : class
     {
         var wsUri = BuildWebSocketUri(serverUrl);
         using var timeoutCts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
@@ -177,18 +263,17 @@ public class HappierSocketRpcClient(ILogger<HappierSocketRpcClient> logger) : IS
             }
         }
 
-        // 2. Emit rpc-call with Ack ID 1
-        var rpcPacket = BuildRpcCallPacket(AckId, method, encodedParams, timeoutMs);
-        await SendTextMessageAsync(ws, rpcPacket, ct);
+        // 2. Emit Socket.IO event with Ack ID 1
+        await SendTextMessageAsync(ws, outboundPacket, ct);
 
         // 3. Read frames until Ack ('431[...]') arrives
-        HappierRpcEnvelope? rpcEnvelope = null;
-        while (rpcEnvelope is null)
+        TAck? parsedAck = null;
+        while (parsedAck is null)
         {
             var frame = await ReceiveTextMessageAsync(ws, ct);
             if (frame is null)
             {
-                throw new HappierApiException("Happier WebSocket closed before RPC response.", "socket_closed", 502);
+                throw new HappierApiException("Happier WebSocket closed before acknowledgement.", "socket_closed", 502);
             }
 
             if (frame.StartsWith('2'))
@@ -199,10 +284,10 @@ public class HappierSocketRpcClient(ILogger<HappierSocketRpcClient> logger) : IS
 
             if (frame.StartsWith('1') || frame.StartsWith("41", StringComparison.Ordinal))
             {
-                throw new HappierApiException("Happier server disconnected RPC session.", "socket_disconnected", 502);
+                throw new HappierApiException("Happier server disconnected Socket.IO session.", "socket_disconnected", 502);
             }
 
-            rpcEnvelope = TryParseRpcAckPacket(frame, AckId);
+            parsedAck = ackParser(frame);
         }
 
         // 4. Best-effort polite disconnect
@@ -214,10 +299,10 @@ public class HappierSocketRpcClient(ILogger<HappierSocketRpcClient> logger) : IS
         }
         catch (Exception ex)
         {
-            logger.LogDebug(ex, "Ignored WebSocket close error after RPC {Method}.", method);
+            logger.LogDebug(ex, "Ignored WebSocket close error after {Operation}.", operationLabel);
         }
 
-        return rpcEnvelope;
+        return parsedAck;
     }
 
     private static async Task SendTextMessageAsync(ClientWebSocket ws, string text, CancellationToken ct)
