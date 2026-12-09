@@ -1,5 +1,6 @@
 using System.Net;
 using System.Net.Http.Headers;
+using System.Net.WebSockets;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -21,6 +22,7 @@ public partial class HappierService(
     ILogger<HappierService> logger) : IScopedDependency
 {
     private const string PinnedOrderCacheKey = "happier-pinned-order-map";
+    private const string BackendModelsCachePrefix = "happier-backend-models:";
     private const long TerminalActivitySkewMs = 1000;
 
     private static readonly IReadOnlyList<HappierBackendOptionDto> BuiltInBackends =
@@ -31,6 +33,24 @@ public partial class HappierService(
         new() { Id = "gemini", Label = "Gemini CLI" },
         new() { Id = "opencode", Label = "OpenCode" }
     ];
+
+    private static readonly IReadOnlyDictionary<string, List<HappierModelOptionDto>> StaticBackendModels =
+        new Dictionary<string, List<HappierModelOptionDto>>(StringComparer.OrdinalIgnoreCase)
+        {
+            ["claude"] =
+            [
+                new() { Id = "claude-sonnet-4-6", Name = "Sonnet 4.6", Description = "Balanced Claude model for everyday coding and analysis." },
+                new() { Id = "claude-opus-4-6", Name = "Opus 4.6", Description = "Highest-capability Claude model for complex reasoning." },
+                new() { Id = "claude-haiku-4-5", Name = "Haiku 4.5", Description = "Fastest Claude model for lower-latency replies." }
+            ],
+            ["gemini"] =
+            [
+                new() { Id = "auto", Name = "Auto", Description = "Let Gemini CLI choose the best available model." },
+                new() { Id = "gemini-2.5-pro", Name = "Gemini 2.5 Pro", Description = "Best for complex reasoning and longer-running tasks." },
+                new() { Id = "gemini-2.5-flash", Name = "Gemini 2.5 Flash", Description = "Fast, balanced Gemini model for general-purpose work." },
+                new() { Id = "gemini-3.1-pro-preview", Name = "Gemini 3.1 Pro Preview", Description = "Preview Gemini 3.1 model with stronger coding depth." }
+            ]
+        };
 
     [GeneratedRegex(@"(?is)<options>\s*(.*?)\s*</options>\s*$")]
     private static partial Regex TrailingOptionsBlockRegex();
@@ -54,7 +74,19 @@ public partial class HappierService(
         string Backend,
         string PermissionMode,
         JObject? BackendTarget,
-        bool IsSystemSession);
+        bool IsSystemSession,
+        string? CurrentModelId,
+        bool ModelPendingSync,
+        string? OverrideState,
+        string? OverrideModelId,
+        long OverrideUpdatedAt,
+        IReadOnlyList<HappierModelOptionDto> AvailableModels);
+
+    private sealed record ParsedModelsState(
+        string CurrentModelId,
+        long UpdatedAt,
+        List<HappierModelOptionDto> AvailableModels,
+        JArray RawAvailableModels);
 
     private sealed record RawSessionRow(
         string Id,
@@ -163,7 +195,7 @@ public partial class HappierService(
                 continue;
             }
 
-            var (summary, isSystemSession) = BuildSessionSummary(cfg, row, pinnedOrderMap);
+            var (summary, isSystemSession) = BuildSessionSummary(cfg, row, pinnedOrderMap, includeAvailableModels: false);
             if (isSystemSession)
             {
                 continue;
@@ -312,98 +344,122 @@ public partial class HappierService(
         var rawSession = await FetchSingleSessionAsync(cfg, cleanSessionId, ct);
         var encCtx = GetOrResolveSessionEncryptionContext(cfg.Credentials!, rawSession);
 
-        var currentVersion = rawSession.MetadataVersion;
-        var currentMetadataRaw = rawSession.Metadata;
-        var client = httpClientFactory.CreateClient("Happier");
-        var patchUrl = $"{cfg.ServerUrl}/v2/sessions/{Uri.EscapeDataString(cleanSessionId)}";
-
-        for (var attempt = 0; attempt < 2; attempt++)
-        {
-            JObject metaObj;
-            if (string.IsNullOrWhiteSpace(currentMetadataRaw))
+        var (newVersion, _) = await PatchSessionMetadataViaHttpAsync(
+            cfg,
+            cleanSessionId,
+            rawSession,
+            encCtx,
+            metaObj =>
             {
-                metaObj = new JObject();
-            }
-            else
-            {
-                var decrypted = HappierCrypto.DecryptFromBase64(encCtx, currentMetadataRaw) as JObject
-                                ?? ParseLooseJson(currentMetadataRaw) as JObject;
-                if (decrypted is null)
+                metaObj["summary"] = new JObject
                 {
-                    throw new HappierApiException(
-                        "Failed to decrypt existing session metadata; aborting rename to prevent data loss.",
-                        "metadata_decrypt_failed",
-                        502);
-                }
-
-                metaObj = (JObject)decrypted.DeepClone();
-            }
-
-            var nowMs = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
-            metaObj["summary"] = new JObject
-            {
-                ["text"] = cleanTitle,
-                ["updatedAt"] = nowMs
-            };
-
-            var ciphertext = HappierCrypto.EncryptToBase64(encCtx, metaObj);
-            var patchBody = new JObject
-            {
-                ["metadata"] = new JObject
-                {
-                    ["ciphertext"] = ciphertext,
-                    ["expectedVersion"] = currentVersion
-                }
-            };
-
-            using var patchReq = CreateAuthorizedRequest(HttpMethod.Patch, patchUrl, cfg.Credentials!.Token, patchBody);
-            using var patchResp = await client.SendAsync(patchReq, ct);
-            await EnsureSuccessAsync(patchResp, "/v2/sessions/:id", ct);
-
-            var respRaw = await patchResp.Content.ReadAsStringAsync(ct);
-            var respObj = ParseLooseJson(respRaw) as JObject;
-            if (respObj?["success"]?.Value<bool>() == true)
-            {
-                var newVersion = respObj["metadata"]?["version"]?.Value<int>() ?? (currentVersion + 1);
-                memoryCache.Remove($"happier-session-meta:{cleanSessionId}:v{currentVersion}");
-                memoryCache.Remove($"happier-session-meta:{cleanSessionId}:v{newVersion}");
-
-                return new HappierRenameSessionResponse
-                {
-                    Ok = true,
-                    Title = cleanTitle,
-                    MetadataVersion = newVersion
+                    ["text"] = cleanTitle,
+                    ["updatedAt"] = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()
                 };
-            }
+            },
+            "Failed to decrypt existing session metadata; aborting rename to prevent data loss.",
+            ct);
 
-            if (attempt == 0 &&
-                string.Equals(respObj?["error"]?.Value<string>(), "version-mismatch", StringComparison.Ordinal))
-            {
-                currentVersion = respObj?["metadata"]?["version"]?.Value<int>() ?? currentVersion;
-                if (respObj?["metadata"]?["value"] is { Type: JTokenType.String } latestVal)
-                {
-                    currentMetadataRaw = latestVal.Value<string>();
-                }
-                else
-                {
-                    var refreshed = await FetchSingleSessionAsync(cfg, cleanSessionId, ct);
-                    currentVersion = refreshed.MetadataVersion;
-                    currentMetadataRaw = refreshed.Metadata;
-                }
+        return new HappierRenameSessionResponse
+        {
+            Ok = true,
+            Title = cleanTitle,
+            MetadataVersion = newVersion
+        };
+    }
 
-                continue;
-            }
+    public async Task<HappierSetModelResponse> SetSessionModelAsync(
+        string sessionId,
+        HappierSetModelRequest input,
+        CancellationToken ct = default)
+    {
+        var cfg = await RequireConfiguredAsync();
+        var cleanSessionId = RequireSessionId(sessionId);
 
-            throw new HappierApiException(
-                "Session metadata version conflict on Happier server; please retry.",
-                "version_mismatch",
-                409);
+        var cleanModelId = input.ModelId?.Trim() ?? string.Empty;
+        if (string.Equals(cleanModelId, "default", StringComparison.OrdinalIgnoreCase))
+        {
+            cleanModelId = string.Empty;
         }
 
-        throw new HappierApiException(
-            "Session metadata version conflict on Happier server; please retry.",
-            "version_mismatch",
-            409);
+        var rawSession = await FetchSingleSessionAsync(cfg, cleanSessionId, ct);
+        var encCtx = GetOrResolveSessionEncryptionContext(cfg.Credentials!, rawSession);
+
+        void ApplyOverride(JObject metaObj)
+        {
+            ApplyModelOverrideToMetadata(metaObj, cleanModelId, DateTimeOffset.UtcNow.ToUnixTimeMilliseconds());
+        }
+
+        string transport;
+        int finalVersion;
+        string finalWireMetadata;
+
+        // 1. Prefer session-scoped Socket.IO "update-metadata" so live ACP / CLI runners receive an immediate
+        //    "update-session" broadcast and hot-switch runtime models (e.g. neon -> carbon) without restart.
+        var socketOutcome = await TryUpdateSessionMetadataViaSocketAsync(
+            cfg,
+            cleanSessionId,
+            rawSession,
+            encCtx,
+            ApplyOverride,
+            ct);
+
+        if (socketOutcome.Succeeded)
+        {
+            transport = "socket";
+            finalVersion = socketOutcome.NewVersion;
+            finalWireMetadata = socketOutcome.NewWireMetadata;
+        }
+        else
+        {
+            // 2. Resilient HTTP PATCH fallback when WebSocket upgrade is unavailable or timed out.
+            var refreshed = await FetchSingleSessionAsync(cfg, cleanSessionId, ct);
+            (finalVersion, finalWireMetadata) = await PatchSessionMetadataViaHttpAsync(
+                cfg,
+                cleanSessionId,
+                refreshed,
+                encCtx,
+                ApplyOverride,
+                "Failed to decrypt existing session metadata; aborting model switch to prevent data loss.",
+                ct);
+            transport = "http-patch";
+        }
+
+        // Re-fetch latest session row so if a live runner immediately acknowledged and updated sessionModelsV1 /
+        // sessionAppliedModelV1, we reflect the settled state right away.
+        RawSessionRow latestRow;
+        try
+        {
+            latestRow = await FetchSingleSessionAsync(cfg, cleanSessionId, ct);
+        }
+        catch
+        {
+            latestRow = rawSession with
+            {
+                MetadataVersion = finalVersion,
+                Metadata = finalWireMetadata
+            };
+        }
+
+        memoryCache.Remove($"happier-session-meta:{cleanSessionId}:v{rawSession.MetadataVersion}");
+        memoryCache.Remove($"happier-session-meta:{cleanSessionId}:v{finalVersion}");
+        memoryCache.Remove($"happier-session-meta:{cleanSessionId}:v{latestRow.MetadataVersion}");
+
+        var (updatedSummary, _) = BuildSessionSummary(
+            cfg,
+            latestRow,
+            GetCachedPinnedOrderMap(),
+            includeAvailableModels: true);
+
+        return new HappierSetModelResponse
+        {
+            Ok = true,
+            CurrentModelId = updatedSummary.CurrentModelId,
+            ModelPendingSync = updatedSummary.ModelPendingSync,
+            Transport = transport,
+            MetadataVersion = latestRow.MetadataVersion,
+            Session = updatedSummary
+        };
     }
 
     public async Task<HappierMessagesResponse> GetRecentMessagesAsync(
@@ -418,7 +474,11 @@ public partial class HappierService(
         var clampedLimit = Math.Clamp(limit, 1, 50);
 
         var rawSession = await FetchSingleSessionAsync(cfg, cleanSessionId, ct);
-        var (sessionSummary, _) = BuildSessionSummary(cfg, rawSession, GetCachedPinnedOrderMap());
+        var (sessionSummary, _) = BuildSessionSummary(
+            cfg,
+            rawSession,
+            GetCachedPinnedOrderMap(),
+            includeAvailableModels: true);
         var encCtx = GetOrResolveSessionEncryptionContext(cfg.Credentials!, rawSession);
 
         // Fast-path delta poll: when upstream session seq hasn't advanced, zero message fetches needed!
@@ -530,6 +590,24 @@ public partial class HappierService(
             ? cachedMeta.PermissionMode
             : cfg.DefaultPermissionMode;
 
+        var msgMeta = new JObject
+        {
+            ["sentFrom"] = "cli",
+            ["source"] = "ui",
+            ["permissionMode"] = permissionMode
+        };
+
+        if (string.Equals(cachedMeta.OverrideState, "set", StringComparison.Ordinal) &&
+            !string.IsNullOrWhiteSpace(cachedMeta.OverrideModelId))
+        {
+            msgMeta["model"] = cachedMeta.OverrideModelId;
+        }
+        else if (string.Equals(cachedMeta.OverrideState, "cleared", StringComparison.Ordinal) &&
+                 cachedMeta.OverrideUpdatedAt > 0)
+        {
+            msgMeta["model"] = JValue.CreateNull();
+        }
+
         var record = new JObject
         {
             ["role"] = "user",
@@ -538,12 +616,7 @@ public partial class HappierService(
                 ["type"] = "text",
                 ["text"] = text
             },
-            ["meta"] = new JObject
-            {
-                ["sentFrom"] = "cli",
-                ["source"] = "ui",
-                ["permissionMode"] = permissionMode
-            }
+            ["meta"] = msgMeta
         };
 
         var pendingBody = new JObject
@@ -642,6 +715,16 @@ public partial class HappierService(
                     ["initialTranscriptAfterSeq"] = Math.Max(0, rawSession.Seq)
                 };
 
+                if (string.Equals(cachedMeta.OverrideState, "set", StringComparison.Ordinal) &&
+                    !string.IsNullOrWhiteSpace(cachedMeta.OverrideModelId))
+                {
+                    resumePayload["modelId"] = cachedMeta.OverrideModelId;
+                    if (cachedMeta.OverrideUpdatedAt > 0)
+                    {
+                        resumePayload["modelUpdatedAt"] = cachedMeta.OverrideUpdatedAt;
+                    }
+                }
+
                 var encodedResume = machineEnc.Variant == HappierEncryptionVariant.Plain
                     ? (JToken)resumePayload
                     : new JValue(HappierCrypto.EncryptToBase64(machineEnc, resumePayload));
@@ -675,12 +758,15 @@ public partial class HappierService(
     public async Task<HappierSpawnTargetsResponse> ListSpawnTargetsAsync(CancellationToken ct = default)
     {
         var cfg = await ResolveRuntimeConfigAsync();
+        var modelsByBackend = BuildModelsByBackendCatalog();
+
         if (cfg.Credentials is null)
         {
             return new HappierSpawnTargetsResponse
             {
                 Configured = false,
                 Backends = BuiltInBackends.ToList(),
+                ModelsByBackend = modelsByBackend,
                 DefaultDirectory = cfg.DefaultDirectory,
                 DefaultBackend = cfg.DefaultBackend,
                 DefaultPermissionMode = cfg.DefaultPermissionMode
@@ -719,6 +805,7 @@ public partial class HappierService(
             Machines = orderedMachines,
             RecentDirectories = recentDirs,
             Backends = BuiltInBackends.ToList(),
+            ModelsByBackend = modelsByBackend,
             DefaultMachineId = defaultMachineId,
             DefaultDirectory = cfg.DefaultDirectory,
             DefaultBackend = cfg.DefaultBackend,
@@ -786,6 +873,14 @@ public partial class HappierService(
             ["approvedNewDirectoryCreation"] = true
         };
 
+        var requestedModelId = input.ModelId?.Trim();
+        if (!string.IsNullOrWhiteSpace(requestedModelId) &&
+            !string.Equals(requestedModelId, "default", StringComparison.OrdinalIgnoreCase))
+        {
+            spawnPayload["modelId"] = requestedModelId;
+            spawnPayload["modelUpdatedAt"] = nowMs;
+        }
+
         var initialMessage = input.InitialMessage?.Trim();
         if (!string.IsNullOrWhiteSpace(initialMessage))
         {
@@ -843,7 +938,7 @@ public partial class HappierService(
             try
             {
                 var rawSession = await FetchSingleSessionAsync(cfg, sessionId, ct);
-                (createdSummary, _) = BuildSessionSummary(cfg, rawSession, pinnedMap);
+                (createdSummary, _) = BuildSessionSummary(cfg, rawSession, pinnedMap, includeAvailableModels: true);
                 break;
             }
             catch (HappierApiException ex) when (ex.StatusCode == 404 && attempt < 11)
@@ -858,6 +953,276 @@ public partial class HappierService(
             SessionId = sessionId,
             Session = createdSummary
         };
+    }
+
+    public static void ApplyModelOverrideToMetadata(JObject metaObj, string? desiredModelId, long desiredUpdatedAt)
+    {
+        var cleanModel = desiredModelId?.Trim() ?? string.Empty;
+        if (string.Equals(cleanModel, "default", StringComparison.OrdinalIgnoreCase))
+        {
+            cleanModel = string.Empty;
+        }
+
+        var prevOverrideUpdatedAt = ConvertToLong(metaObj["modelOverrideV1"]?["updatedAt"] is JValue jv ? jv.Value : null);
+        var emittedUpdatedAt = Math.Max(desiredUpdatedAt, prevOverrideUpdatedAt + 1);
+
+        metaObj["modelOverrideV1"] = new JObject
+        {
+            ["v"] = 1,
+            ["updatedAt"] = emittedUpdatedAt,
+            ["modelId"] = string.IsNullOrEmpty(cleanModel) ? JValue.CreateNull() : new JValue(cleanModel)
+        };
+
+        // Retire config option overrides owned by the provider-confirmed previous model (matching Happier publish.ts).
+        var modelsState = ReadNewestModelsState(metaObj);
+        if (modelsState is null ||
+            string.IsNullOrWhiteSpace(modelsState.CurrentModelId) ||
+            string.Equals(modelsState.CurrentModelId, cleanModel, StringComparison.Ordinal))
+        {
+            return;
+        }
+
+        var prevModelObj = modelsState.RawAvailableModels
+            .OfType<JObject>()
+            .FirstOrDefault(m => string.Equals(m["id"]?.Value<string>()?.Trim(), modelsState.CurrentModelId, StringComparison.Ordinal));
+        if (prevModelObj?["modelOptions"] is not JArray modelOptsArr || modelOptsArr.Count == 0)
+        {
+            return;
+        }
+
+        var optionIds = modelOptsArr
+            .OfType<JObject>()
+            .Select(o => o["id"]?.Value<string>()?.Trim())
+            .Where(id => !string.IsNullOrWhiteSpace(id))
+            .Select(id => id!)
+            .Distinct(StringComparer.Ordinal)
+            .ToList();
+        if (optionIds.Count == 0)
+        {
+            return;
+        }
+
+        var prevRoot = ReadNewestConfigOptionOverridesRoot(metaObj);
+        var prevRootUpdatedAt = prevRoot is not null
+            ? ConvertToLong(prevRoot["updatedAt"] is JValue rJv ? rJv.Value : null)
+            : 0;
+        var nextOverrides = prevRoot?["overrides"] is JObject existingOverrides
+            ? (JObject)existingOverrides.DeepClone()
+            : new JObject();
+
+        var maxEntryUpdatedAt = prevRootUpdatedAt;
+        var mutatedAny = false;
+        foreach (var configId in optionIds)
+        {
+            var existingEntry = nextOverrides[configId] as JObject;
+            var entryUpdatedAt = existingEntry is not null
+                ? ConvertToLong(existingEntry["updatedAt"] is JValue eJv ? eJv.Value : null)
+                : 0;
+            if (entryUpdatedAt > emittedUpdatedAt)
+            {
+                continue;
+            }
+
+            var tombstoneTs = Math.Max(emittedUpdatedAt + 1, entryUpdatedAt + 1);
+            nextOverrides[configId] = new JObject
+            {
+                ["updatedAt"] = tombstoneTs,
+                ["value"] = JValue.CreateNull()
+            };
+            maxEntryUpdatedAt = Math.Max(maxEntryUpdatedAt, tombstoneTs);
+            mutatedAny = true;
+        }
+
+        if (!mutatedAny)
+        {
+            return;
+        }
+
+        var nextRoot = new JObject
+        {
+            ["v"] = 1,
+            ["updatedAt"] = maxEntryUpdatedAt,
+            ["overrides"] = nextOverrides
+        };
+        metaObj["sessionConfigOptionOverridesV1"] = nextRoot;
+        metaObj["acpConfigOptionOverridesV1"] = (JObject)nextRoot.DeepClone();
+    }
+
+    private async Task<(bool Succeeded, int NewVersion, string NewWireMetadata)> TryUpdateSessionMetadataViaSocketAsync(
+        ResolvedHappierConfig cfg,
+        string cleanSessionId,
+        RawSessionRow rawSession,
+        HappierEncryptionContext encCtx,
+        Action<JObject> mutateMetadata,
+        CancellationToken ct)
+    {
+        var currentVersion = rawSession.MetadataVersion;
+        var currentMetadataRaw = rawSession.Metadata;
+
+        for (var attempt = 0; attempt < 3; attempt++)
+        {
+            var metaObj = DecryptOrCloneMetadataForMutation(
+                encCtx,
+                currentMetadataRaw,
+                "Failed to decrypt existing session metadata; aborting model switch to prevent data loss.");
+            mutateMetadata(metaObj);
+
+            var wirePayload = SerializeMetadataForWire(encCtx, metaObj);
+            HappierMetadataUpdateAck ack;
+            try
+            {
+                ack = await socketRpcClient.EmitUpdateMetadataAsync(
+                    serverUrl: cfg.ServerUrl,
+                    token: cfg.Credentials!.Token,
+                    sessionId: cleanSessionId,
+                    expectedVersion: currentVersion,
+                    metadataWirePayload: wirePayload,
+                    timeoutMs: 5000,
+                    cancellationToken: ct);
+            }
+            catch (HappierApiException ex) when (string.Equals(ex.Code, "socket_auth_error", StringComparison.Ordinal))
+            {
+                throw;
+            }
+            catch (OperationCanceledException) when (ct.IsCancellationRequested)
+            {
+                throw;
+            }
+            catch (Exception ex) when (ex is HappierApiException or WebSocketException or HttpRequestException or TimeoutException or TaskCanceledException)
+            {
+                logger.LogDebug(ex, "Socket.IO update-metadata unavailable for session {SessionId}; falling back to HTTP PATCH.", cleanSessionId);
+                return (false, currentVersion, wirePayload);
+            }
+
+            if (string.Equals(ack.Result, "success", StringComparison.OrdinalIgnoreCase))
+            {
+                var newVersion = ack.Version ?? (currentVersion + 1);
+                var nextWire = !string.IsNullOrWhiteSpace(ack.Metadata) ? ack.Metadata! : wirePayload;
+                return (true, newVersion, nextWire);
+            }
+
+            if (string.Equals(ack.Result, "version-mismatch", StringComparison.OrdinalIgnoreCase) && attempt < 2)
+            {
+                if (ack.Version.HasValue && !string.IsNullOrWhiteSpace(ack.Metadata))
+                {
+                    currentVersion = ack.Version.Value;
+                    currentMetadataRaw = ack.Metadata;
+                }
+                else
+                {
+                    var refreshed = await FetchSingleSessionAsync(cfg, cleanSessionId, ct);
+                    currentVersion = refreshed.MetadataVersion;
+                    currentMetadataRaw = refreshed.Metadata;
+                }
+
+                continue;
+            }
+
+            logger.LogDebug("Socket.IO update-metadata returned '{Result}' for session {SessionId}; falling back to HTTP PATCH.", ack.Result, cleanSessionId);
+            return (false, currentVersion, wirePayload);
+        }
+
+        return (false, currentVersion, currentMetadataRaw ?? string.Empty);
+    }
+
+    private async Task<(int NewVersion, string NewWireMetadata)> PatchSessionMetadataViaHttpAsync(
+        ResolvedHappierConfig cfg,
+        string cleanSessionId,
+        RawSessionRow rawSession,
+        HappierEncryptionContext encCtx,
+        Action<JObject> mutateMetadata,
+        string decryptFailureMessage,
+        CancellationToken ct)
+    {
+        var currentVersion = rawSession.MetadataVersion;
+        var currentMetadataRaw = rawSession.Metadata;
+        var client = httpClientFactory.CreateClient("Happier");
+        var patchUrl = $"{cfg.ServerUrl}/v2/sessions/{Uri.EscapeDataString(cleanSessionId)}";
+
+        for (var attempt = 0; attempt < 2; attempt++)
+        {
+            var metaObj = DecryptOrCloneMetadataForMutation(encCtx, currentMetadataRaw, decryptFailureMessage);
+            mutateMetadata(metaObj);
+
+            var wirePayload = SerializeMetadataForWire(encCtx, metaObj);
+            var patchBody = new JObject
+            {
+                ["metadata"] = new JObject
+                {
+                    ["ciphertext"] = wirePayload,
+                    ["expectedVersion"] = currentVersion
+                }
+            };
+
+            using var patchReq = CreateAuthorizedRequest(HttpMethod.Patch, patchUrl, cfg.Credentials!.Token, patchBody);
+            using var patchResp = await client.SendAsync(patchReq, ct);
+            await EnsureSuccessAsync(patchResp, "/v2/sessions/:id", ct);
+
+            var respRaw = await patchResp.Content.ReadAsStringAsync(ct);
+            var respObj = ParseLooseJson(respRaw) as JObject;
+            if (respObj?["success"]?.Value<bool>() == true)
+            {
+                var newVersion = respObj["metadata"]?["version"]?.Value<int>() ?? (currentVersion + 1);
+                memoryCache.Remove($"happier-session-meta:{cleanSessionId}:v{currentVersion}");
+                memoryCache.Remove($"happier-session-meta:{cleanSessionId}:v{newVersion}");
+                return (newVersion, wirePayload);
+            }
+
+            if (attempt == 0 &&
+                string.Equals(respObj?["error"]?.Value<string>(), "version-mismatch", StringComparison.Ordinal))
+            {
+                currentVersion = respObj?["metadata"]?["version"]?.Value<int>() ?? currentVersion;
+                if (respObj?["metadata"]?["value"] is { Type: JTokenType.String } latestVal)
+                {
+                    currentMetadataRaw = latestVal.Value<string>();
+                }
+                else
+                {
+                    var refreshed = await FetchSingleSessionAsync(cfg, cleanSessionId, ct);
+                    currentVersion = refreshed.MetadataVersion;
+                    currentMetadataRaw = refreshed.Metadata;
+                }
+
+                continue;
+            }
+
+            throw new HappierApiException(
+                "Session metadata version conflict on Happier server; please retry.",
+                "version_mismatch",
+                409);
+        }
+
+        throw new HappierApiException(
+            "Session metadata version conflict on Happier server; please retry.",
+            "version_mismatch",
+            409);
+    }
+
+    private static JObject DecryptOrCloneMetadataForMutation(
+        HappierEncryptionContext encCtx,
+        string? currentMetadataRaw,
+        string decryptFailureMessage)
+    {
+        if (string.IsNullOrWhiteSpace(currentMetadataRaw))
+        {
+            return new JObject();
+        }
+
+        var decrypted = HappierCrypto.DecryptFromBase64(encCtx, currentMetadataRaw) as JObject
+                        ?? ParseLooseJson(currentMetadataRaw) as JObject;
+        if (decrypted is null)
+        {
+            throw new HappierApiException(decryptFailureMessage, "metadata_decrypt_failed", 502);
+        }
+
+        return (JObject)decrypted.DeepClone();
+    }
+
+    private static string SerializeMetadataForWire(HappierEncryptionContext encCtx, JObject metaObj)
+    {
+        return encCtx.Variant == HappierEncryptionVariant.Plain
+            ? metaObj.ToString(Formatting.None)
+            : HappierCrypto.EncryptToBase64(encCtx, metaObj);
     }
 
     public static string CreateSpawnPendingFirstInputLocalId(string spawnNonce)
@@ -2025,7 +2390,8 @@ public partial class HappierService(
     private (HappierSessionSummaryDto Summary, bool IsSystemSession) BuildSessionSummary(
         ResolvedHappierConfig cfg,
         RawSessionRow row,
-        IReadOnlyDictionary<string, int> pinnedOrderMap)
+        IReadOnlyDictionary<string, int> pinnedOrderMap,
+        bool includeAvailableModels = false)
     {
         var meta = GetOrDecryptSessionMetadata(cfg, row);
         var archived = row.ArchivedAt is > 0;
@@ -2049,6 +2415,11 @@ public partial class HappierService(
             MachineId = meta.MachineId,
             Backend = meta.Backend,
             PermissionMode = meta.PermissionMode,
+            CurrentModelId = meta.CurrentModelId,
+            ModelPendingSync = meta.ModelPendingSync,
+            AvailableModels = includeAvailableModels
+                ? ResolveAvailableModels(meta.Backend, meta.AvailableModels)
+                : null,
             Section = section,
             Pinned = isPinned,
             PinnedOrder = isPinned ? pinOrder : null,
@@ -2119,6 +2490,14 @@ public partial class HappierService(
             };
         }
 
+        var (currentModelId, modelPendingSync, overrideState, overrideModelId, overrideUpdatedAt, availableModels) =
+            ExtractSessionModelState(metaObj);
+
+        if (!isSystemSession && !string.IsNullOrWhiteSpace(backend) && availableModels.Count > 0)
+        {
+            memoryCache.Set($"{BackendModelsCachePrefix}{backend.ToLowerInvariant()}", availableModels, TimeSpan.FromHours(12));
+        }
+
         var parsed = new CachedSessionMetadata(
             Title: title,
             Path: path,
@@ -2127,7 +2506,13 @@ public partial class HappierService(
             Backend: backend,
             PermissionMode: permissionMode,
             BackendTarget: backendTarget,
-            IsSystemSession: isSystemSession);
+            IsSystemSession: isSystemSession,
+            CurrentModelId: currentModelId,
+            ModelPendingSync: modelPendingSync,
+            OverrideState: overrideState,
+            OverrideModelId: overrideModelId,
+            OverrideUpdatedAt: overrideUpdatedAt,
+            AvailableModels: availableModels);
 
         memoryCache.Set(cacheKey, parsed, new MemoryCacheEntryOptions
         {
@@ -2135,6 +2520,209 @@ public partial class HappierService(
         });
 
         return parsed;
+    }
+
+    private static (
+        string? CurrentModelId,
+        bool ModelPendingSync,
+        string? OverrideState,
+        string? OverrideModelId,
+        long OverrideUpdatedAt,
+        List<HappierModelOptionDto> AvailableModels)
+        ExtractSessionModelState(JObject? metaObj)
+    {
+        if (metaObj is null)
+        {
+            return (null, false, null, null, 0, []);
+        }
+
+        var modelsState = ReadNewestModelsState(metaObj);
+        var availableModels = modelsState?.AvailableModels ?? [];
+
+        string? providerModelId = null;
+        long providerUpdatedAt = 0;
+
+        if (modelsState is not null && !string.IsNullOrWhiteSpace(modelsState.CurrentModelId))
+        {
+            providerModelId = modelsState.CurrentModelId;
+            providerUpdatedAt = modelsState.UpdatedAt;
+        }
+
+        if (metaObj["sessionAppliedModelV1"] is JObject appliedObj &&
+            appliedObj["v"]?.Value<int>() == 1)
+        {
+            var appliedModel = appliedObj["modelId"]?.Value<string>()?.Trim();
+            var appliedTs = ConvertToLong(appliedObj["updatedAt"] is JValue aJv ? aJv.Value : null);
+            if (!string.IsNullOrWhiteSpace(appliedModel) && appliedTs >= providerUpdatedAt)
+            {
+                providerModelId = appliedModel;
+                providerUpdatedAt = appliedTs;
+            }
+        }
+
+        if (string.Equals(providerModelId, "default", StringComparison.OrdinalIgnoreCase))
+        {
+            providerModelId = null;
+        }
+
+        string? overrideState = null;
+        string? overrideModelId = null;
+        long overrideUpdatedAt = 0;
+
+        if (metaObj["modelOverrideV1"] is JObject ovObj &&
+            ovObj["v"]?.Value<int>() == 1 &&
+            ovObj.ContainsKey("modelId"))
+        {
+            overrideUpdatedAt = ConvertToLong(ovObj["updatedAt"] is JValue oJv ? oJv.Value : null);
+            var rawModel = ovObj["modelId"]?.Type == JTokenType.Null
+                ? null
+                : ovObj["modelId"]?.Value<string>()?.Trim();
+            if (!string.IsNullOrWhiteSpace(rawModel) &&
+                !string.Equals(rawModel, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                overrideState = "set";
+                overrideModelId = rawModel;
+            }
+            else
+            {
+                overrideState = "cleared";
+            }
+        }
+
+        string? currentModelId;
+        var modelPendingSync = false;
+
+        if (string.Equals(overrideState, "set", StringComparison.Ordinal) &&
+            !string.IsNullOrWhiteSpace(overrideModelId) &&
+            (overrideUpdatedAt >= providerUpdatedAt || string.IsNullOrWhiteSpace(providerModelId)))
+        {
+            currentModelId = overrideModelId;
+            modelPendingSync = !string.IsNullOrWhiteSpace(providerModelId) &&
+                               !string.Equals(overrideModelId, providerModelId, StringComparison.Ordinal);
+        }
+        else if (string.Equals(overrideState, "cleared", StringComparison.Ordinal) &&
+                 overrideUpdatedAt > providerUpdatedAt)
+        {
+            currentModelId = null;
+        }
+        else
+        {
+            currentModelId = providerModelId;
+        }
+
+        return (currentModelId, modelPendingSync, overrideState, overrideModelId, overrideUpdatedAt, availableModels);
+    }
+
+    private static ParsedModelsState? ReadNewestModelsState(JObject metaObj)
+    {
+        ParsedModelsState? best = null;
+        foreach (var key in new[] { "sessionModelsV1", "acpSessionModelsV1" })
+        {
+            if (metaObj[key] is not JObject candidateObj || candidateObj["v"]?.Value<int>() != 1)
+            {
+                continue;
+            }
+
+            var updatedAt = ConvertToLong(candidateObj["updatedAt"] is JValue jv ? jv.Value : null);
+            var currentModelId = candidateObj["currentModelId"]?.Value<string>()?.Trim() ?? string.Empty;
+            var rawAvailable = candidateObj["availableModels"] as JArray ?? [];
+
+            var parsedModels = new List<HappierModelOptionDto>(rawAvailable.Count);
+            var seen = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var item in rawAvailable.OfType<JObject>())
+            {
+                var id = item["id"]?.Value<string>()?.Trim();
+                if (string.IsNullOrWhiteSpace(id) ||
+                    string.Equals(id, "default", StringComparison.OrdinalIgnoreCase) ||
+                    !seen.Add(id))
+                {
+                    continue;
+                }
+
+                var name = item["name"]?.Value<string>()?.Trim();
+                var desc = item["description"]?.Value<string>()?.Trim();
+                if (!string.IsNullOrEmpty(desc) && desc.Length > 140)
+                {
+                    desc = $"{desc[..137]}...";
+                }
+
+                parsedModels.Add(new HappierModelOptionDto
+                {
+                    Id = id,
+                    Name = !string.IsNullOrWhiteSpace(name) ? name : id,
+                    Description = string.IsNullOrWhiteSpace(desc) ? null : desc
+                });
+            }
+
+            if (best is null || updatedAt > best.UpdatedAt)
+            {
+                best = new ParsedModelsState(currentModelId, updatedAt, parsedModels, rawAvailable);
+            }
+        }
+
+        return best;
+    }
+
+    private static JObject? ReadNewestConfigOptionOverridesRoot(JObject metaObj)
+    {
+        JObject? best = null;
+        long bestTs = -1;
+        foreach (var key in new[] { "sessionConfigOptionOverridesV1", "acpConfigOptionOverridesV1" })
+        {
+            if (metaObj[key] is not JObject candidate ||
+                candidate["v"]?.Value<int>() != 1 ||
+                candidate["overrides"] is not JObject)
+            {
+                continue;
+            }
+
+            var ts = ConvertToLong(candidate["updatedAt"] is JValue jv ? jv.Value : null);
+            if (best is null || ts > bestTs)
+            {
+                best = candidate;
+                bestTs = ts;
+            }
+        }
+
+        return best;
+    }
+
+    private List<HappierModelOptionDto> ResolveAvailableModels(
+        string backend,
+        IReadOnlyList<HappierModelOptionDto> sessionModels)
+    {
+        if (sessionModels.Count > 0)
+        {
+            return sessionModels.ToList();
+        }
+
+        if (!string.IsNullOrWhiteSpace(backend))
+        {
+            var cacheKey = $"{BackendModelsCachePrefix}{backend.ToLowerInvariant()}";
+            if (memoryCache.TryGetValue(cacheKey, out List<HappierModelOptionDto>? cached) &&
+                cached is { Count: > 0 })
+            {
+                return cached.ToList();
+            }
+
+            if (StaticBackendModels.TryGetValue(backend, out var staticModels))
+            {
+                return staticModels.ToList();
+            }
+        }
+
+        return [];
+    }
+
+    private Dictionary<string, List<HappierModelOptionDto>> BuildModelsByBackendCatalog()
+    {
+        var dict = new Dictionary<string, List<HappierModelOptionDto>>(StringComparer.Ordinal);
+        foreach (var b in BuiltInBackends)
+        {
+            dict[b.Id] = ResolveAvailableModels(b.Id, []);
+        }
+
+        return dict;
     }
 
     private HappierEncryptionContext GetOrResolveSessionEncryptionContext(

@@ -129,6 +129,27 @@ public class HappierApiController(
             "rename session");
     }
 
+    [HttpPost("sessions/{sessionId}/model")]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> SetModel(
+        [FromRoute] string sessionId,
+        [FromBody] HappierSetModelRequest? model,
+        CancellationToken ct = default)
+    {
+        if (model is null || !ModelState.IsValid)
+        {
+            return BadRequest(new HappierErrorResponse
+            {
+                Error = "Invalid model switch request payload.",
+                Code = "invalid_request"
+            });
+        }
+
+        return await ExecuteApiAsync(
+            () => happierService.SetSessionModelAsync(sessionId, model, ct),
+            "switch session model");
+    }
+
     [HttpGet("spawn-targets")]
     public async Task<IActionResult> SpawnTargets(CancellationToken ct = default)
     {

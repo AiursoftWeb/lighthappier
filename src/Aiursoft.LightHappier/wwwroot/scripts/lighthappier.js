@@ -34,7 +34,14 @@
         toolsPrefix: locEl?.dataset.toolsPrefix || "Tools",
         noMachines: locEl?.dataset.noMachines || "No machines found",
         copy: locEl?.dataset.copy || "Copy",
-        copied: locEl?.dataset.copied || "Copied"
+        copied: locEl?.dataset.copied || "Copied",
+        modelDefault: locEl?.dataset.modelDefault || "Default",
+        modelDefaultDesc: locEl?.dataset.modelDefaultDesc || "Use backend default model",
+        modelCustom: locEl?.dataset.modelCustom || "Custom model...",
+        modelSwitching: locEl?.dataset.modelSwitching || "Switching...",
+        modelPending: locEl?.dataset.modelPending || "Applying on runner",
+        switchModel: locEl?.dataset.switchModel || "Switch runtime model",
+        apply: locEl?.dataset.apply || "Apply"
     };
 
     const csrfInput = document.querySelector('#csrf-form input[name="__RequestVerificationToken"]');
@@ -58,6 +65,10 @@
         btnRenameChat: document.getElementById("btn-rename-chat"),
         btnPinChat: document.getElementById("btn-pin-chat"),
         chatBackendBadge: document.getElementById("chat-backend-badge"),
+        btnModelPicker: document.getElementById("btn-model-picker"),
+        chatModelLabel: document.getElementById("chat-model-label"),
+        chatModelSync: document.getElementById("chat-model-sync"),
+        modelPickerMenu: document.getElementById("model-picker-menu"),
         chatSubtitle: document.getElementById("chat-subtitle"),
         msgLimitSelect: document.getElementById("msg-limit-select"),
         btnRefreshChat: document.getElementById("btn-refresh-chat"),
@@ -81,6 +92,12 @@
         btnCloseRename: document.getElementById("btn-close-rename"),
         btnCancelRename: document.getElementById("btn-cancel-rename"),
         btnSubmitRename: document.getElementById("btn-submit-rename"),
+        modelDialog: document.getElementById("model-dialog"),
+        modelForm: document.getElementById("model-form"),
+        customModelInput: document.getElementById("custom-model-input"),
+        btnCloseModel: document.getElementById("btn-close-model"),
+        btnCancelModel: document.getElementById("btn-cancel-model"),
+        btnSubmitModel: document.getElementById("btn-submit-model"),
         spawnDialog: document.getElementById("spawn-dialog"),
         spawnForm: document.getElementById("spawn-form"),
         btnCloseSpawn: document.getElementById("btn-close-spawn"),
@@ -91,11 +108,15 @@
         recentDirsList: document.getElementById("recent-dirs-list"),
         spawnBackend: document.getElementById("spawn-backend"),
         spawnPerm: document.getElementById("spawn-perm"),
+        spawnModel: document.getElementById("spawn-model"),
+        spawnModelsList: document.getElementById("spawn-models-list"),
         spawnInitialMsg: document.getElementById("spawn-initial-msg")
     };
 
     const PIN_ICON_SVG = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 1 1 0 0 0 1-1V4a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v1a1 1 0 0 0 1 1 1 1 0 0 1 1 1z"/></svg>';
     const MORE_ICON_SVG = '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>';
+    const CHECK_ICON_SVG = '<svg class="lh-model-option-check" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+    const EDIT_ICON_SVG = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
 
     const encoder = new TextEncoder();
     const state = {
@@ -107,6 +128,10 @@
         engagedSessionId: null,
         menuSessionId: null,
         renameSessionId: null,
+        modelMenuOpen: false,
+        switchingModel: false,
+        modelsByBackend: new Map(),
+        spawnModelsByBackend: {},
         markedReadSeq: new Map(),
         messages: [],
         optimisticMessages: [],
@@ -421,6 +446,30 @@
         return '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 8 10 12 5 16"/><line x1="12" y1="16" x2="19" y2="16"/></svg>';
     }
 
+    function rememberSessionModels(session) {
+        if (!session || !Array.isArray(session.availableModels) || session.availableModels.length === 0) {
+            return;
+        }
+        const backendKey = String(session.backend || "").trim().toLowerCase();
+        if (backendKey) {
+            state.modelsByBackend.set(backendKey, session.availableModels);
+        }
+    }
+
+    function resolveAvailableModels(session) {
+        if (Array.isArray(session?.availableModels) && session.availableModels.length > 0) {
+            return session.availableModels;
+        }
+        const backendKey = String(session?.backend || "").trim().toLowerCase();
+        if (backendKey && state.modelsByBackend.has(backendKey)) {
+            return state.modelsByBackend.get(backendKey) || [];
+        }
+        if (backendKey && Array.isArray(state.spawnModelsByBackend[backendKey])) {
+            return state.spawnModelsByBackend[backendKey];
+        }
+        return [];
+    }
+
     function getAttentionRank(attentionState) {
         switch (attentionState) {
             case "action":
@@ -453,6 +502,7 @@
     }
 
     function normalizeSession(s) {
+        rememberSessionModels(s);
         const pinned = Boolean(s.pinned);
         const section = pinned ? "pinned" : (s.active ? "active" : "inactive");
         const meaningfulActivityAt = s.meaningfulActivityAt || Math.max(s.updatedAt || 0, s.createdAt || 0);
@@ -463,7 +513,8 @@
             section,
             meaningfulActivityAt,
             attentionState,
-            hasUnread: Boolean(s.hasUnread)
+            hasUnread: Boolean(s.hasUnread),
+            modelPendingSync: Boolean(s.modelPendingSync)
         };
 
         const clientReadSeq = state.markedReadSeq.get(normalized.id);
@@ -766,6 +817,7 @@
             return;
         }
 
+        closeModelPickerMenu();
         state.menuSessionId = sessionId;
         if (els.menuLabelPin) {
             els.menuLabelPin.textContent = s.pinned ? L.unpinSession : L.pinSession;
@@ -791,6 +843,225 @@
         els.rowActionMenu.hidden = true;
         state.menuSessionId = null;
         renderSessionList();
+    }
+
+    function createModelMenuOptionButton({ modelId, name, showIdBadge, description, isSelected }) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `lh-action-menu-item lh-model-option${isSelected ? " is-selected" : ""}`;
+        btn.setAttribute("role", "menuitemradio");
+        btn.setAttribute("aria-checked", isSelected ? "true" : "false");
+        btn.dataset.modelOption = modelId;
+
+        const idBadgeHtml = showIdBadge
+            ? `<code class="lh-model-option-id">${escapeHtml(modelId)}</code>`
+            : "";
+        const descHtml = description
+            ? `<span class="lh-model-option-desc">${escapeHtml(description)}</span>`
+            : "";
+
+        btn.innerHTML = `
+            <div class="lh-model-option-main">
+                <div class="lh-model-option-top">
+                    <span class="lh-model-option-name">${escapeHtml(name)}</span>
+                    ${idBadgeHtml}
+                </div>
+                ${descHtml}
+            </div>
+            ${isSelected ? CHECK_ICON_SVG : ""}
+        `;
+
+        btn.addEventListener("click", () => {
+            if (state.activeSessionId) {
+                switchSessionModel(state.activeSessionId, modelId);
+            } else {
+                closeModelPickerMenu();
+            }
+        });
+        return btn;
+    }
+
+    function openModelPickerMenu() {
+        const session = state.activeSession;
+        if (!session || !els.modelPickerMenu || !els.btnModelPicker || state.switchingModel) {
+            return;
+        }
+
+        closeActionMenu();
+        const currentId = String(session.currentModelId || "").trim();
+        const available = resolveAvailableModels(session);
+        const frag = document.createDocumentFragment();
+
+        frag.appendChild(createModelMenuOptionButton({
+            modelId: "",
+            name: L.modelDefault,
+            showIdBadge: false,
+            description: L.modelDefaultDesc,
+            isSelected: !currentId
+        }));
+
+        const seenIds = new Set();
+        for (const m of available) {
+            const id = String(m?.id || "").trim();
+            if (!id || id.toLowerCase() === "default" || seenIds.has(id)) {
+                continue;
+            }
+            seenIds.add(id);
+            const displayName = String(m.name || id).trim() || id;
+            const showIdBadge = displayName.toLowerCase() !== id.toLowerCase();
+            frag.appendChild(createModelMenuOptionButton({
+                modelId: id,
+                name: displayName,
+                showIdBadge,
+                description: m.description || "",
+                isSelected: currentId === id
+            }));
+        }
+
+        if (currentId && !seenIds.has(currentId)) {
+            frag.appendChild(createModelMenuOptionButton({
+                modelId: currentId,
+                name: currentId,
+                showIdBadge: false,
+                description: session.modelPendingSync ? L.modelPending : "",
+                isSelected: true
+            }));
+        }
+
+        const divider = document.createElement("div");
+        divider.className = "lh-menu-divider";
+        divider.setAttribute("role", "separator");
+        frag.appendChild(divider);
+
+        const customBtn = document.createElement("button");
+        customBtn.type = "button";
+        customBtn.className = "lh-action-menu-item";
+        customBtn.setAttribute("role", "menuitem");
+        customBtn.dataset.modelCustom = "true";
+        customBtn.innerHTML = `${EDIT_ICON_SVG}<span>${escapeHtml(L.modelCustom)}</span>`;
+        customBtn.addEventListener("click", () => {
+            closeModelPickerMenu();
+            openCustomModelDialog();
+        });
+        frag.appendChild(customBtn);
+
+        els.modelPickerMenu.replaceChildren(frag);
+        els.modelPickerMenu.hidden = false;
+        state.modelMenuOpen = true;
+        els.btnModelPicker.setAttribute("aria-expanded", "true");
+
+        const rect = els.btnModelPicker.getBoundingClientRect();
+        const menuWidth = els.modelPickerMenu.offsetWidth || 250;
+        const menuHeight = els.modelPickerMenu.offsetHeight || 220;
+        const left = Math.max(8, Math.min(window.innerWidth - menuWidth - 8, rect.left));
+        const top = Math.max(8, Math.min(window.innerHeight - menuHeight - 8, rect.bottom + 5));
+        els.modelPickerMenu.style.left = `${left}px`;
+        els.modelPickerMenu.style.top = `${top}px`;
+    }
+
+    function closeModelPickerMenu() {
+        if (!els.modelPickerMenu || els.modelPickerMenu.hidden) {
+            state.modelMenuOpen = false;
+            els.btnModelPicker?.setAttribute("aria-expanded", "false");
+            return;
+        }
+        els.modelPickerMenu.hidden = true;
+        state.modelMenuOpen = false;
+        els.btnModelPicker?.setAttribute("aria-expanded", "false");
+    }
+
+    function toggleModelPickerMenu() {
+        if (state.modelMenuOpen) {
+            closeModelPickerMenu();
+        } else {
+            openModelPickerMenu();
+        }
+    }
+
+    function openCustomModelDialog() {
+        if (!state.activeSession || !els.modelDialog || !els.customModelInput) {
+            return;
+        }
+        els.customModelInput.value = state.activeSession.currentModelId || "";
+        showError("");
+        els.modelDialog.showModal();
+        els.customModelInput.focus();
+        els.customModelInput.select();
+    }
+
+    async function switchSessionModel(sessionId, nextModelId) {
+        const targetId = String(nextModelId ?? "").trim();
+        closeModelPickerMenu();
+        if (!sessionId || state.switchingModel) {
+            return false;
+        }
+
+        state.switchingModel = true;
+        if (els.btnModelPicker) {
+            els.btnModelPicker.disabled = true;
+        }
+        if (state.activeSession && state.activeSession.id === sessionId) {
+            syncChatHeaderControls(state.activeSession);
+        }
+        showError("");
+
+        try {
+            const res = await apiFetch(`/api/happier/sessions/${encodeURIComponent(sessionId)}/model`, {
+                method: "POST",
+                body: JSON.stringify({ modelId: targetId || null })
+            });
+
+            if (res?.session) {
+                if (state.activeSessionId === sessionId) {
+                    updateActiveSessionHeader(res.session);
+                } else {
+                    const idx = state.sessions.findIndex(x => x.id === sessionId);
+                    const normalized = normalizeSession(res.session);
+                    if (idx >= 0) {
+                        state.sessions[idx] = normalized;
+                    }
+                    renderSessionList();
+                }
+            }
+            return true;
+        } catch (err) {
+            showError(err.message);
+            return false;
+        } finally {
+            state.switchingModel = false;
+            if (els.btnModelPicker) {
+                els.btnModelPicker.disabled = false;
+            }
+            if (state.activeSession && state.activeSession.id === sessionId) {
+                syncChatHeaderControls(state.activeSession);
+            }
+        }
+    }
+
+    async function submitCustomModel(e) {
+        e.preventDefault();
+        const sid = state.activeSessionId;
+        if (!sid) {
+            return;
+        }
+
+        const customVal = (els.customModelInput?.value || "").trim();
+        if (els.btnSubmitModel) {
+            els.btnSubmitModel.disabled = true;
+            els.btnSubmitModel.textContent = L.modelSwitching;
+        }
+
+        try {
+            const ok = await switchSessionModel(sid, customVal);
+            if (ok) {
+                els.modelDialog?.close();
+            }
+        } finally {
+            if (els.btnSubmitModel) {
+                els.btnSubmitModel.disabled = false;
+                els.btnSubmitModel.textContent = L.apply;
+            }
+        }
     }
 
     function applyLocalReadState(session, targetState) {
@@ -968,6 +1239,30 @@
             els.chatBackendBadge.hidden = true;
         }
 
+        if (els.btnModelPicker && els.chatModelLabel) {
+            const currentId = String(session.currentModelId || "").trim();
+            const models = resolveAvailableModels(session);
+            const matched = currentId ? models.find(m => m.id === currentId) : null;
+            const displayLabel = state.switchingModel
+                ? L.modelSwitching
+                : (matched?.name || currentId || L.modelDefault);
+
+            els.chatModelLabel.textContent = displayLabel;
+            els.btnModelPicker.dataset.modelId = currentId;
+            els.btnModelPicker.dataset.modelPending = session.modelPendingSync ? "true" : "false";
+            els.btnModelPicker.classList.toggle("is-custom", Boolean(currentId));
+            els.btnModelPicker.classList.toggle("is-pending", Boolean(session.modelPendingSync));
+
+            if (els.chatModelSync) {
+                els.chatModelSync.hidden = !session.modelPendingSync;
+            }
+
+            const tooltip = currentId
+                ? `${L.switchModel} (${currentId}${session.modelPendingSync ? ` · ${L.modelPending}` : ""})`
+                : L.switchModel;
+            els.btnModelPicker.title = tooltip;
+        }
+
         const statusWord = session.thinking ? L.thinking : session.active ? L.online : L.idle;
         const subParts = [statusWord];
         if (session.host) {
@@ -994,8 +1289,16 @@
                 merged.pinnedOrder = prev.pinnedOrder;
                 merged.section = prev.pinned ? "pinned" : (merged.active ? "active" : "inactive");
             }
+            if (!Array.isArray(rawSession.availableModels) && Array.isArray(prev.availableModels)) {
+                merged.availableModels = prev.availableModels;
+            }
             state.sessions[idx] = merged;
         } else {
+            if (!Array.isArray(merged.availableModels) &&
+                state.activeSession?.id === merged.id &&
+                Array.isArray(state.activeSession.availableModels)) {
+                merged.availableModels = state.activeSession.availableModels;
+            }
             state.sessions.unshift(merged);
         }
 
@@ -1145,8 +1448,21 @@
             if (!silent) {
                 showError("");
             }
+            const prevModelsBySession = new Map();
+            for (const existing of state.sessions) {
+                if (Array.isArray(existing.availableModels) && existing.availableModels.length > 0) {
+                    prevModelsBySession.set(existing.id, existing.availableModels);
+                }
+            }
+
             const res = await apiFetch("/api/happier/sessions?limit=60");
-            state.sessions = (res.sessions || []).map(normalizeSession);
+            state.sessions = (res.sessions || []).map(raw => {
+                const normalized = normalizeSession(raw);
+                if (!Array.isArray(normalized.availableModels) && prevModelsBySession.has(normalized.id)) {
+                    normalized.availableModels = prevModelsBySession.get(normalized.id);
+                }
+                return normalized;
+            });
             renderSessionList();
 
             const hashSession = readHashSessionId();
@@ -1174,6 +1490,7 @@
             return;
         }
 
+        closeModelPickerMenu();
         const shouldMarkRead = options.markRead !== false;
         clearTimeout(state.pollTimer);
         state.activeSessionId = sessionId;
@@ -1376,12 +1693,41 @@
         }
     }
 
+    function syncSpawnModelSuggestions() {
+        if (!els.spawnModelsList) {
+            return;
+        }
+
+        const backendKey = String(els.spawnBackend?.value || "").trim().toLowerCase();
+        const fromTargets = (backendKey && state.spawnModelsByBackend[backendKey]) || [];
+        const fromSessions = (backendKey && state.modelsByBackend.get(backendKey)) || [];
+        const seen = new Set();
+        els.spawnModelsList.innerHTML = "";
+
+        for (const m of [...fromTargets, ...fromSessions]) {
+            const id = String(m?.id || "").trim();
+            if (!id || id.toLowerCase() === "default" || seen.has(id)) {
+                continue;
+            }
+            seen.add(id);
+            const opt = document.createElement("option");
+            opt.value = id;
+            if (m.name && m.name !== id) {
+                opt.label = m.name;
+            }
+            els.spawnModelsList.appendChild(opt);
+        }
+    }
+
     async function openSpawnDialog() {
+        closeModelPickerMenu();
         showError("");
         els.spawnDialog.showModal();
 
         try {
             const targets = await apiFetch("/api/happier/spawn-targets");
+            state.spawnModelsByBackend = targets.modelsByBackend || {};
+
             els.spawnMachine.innerHTML = "";
             if (!targets.machines || targets.machines.length === 0) {
                 const opt = document.createElement("option");
@@ -1424,6 +1770,8 @@
             if (targets.defaultPermissionMode) {
                 els.spawnPerm.value = targets.defaultPermissionMode;
             }
+
+            syncSpawnModelSuggestions();
         } catch (err) {
             showError(err.message);
         }
@@ -1449,11 +1797,15 @@
                     directory,
                     backend: els.spawnBackend.value,
                     permissionMode: els.spawnPerm.value,
+                    modelId: els.spawnModel?.value.trim() || null,
                     initialMessage: els.spawnInitialMsg.value.trim() || null
                 })
             });
 
             els.spawnInitialMsg.value = "";
+            if (els.spawnModel) {
+                els.spawnModel.value = "";
+            }
             els.spawnDialog.close();
 
             if (res.session) {
@@ -1552,6 +1904,7 @@
 
     // Event bindings
     els.btnBack?.addEventListener("click", () => {
+        closeModelPickerMenu();
         document.body.dataset.mobileView = "list";
         clearTimeout(state.pollTimer);
         state.activeSessionId = null;
@@ -1561,6 +1914,7 @@
     });
 
     window.addEventListener("popstate", () => {
+        closeModelPickerMenu();
         const sid = readHashSessionId();
         if (sid) {
             selectSession(sid, false, { markRead: true });
@@ -1597,14 +1951,22 @@
             els.sessionSearch?.select();
             return;
         }
-        if (e.key === "Escape" && state.menuSessionId) {
-            closeActionMenu();
+        if (e.key === "Escape") {
+            if (state.menuSessionId) {
+                closeActionMenu();
+            }
+            if (state.modelMenuOpen) {
+                closeModelPickerMenu();
+            }
         }
     });
 
     document.addEventListener("click", e => {
         if (state.menuSessionId && !e.target.closest("#row-action-menu") && !e.target.closest(".session-action-more")) {
             closeActionMenu();
+        }
+        if (state.modelMenuOpen && !e.target.closest("#model-picker-menu") && !e.target.closest("#btn-model-picker")) {
+            closeModelPickerMenu();
         }
     });
 
@@ -1617,6 +1979,9 @@
     window.addEventListener("resize", () => {
         if (state.menuSessionId) {
             closeActionMenu();
+        }
+        if (state.modelMenuOpen) {
+            closeModelPickerMenu();
         }
     });
 
@@ -1657,9 +2022,18 @@
         }
     });
 
+    els.btnModelPicker?.addEventListener("click", e => {
+        e.stopPropagation();
+        toggleModelPickerMenu();
+    });
+
     els.btnCloseRename?.addEventListener("click", () => els.renameDialog?.close());
     els.btnCancelRename?.addEventListener("click", () => els.renameDialog?.close());
     els.renameForm?.addEventListener("submit", submitRenameSession);
+
+    els.btnCloseModel?.addEventListener("click", () => els.modelDialog?.close());
+    els.btnCancelModel?.addEventListener("click", () => els.modelDialog?.close());
+    els.modelForm?.addEventListener("submit", submitCustomModel);
 
     els.btnRefreshSessions?.addEventListener("click", () => loadSessions(false));
     els.btnRefreshChat?.addEventListener("click", () => fetchSessionWindow(false));
@@ -1693,6 +2067,7 @@
     els.btnEmptyNew?.addEventListener("click", openSpawnDialog);
     els.btnCloseSpawn?.addEventListener("click", () => els.spawnDialog.close());
     els.btnCancelSpawn?.addEventListener("click", () => els.spawnDialog.close());
+    els.spawnBackend?.addEventListener("change", syncSpawnModelSuggestions);
     els.spawnForm?.addEventListener("submit", submitSpawnSession);
     els.btnThemeToggle?.addEventListener("click", toggleTheme);
 

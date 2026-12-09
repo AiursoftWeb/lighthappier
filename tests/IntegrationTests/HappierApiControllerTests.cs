@@ -438,4 +438,169 @@ public class HappierApiControllerTests : TestBase
             "Renamed Over E2EE With Retry",
             afterRenameList.Sessions.Single(s => s.Id == "sess-active").Title);
     }
+
+    [TestMethod]
+    public async Task RuntimeModelSwitchingOverSocketIoFallbackPendingResumeAndSpawnWorkflow()
+    {
+        // Seed an active model-scoped config override on neon (reasoning_effort) to verify retirement on switch
+        var activeRecord = _fakeRelay!.GetSession("sess-active");
+        activeRecord.PlainMetadata["sessionConfigOptionOverridesV1"] = new JObject
+        {
+            ["v"] = 1,
+            ["updatedAt"] = 1000,
+            ["overrides"] = new JObject
+            {
+                ["reasoning_effort"] = new JObject { ["updatedAt"] = 1000, ["value"] = "high" },
+                ["unrelated_option"] = new JObject { ["updatedAt"] = 1000, ["value"] = "keep-me" }
+            }
+        };
+
+        await LoginAsAdmin();
+        var csrf = await GetAntiCsrfToken("/");
+
+        // 1. Session list carries compact currentModelId ("neon") while omitting availableModels to keep payload tiny
+        var listRaw = await (await Http.GetAsync("/api/happier/sessions?limit=40")).Content.ReadAsStringAsync();
+        var listDto = JsonConvert.DeserializeObject<HappierSessionListResponse>(listRaw)!;
+        var activeListRow = listDto.Sessions.Single(s => s.Id == "sess-active");
+        Assert.AreEqual("neon", activeListRow.CurrentModelId);
+        Assert.IsFalse(activeListRow.ModelPendingSync);
+        Assert.IsNull(activeListRow.AvailableModels);
+
+        // Active session messages endpoint includes discovered availableModels (neon, carbon)
+        var msgDto = JsonConvert.DeserializeObject<HappierMessagesResponse>(
+            await (await Http.GetAsync("/api/happier/sessions/sess-active/messages?limit=8")).Content.ReadAsStringAsync())!;
+        Assert.AreEqual("neon", msgDto.Session.CurrentModelId);
+        Assert.IsNotNull(msgDto.Session.AvailableModels);
+        CollectionAssert.AreEqual(
+            new[] { "neon", "carbon" },
+            msgDto.Session.AvailableModels.Select(m => m.Id).ToArray());
+
+        // 2. Switch neon -> carbon via Socket.IO "update-metadata" (including optimistic concurrency version-mismatch retry
+        //    and automatic retirement of neon's reasoning_effort config override)
+        _fakeRelay.SimulateNextSocketMetadataVersionMismatch = true;
+        using (var switchReq = new HttpRequestMessage(HttpMethod.Post, "/api/happier/sessions/sess-active/model"))
+        {
+            switchReq.Content = new StringContent("""{"modelId":"carbon"}""", Encoding.UTF8, "application/json");
+            switchReq.Headers.Add("RequestVerificationToken", csrf);
+            var switchResp = await Http.SendAsync(switchReq);
+            switchResp.EnsureSuccessStatusCode();
+            var switchDto = JsonConvert.DeserializeObject<HappierSetModelResponse>(await switchResp.Content.ReadAsStringAsync())!;
+            Assert.IsTrue(switchDto.Ok);
+            Assert.AreEqual("carbon", switchDto.CurrentModelId);
+            Assert.AreEqual("socket", switchDto.Transport);
+            Assert.AreEqual(3, switchDto.MetadataVersion);
+            Assert.AreEqual("carbon", switchDto.Session?.CurrentModelId);
+            Assert.IsFalse(switchDto.Session?.ModelPendingSync ?? true);
+        }
+
+        Assert.IsTrue(_fakeRelay.MetadataSocketCalls.TryDequeue(out var socketMetaCall));
+        Assert.AreEqual("sess-active", socketMetaCall!.SessionId);
+        Assert.AreEqual(2, socketMetaCall.ExpectedVersion);
+        Assert.AreEqual(3, socketMetaCall.ResultingVersion);
+        Assert.AreEqual("carbon", socketMetaCall.DecryptedMetadata["modelOverrideV1"]?["modelId"]?.Value<string>());
+
+        var updatedPlain = _fakeRelay.GetSession("sess-active").PlainMetadata;
+        Assert.AreEqual("carbon", updatedPlain["modelOverrideV1"]?["modelId"]?.Value<string>());
+        Assert.AreEqual("preserved-across-socket-retry", updatedPlain["concurrentRunnerNote"]?.Value<string>());
+        Assert.AreEqual(
+            JTokenType.Null,
+            updatedPlain["sessionConfigOptionOverridesV1"]?["overrides"]?["reasoning_effort"]?["value"]?.Type);
+        Assert.AreEqual(
+            "keep-me",
+            updatedPlain["sessionConfigOptionOverridesV1"]?["overrides"]?["unrelated_option"]?["value"]?.Value<string>());
+
+        // Next outgoing message forwards meta.model = "carbon"
+        using (var sendReq = new HttpRequestMessage(HttpMethod.Post, "/api/happier/sessions/sess-active/messages"))
+        {
+            sendReq.Content = new StringContent("""{"text":"Verify carbon model meta"}""", Encoding.UTF8, "application/json");
+            sendReq.Headers.Add("RequestVerificationToken", csrf);
+            (await Http.SendAsync(sendReq)).EnsureSuccessStatusCode();
+        }
+
+        Assert.IsTrue(_fakeRelay.ReceivedPendingRecords.TryDequeue(out var pendingWithModel));
+        Assert.AreEqual("carbon", pendingWithModel!["meta"]?["model"]?.Value<string>());
+        _fakeRelay.RpcCalls.TryDequeue(out _); // drain wake RPC
+
+        // 3. When runner has not yet acknowledged the override, modelPendingSync is reported as true
+        _fakeRelay.SimulateRunnerImmediateModelApply = false;
+        using (var pendingSwitchReq = new HttpRequestMessage(HttpMethod.Post, "/api/happier/sessions/sess-active/model"))
+        {
+            pendingSwitchReq.Content = new StringContent("""{"modelId":"custom-ultra-v2"}""", Encoding.UTF8, "application/json");
+            pendingSwitchReq.Headers.Add("RequestVerificationToken", csrf);
+            var pendingSwitchResp = await Http.SendAsync(pendingSwitchReq);
+            pendingSwitchResp.EnsureSuccessStatusCode();
+            var pendingSwitchDto = JsonConvert.DeserializeObject<HappierSetModelResponse>(await pendingSwitchResp.Content.ReadAsStringAsync())!;
+            Assert.AreEqual("custom-ultra-v2", pendingSwitchDto.Session?.CurrentModelId);
+            Assert.IsTrue(pendingSwitchDto.Session?.ModelPendingSync ?? false);
+        }
+
+        // 4. Automatic HTTP PATCH fallback when Socket.IO update-metadata is unavailable, plus resetting to Default (modelId: null)
+        _fakeRelay.SimulateSocketMetadataUnavailable = true;
+        using (var resetReq = new HttpRequestMessage(HttpMethod.Post, "/api/happier/sessions/sess-active/model"))
+        {
+            resetReq.Content = new StringContent("""{"modelId":""}""", Encoding.UTF8, "application/json");
+            resetReq.Headers.Add("RequestVerificationToken", csrf);
+            var resetResp = await Http.SendAsync(resetReq);
+            resetResp.EnsureSuccessStatusCode();
+            var resetDto = JsonConvert.DeserializeObject<HappierSetModelResponse>(await resetResp.Content.ReadAsStringAsync())!;
+            Assert.IsTrue(resetDto.Ok);
+            Assert.IsNull(resetDto.CurrentModelId);
+            Assert.AreEqual("http-patch", resetDto.Transport);
+        }
+
+        Assert.AreEqual(JTokenType.Null, _fakeRelay.GetSession("sess-active").PlainMetadata["modelOverrideV1"]?["modelId"]?.Type);
+
+        // 5. Switching model on an inactive session does not falsely pulse pending-sync while sleeping,
+        //    and sending a message forwards modelId + modelUpdatedAt on resume-session RPC
+        _fakeRelay.SimulateSocketMetadataUnavailable = false;
+        _fakeRelay.SimulateRunnerImmediateModelApply = true;
+        using (var idleModelReq = new HttpRequestMessage(HttpMethod.Post, "/api/happier/sessions/sess-idle/model"))
+        {
+            idleModelReq.Content = new StringContent("""{"modelId":"gpt-5.4"}""", Encoding.UTF8, "application/json");
+            idleModelReq.Headers.Add("RequestVerificationToken", csrf);
+            var idleModelResp = await Http.SendAsync(idleModelReq);
+            idleModelResp.EnsureSuccessStatusCode();
+            var idleModelDto = JsonConvert.DeserializeObject<HappierSetModelResponse>(await idleModelResp.Content.ReadAsStringAsync())!;
+            Assert.AreEqual("gpt-5.4", idleModelDto.Session?.CurrentModelId);
+            Assert.IsFalse(idleModelDto.Session?.ModelPendingSync ?? true);
+        }
+
+        using (var resumeMsgReq = new HttpRequestMessage(HttpMethod.Post, "/api/happier/sessions/sess-idle/messages"))
+        {
+            resumeMsgReq.Content = new StringContent("""{"text":"Resume with gpt-5.4"}""", Encoding.UTF8, "application/json");
+            resumeMsgReq.Headers.Add("RequestVerificationToken", csrf);
+            (await Http.SendAsync(resumeMsgReq)).EnsureSuccessStatusCode();
+        }
+
+        Assert.IsTrue(_fakeRelay.ReceivedPendingRecords.TryDequeue(out var idlePending));
+        Assert.AreEqual("gpt-5.4", idlePending!["meta"]?["model"]?.Value<string>());
+        Assert.IsTrue(_fakeRelay.RpcCalls.TryDequeue(out var resumeWithModelRpc));
+        Assert.AreEqual("resume-session", resumeWithModelRpc!.DecryptedParams?["type"]?.Value<string>());
+        Assert.AreEqual("gpt-5.4", resumeWithModelRpc.DecryptedParams?["modelId"]?.Value<string>());
+        Assert.IsGreaterThan(0L, resumeWithModelRpc.DecryptedParams?["modelUpdatedAt"]?.Value<long>() ?? 0L);
+
+        // 6. Spawn targets expose discovered backend models (agy -> neon, carbon) + spawning with modelId forwards modelId on RPC
+        var targetsDto = JsonConvert.DeserializeObject<HappierSpawnTargetsResponse>(
+            await (await Http.GetAsync("/api/happier/spawn-targets")).Content.ReadAsStringAsync())!;
+        Assert.IsTrue(targetsDto.ModelsByBackend.ContainsKey("agy"));
+        CollectionAssert.Contains(targetsDto.ModelsByBackend["agy"].Select(m => m.Id).ToList(), "carbon");
+        Assert.IsTrue(targetsDto.ModelsByBackend.ContainsKey("claude"));
+
+        using (var spawnReq = new HttpRequestMessage(HttpMethod.Post, "/api/happier/sessions/spawn"))
+        {
+            spawnReq.Content = new StringContent(
+                """{"machineId":"machine-proart","directory":"/home/anduin/CICI","backend":"agy","permissionMode":"yolo","modelId":"carbon"}""",
+                Encoding.UTF8,
+                "application/json");
+            spawnReq.Headers.Add("RequestVerificationToken", csrf);
+            var spawnResp = await Http.SendAsync(spawnReq);
+            spawnResp.EnsureSuccessStatusCode();
+            var spawnDto = JsonConvert.DeserializeObject<HappierSpawnSessionResponse>(await spawnResp.Content.ReadAsStringAsync())!;
+            Assert.AreEqual("carbon", spawnDto.Session?.CurrentModelId);
+        }
+
+        Assert.IsTrue(_fakeRelay.RpcCalls.TryDequeue(out var spawnWithModelRpc));
+        Assert.AreEqual("carbon", spawnWithModelRpc!.DecryptedParams?["modelId"]?.Value<string>());
+        Assert.IsGreaterThan(0L, spawnWithModelRpc.DecryptedParams?["modelUpdatedAt"]?.Value<long>() ?? 0L);
+    }
 }
