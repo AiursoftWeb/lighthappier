@@ -5,11 +5,14 @@
 [![Test Coverage](https://badge-proxy.aiursoft.com/aiursoft/lighthappier/badges/master/coverage.svg)](https://gitlab.aiursoft.com/aiursoft/lighthappier/-/pipelines)
 [![S360 compliance](https://s360.aiursoft.com/badge.svg?project=aiursoft%2Flighthappier)](https://s360.aiursoft.com/SupplyChain?tab=projects&project=aiursoft%2Flighthappier&scope=baseline&ecosystem=all)
 [![Man hours](https://manhours.aiursoft.com/r/github.com/aiursoftweb/lighthappier.svg)](https://manhours.aiursoft.com/r/github.com/aiursoftweb/lighthappier.html)
+[![Website](https://img.shields.io/website?url=https%3A%2F%2Fhappier-light.aiursoft.com)](https://happier-light.aiursoft.com)
 [![Docker](https://img.shields.io/docker/pulls/aiursoft/lighthappier.svg)](https://hub.docker.com/r/aiursoft/lighthappier)
 
 LightHappier is an ultra-lightweight ASP.NET Core web console wrapper around Happier designed for mobile and low-bandwidth connections.
 
 ![screenshot](./screenshot.png)
+
+Default user name is `admin@default.com` and default password is `Admin@123456!`. Change the password before exposing the application.
 
 ## Overview
 
@@ -17,12 +20,16 @@ LightHappier is an ultra-lightweight ASP.NET Core web console wrapper around Hap
 
 Standard Happier clients download full `/v2/sessions` payloads including multi-megabyte encrypted `agentState` blobs on every refresh, easily reaching tens of megabytes per request over FRP or cellular networks.
 
-LightHappier sits next to the Happier server, unwraps session metadata and recent messages server-side using Happier's X25519 + AES-256-GCM / XSalsa20-Poly1305 wire format, discards `agentState` directly in the stream, and serves a pure handcrafted Vanilla HTML/CSS/JS console (`~10 KB` total initial page transfer, zero frontend frameworks) covering four focused actions:
+LightHappier sits next to the Happier server, unwraps session metadata and recent messages server-side using Happier's X25519 + AES-256-GCM / XSalsa20-Poly1305 wire format, discards `agentState` directly in the stream, and serves a lightweight Vanilla HTML/CSS/JS console with on-demand `@aiursoft/uistack-markdown-ui` GFM rendering:
 
-- **List sessions**: View active and recent Happier sessions in ~2 KB instead of ~30 MB, cached by `(sessionId, metadataVersion)`.
-- **Read recent messages**: Inspect the last N messages of a session with consecutive tool calls collapsed into one compact line and trailing `<options>` choices rendered as one-tap reply chips.
+- **List & organize sessions**: View pinned and recent Happier sessions in ~2 KB instead of ~30 MB (cached by `(sessionId, metadataVersion)`), with live search, pin/unpin, inline rename, and Happier-aligned attention dots (blue while active, green when newly finished and unread).
+- **Read recent messages**: Inspect the last N messages of a session with GitHub Flavored Markdown, dual-theme `highlight.js` code blocks, compact inline `file://` reference pills, collapsed tool-call timelines, and one-tap `<options>` reply chips.
 - **Send a message**: Queue encrypted user messages via `/v2/sessions/:id/pending` and automatically wake active session runners or resume idle sessions.
 - **Spawn a new session**: Select an online Happier machine, workspace directory, and built-in agent backend (`agy`, `codex`, `claude`, `gemini`, `opencode`) over Socket.IO machine RPC.
+
+## Try
+
+Try a running LightHappier [here](https://happier-light.aiursoft.com). Sign in with an authorized company account.
 
 ## Install with Docker
 
@@ -59,8 +66,8 @@ Requirements about how to run
 
 ## Run in Microsoft Visual Studio
 
-1. Open `Aiursoft.LightHappier.sln` in the project path.
-2. Press `F5` to run the app.
+1. Install the requirements described above; the build prepares the frontend assets.
+2. Open `Aiursoft.LightHappier.sln`, select `Aiursoft.LightHappier` as the startup project, and press `F5`.
 
 ## Run in Docker
 
@@ -237,8 +244,8 @@ The Docker image copies this file to `/data/appsettings.json` on its first start
     // "ProjectName": "Aiursoft LightHappier"
   },
   "Logging": {
-    // Minimum level for application logs. Typical values: Debug, Information, Warning, Error, or None.
     "LogLevel": {
+      // Minimum level for application logs. Typical values: Debug, Information, Warning, Error, or None.
       "Default": "Information",
       // Separate minimum level for ASP.NET Core framework logs; Warning reduces routine request noise.
       "Microsoft.AspNetCore": "Warning"
