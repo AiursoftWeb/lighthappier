@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="680" viewBox="0 0 1520 680" role="img" aria-labelledby="title desc">
+  <title id="title">LightHappier Deployment Topology and Link Bandwidth</title>
+  <desc id="desc">Deployment diagram showing Mobile/Laptop Browser connecting over low-bandwidth cellular or tunnel (~2 KB per refresh, under 5 Kbps idle) to a Reverse Proxy and LightHappier co-located on the same Docker network as Happier Relay Server, isolating the ~30 MB E2EE agentState transfer to a 10+ Gbps local loopback bridge while Agent Machines connect via E2EE WebSocket (~10-200 KB per turn).</desc>
+
+  <defs>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "DejaVu Sans", sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "DejaVu Sans Mono", monospace; }
+    </style>
+
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#CBD5E1" fill-opacity="0.5"/>
+    </pattern>
+
+    <marker id="m-teal" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 10.5 6 L 1 10.5 Z" fill="#0D9488"/>
+    </marker>
+    <marker id="m-red" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 10.5 6 L 1 10.5 Z" fill="#DC2626"/>
+    </marker>
+    <marker id="m-amber" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 10.5 6 L 1 10.5 Z" fill="#D97706"/>
+    </marker>
+    <marker id="m-blue" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 10.5 6 L 1 10.5 Z" fill="#2563EB"/>
+    </marker>
+  </defs>
+
+  <!-- Self-contained Light Card Canvas (legible in both GitHub Light & Dark themes) -->
+  <rect x="2" y="2" width="1516" height="676" rx="18" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+  <rect x="24" y="96" width="1472" height="516" fill="url(#grid)"/>
+
+  <!-- ==================== HEADER ==================== -->
+  <rect x="36" y="26" width="8" height="52" rx="3" fill="#0D9488"/>
+  <text x="58" y="49" font-size="24" font-weight="800" fill="#0F172A">LightHappier Deployment Topology &amp; Bandwidth Guide</text>
+  <text x="58" y="74" font-size="14.5" fill="#475569">Co-locate LightHappier with Happier Server on the same host/LAN so ~30 MB E2EE state stays on local loopback.</text>
+
+  <!-- ==================== SERVER CO-LOCATION ENCLOSURE ==================== -->
+  <rect x="576" y="108" width="628" height="492" rx="18" fill="#E2E8F0" opacity="0.55"/>
+  <rect x="572" y="104" width="628" height="492" rx="18" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.4"/>
+  <rect x="572" y="104" width="628" height="44" rx="18" fill="#0F172A"/>
+  <rect x="572" y="130" width="628" height="18" fill="#0F172A"/>
+  <circle cx="598" cy="126" r="5" fill="#34D399"/>
+  <text x="614" y="132" font-size="15" font-weight="700" fill="#FFFFFF">Your Server  —  Same Host / Shared Docker Network</text>
+  <text x="1182" y="131" font-size="12.5" font-weight="600" fill="#5EEAD4" text-anchor="end" class="mono">CO-LOCATE HERE</text>
+
+  <!-- ==================== WIRES & BANDWIDTH LABELS ==================== -->
+
+  <!-- WIRE 1 (Top Dashed Red): Direct Native Happier Client -> Relay (Bypassed WAN bottleneck) -->
+  <path d="M 244 232 H 596" fill="none" stroke="#FCA5A5" stroke-width="8" opacity="0.35"/>
+  <path d="M 252 232 H 588" fill="none" stroke="#DC2626" stroke-width="2.4" stroke-dasharray="8 6" marker-start="url(#m-red)" marker-end="url(#m-red)"/>
+  <!-- Bandwidth Pill on Wire 1 -->
+  <rect x="280" y="176" width="280" height="44" rx="22" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.6"/>
+  <text x="420" y="195" font-size="13" font-weight="800" fill="#B91C1C" text-anchor="middle" class="mono">~30 MB / refresh (2-25 Mbps)</text>
+  <text x="420" y="213" font-size="10.5" font-weight="600" fill="#DC2626" text-anchor="middle">Direct Native Client (Without LightHappier)</text>
+  <text x="420" y="255" font-size="11.5" fill="#991B1B" text-anchor="middle">Incompressible E2EE clogs &lt; 1 MB/s mobile / FRP</text>
+
+  <!-- Internal Dashed Red Pass-through: Reverse Proxy -> Happier Relay -->
+  <path d="M 758 232 H 856" fill="none" stroke="#DC2626" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#m-red)"/>
+  <text x="807" y="222" font-size="11" font-weight="600" fill="#B91C1C" text-anchor="middle" class="mono">~30 MB</text>
+
+  <!-- WIRE 2 (Bottom Solid Teal): Browser <-> Reverse Proxy (Recommended Public Link) -->
+  <path d="M 244 484 H 596" fill="none" stroke="#CCFBF1" stroke-width="12"/>
+  <path d="M 252 484 H 588" fill="none" stroke="#0D9488" stroke-width="4" marker-start="url(#m-teal)" marker-end="url(#m-teal)"/>
+  <!-- Bandwidth Pill on Wire 2 -->
+  <rect x="278" y="422" width="284" height="48" rx="24" fill="#F0FDFA" stroke="#0D9488" stroke-width="2"/>
+  <text x="420" y="443" font-size="13.5" font-weight="800" fill="#0F766E" text-anchor="middle" class="mono">~2 KB / refresh · &lt; 5 Kbps idle</text>
+  <text x="420" y="462" font-size="11" font-weight="700" fill="#0D9488" text-anchor="middle">Recommended Public Link (HTTPS + Brotli)</text>
+  <text x="420" y="508" font-size="11.5" font-weight="600" fill="#0F766E" text-anchor="middle">~10 KB initial load · Fast on 4G/5G &amp; FRP tunnels</text>
+
+  <!-- WIRE 3 (Internal Teal): Reverse Proxy <-> LightHappier (:5000) -->
+  <path d="M 758 484 H 856" fill="none" stroke="#CCFBF1" stroke-width="10"/>
+  <path d="M 764 484 H 850" fill="none" stroke="#0D9488" stroke-width="3.4" marker-start="url(#m-teal)" marker-end="url(#m-teal)"/>
+  <rect x="775" y="454" width="64" height="22" rx="6" fill="#F0FDFA" stroke="#5EEAD4"/>
+  <text x="807" y="469" font-size="11.5" font-weight="700" fill="#0F766E" text-anchor="middle" class="mono">~2 KB</text>
+
+  <!-- WIRE 4 (Thick Vertical Amber Local Loopback): Happier Relay (:3005) <-> LightHappier (:5000) -->
+  <path d="M 1020 298 V 410" fill="none" stroke="#FDE68A" stroke-width="26" opacity="0.65"/>
+  <path d="M 1020 306 V 402" fill="none" stroke="#D97706" stroke-width="6.5" marker-start="url(#m-amber)" marker-end="url(#m-amber)"/>
+  <!-- Bandwidth Pill on Wire 4 (Local Loopback Bus) -->
+  <rect x="866" y="325" width="308" height="56" rx="12" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>
+  <text x="1020" y="348" font-size="13" font-weight="800" fill="#B45309" text-anchor="middle" class="mono">~30 MB / refresh @ 10+ Gbps local</text>
+  <text x="1020" y="368" font-size="11.5" font-weight="600" fill="#92400E" text-anchor="middle">Docker loopback (~30 ms · 0 WAN bandwidth)</text>
+
+  <!-- WIRE 5 (Right Solid Blue): Happier Relay (:3005) <-> Agent Machine(s) -->
+  <path d="M 1176 232 H 1296" fill="none" stroke="#DBEAFE" stroke-width="10"/>
+  <path d="M 1182 232 H 1290" fill="none" stroke="#2563EB" stroke-width="3.2" marker-start="url(#m-blue)" marker-end="url(#m-blue)"/>
+  <!-- Bandwidth Pill on Wire 5 -->
+  <rect x="1156" y="256" width="160" height="40" rx="10" fill="#EFF6FF" stroke="#60A5FA" stroke-width="1.5"/>
+  <text x="1236" y="274" font-size="11.5" font-weight="800" fill="#1D4ED8" text-anchor="middle" class="mono">~10-200 KB / turn</text>
+  <text x="1236" y="289" font-size="10.5" font-weight="600" fill="#2563EB" text-anchor="middle">E2EE WebSocket / RPC</text>
+
+  <!-- ==================== COMPONENT NODES ==================== -->
+
+  <!-- NODE 1: User Device (Browser) -->
+  <rect x="36" y="166" width="208" height="392" rx="16" fill="#FFFFFF" stroke="#64748B" stroke-width="2"/>
+  <rect x="114" y="190" width="52" height="52" rx="12" fill="#F0FDFA" stroke="#99F6E4"/>
+  <g transform="translate(128, 200)" fill="none" stroke="#0D9488" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3" y="1" width="18" height="30" rx="3"/>
+    <path d="M 10 26 H 14"/>
+  </g>
+  <text x="140" y="268" font-size="17" font-weight="800" fill="#0F172A" text-anchor="middle">User Browser</text>
+  <text x="140" y="290" font-size="12.5" fill="#475569" text-anchor="middle">Phone or Laptop</text>
+  <text x="140" y="308" font-size="12" fill="#64748B" text-anchor="middle">(4G / 5G / Wi-Fi / VPN)</text>
+
+  <path d="M 58 332 H 222" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <rect x="54" y="352" width="172" height="76" rx="10" fill="#FEF2F2" stroke="#FECACA"/>
+  <text x="140" y="375" font-size="12" font-weight="700" fill="#991B1B" text-anchor="middle">Native Web UI</text>
+  <text x="140" y="395" font-size="11.5" fill="#B91C1C" text-anchor="middle" class="mono">~9.7 MB bundle</text>
+  <text x="140" y="413" font-size="11" fill="#DC2626" text-anchor="middle">Downloads full state</text>
+
+  <rect x="54" y="446" width="172" height="90" rx="10" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.6"/>
+  <text x="140" y="470" font-size="12.5" font-weight="800" fill="#0F766E" text-anchor="middle">LightHappier UI</text>
+  <text x="140" y="490" font-size="12" font-weight="700" fill="#0D9488" text-anchor="middle" class="mono">~10 KB total UI</text>
+  <text x="140" y="510" font-size="11" fill="#115E59" text-anchor="middle">Zero JS frameworks</text>
+  <text x="140" y="526" font-size="11" fill="#115E59" text-anchor="middle">99.99% less data</text>
+
+  <!-- NODE 2: Reverse Proxy (Inside Your Server) -->
+  <rect x="598" y="172" width="160" height="398" rx="14" fill="#F8FAFC" stroke="#64748B" stroke-width="1.8"/>
+  <text x="678" y="286" font-size="16" font-weight="800" fill="#0F172A" text-anchor="middle">Reverse Proxy</text>
+  <text x="678" y="308" font-size="12.5" fill="#475569" text-anchor="middle">Caddy / Nginx</text>
+  <rect x="622" y="322" width="112" height="24" rx="6" fill="#E2E8F0"/>
+  <text x="678" y="339" font-size="12" font-weight="700" fill="#1E293B" text-anchor="middle" class="mono">HTTPS :443</text>
+
+  <rect x="612" y="198" width="132" height="54" rx="8" fill="#FEF2F2" stroke="#FECACA"/>
+  <text x="678" y="220" font-size="11" font-weight="700" fill="#991B1B" text-anchor="middle">Optional raw route</text>
+  <text x="678" y="238" font-size="11" fill="#B91C1C" text-anchor="middle" class="mono">→ :3005</text>
+
+  <rect x="612" y="452" width="132" height="66" rx="8" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.5"/>
+  <text x="678" y="475" font-size="11.5" font-weight="700" fill="#0F766E" text-anchor="middle">Light console route</text>
+  <text x="678" y="494" font-size="11.5" font-weight="700" fill="#0D9488" text-anchor="middle" class="mono">→ :5000</text>
+  <text x="678" y="510" font-size="10.5" fill="#0F766E" text-anchor="middle">Brotli / Gzip + TLS</text>
+
+  <!-- NODE 3: Happier Relay Server (:3005) -->
+  <rect x="860" y="172" width="316" height="126" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="1018" y="203" font-size="16.5" font-weight="800" fill="#1E3A8A" text-anchor="middle">Happier Relay Server</text>
+  <text x="1018" y="224" font-size="12.5" font-weight="700" fill="#2563EB" text-anchor="middle" class="mono">happier-server (:3005)</text>
+  <path d="M 880 236 H 1156" stroke="#BFDBFE" stroke-width="1.2"/>
+  <text x="1018" y="257" font-size="12" fill="#1E293B" text-anchor="middle">Stores E2EE messages &amp; full agentState</text>
+  <text x="1018" y="277" font-size="11.5" fill="#475569" text-anchor="middle">(/v2/sessions emits ~30 MB ciphertext)</text>
+
+  <!-- NODE 4: LightHappier (:5000) -->
+  <rect x="860" y="410" width="316" height="160" rx="14" fill="#F0FDFA" stroke="#0D9488" stroke-width="2.4"/>
+  <text x="1018" y="440" font-size="17" font-weight="800" fill="#0F766E" text-anchor="middle">LightHappier</text>
+  <text x="1018" y="460" font-size="12.5" font-weight="700" fill="#0D9488" text-anchor="middle" class="mono">aiursoft/lighthappier (:5000)</text>
+  <rect x="876" y="472" width="284" height="24" rx="6" fill="#CCFBF1"/>
+  <text x="1018" y="488" font-size="11" font-weight="700" fill="#115E59" text-anchor="middle" class="mono">ServerUrl = http://happier:3005</text>
+  <text x="1018" y="516" font-size="12" fill="#1E293B" text-anchor="middle">• Stream-skips 99.8% agentState blobs</text>
+  <text x="1018" y="536" font-size="12" fill="#1E293B" text-anchor="middle">• Unwraps &amp; caches metadata + delta seq</text>
+  <text x="1018" y="556" font-size="11.5" font-weight="600" fill="#0F766E" text-anchor="middle">• Re-encrypts replies &amp; wakes agents</text>
+
+  <!-- NODE 5: Agent Machine(s) (Right) -->
+  <rect x="1296" y="160" width="190" height="172" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8"/>
+  <text x="1391" y="196" font-size="16" font-weight="800" fill="#0F172A" text-anchor="middle">Agent Machine(s)</text>
+  <text x="1391" y="217" font-size="12.5" font-weight="700" fill="#2563EB" text-anchor="middle" class="mono">happier CLI daemon</text>
+  <path d="M 1314 232 H 1468" stroke="#E2E8F0" stroke-width="1.2"/>
+  <text x="1391" y="255" font-size="12" fill="#334155" text-anchor="middle">Claude / Codex / Gemini</text>
+  <text x="1391" y="275" font-size="12" fill="#334155" text-anchor="middle">Antigravity / OpenCode</text>
+  <text x="1391" y="304" font-size="11" fill="#64748B" text-anchor="middle">(On same server or</text>
+  <text x="1391" y="320" font-size="11" fill="#64748B" text-anchor="middle">remote dev workstation)</text>
+
+  <!-- Quick Self-Host Checklist Card under Agent Machine -->
+  <rect x="1232" y="378" width="254" height="218" rx="14" fill="#0F172A"/>
+  <text x="1252" y="408" font-size="14" font-weight="800" fill="#5EEAD4">3-Step Self-Host Setup</text>
+  <text x="1252" y="438" font-size="12" fill="#E2E8F0">1. Run <tspan class="mono" fill="#FDE68A">lighthappier</tspan> on the</text>
+  <text x="1252" y="456" font-size="12" fill="#E2E8F0">   same host as <tspan class="mono" fill="#93C5FD">happier-server</tspan>.</text>
+  <text x="1252" y="486" font-size="12" fill="#E2E8F0">2. Point <tspan class="mono" fill="#5EEAD4">Happier__ServerUrl</tspan></text>
+  <text x="1252" y="504" font-size="12" fill="#E2E8F0">   to local <tspan class="mono" fill="#FDE68A">http://127.0.0.1:3005</tspan></text>
+  <text x="1252" y="522" font-size="12" fill="#E2E8F0">   or Docker service hostname.</text>
+  <text x="1252" y="552" font-size="12" fill="#E2E8F0">3. Paste <tspan class="mono" fill="#5EEAD4">access.key</tspan> JSON &amp;</text>
+  <text x="1252" y="570" font-size="12" fill="#E2E8F0">   expose <tspan class="mono" fill="#5EEAD4">:5000</tspan> via HTTPS proxy.</text>
+
+  <!-- ==================== FOOTER LEGEND ==================== -->
+  <rect x="36" y="622" width="1450" height="38" rx="10" fill="#F1F5F9" stroke="#E2E8F0"/>
+  <!-- Green -->
+  <line x1="60" y1="641" x2="96" y2="641" stroke="#0D9488" stroke-width="4"/>
+  <text x="106" y="646" font-size="12.5" font-weight="700" fill="#0F766E">Public Console (~2 KB/refresh, &lt; 5 Kbps)</text>
+  <!-- Amber -->
+  <line x1="415" y1="641" x2="451" y2="641" stroke="#D97706" stroke-width="6"/>
+  <text x="461" y="646" font-size="12.5" font-weight="700" fill="#B45309">Local Loopback Only (~30 MB @ 10+ Gbps, 0 WAN)</text>
+  <!-- Blue -->
+  <line x1="825" y1="641" x2="861" y2="641" stroke="#2563EB" stroke-width="3.2"/>
+  <text x="871" y="646" font-size="12.5" font-weight="700" fill="#1D4ED8">Agent E2EE Stream (~10-200 KB/turn)</text>
+  <!-- Red Dashed -->
+  <line x1="1155" y1="641" x2="1191" y2="641" stroke="#DC2626" stroke-width="2.4" stroke-dasharray="6 4"/>
+  <text x="1201" y="646" font-size="12.5" font-weight="700" fill="#B91C1C">Bypassed WAN Bottleneck (~30 MB)</text>
+</svg>
