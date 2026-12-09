@@ -3,6 +3,23 @@ import { formatTransferredBytes } from "./api.mjs";
 import { formatSessionStatusLabel, renderHeaderIndicatorHtml } from "./badges.mjs";
 import { resolveAvailableModels } from "./session-model.mjs";
 
+const VALID_FONT_SIZES = new Set(["xs", "sm", "md", "lg", "xl"]);
+
+export function normalizeFontSize(size) {
+    const val = String(size || "").trim().toLowerCase();
+    return VALID_FONT_SIZES.has(val) ? val : "sm";
+}
+
+export function syncFontSizeUi(size) {
+    const normalized = normalizeFontSize(size ?? document.documentElement.dataset.fontSize);
+    for (const pill of els.fontSizePills) {
+        const val = pill.dataset.fontSize || "";
+        const active = val === normalized;
+        pill.classList.toggle("is-active", active);
+        pill.setAttribute("aria-pressed", active ? "true" : "false");
+    }
+}
+
 export function positionFloatingMenu(menuEl, anchorRect, alignRight = true) {
     if (!menuEl || !anchorRect) {
         return;
@@ -67,6 +84,7 @@ export function toggleTopbarMenu() {
         return;
     }
     closeAllPopovers("topbar");
+    syncFontSizeUi();
     els.topbarMenu.hidden = false;
     state.topbarMenuOpen = true;
     els.btnTopbarMenu.setAttribute("aria-expanded", "true");
@@ -258,5 +276,26 @@ export async function toggleTheme() {
         });
     } catch {
         // Theme still applies locally.
+    }
+}
+
+export async function setFontSize(size) {
+    const nextSize = normalizeFontSize(size);
+    const html = document.documentElement;
+    html.dataset.fontSize = nextSize;
+    syncFontSizeUi(nextSize);
+    hooks.autoGrowComposer?.();
+    if (state.topbarMenuOpen && els.topbarMenu && els.btnTopbarMenu) {
+        positionFloatingMenu(els.topbarMenu, els.btnTopbarMenu.getBoundingClientRect(), true);
+    }
+    try {
+        await fetch("/api/switch-font-size", {
+            method: "POST",
+            credentials: "same-origin",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ FontSize: nextSize })
+        });
+    } catch {
+        // Font size still applies locally.
     }
 }

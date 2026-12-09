@@ -39,6 +39,7 @@ public class HomeController(
         var status = await happierService.GetStatusAsync();
         var themeCookie = Request.Cookies[ThemeController.ThemeCookieKey];
         var preferDark = themeCookie is null || string.Equals(themeCookie, true.ToString(), StringComparison.OrdinalIgnoreCase);
+        var fontSize = ThemeController.NormalizeFontSize(Request.Cookies[ThemeController.FontSizeCookieKey]);
 
         var model = new IndexViewModel
         {
@@ -51,7 +52,8 @@ public class HomeController(
             DefaultDirectory = status.DefaultDirectory,
             DefaultBackend = status.DefaultBackend,
             DefaultPermissionMode = status.DefaultPermissionMode,
-            PreferDarkTheme = preferDark
+            PreferDarkTheme = preferDark,
+            FontSize = fontSize
         };
 
         return View(model);

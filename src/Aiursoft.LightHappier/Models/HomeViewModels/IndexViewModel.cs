@@ -21,4 +21,6 @@ public class IndexViewModel
     public string DefaultPermissionMode { get; init; } = "yolo";
 
     public bool PreferDarkTheme { get; init; } = true;
+
+    public string FontSize { get; init; } = "sm";
 }

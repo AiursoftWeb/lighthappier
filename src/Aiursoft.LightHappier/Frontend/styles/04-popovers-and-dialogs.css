@@ -3,6 +3,7 @@
     position: fixed;
     z-index: 60;
     min-width: 184px;
+    max-width: calc(100vw - 16px);
     padding: 5px;
     border-radius: 11px;
     background: var(--bg-surface);
@@ -20,7 +21,7 @@
     background: transparent;
     color: var(--fg-primary);
     font-family: inherit;
-    font-size: 12.5px;
+    font-size: calc(12.5px * var(--lh-font-scale, 1));
     font-weight: 500;
     padding: 7px 10px;
     display: flex;
@@ -41,7 +42,56 @@
 }
 
 .lh-topbar-menu {
-    min-width: 204px;
+    min-width: 244px;
+    max-width: calc(100vw - 16px);
+}
+
+.lh-font-section {
+    padding: 5px 8px 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.lh-font-label {
+    font-size: calc(11px * var(--lh-font-scale, 1));
+    font-weight: 600;
+    color: var(--fg-muted);
+}
+
+.lh-font-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+    padding: 2px;
+    border-radius: 8px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+}
+
+.lh-font-pill {
+    flex: 1 0 auto;
+    min-height: 24px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--fg-secondary);
+    font-family: inherit;
+    font-size: clamp(11px, calc(11.5px * var(--lh-font-scale, 1)), 13.5px);
+    font-weight: 600;
+    cursor: pointer;
+    padding: 3px 7px;
+    white-space: nowrap;
+    transition: background 0.12s ease, color 0.12s ease;
+}
+
+.lh-font-pill:hover {
+    color: var(--fg-primary);
+}
+
+.lh-font-pill.is-active {
+    background: var(--accent);
+    color: #ffffff;
 }
 
 .lh-menu-item-grow {
@@ -49,7 +99,7 @@
 }
 
 .lh-menu-item-hint {
-    font-size: 11px;
+    font-size: calc(11px * var(--lh-font-scale, 1));
     color: var(--fg-muted);
     max-width: 96px;
     white-space: nowrap;
@@ -59,6 +109,7 @@
 
 .lh-chat-menu {
     min-width: 214px;
+    max-width: calc(100vw - 16px);
 }
 
 .lh-window-section {
@@ -69,7 +120,7 @@
 }
 
 .lh-window-label {
-    font-size: 11px;
+    font-size: calc(11px * var(--lh-font-scale, 1));
     font-weight: 600;
     color: var(--fg-muted);
 }
@@ -85,16 +136,17 @@
 }
 
 .lh-window-pill {
-    height: 24px;
+    min-height: 24px;
+    height: auto;
     border: none;
     border-radius: 6px;
     background: transparent;
     color: var(--fg-secondary);
     font-family: inherit;
-    font-size: 11.5px;
+    font-size: calc(11.5px * var(--lh-font-scale, 1));
     font-weight: 600;
     cursor: pointer;
-    padding: 0;
+    padding: 3px 4px;
     transition: background 0.12s ease, color 0.12s ease;
 }
 
@@ -136,13 +188,13 @@
 }
 
 .lh-info-label {
-    font-size: 11.5px;
+    font-size: calc(11.5px * var(--lh-font-scale, 1));
     color: var(--fg-muted);
     flex-shrink: 0;
 }
 
 .lh-info-val {
-    font-size: 12px;
+    font-size: calc(12px * var(--lh-font-scale, 1));
     font-weight: 600;
     color: var(--fg-primary);
     text-align: right;
@@ -153,7 +205,7 @@
 
 .lh-info-code {
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: 11px;
+    font-size: calc(11px * var(--lh-font-scale, 1));
     line-height: 1.4;
     padding: 4px 7px;
     border-radius: 6px;
@@ -169,7 +221,7 @@
     background: transparent;
     color: var(--accent);
     font-family: inherit;
-    font-size: 11px;
+    font-size: calc(11px * var(--lh-font-scale, 1));
     font-weight: 600;
     padding: 1px 6px;
     cursor: pointer;
@@ -188,14 +240,15 @@
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    height: 28px;
-    padding: 0 9px;
+    min-height: 28px;
+    height: auto;
+    padding: 3px 9px;
     border-radius: 7px;
     background: var(--bg-elevated);
     border: 1px solid var(--border-subtle);
     color: var(--fg-secondary);
     font-family: inherit;
-    font-size: 11.5px;
+    font-size: calc(11.5px * var(--lh-font-scale, 1));
     font-weight: 600;
     cursor: pointer;
     flex-shrink: 0;
@@ -269,7 +322,7 @@
 }
 
 .lh-model-option-name {
-    font-size: 12.5px;
+    font-size: calc(12.5px * var(--lh-font-scale, 1));
     font-weight: 600;
     color: var(--fg-primary);
     white-space: nowrap;
@@ -279,7 +332,7 @@
 
 .lh-model-option-id {
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: 10.5px;
+    font-size: calc(10.5px * var(--lh-font-scale, 1));
     padding: 0 4px;
     border-radius: 4px;
     background: var(--inline-code-bg);
@@ -291,7 +344,7 @@
 }
 
 .lh-model-option-desc {
-    font-size: 11px;
+    font-size: calc(11px * var(--lh-font-scale, 1));
     line-height: 1.35;
     color: var(--fg-muted);
 }
@@ -339,7 +392,7 @@
 
 .lh-dialog-header h3 {
     margin: 0;
-    font-size: 15px;
+    font-size: calc(15px * var(--lh-font-scale, 1));
 }
 
 .lh-dialog-body {
@@ -353,7 +406,7 @@
     display: flex;
     flex-direction: column;
     gap: 5px;
-    font-size: 12.5px;
+    font-size: calc(12.5px * var(--lh-font-scale, 1));
     color: var(--fg-secondary);
 }
 

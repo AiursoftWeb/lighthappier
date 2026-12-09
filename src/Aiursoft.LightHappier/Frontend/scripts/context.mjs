@@ -80,6 +80,7 @@ export const els = {
     btnTopbarMenu: document.getElementById("btn-topbar-menu"),
     topbarMenu: document.getElementById("topbar-menu"),
     btnThemeToggle: document.getElementById("btn-theme-toggle"),
+    fontSizePills: Array.from(document.querySelectorAll(".lh-font-pill[data-font-size]")),
     sessionSearch: document.getElementById("session-search"),
     btnClearSearch: document.getElementById("btn-clear-search"),
     btnToggleArchived: document.getElementById("btn-toggle-archived"),
@@ -243,5 +244,6 @@ export const hooks = {
     renderMessages: null,
     pollDeltaSoon: null,
     refreshSessionsSoon: null,
-    refreshActiveSessionWindow: null
+    refreshActiveSessionWindow: null,
+    autoGrowComposer: null
 };

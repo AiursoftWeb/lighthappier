@@ -25,7 +25,7 @@
     border-radius: 999px;
     background: var(--accent-soft);
     color: var(--accent);
-    font-size: 12px;
+    font-size: calc(12px * var(--lh-font-scale, 1));
     font-weight: 600;
 }
 
@@ -44,7 +44,7 @@
 
 .gate-title {
     margin: 16px 0 8px;
-    font-size: 26px;
+    font-size: calc(26px * var(--lh-font-scale, 1));
     font-weight: 750;
     letter-spacing: -0.02em;
 }
@@ -52,7 +52,7 @@
 .gate-desc {
     margin: 0 0 20px;
     color: var(--fg-secondary);
-    font-size: 14px;
+    font-size: calc(14px * var(--lh-font-scale, 1));
 }
 
 .gate-features {
@@ -68,7 +68,7 @@
     background: var(--bg-elevated);
     border: 1px solid var(--border-subtle);
     color: var(--fg-secondary);
-    font-size: 12px;
+    font-size: calc(12px * var(--lh-font-scale, 1));
 }
 
 .gate-actions {
@@ -85,8 +85,9 @@
 }
 
 .lh-topbar {
-    height: 46px;
-    padding: 0 12px;
+    min-height: 46px;
+    height: auto;
+    padding: 6px 12px;
     background: var(--bg-surface);
     border-bottom: 1px solid var(--border-subtle);
     display: flex;
@@ -112,12 +113,12 @@
 }
 
 .lh-logo-mark {
-    font-size: 15px;
+    font-size: calc(15px * var(--lh-font-scale, 1));
 }
 
 .lh-brand-name {
     font-weight: 700;
-    font-size: 14px;
+    font-size: calc(14px * var(--lh-font-scale, 1));
     letter-spacing: -0.01em;
     white-space: nowrap;
     overflow: hidden;
@@ -126,7 +127,7 @@
 
 .lh-net-badge {
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: 11px;
+    font-size: calc(11px * var(--lh-font-scale, 1));
     padding: 1px 7px;
     border-radius: 999px;
     background: var(--bg-elevated);
@@ -137,7 +138,7 @@
 
 .lh-banner {
     padding: 8px 14px;
-    font-size: 12.5px;
+    font-size: calc(12.5px * var(--lh-font-scale, 1));
     display: flex;
     align-items: center;
     justify-content: space-between;

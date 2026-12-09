@@ -8,7 +8,9 @@ import {
 } from "./api.mjs";
 import {
     closeAllPopovers,
+    setFontSize,
     syncChatActionMenuState,
+    syncFontSizeUi,
     syncThemeColorMeta,
     toggleChatActionMenu,
     toggleSessionInfoPopover,
@@ -294,6 +296,12 @@ function bootLightHappier() {
         });
     }
 
+    for (const pill of els.fontSizePills) {
+        pill.addEventListener("click", () => {
+            setFontSize(pill.dataset.fontSize);
+        });
+    }
+
     els.btnCloseRename?.addEventListener("click", () => els.renameDialog?.close());
     els.btnCancelRename?.addEventListener("click", () => els.renameDialog?.close());
     els.renameForm?.addEventListener("submit", submitRenameSession);
@@ -365,6 +373,7 @@ function bootLightHappier() {
 
     // Initial boot
     syncThemeColorMeta(document.documentElement.dataset.theme || "dark");
+    syncFontSizeUi(document.documentElement.dataset.fontSize || "sm");
     syncArchivedToggleButton();
     scheduleNextPoll();
     loadSessions(false);
