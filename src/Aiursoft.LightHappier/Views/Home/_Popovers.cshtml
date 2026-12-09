@@ -5,6 +5,17 @@
         <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
         <span>@Localizer["Toggle theme"]</span>
     </button>
+    <div class="lh-font-section">
+        <span class="lh-font-label">@Localizer["Font size"]</span>
+        <div class="lh-font-pills" role="group" aria-label="@Localizer["Font size"]">
+            <button type="button" class="lh-font-pill@(Model.FontSize == "xs" ? " is-active" : string.Empty)" data-font-size="xs" aria-pressed="@(Model.FontSize == "xs" ? "true" : "false")">@Localizer["Very small"]</button>
+            <button type="button" class="lh-font-pill@(Model.FontSize == "sm" ? " is-active" : string.Empty)" data-font-size="sm" aria-pressed="@(Model.FontSize == "sm" ? "true" : "false")">@Localizer["Small"]</button>
+            <button type="button" class="lh-font-pill@(Model.FontSize == "md" ? " is-active" : string.Empty)" data-font-size="md" aria-pressed="@(Model.FontSize == "md" ? "true" : "false")">@Localizer["Medium"]</button>
+            <button type="button" class="lh-font-pill@(Model.FontSize == "lg" ? " is-active" : string.Empty)" data-font-size="lg" aria-pressed="@(Model.FontSize == "lg" ? "true" : "false")">@Localizer["Large"]</button>
+            <button type="button" class="lh-font-pill@(Model.FontSize == "xl" ? " is-active" : string.Empty)" data-font-size="xl" aria-pressed="@(Model.FontSize == "xl" ? "true" : "false")">@Localizer["Very large"]</button>
+        </div>
+    </div>
+    <div class="lh-menu-divider" role="separator"></div>
     <a class="lh-action-menu-item" role="menuitem" href="/Dashboard/Index">
         <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
         <span>@Localizer["Admin Console"]</span>

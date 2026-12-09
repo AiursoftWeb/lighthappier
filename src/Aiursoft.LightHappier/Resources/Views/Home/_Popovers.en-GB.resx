@@ -21,11 +21,20 @@
   <data name="Admin Console" xml:space="preserve">
     <value>Admin Console</value>
   </data>
+  <data name="Font size" xml:space="preserve">
+    <value>Font size</value>
+  </data>
+  <data name="Large" xml:space="preserve">
+    <value>Large</value>
+  </data>
   <data name="Machine" xml:space="preserve">
     <value>Machine</value>
   </data>
   <data name="Mark as unread" xml:space="preserve">
     <value>Mark as unread</value>
+  </data>
+  <data name="Medium" xml:space="preserve">
+    <value>Medium</value>
   </data>
   <data name="Number of recent messages" xml:space="preserve">
     <value>Number of recent messages</value>
@@ -42,11 +51,20 @@
   <data name="Sign out" xml:space="preserve">
     <value>Sign out</value>
   </data>
+  <data name="Small" xml:space="preserve">
+    <value>Small</value>
+  </data>
   <data name="Toggle theme" xml:space="preserve">
     <value>Toggle theme</value>
   </data>
   <data name="Total API payload transferred in this tab" xml:space="preserve">
     <value>Total API payload transferred in this tab</value>
+  </data>
+  <data name="Very large" xml:space="preserve">
+    <value>Very large</value>
+  </data>
+  <data name="Very small" xml:space="preserve">
+    <value>Very small</value>
   </data>
 
 </root>

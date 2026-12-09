@@ -492,4 +492,83 @@ public class LightHappierBrowserTests : BrowserTestBase
         await Expect(Page.Locator("#message-list")).ToContainTextAsync("Line two");
         Assert.AreEqual(initialCount + 1, _fakeRelay.ReceivedPendingRecords.Count);
     }
+
+    [TestMethod]
+    public async Task TopbarFontSizeSettingScalesUiPersistsAcrossReloadAndFitsMobile()
+    {
+        await Page.SetViewportSizeAsync(1280, 800);
+        await Page.GotoAsync("/Account/Login?returnUrl=%2F");
+        var form = Page.Locator("form").Filter(new() { Has = Page.Locator("#EmailOrUserName") });
+        await form.Locator("#EmailOrUserName").FillAsync("admin@default.com");
+        await form.Locator("#Password").FillAsync("Admin@123456!");
+        await form.Locator("button[type=submit]").ClickAsync();
+        await Expect(Page).ToHaveURLAsync(new Regex(@"\/(?:#session=.*)?$"));
+
+        await Expect(Page.Locator("#session-list .session-item").First).ToBeVisibleAsync();
+        await Expect(Page.Locator(".msg-bubble").First).ToBeVisibleAsync();
+
+        // 1. Default ("sm" / Small) preserves the exact 13.5px message bubble and 13px session title baseline
+        await Expect(Page.Locator("html")).ToHaveAttributeAsync("data-font-size", "sm");
+        var smallBubblePx = await Page.EvaluateAsync<double>("parseFloat(getComputedStyle(document.querySelector(\".msg-bubble\")).fontSize)");
+        var smallTitlePx = await Page.EvaluateAsync<double>("parseFloat(getComputedStyle(document.querySelector(\".session-title\")).fontSize)");
+        Assert.IsLessThan(0.1, Math.Abs(smallBubblePx - 13.5), $"Expected default message font-size ~13.5px, got {smallBubblePx}");
+        Assert.IsLessThan(0.1, Math.Abs(smallTitlePx - 13.0), $"Expected default session-title font-size ~13.0px, got {smallTitlePx}");
+
+        // 2. Open topbar menu and inspect all 5 font-size pills
+        await Page.Locator("#btn-topbar-menu").ClickAsync();
+        var topbarMenu = Page.Locator("#topbar-menu");
+        await Expect(topbarMenu).ToBeVisibleAsync();
+        var pills = topbarMenu.Locator(".lh-font-pill[data-font-size]");
+        await Expect(pills).ToHaveCountAsync(5);
+        await Expect(topbarMenu.Locator("[data-font-size=\"sm\"]")).ToHaveAttributeAsync("aria-pressed", "true");
+
+        // 3. Switching sizes keeps the menu open for live preview and scales computed typography monotonically
+        var bubbleSizes = new List<double>();
+        var titleSizes = new List<double>();
+        foreach (var size in new[] { "xs", "sm", "md", "lg", "xl" })
+        {
+            var pill = topbarMenu.Locator($"[data-font-size=\"{size}\"]");
+            await Page.RunAndWaitForResponseAsync(
+                () => pill.ClickAsync(),
+                r => r.Url.Contains("/api/switch-font-size") && r.Status == 200);
+            await Expect(topbarMenu).ToBeVisibleAsync();
+            await Expect(Page.Locator("html")).ToHaveAttributeAsync("data-font-size", size);
+            await Expect(pill).ToHaveAttributeAsync("aria-pressed", "true");
+
+            bubbleSizes.Add(await Page.EvaluateAsync<double>("parseFloat(getComputedStyle(document.querySelector(\".msg-bubble\")).fontSize)"));
+            titleSizes.Add(await Page.EvaluateAsync<double>("parseFloat(getComputedStyle(document.querySelector(\".session-title\")).fontSize)"));
+        }
+
+        for (var i = 1; i < bubbleSizes.Count; i++)
+        {
+            Assert.IsGreaterThan(bubbleSizes[i - 1], bubbleSizes[i], $"Expected .msg-bubble size[{i}] > size[{i - 1}]");
+            Assert.IsGreaterThan(titleSizes[i - 1], titleSizes[i], $"Expected .session-title size[{i}] > size[{i - 1}]");
+        }
+
+        // 4. Persisted "lg" cookie renders SSR data-font-size="lg" after full reload
+        var lgPill = topbarMenu.Locator("[data-font-size=\"lg\"]");
+        await Page.RunAndWaitForResponseAsync(
+            () => lgPill.ClickAsync(),
+            r => r.Url.Contains("/api/switch-font-size") && r.Status == 200);
+
+        await Page.ReloadAsync();
+        await Expect(Page.Locator("html")).ToHaveAttributeAsync("data-font-size", "lg");
+        await Expect(Page.Locator(".msg-bubble").First).ToBeVisibleAsync();
+        var reloadedLgBubblePx = await Page.EvaluateAsync<double>("parseFloat(getComputedStyle(document.querySelector(\".msg-bubble\")).fontSize)");
+        Assert.IsGreaterThan(17.0, reloadedLgBubblePx);
+
+        // 5. Even at "xl" on a narrow mobile viewport (390x844), topbar menu and workspace have zero horizontal overflow
+        await Page.SetViewportSizeAsync(390, 844);
+        await Page.Locator("#btn-topbar-menu").ClickAsync();
+        await Expect(topbarMenu).ToBeVisibleAsync();
+        var xlPill = topbarMenu.Locator("[data-font-size=\"xl\"]");
+        await Page.RunAndWaitForResponseAsync(
+            () => xlPill.ClickAsync(),
+            r => r.Url.Contains("/api/switch-font-size") && r.Status == 200);
+
+        var bounds = await Page.EvaluateAsync<double[]>("(() => { const r = document.getElementById(\"topbar-menu\").getBoundingClientRect(); return [r.left, r.right, document.documentElement.scrollWidth, window.innerWidth]; })()");
+        Assert.IsGreaterThanOrEqualTo(0.0, bounds[0]);
+        Assert.IsLessThanOrEqualTo(390.0, bounds[1]);
+        Assert.IsLessThanOrEqualTo(bounds[3], bounds[2]);
+    }
 }

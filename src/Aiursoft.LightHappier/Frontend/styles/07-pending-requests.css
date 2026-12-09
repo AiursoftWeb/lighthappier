@@ -55,7 +55,7 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    font-size: 11.5px;
+    font-size: calc(11.5px * var(--lh-font-scale, 1));
     font-weight: 650;
     color: var(--amber);
     min-width: 0;
@@ -75,7 +75,7 @@
 
 .lh-req-tool {
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: 11px;
+    font-size: calc(11px * var(--lh-font-scale, 1));
     font-weight: 600;
     padding: 1px 6px;
     border-radius: 5px;
@@ -88,7 +88,7 @@
 
 .lh-req-summary {
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: 12.5px;
+    font-size: calc(12.5px * var(--lh-font-scale, 1));
     line-height: 1.45;
     color: var(--fg-primary);
     background: var(--code-bg);
@@ -106,7 +106,7 @@
     max-height: 110px;
     overflow: auto;
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: 11.5px;
+    font-size: calc(11.5px * var(--lh-font-scale, 1));
     line-height: 1.45;
     color: var(--fg-secondary);
     background: var(--code-bg);
@@ -140,7 +140,7 @@
 }
 
 .lh-q-header {
-    font-size: 11px;
+    font-size: calc(11px * var(--lh-font-scale, 1));
     font-weight: 650;
     text-transform: uppercase;
     letter-spacing: 0.03em;
@@ -149,7 +149,7 @@
 }
 
 .lh-q-prompt {
-    font-size: 13px;
+    font-size: calc(13px * var(--lh-font-scale, 1));
     font-weight: 550;
     line-height: 1.45;
     color: var(--fg-primary);
@@ -249,7 +249,7 @@
 }
 
 .lh-q-opt-label {
-    font-size: 12.5px;
+    font-size: calc(12.5px * var(--lh-font-scale, 1));
     font-weight: 600;
     line-height: 1.4;
     color: var(--fg-primary);
@@ -258,7 +258,7 @@
 }
 
 .lh-q-opt-desc {
-    font-size: 11.5px;
+    font-size: calc(11.5px * var(--lh-font-scale, 1));
     line-height: 1.38;
     color: var(--fg-secondary);
     overflow-wrap: anywhere;
@@ -270,7 +270,7 @@
 }
 
 .lh-q-freeform-input {
-    font-size: 12.5px;
+    font-size: calc(12.5px * var(--lh-font-scale, 1));
     padding: 6px 9px;
 }
 

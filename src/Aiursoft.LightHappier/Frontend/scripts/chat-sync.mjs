@@ -453,9 +453,14 @@ hooks.refreshActiveSessionWindow = () => fetchSessionWindow(false);
 
 export function autoGrowComposer() {
     const el = els.composerInput;
+    if (!el) {
+        return;
+    }
     el.style.height = "auto";
     el.style.height = `${Math.min(150, el.scrollHeight)}px`;
 }
+
+hooks.autoGrowComposer = autoGrowComposer;
 
 export async function sendComposerPayload(rawText, stagedItems = []) {
     const sid = state.activeSessionId;

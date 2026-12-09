@@ -21,11 +21,20 @@
   <data name="Admin Console" xml:space="preserve">
     <value>管理控制台</value>
   </data>
+  <data name="Font size" xml:space="preserve">
+    <value>字體大小</value>
+  </data>
+  <data name="Large" xml:space="preserve">
+    <value>大</value>
+  </data>
   <data name="Machine" xml:space="preserve">
     <value>機器</value>
   </data>
   <data name="Mark as unread" xml:space="preserve">
     <value>標記為未讀</value>
+  </data>
+  <data name="Medium" xml:space="preserve">
+    <value>中等</value>
   </data>
   <data name="Number of recent messages" xml:space="preserve">
     <value>最近訊息數量</value>
@@ -42,11 +51,20 @@
   <data name="Sign out" xml:space="preserve">
     <value>登出</value>
   </data>
+  <data name="Small" xml:space="preserve">
+    <value>小</value>
+  </data>
   <data name="Toggle theme" xml:space="preserve">
     <value>切換主題</value>
   </data>
   <data name="Total API payload transferred in this tab" xml:space="preserve">
     <value>此標籤頁中已傳輸的 API 總資料量</value>
+  </data>
+  <data name="Very large" xml:space="preserve">
+    <value>很大</value>
+  </data>
+  <data name="Very small" xml:space="preserve">
+    <value>很小</value>
   </data>
 
 </root>

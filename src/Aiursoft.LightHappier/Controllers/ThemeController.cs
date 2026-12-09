@@ -11,6 +11,31 @@ namespace Aiursoft.LightHappier.Controllers;
 public class ThemeController : ControllerBase
 {
     public const string ThemeCookieKey = "prefer-dark";
+    public const string FontSizeCookieKey = "font-size";
+    public const string DefaultFontSize = "sm";
+
+    private static readonly HashSet<string> ValidFontSizes = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "xs",
+        "sm",
+        "md",
+        "lg",
+        "xl"
+    };
+
+    public static string NormalizeFontSize(string? fontSize)
+    {
+        if (!string.IsNullOrWhiteSpace(fontSize))
+        {
+            var trimmed = fontSize.Trim();
+            if (ValidFontSizes.Contains(trimmed))
+            {
+                return trimmed.ToLowerInvariant();
+            }
+        }
+
+        return DefaultFontSize;
+    }
 
     [Route("api/switch-theme")]
     [HttpPost]
@@ -23,5 +48,29 @@ public class ThemeController : ControllerBase
             new CookieOptions { Expires = DateTimeOffset.UtcNow.AddYears(1) }
         );
         return Ok();
+    }
+
+    [Route("api/switch-font-size")]
+    [HttpPost]
+    public IActionResult SwitchFontSize([FromBody]SwitchFontSizeViewModel? model)
+    {
+        if (model is null || !ModelState.IsValid)
+        {
+            return BadRequest(ModelState);
+        }
+
+        var trimmed = model.FontSize.Trim();
+        if (!ValidFontSizes.Contains(trimmed))
+        {
+            return BadRequest(new { error = "Unsupported font size." });
+        }
+
+        var normalized = trimmed.ToLowerInvariant();
+        Response.Cookies.Append(
+            key: FontSizeCookieKey,
+            value: normalized,
+            new CookieOptions { Expires = DateTimeOffset.UtcNow.AddYears(1) }
+        );
+        return Ok(new { fontSize = normalized });
     }
 }

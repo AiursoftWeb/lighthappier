@@ -35,8 +35,9 @@
 .lh-search-input {
     padding-left: 29px;
     padding-right: 26px;
-    height: 32px;
-    font-size: 12.5px;
+    min-height: 32px;
+    height: auto;
+    font-size: calc(12.5px * var(--lh-font-scale, 1));
 }
 
 .lh-search-input::-webkit-search-cancel-button {
@@ -53,7 +54,7 @@
     border-radius: 5px;
     background: transparent;
     color: var(--fg-muted);
-    font-size: 15px;
+    font-size: calc(15px * var(--lh-font-scale, 1));
     line-height: 1;
     cursor: pointer;
     display: inline-flex;
@@ -77,12 +78,12 @@
     padding: 28px 14px;
     text-align: center;
     color: var(--fg-muted);
-    font-size: 13px;
+    font-size: calc(13px * var(--lh-font-scale, 1));
 }
 
 .lh-section-header {
     padding: 10px 10px 4px;
-    font-size: 10.5px;
+    font-size: calc(10.5px * var(--lh-font-scale, 1));
     font-weight: 700;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -154,7 +155,7 @@
 }
 
 .session-title {
-    font-size: 13px;
+    font-size: calc(13px * var(--lh-font-scale, 1));
     line-height: 1.35;
     white-space: nowrap;
     overflow: hidden;
@@ -180,14 +181,14 @@
     display: flex;
     align-items: center;
     gap: 5px;
-    font-size: 11px;
+    font-size: calc(11px * var(--lh-font-scale, 1));
     color: var(--fg-muted);
     min-width: 0;
 }
 
 .session-path {
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: 10.5px;
+    font-size: calc(10.5px * var(--lh-font-scale, 1));
     color: var(--fg-muted);
     opacity: 0.85;
     white-space: nowrap;
@@ -249,7 +250,7 @@
 }
 
 .session-time {
-    font-size: 11px;
+    font-size: calc(11px * var(--lh-font-scale, 1));
     color: var(--fg-muted);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
