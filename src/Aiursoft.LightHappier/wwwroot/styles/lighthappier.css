@@ -273,8 +273,8 @@ a:hover {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 32px;
-    height: 32px;
+    width: 30px;
+    height: 30px;
     border-radius: 8px;
     border: 1px solid transparent;
     background: transparent;
@@ -282,23 +282,13 @@ a:hover {
     cursor: pointer;
     padding: 0;
     flex-shrink: 0;
+    transition: background 0.12s ease, color 0.12s ease;
 }
 
-.icon-btn:hover {
+.icon-btn:hover,
+.icon-btn[aria-expanded="true"] {
     background: var(--bg-elevated);
     color: var(--fg-primary);
-}
-
-.icon-btn-xs {
-    width: 25px;
-    height: 25px;
-    border-radius: 6px;
-    color: var(--fg-muted);
-}
-
-.icon-btn-xs.is-active {
-    color: var(--accent);
-    background: var(--accent-soft);
 }
 
 .lh-input,
@@ -321,13 +311,6 @@ a:hover {
     border-color: var(--accent);
 }
 
-.lh-select-sm {
-    width: auto;
-    height: 30px;
-    padding: 3px 8px;
-    font-size: 12px;
-}
-
 /* Workspace Shell */
 .lh-shell {
     height: 100dvh;
@@ -337,7 +320,7 @@ a:hover {
 }
 
 .lh-topbar {
-    height: 48px;
+    height: 46px;
     padding: 0 12px;
     background: var(--bg-surface);
     border-bottom: 1px solid var(--border-subtle);
@@ -352,7 +335,7 @@ a:hover {
 .lh-topbar-right {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     min-width: 0;
 }
 
@@ -379,7 +362,7 @@ a:hover {
 .lh-net-badge {
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     font-size: 11px;
-    padding: 2px 7px;
+    padding: 1px 7px;
     border-radius: 999px;
     background: var(--bg-elevated);
     border: 1px solid var(--border-subtle);
@@ -652,10 +635,6 @@ a:hover {
     color: var(--fg-primary);
 }
 
-.session-action-btn.is-pinned {
-    color: var(--accent);
-}
-
 .session-indicator-slot {
     min-width: 16px;
     height: 16px;
@@ -766,13 +745,13 @@ a:hover {
     background: var(--dot-ready);
 }
 
-/* Floating Row Action Menu */
+/* Floating Menus & Popovers */
 .lh-action-menu {
     position: fixed;
     z-index: 60;
-    min-width: 176px;
+    min-width: 184px;
     padding: 5px;
-    border-radius: 10px;
+    border-radius: 11px;
     background: var(--bg-surface);
     border: 1px solid var(--border-strong);
     box-shadow: var(--shadow-menu);
@@ -796,6 +775,7 @@ a:hover {
     gap: 8px;
     cursor: pointer;
     text-align: left;
+    text-decoration: none !important;
 }
 
 .lh-action-menu-item:hover {
@@ -805,6 +785,149 @@ a:hover {
 .lh-action-menu-item svg {
     color: var(--fg-secondary);
     flex-shrink: 0;
+}
+
+.lh-topbar-menu {
+    min-width: 204px;
+}
+
+.lh-menu-item-grow {
+    flex: 1;
+}
+
+.lh-menu-item-hint {
+    font-size: 11px;
+    color: var(--fg-muted);
+    max-width: 96px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.lh-chat-menu {
+    min-width: 214px;
+}
+
+.lh-window-section {
+    padding: 5px 8px 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.lh-window-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--fg-muted);
+}
+
+.lh-window-pills {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    padding: 2px;
+    border-radius: 8px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+}
+
+.lh-window-pill {
+    height: 24px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--fg-secondary);
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0;
+    transition: background 0.12s ease, color 0.12s ease;
+}
+
+.lh-window-pill:hover {
+    color: var(--fg-primary);
+}
+
+.lh-window-pill.is-active {
+    background: var(--accent);
+    color: #ffffff;
+}
+
+/* Session Details (ⓘ) Popover */
+.lh-info-popover {
+    width: min(308px, calc(100vw - 16px));
+    padding: 10px 12px;
+    gap: 7px;
+}
+
+.lh-info-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-width: 0;
+}
+
+.lh-info-row-stack {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+}
+
+.lh-info-row-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.lh-info-label {
+    font-size: 11.5px;
+    color: var(--fg-muted);
+    flex-shrink: 0;
+}
+
+.lh-info-val {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--fg-primary);
+    text-align: right;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.lh-info-code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 11px;
+    line-height: 1.4;
+    padding: 4px 7px;
+    border-radius: 6px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    color: var(--fg-secondary);
+    word-break: break-all;
+}
+
+.lh-info-copy-btn {
+    border: none;
+    border-radius: 5px;
+    background: transparent;
+    color: var(--accent);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 1px 6px;
+    cursor: pointer;
+}
+
+.lh-info-copy-btn:hover {
+    background: var(--accent-soft);
+}
+
+.lh-info-copy-btn.is-copied {
+    color: var(--green);
 }
 
 .lh-pill {
@@ -829,19 +952,19 @@ a:hover {
 .lh-model-pill {
     display: inline-flex;
     align-items: center;
-    gap: 4px;
-    height: 22px;
-    padding: 0 7px;
-    border-radius: 6px;
+    gap: 5px;
+    height: 28px;
+    padding: 0 9px;
+    border-radius: 7px;
     background: var(--bg-elevated);
     border: 1px solid var(--border-subtle);
     color: var(--fg-secondary);
     font-family: inherit;
-    font-size: 11px;
+    font-size: 11.5px;
     font-weight: 600;
     cursor: pointer;
     flex-shrink: 0;
-    max-width: 156px;
+    max-width: 164px;
     transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
 }
 
@@ -991,7 +1114,8 @@ a:hover {
 }
 
 .lh-chat-header {
-    padding: 9px 14px;
+    height: 46px;
+    padding: 0 12px 0 14px;
     background: var(--bg-surface);
     border-bottom: 1px solid var(--border-subtle);
     display: flex;
@@ -1009,7 +1133,7 @@ a:hover {
 .lh-chat-title-row {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
     min-width: 0;
 }
 
@@ -1022,27 +1146,11 @@ a:hover {
     text-overflow: ellipsis;
 }
 
-.lh-chat-subtitle {
-    margin-top: 2px;
-    padding-left: 16px;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: 11px;
-    color: var(--fg-muted);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
 .lh-chat-controls {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 4px;
     flex-shrink: 0;
-}
-
-.lh-limit-label {
-    font-size: 11.5px;
-    color: var(--fg-muted);
 }
 
 .lh-chat-scroll {
@@ -1663,10 +1771,6 @@ a:hover {
     .session-actions {
         display: inline-flex;
     }
-
-    .session-action-pin {
-        display: none;
-    }
 }
 
 /* Mobile Layout (< 860px) */
@@ -1696,11 +1800,7 @@ a:hover {
         max-width: 95%;
     }
 
-    .lh-limit-label {
-        display: none;
-    }
-
     .lh-model-pill {
-        max-width: 112px;
+        max-width: 120px;
     }
 }
