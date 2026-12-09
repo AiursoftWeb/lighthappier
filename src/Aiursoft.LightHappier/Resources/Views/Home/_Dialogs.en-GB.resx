@@ -58,4 +58,11 @@
     <value>Workspace Directory</value>
   </data>
 
+  <data name="Image Preview" xml:space="preserve">
+    <value>Image Preview</value>
+  </data>
+  <data name="Download" xml:space="preserve">
+    <value>Download</value>
+  </data>
+
 </root>

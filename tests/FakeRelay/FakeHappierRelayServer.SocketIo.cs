@@ -58,19 +58,26 @@ public sealed partial class FakeHappierRelayServer
                 continue;
             }
 
-            if (frame.StartsWith("421", StringComparison.Ordinal))
+            if (frame.StartsWith("42", StringComparison.Ordinal))
             {
-                var arr = JArray.Parse(frame[3..]);
+                var bracketIdx = frame.IndexOf('[');
+                if (bracketIdx <= 2)
+                {
+                    continue;
+                }
+
+                var ackId = frame[2..bracketIdx];
+                var arr = JArray.Parse(frame[bracketIdx..]);
                 var eventName = arr[0].Value<string>();
                 var reqPayload = (JObject)arr[1];
 
                 if (string.Equals(eventName, "update-metadata", StringComparison.Ordinal))
                 {
-                    await HandleUpdateMetadataSocketEventAsync(ws, reqPayload, connectedSessionId, ct);
+                    await HandleUpdateMetadataSocketEventAsync(ws, ackId, reqPayload, connectedSessionId, ct);
                     continue;
                 }
 
-                await HandleRpcMethodSocketEventAsync(ws, reqPayload, connectedSessionId, ct);
+                await HandleRpcMethodSocketEventAsync(ws, ackId, reqPayload, connectedSessionId, ct);
             }
         }
 
@@ -82,6 +89,7 @@ public sealed partial class FakeHappierRelayServer
 
     private async Task HandleUpdateMetadataSocketEventAsync(
         WebSocket ws,
+        string ackId,
         JObject reqPayload,
         string? connectedSessionId,
         CancellationToken ct)
@@ -89,7 +97,7 @@ public sealed partial class FakeHappierRelayServer
         if (SimulateSocketMetadataUnavailable)
         {
             var errAck = new JArray(new JObject { ["result"] = "error" });
-            await SendFrameAsync(ws, $"431{errAck.ToString(Formatting.None)}", ct);
+            await SendFrameAsync(ws, $"43{ackId}{errAck.ToString(Formatting.None)}", ct);
             return;
         }
 
@@ -97,7 +105,7 @@ public sealed partial class FakeHappierRelayServer
         if (!_sessions.TryGetValue(sid, out var s))
         {
             var notFoundAck = new JArray(new JObject { ["result"] = "error" });
-            await SendFrameAsync(ws, $"431{notFoundAck.ToString(Formatting.None)}", ct);
+            await SendFrameAsync(ws, $"43{ackId}{notFoundAck.ToString(Formatting.None)}", ct);
             return;
         }
 
@@ -118,7 +126,7 @@ public sealed partial class FakeHappierRelayServer
                 ["version"] = s.MetadataVersion,
                 ["metadata"] = HappierCrypto.EncryptToBase64(sEnc, s.PlainMetadata)
             });
-            await SendFrameAsync(ws, $"431{mismatchAck.ToString(Formatting.None)}", ct);
+            await SendFrameAsync(ws, $"43{ackId}{mismatchAck.ToString(Formatting.None)}", ct);
             return;
         }
 
@@ -165,17 +173,25 @@ public sealed partial class FakeHappierRelayServer
             ["version"] = s.MetadataVersion,
             ["metadata"] = HappierCrypto.EncryptToBase64(sEnc, s.PlainMetadata)
         });
-        await SendFrameAsync(ws, $"431{successAck.ToString(Formatting.None)}", ct);
+        await SendFrameAsync(ws, $"43{ackId}{successAck.ToString(Formatting.None)}", ct);
     }
 
     private async Task HandleRpcMethodSocketEventAsync(
         WebSocket ws,
+        string ackId,
         JObject reqPayload,
         string? connectedSessionId,
         CancellationToken ct)
     {
         var method = reqPayload["method"]!.Value<string>()!;
         var rawParams = reqPayload["params"]?.Value<string>();
+
+        if (method.Contains(":daemon.bulkTransfer.", StringComparison.Ordinal))
+        {
+            var bulkAck = HandleBulkTransferRpc(method, rawParams, connectedSessionId);
+            await SendFrameAsync(ws, $"43{ackId}{bulkAck.ToString(Formatting.None)}", ct);
+            return;
+        }
 
         if (SimulateProviderSafeUnsupported &&
             method.EndsWith(":spawn-happy-session.provider-safe.v1", StringComparison.Ordinal))
@@ -186,7 +202,7 @@ public sealed partial class FakeHappierRelayServer
                 ["error"] = "RPC method not found",
                 ["errorCode"] = "RPC_METHOD_NOT_FOUND"
             });
-            await SendFrameAsync(ws, $"431{notFoundAck.ToString(Formatting.None)}", ct);
+            await SendFrameAsync(ws, $"43{ackId}{notFoundAck.ToString(Formatting.None)}", ct);
             return;
         }
 
@@ -199,7 +215,7 @@ public sealed partial class FakeHappierRelayServer
 
             var wakeRes = HappierCrypto.EncryptToBase64(sEnc, new JObject { ["woken"] = true });
             var ack = new JArray(new JObject { ["ok"] = true, ["result"] = wakeRes });
-            await SendFrameAsync(ws, $"431{ack.ToString(Formatting.None)}", ct);
+            await SendFrameAsync(ws, $"43{ackId}{ack.ToString(Formatting.None)}", ct);
             return;
         }
 
@@ -220,7 +236,7 @@ public sealed partial class FakeHappierRelayServer
 
             // Real Happier ACP/CLI abort handlers return undefined -> { "ok": true } with no result property
             var ack = new JArray(new JObject { ["ok"] = true });
-            await SendFrameAsync(ws, $"431{ack.ToString(Formatting.None)}", ct);
+            await SendFrameAsync(ws, $"43{ackId}{ack.ToString(Formatting.None)}", ct);
             return;
         }
 
@@ -234,7 +250,7 @@ public sealed partial class FakeHappierRelayServer
                     ["error"] = "RPC method not available",
                     ["errorCode"] = "RPC_METHOD_NOT_AVAILABLE"
                 });
-                await SendFrameAsync(ws, $"431{notFoundAck.ToString(Formatting.None)}", ct);
+                await SendFrameAsync(ws, $"43{ackId}{notFoundAck.ToString(Formatting.None)}", ct);
                 return;
             }
 
@@ -264,7 +280,7 @@ public sealed partial class FakeHappierRelayServer
 
             var stopRes = HappierCrypto.EncryptToBase64(machineEnc, new JObject { ["ok"] = true });
             var ack = new JArray(new JObject { ["ok"] = true, ["result"] = stopRes });
-            await SendFrameAsync(ws, $"431{ack.ToString(Formatting.None)}", ct);
+            await SendFrameAsync(ws, $"43{ackId}{ack.ToString(Formatting.None)}", ct);
             return;
         }
 
@@ -285,7 +301,7 @@ public sealed partial class FakeHappierRelayServer
 
             var killRes = HappierCrypto.EncryptToBase64(sEnc, new JObject { ["status"] = "requested" });
             var ack = new JArray(new JObject { ["ok"] = true, ["result"] = killRes });
-            await SendFrameAsync(ws, $"431{ack.ToString(Formatting.None)}", ct);
+            await SendFrameAsync(ws, $"43{ackId}{ack.ToString(Formatting.None)}", ct);
             return;
         }
 
@@ -317,7 +333,7 @@ public sealed partial class FakeHappierRelayServer
                     machineEnc,
                     new JObject { ["type"] = "success", ["sessionId"] = resumeSid });
                 var ack = new JArray(new JObject { ["ok"] = true, ["result"] = resumeRes });
-                await SendFrameAsync(ws, $"431{ack.ToString(Formatting.None)}", ct);
+                await SendFrameAsync(ws, $"43{ackId}{ack.ToString(Formatting.None)}", ct);
                 return;
             }
 
@@ -372,7 +388,7 @@ public sealed partial class FakeHappierRelayServer
                 machineEnc,
                 new JObject { ["type"] = "success", ["sessionId"] = newSid });
             var spawnAck = new JArray(new JObject { ["ok"] = true, ["result"] = encRes });
-            await SendFrameAsync(ws, $"431{spawnAck.ToString(Formatting.None)}", ct);
+            await SendFrameAsync(ws, $"43{ackId}{spawnAck.ToString(Formatting.None)}", ct);
         }
     }
 

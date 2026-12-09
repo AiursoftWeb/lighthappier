@@ -10,6 +10,12 @@ public class HappierSocketRpcClient(ILogger<HappierSocketRpcClient> logger) : IS
 {
     private const int AckId = 1;
 
+    public delegate Task<HappierRpcEnvelope> RpcSessionCaller(
+        string method,
+        JToken? encodedParams,
+        int timeoutMs = 20000,
+        JObject? authorization = null);
+
     public static Uri BuildWebSocketUri(string serverUrl)
     {
         if (!Uri.TryCreate(serverUrl.Trim().TrimEnd('/'), UriKind.Absolute, out var baseUri))
@@ -171,6 +177,83 @@ public class HappierSocketRpcClient(ILogger<HappierSocketRpcClient> logger) : IS
         catch
         {
             return body;
+        }
+    }
+
+    public virtual async Task<TResult> ExecuteRpcSessionAsync<TResult>(
+        string serverUrl,
+        string token,
+        string? sessionId,
+        Func<RpcSessionCaller, Task<TResult>> sessionWork,
+        int connectTimeoutMs = 15000,
+        CancellationToken cancellationToken = default)
+    {
+        var wsUri = BuildWebSocketUri(serverUrl);
+        using var ws = new ClientWebSocket();
+        ws.Options.SetRequestHeader("Authorization", $"Bearer {token}");
+
+        using (var connectCts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken))
+        {
+            connectCts.CancelAfter(TimeSpan.FromMilliseconds(Math.Max(connectTimeoutMs, 5000)));
+            var connectCt = connectCts.Token;
+            await ws.ConnectAsync(wsUri, connectCt);
+
+            var connectedNamespace = false;
+            var sentNamespaceConnect = false;
+            while (!connectedNamespace)
+            {
+                var frame = await ReceiveTextMessageAsync(ws, connectCt);
+                if (frame is null)
+                {
+                    throw new HappierApiException("Happier WebSocket closed during handshake.", "socket_closed", 502);
+                }
+
+                if (frame.StartsWith('2'))
+                {
+                    await SendTextMessageAsync(ws, $"3{frame[1..]}", connectCt);
+                    continue;
+                }
+
+                if (frame.StartsWith('0') && !sentNamespaceConnect)
+                {
+                    sentNamespaceConnect = true;
+                    await SendTextMessageAsync(ws, BuildConnectPacket(token, sessionId), connectCt);
+                    continue;
+                }
+
+                var connectError = TryParseConnectErrorPacket(frame);
+                if (connectError is not null)
+                {
+                    throw new HappierApiException($"Happier Socket.IO rejected connection: {connectError}", "socket_auth_error", 502);
+                }
+
+                if (frame.StartsWith("40", StringComparison.Ordinal))
+                {
+                    connectedNamespace = true;
+                }
+            }
+        }
+
+        var rpcSession = new RpcSocketSession(ws, cancellationToken);
+        try
+        {
+            return await sessionWork(rpcSession.CallAsync);
+        }
+        finally
+        {
+            try
+            {
+                if (ws.State == WebSocketState.Open)
+                {
+                    using var closeCts = new CancellationTokenSource(TimeSpan.FromMilliseconds(500));
+                    await SendTextMessageAsync(ws, "41", closeCts.Token);
+                    await ws.CloseOutputAsync(WebSocketCloseStatus.NormalClosure, "done", closeCts.Token);
+                }
+            }
+            catch (Exception ex)
+            {
+                logger.LogDebug(ex, "Ignored WebSocket close error after RPC session.");
+            }
         }
     }
 
@@ -339,6 +422,50 @@ public class HappierSocketRpcClient(ILogger<HappierSocketRpcClient> logger) : IS
             if (result.EndOfMessage)
             {
                 return Encoding.UTF8.GetString(ms.GetBuffer(), 0, (int)ms.Length);
+            }
+        }
+    }
+    private sealed class RpcSocketSession(ClientWebSocket ws, CancellationToken outerCt)
+    {
+        private int _nextAckId = 1;
+
+        public async Task<HappierRpcEnvelope> CallAsync(
+            string method,
+            JToken? encodedParams,
+            int timeoutMs = 20000,
+            JObject? authorization = null)
+        {
+            var ackId = _nextAckId++;
+            var packet = BuildRpcCallPacket(ackId, method, encodedParams, timeoutMs, authorization: authorization);
+            using var callCts = CancellationTokenSource.CreateLinkedTokenSource(outerCt);
+            callCts.CancelAfter(TimeSpan.FromMilliseconds(Math.Max(timeoutMs + 5000, 8000)));
+            var callCt = callCts.Token;
+
+            await SendTextMessageAsync(ws, packet, callCt);
+            while (true)
+            {
+                var frame = await ReceiveTextMessageAsync(ws, callCt);
+                if (frame is null)
+                {
+                    throw new HappierApiException("Happier WebSocket closed before acknowledgement.", "socket_closed", 502);
+                }
+
+                if (frame.StartsWith('2'))
+                {
+                    await SendTextMessageAsync(ws, $"3{frame[1..]}", callCt);
+                    continue;
+                }
+
+                if (frame.StartsWith('1') || frame.StartsWith("41", StringComparison.Ordinal))
+                {
+                    throw new HappierApiException("Happier server disconnected Socket.IO session.", "socket_disconnected", 502);
+                }
+
+                var parsed = TryParseRpcAckPacket(frame, ackId);
+                if (parsed is not null)
+                {
+                    return parsed;
+                }
             }
         }
     }

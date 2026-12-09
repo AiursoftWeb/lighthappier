@@ -9,14 +9,36 @@ export function formatTransferredBytes(bytes) {
     return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
 }
 
+export function formatFileSize(bytes) {
+    const val = Number(bytes || 0);
+    if (val <= 0) {
+        return "";
+    }
+    if (val < 1024) {
+        return `${val} B`;
+    }
+    if (val < 1024 * 1024) {
+        return `${(val / 1024).toFixed(val < 10 * 1024 ? 1 : 0)} KB`;
+    }
+    return `${(val / (1024 * 1024)).toFixed(2)} MB`;
+}
+
+export function addTransferredByteCount(byteCount) {
+    const count = Number(byteCount || 0);
+    if (count <= 0) {
+        return;
+    }
+    state.totalBytes += count;
+    if (els.netBadge) {
+        els.netBadge.textContent = formatTransferredBytes(state.totalBytes);
+    }
+}
+
 export function addTransferredBytes(rawText) {
     if (!rawText) {
         return;
     }
-    state.totalBytes += encoder.encode(rawText).length;
-    if (els.netBadge) {
-        els.netBadge.textContent = formatTransferredBytes(state.totalBytes);
-    }
+    addTransferredByteCount(encoder.encode(rawText).length);
 }
 
 export function showError(msg) {

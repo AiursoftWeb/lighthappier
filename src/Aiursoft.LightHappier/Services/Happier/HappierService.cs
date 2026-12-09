@@ -9,8 +9,10 @@ public class HappierService(
     HappierPinSettingsService pinSettingsService,
     HappierMetadataService metadataService,
     HappierSessionProjector sessionProjector,
-    HappierLifecycleService lifecycleService) : IScopedDependency
+    HappierLifecycleService lifecycleService,
+    HappierAttachmentService attachmentService) : IScopedDependency
 {
+    public const int MaxAttachmentSizeBytes = HappierAttachmentService.MaxAttachmentSizeBytes;
     public static string CreateSpawnPendingFirstInputLocalId(string spawnNonce) =>
         HappierTranscriptExtractor.CreateSpawnPendingFirstInputLocalId(spawnNonce);
 
@@ -342,6 +344,28 @@ public class HappierService(
         var cfg = await configResolver.RequireConfiguredAsync();
         var cleanSessionId = HappierValueParsing.RequireSessionId(sessionId);
         return await lifecycleService.SendMessageAsync(cfg, cleanSessionId, input, ct);
+    }
+
+    public async Task<HappierUploadAttachmentResponse> UploadSessionAttachmentAsync(
+        string sessionId,
+        string? rawFileName,
+        byte[] fileBytes,
+        string? messageLocalId = null,
+        CancellationToken ct = default)
+    {
+        var cfg = await configResolver.RequireConfiguredAsync();
+        var cleanSessionId = HappierValueParsing.RequireSessionId(sessionId);
+        return await attachmentService.UploadSessionAttachmentAsync(cfg, cleanSessionId, rawFileName, fileBytes, messageLocalId, ct);
+    }
+
+    public async Task<DownloadedSessionAttachment> DownloadSessionAttachmentAsync(
+        string sessionId,
+        string? rawPath,
+        CancellationToken ct = default)
+    {
+        var cfg = await configResolver.RequireConfiguredAsync();
+        var cleanSessionId = HappierValueParsing.RequireSessionId(sessionId);
+        return await attachmentService.DownloadSessionAttachmentAsync(cfg, cleanSessionId, rawPath, ct);
     }
 
     public async Task<HappierSpawnTargetsResponse> ListSpawnTargetsAsync(CancellationToken ct = default)

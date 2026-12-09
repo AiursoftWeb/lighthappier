@@ -1,3 +1,5 @@
+using System.Security.Cryptography;
+using System.Text;
 using Aiursoft.LightHappier.Services.Happier;
 using Newtonsoft.Json.Linq;
 
@@ -98,6 +100,147 @@ public class HappierCryptoTests
         var opened = HappierCrypto.OpenEncryptedDataKeyEnvelopeV1(envelope, seed);
         Assert.IsNotNull(opened);
         CollectionAssert.AreEqual(dek, opened);
+    }
+
+    [TestMethod]
+    public void EncryptedTransferChunkEnvelopeRoundTripsAndAuthenticatesTransferIdAndSequenceAad()
+    {
+        var recipientSeed = SeqBytes(32, 0x24);
+        var recipientPubB64 = Convert.ToBase64String(HappierCrypto.DeriveBoxPublicKeyFromSeed(recipientSeed));
+        var chunkBytes = Encoding.UTF8.GetBytes("Happier bulkTransfer E2EE binary image chunk payload");
+
+        CollectionAssert.AreEqual(
+            Encoding.UTF8.GetBytes("0:up-abc:3"),
+            HappierCrypto.BuildTransferChunkAad("up-abc", 3));
+
+        var encrypted = HappierCrypto.CreateEncryptedTransferChunkEnvelope(
+            transferId: "up-abc",
+            sequence: 3,
+            payload: chunkBytes,
+            recipientPublicKeyBase64: recipientPubB64);
+
+        var decrypted = HappierCrypto.DecryptEncryptedTransferChunkEnvelope(
+            transferId: "up-abc",
+            sequence: 3,
+            payloadBase64: encrypted.PayloadBase64,
+            encryptedDataKeyEnvelopeBase64: encrypted.EncryptedDataKeyEnvelopeBase64,
+            recipientSecretKeyOrSeed: recipientSeed);
+        CollectionAssert.AreEqual(chunkBytes, decrypted);
+
+        // Wrong sequence or transferId must fail AES-256-GCM AAD authentication!
+        Assert.ThrowsExactly<AuthenticationTagMismatchException>(() =>
+        {
+            HappierCrypto.DecryptEncryptedTransferChunkEnvelope(
+                transferId: "up-abc",
+                sequence: 2,
+                payloadBase64: encrypted.PayloadBase64,
+                encryptedDataKeyEnvelopeBase64: encrypted.EncryptedDataKeyEnvelopeBase64,
+                recipientSecretKeyOrSeed: recipientSeed);
+        });
+
+        Assert.ThrowsExactly<AuthenticationTagMismatchException>(() =>
+        {
+            HappierCrypto.DecryptEncryptedTransferChunkEnvelope(
+                transferId: "up-tampered",
+                sequence: 3,
+                payloadBase64: encrypted.PayloadBase64,
+                encryptedDataKeyEnvelopeBase64: encrypted.EncryptedDataKeyEnvelopeBase64,
+                recipientSecretKeyOrSeed: recipientSeed);
+        });
+    }
+
+    [TestMethod]
+    public void AttachmentPathGuardMagicBytesAndTrailerExtractionEnforceStrictContracts()
+    {
+        Assert.AreEqual(
+            ".happier/uploads/messages/loc-1/a1b2c3d4-shot.png",
+            HappierAttachmentService.NormalizeSessionAttachmentUploadPath("  .happier\\uploads\\messages\\loc-1\\a1b2c3d4-shot.png  "));
+        Assert.AreEqual(
+            "/tmp/happier/uploads/999/messages/loc-1/shot.webp",
+            HappierAttachmentService.NormalizeSessionAttachmentUploadPath("/tmp/happier/uploads/999/messages/loc-1/shot.webp"));
+
+        Assert.IsNull(HappierAttachmentService.NormalizeSessionAttachmentUploadPath("../etc/passwd"));
+        Assert.IsNull(HappierAttachmentService.NormalizeSessionAttachmentUploadPath(".happier/uploads/messages/../secret.png"));
+        Assert.IsNull(HappierAttachmentService.NormalizeSessionAttachmentUploadPath("/etc/passwd"));
+        Assert.IsNull(HappierAttachmentService.NormalizeSessionAttachmentUploadPath("https://evil.example/.happier/uploads/messages/a/b.png"));
+        Assert.IsNull(HappierAttachmentService.NormalizeSessionAttachmentUploadPath(".happier/uploads/messages/loc-1/bad\0.png"));
+
+        Assert.IsTrue(HappierAttachmentService.TryDetectSupportedImageMimeType(
+            [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, 0x00],
+            out var pngMime,
+            out var pngExt));
+        Assert.AreEqual("image/png", pngMime);
+        Assert.AreEqual(".png", pngExt);
+
+        Assert.IsTrue(HappierAttachmentService.TryDetectSupportedImageMimeType(
+            [0xFF, 0xD8, 0xFF, 0xE0, 0x00, 0x10],
+            out var jpgMime,
+            out _));
+        Assert.AreEqual("image/jpeg", jpgMime);
+
+        Assert.IsTrue(HappierAttachmentService.TryDetectSupportedImageMimeType(
+            [0x52, 0x49, 0x46, 0x46, 0x24, 0x00, 0x00, 0x00, 0x57, 0x45, 0x42, 0x50, 0x56, 0x50, 0x38, 0x20],
+            out var webpMime,
+            out _));
+        Assert.AreEqual("image/webp", webpMime);
+
+        Assert.IsTrue(HappierAttachmentService.TryDetectSupportedImageMimeType(
+            [0x47, 0x49, 0x46, 0x38, 0x39, 0x61, 0x01, 0x00],
+            out var gifMime,
+            out _));
+        Assert.AreEqual("image/gif", gifMime);
+
+        Assert.IsFalse(HappierAttachmentService.TryDetectSupportedImageMimeType(
+            "<svg xmlns=\"http://www.w3.org/2000/svg\"><script>alert(1)</script></svg>"u8,
+            out _,
+            out _));
+
+        var sha = new string('a', 64);
+        var attachments = new List<HappierUploadedAttachmentInput>
+        {
+            new()
+            {
+                Name = "bug (1).png",
+                Path = ".happier/uploads/messages/loc-9/a1b2-bug.png",
+                MimeType = "image/png",
+                SizeBytes = 2048,
+                Sha256 = sha
+            }
+        };
+        var validated = HappierAttachmentService.ValidateUploadedAttachmentsForSend(attachments);
+        Assert.HasCount(1, validated);
+        Assert.AreEqual("bug_1.png", validated[0].Name);
+
+        var composed = HappierAttachmentService.ComposeUserMessageWithAttachments("Fix this layout glitch", validated);
+        var meta = new JObject();
+        HappierAttachmentService.PopulateAttachmentMetadata(meta, validated);
+
+        var record = new JObject
+        {
+            ["role"] = "user",
+            ["content"] = new JObject { ["type"] = "text", ["text"] = composed },
+            ["meta"] = meta
+        };
+        var (cleanText, extracted) = HappierAttachmentService.ExtractUserMessageAndAttachments(record);
+        Assert.AreEqual("Fix this layout glitch", cleanText);
+        Assert.HasCount(1, extracted);
+        Assert.AreEqual(".happier/uploads/messages/loc-9/a1b2-bug.png", extracted[0].Path);
+        Assert.IsTrue(extracted[0].IsImage);
+
+        // Image-only message strips the [attachments] block down to empty CleanText while retaining structured pill
+        var imageOnlyRecord = new JObject
+        {
+            ["role"] = "user",
+            ["content"] = new JObject
+            {
+                ["type"] = "text",
+                ["text"] = HappierAttachmentService.ComposeUserMessageWithAttachments("", validated)
+            },
+            ["meta"] = meta
+        };
+        var (emptyCleanText, imageOnlyExtracted) = HappierAttachmentService.ExtractUserMessageAndAttachments(imageOnlyRecord);
+        Assert.AreEqual(string.Empty, emptyCleanText);
+        Assert.HasCount(1, imageOnlyExtracted);
     }
 
     [TestMethod]

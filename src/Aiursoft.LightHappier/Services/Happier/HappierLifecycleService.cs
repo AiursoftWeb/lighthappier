@@ -18,15 +18,15 @@ public class HappierLifecycleService(
         HappierSendMessageRequest input,
         CancellationToken ct)
     {
-        var text = input.Text.Trim();
-        if (string.IsNullOrWhiteSpace(text))
+        var validatedAttachments = HappierAttachmentService.ValidateUploadedAttachmentsForSend(input.Attachments);
+        var cleanText = (input.Text ?? string.Empty).Trim();
+        if (string.IsNullOrWhiteSpace(cleanText) && validatedAttachments.Count == 0)
         {
             throw new HappierApiException("Message text cannot be empty.", "empty_message", 400);
         }
 
-        var localId = string.IsNullOrWhiteSpace(input.LocalId)
-            ? Guid.NewGuid().ToString()
-            : input.LocalId.Trim();
+        var composedText = HappierAttachmentService.ComposeUserMessageWithAttachments(cleanText, validatedAttachments);
+        var localId = HappierAttachmentService.NormalizeOrCreateMessageLocalId(input.LocalId);
 
         var rawSession = await relayHttp.FetchSingleSessionAsync(cfg, cleanSessionId, ct);
         var cachedMeta = metadataService.GetOrDecryptSessionMetadata(cfg, rawSession);
@@ -54,13 +54,15 @@ public class HappierLifecycleService(
             msgMeta["model"] = JValue.CreateNull();
         }
 
+        HappierAttachmentService.PopulateAttachmentMetadata(msgMeta, validatedAttachments);
+
         var record = new JObject
         {
             ["role"] = "user",
             ["content"] = new JObject
             {
                 ["type"] = "text",
-                ["text"] = text
+                ["text"] = composedText
             },
             ["meta"] = msgMeta
         };

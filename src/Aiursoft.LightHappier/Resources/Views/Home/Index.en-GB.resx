@@ -106,4 +106,20 @@
     <value>Your account needs the TalkWithHappier permission to access Happier sessions.</value>
   </data>
 
+  <data name="Staged image attachments" xml:space="preserve">
+    <value>Staged image attachments</value>
+  </data>
+  <data name="Attach images (paste, drop, or pick)" xml:space="preserve">
+    <value>Attach images (paste, drop, or pick)</value>
+  </data>
+  <data name="Send a message or paste screenshot... (Enter to send, Shift+Enter for newline)" xml:space="preserve">
+    <value>Send a message or paste screenshot... (Enter to send, Shift+Enter for newline)</value>
+  </data>
+  <data name="Stop current response" xml:space="preserve">
+    <value>Stop current response</value>
+  </data>
+  <data name="Stop" xml:space="preserve">
+    <value>Stop</value>
+  </data>
+
 </root>

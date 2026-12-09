@@ -16,6 +16,10 @@ public sealed record HappierEncryptionContext(
     HappierEncryptionVariant Variant,
     byte[]? Key);
 
+public sealed record EncryptedTransferChunkEnvelope(
+    string PayloadBase64,
+    string EncryptedDataKeyEnvelopeBase64);
+
 public sealed record HappierCredentials(
     string Token,
     HappierEncryptionVariant AccountVariant,
@@ -565,5 +569,120 @@ public static class HappierCrypto
         }
 
         return new HappierEncryptionContext(HappierEncryptionVariant.Plain, null);
+    }
+
+    public static byte[] BuildTransferChunkAad(string transferId, int sequence)
+    {
+        return Encoding.UTF8.GetBytes($"{DataKeyBundleVersionV0}:{transferId}:{sequence}");
+    }
+
+    public static EncryptedTransferChunkEnvelope CreateEncryptedTransferChunkEnvelope(
+        string transferId,
+        int sequence,
+        ReadOnlySpan<byte> payload,
+        string recipientPublicKeyBase64,
+        byte[]? dataKeyOverride = null,
+        byte[]? nonceOverride = null)
+    {
+        if (string.IsNullOrWhiteSpace(transferId))
+        {
+            throw new ArgumentException("Transfer ID is required.", nameof(transferId));
+        }
+
+        if (sequence < 0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(sequence), "Chunk sequence must be non-negative.");
+        }
+
+        if (string.IsNullOrWhiteSpace(recipientPublicKeyBase64))
+        {
+            throw new ArgumentException("Recipient public key is required.", nameof(recipientPublicKeyBase64));
+        }
+
+        var recipientPublicKey = Convert.FromBase64String(recipientPublicKeyBase64.Trim());
+        if (recipientPublicKey.Length != TweetNaCl.PublicKeyBytes)
+        {
+            throw new ArgumentException("Recipient public key must be 32 bytes.", nameof(recipientPublicKeyBase64));
+        }
+
+        var dataKey = dataKeyOverride ?? RandomNumberGenerator.GetBytes(32);
+        if (dataKey.Length != 32)
+        {
+            throw new ArgumentException("Transfer chunk data key must be 32 bytes.", nameof(dataKeyOverride));
+        }
+
+        var nonce = nonceOverride ?? RandomNumberGenerator.GetBytes(AesGcmNonceBytes);
+        if (nonce.Length != AesGcmNonceBytes)
+        {
+            throw new ArgumentException("Transfer chunk nonce must be 12 bytes.", nameof(nonceOverride));
+        }
+
+        var aad = BuildTransferChunkAad(transferId, sequence);
+        var ciphertext = new byte[payload.Length];
+        var tag = new byte[AesGcmTagBytes];
+
+        using (var aesGcm = new AesGcm(dataKey, AesGcmTagBytes))
+        {
+            aesGcm.Encrypt(nonce, payload, ciphertext, tag, aad);
+        }
+
+        var encryptedChunk = new byte[1 + AesGcmNonceBytes + ciphertext.Length + AesGcmTagBytes];
+        encryptedChunk[0] = DataKeyBundleVersionV0;
+        Buffer.BlockCopy(nonce, 0, encryptedChunk, 1, AesGcmNonceBytes);
+        Buffer.BlockCopy(ciphertext, 0, encryptedChunk, 1 + AesGcmNonceBytes, ciphertext.Length);
+        Buffer.BlockCopy(tag, 0, encryptedChunk, 1 + AesGcmNonceBytes + ciphertext.Length, AesGcmTagBytes);
+
+        var envelope = SealEncryptedDataKeyEnvelopeV1(dataKey, recipientPublicKey);
+        return new EncryptedTransferChunkEnvelope(
+            PayloadBase64: Convert.ToBase64String(encryptedChunk),
+            EncryptedDataKeyEnvelopeBase64: Convert.ToBase64String(envelope));
+    }
+
+    public static byte[] DecryptEncryptedTransferChunkEnvelope(
+        string transferId,
+        int sequence,
+        string payloadBase64,
+        string encryptedDataKeyEnvelopeBase64,
+        ReadOnlySpan<byte> recipientSecretKeyOrSeed)
+    {
+        if (string.IsNullOrWhiteSpace(transferId))
+        {
+            throw new ArgumentException("Transfer ID is required.", nameof(transferId));
+        }
+
+        if (sequence < 0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(sequence), "Chunk sequence must be non-negative.");
+        }
+
+        if (string.IsNullOrWhiteSpace(payloadBase64) || string.IsNullOrWhiteSpace(encryptedDataKeyEnvelopeBase64))
+        {
+            throw new CryptographicException("Encrypted transfer chunk payload or data key envelope is missing.");
+        }
+
+        var envelope = Convert.FromBase64String(encryptedDataKeyEnvelopeBase64.Trim());
+        var dataKey = OpenEncryptedDataKeyEnvelopeV1(envelope, recipientSecretKeyOrSeed);
+        if (dataKey is not { Length: 32 })
+        {
+            throw new CryptographicException($"Invalid encrypted transfer data key for {transferId}.");
+        }
+
+        var encryptedChunk = Convert.FromBase64String(payloadBase64.Trim());
+        const int minBytes = 1 + AesGcmNonceBytes + AesGcmTagBytes;
+        if (encryptedChunk.Length < minBytes || encryptedChunk[0] != DataKeyBundleVersionV0)
+        {
+            throw new CryptographicException($"Invalid encrypted transfer chunk bundle for {transferId}.");
+        }
+
+        var nonce = encryptedChunk.AsSpan(1, AesGcmNonceBytes);
+        var ciphertextLen = encryptedChunk.Length - minBytes;
+        var ciphertext = encryptedChunk.AsSpan(1 + AesGcmNonceBytes, ciphertextLen);
+        var tag = encryptedChunk.AsSpan(encryptedChunk.Length - AesGcmTagBytes, AesGcmTagBytes);
+
+        var aad = BuildTransferChunkAad(transferId, sequence);
+        var plaintext = new byte[ciphertextLen];
+        using var aesGcm = new AesGcm(dataKey, AesGcmTagBytes);
+        aesGcm.Decrypt(nonce, ciphertext, tag, plaintext, aad);
+        return plaintext;
     }
 }

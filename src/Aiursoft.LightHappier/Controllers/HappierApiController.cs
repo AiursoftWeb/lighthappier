@@ -3,6 +3,7 @@ using Aiursoft.LightHappier.Services.Happier;
 using Aiursoft.WebTools.Attributes;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Net.Http.Headers;
 
 namespace Aiursoft.LightHappier.Controllers;
 
@@ -64,6 +65,99 @@ public class HappierApiController(
         return await ExecuteApiAsync(
             () => happierService.SendMessageAsync(sessionId, model, ct),
             "send session message");
+    }
+
+    [HttpPost("sessions/{sessionId}/attachments")]
+    [ValidateAntiForgeryToken]
+    [RequestSizeLimit(12 * 1024 * 1024)]
+    public async Task<IActionResult> UploadAttachment(
+        [FromRoute] string sessionId,
+        [FromForm] IFormFile? file,
+        [FromForm] string? messageLocalId = null,
+        CancellationToken ct = default)
+    {
+        if (file is null || file.Length <= 0)
+        {
+            return BadRequest(new HappierErrorResponse
+            {
+                Error = "Please choose a non-empty image file to upload.",
+                Code = "empty_attachment"
+            });
+        }
+
+        if (file.Length > HappierService.MaxAttachmentSizeBytes)
+        {
+            return StatusCode(StatusCodes.Status413PayloadTooLarge, new HappierErrorResponse
+            {
+                Error = "Image exceeds the 10 MB upload limit.",
+                Code = "attachment_too_large"
+            });
+        }
+
+        await using var ms = new MemoryStream((int)file.Length);
+        await file.CopyToAsync(ms, ct);
+        var bytes = ms.ToArray();
+
+        return await ExecuteApiAsync(
+            () => happierService.UploadSessionAttachmentAsync(sessionId, file.FileName, bytes, messageLocalId, ct),
+            "upload session attachment");
+    }
+
+    [HttpGet("sessions/{sessionId}/attachments")]
+    public async Task<IActionResult> DownloadAttachment(
+        [FromRoute] string sessionId,
+        [FromQuery] string? path,
+        CancellationToken ct = default)
+    {
+        try
+        {
+            var downloaded = await happierService.DownloadSessionAttachmentAsync(sessionId, path, ct);
+            var etag = !string.IsNullOrWhiteSpace(downloaded.Sha256)
+                ? $"\"{downloaded.Sha256}\""
+                : null;
+
+            Response.Headers.Remove(HeaderNames.Pragma);
+            Response.Headers.Remove(HeaderNames.Expires);
+            Response.Headers[HeaderNames.CacheControl] = "private, max-age=86400, immutable";
+            Response.Headers[HeaderNames.XContentTypeOptions] = "nosniff";
+            Response.Headers[HeaderNames.ContentSecurityPolicy] = "default-src 'none'; img-src 'self'; sandbox";
+            if (etag is not null)
+            {
+                Response.Headers[HeaderNames.ETag] = etag;
+                if (Request.Headers.TryGetValue(HeaderNames.IfNoneMatch, out var inm) &&
+                    inm.Any(v => v is not null && v.Contains(etag, StringComparison.Ordinal)))
+                {
+                    return StatusCode(StatusCodes.Status304NotModified);
+                }
+            }
+
+            return File(downloaded.Content, downloaded.MimeType, downloaded.FileName);
+        }
+        catch (HappierApiException ex)
+        {
+            return StatusCode(ex.StatusCode, new HappierErrorResponse
+            {
+                Error = ex.Message,
+                Code = ex.Code
+            });
+        }
+        catch (OperationCanceledException) when (HttpContext.RequestAborted.IsCancellationRequested)
+        {
+            return StatusCode(499, new HappierErrorResponse
+            {
+                Error = "Request cancelled by client.",
+                Code = "client_cancelled"
+            });
+        }
+        catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or TimeoutException)
+        {
+            logger.LogWarning(ex, "Upstream Happier network error while downloading session attachment.");
+            return StatusCode(502, new HappierErrorResponse
+            {
+                Error = $"Failed to reach upstream Happier server while downloading attachment: {ex.Message}",
+                Code = "upstream_unreachable"
+            });
+        }
     }
 
     [HttpPost("sessions/{sessionId}/read-state")]

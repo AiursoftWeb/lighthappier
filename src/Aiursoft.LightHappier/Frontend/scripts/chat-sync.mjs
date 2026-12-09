@@ -20,6 +20,12 @@ import {
     syncArchivedToggleButton,
     updateActiveSessionHeader
 } from "./session-list.mjs";
+import {
+    buildMessageAttachmentsNode,
+    getStagedAttachments,
+    renderStagedAttachments,
+    uploadSingleAttachment
+} from "./attachments.mjs";
 
 function isNearBottom() {
     const el = els.chatScroll;
@@ -62,16 +68,25 @@ export function renderMessages(forceScrollBottom = false) {
         const isUser = m.role === "user";
         row.className = `msg-row ${isUser ? "msg-row-user" : "msg-row-agent"}${m.optimistic ? " is-optimistic" : ""}`;
 
-        const bubble = document.createElement("div");
-        bubble.className = "msg-bubble";
-        if (isUser) {
-            bubble.textContent = m.text || "";
-        } else {
-            const bodyDiv = document.createElement("div");
-            renderAgentMarkdownInto(bodyDiv, m.text || "");
-            bubble.appendChild(bodyDiv);
+        const textVal = String(m.text || "");
+        const hasAttachments = Array.isArray(m.attachments) && m.attachments.length > 0;
+
+        if (!isUser || textVal.trim().length > 0 || !hasAttachments) {
+            const bubble = document.createElement("div");
+            bubble.className = "msg-bubble";
+            if (isUser) {
+                bubble.textContent = textVal;
+            } else {
+                const bodyDiv = document.createElement("div");
+                renderAgentMarkdownInto(bodyDiv, textVal);
+                bubble.appendChild(bodyDiv);
+            }
+            row.appendChild(bubble);
         }
-        row.appendChild(bubble);
+
+        if (hasAttachments) {
+            row.appendChild(buildMessageAttachmentsNode(m.attachments));
+        }
 
         if (!isUser && Array.isArray(m.options) && m.options.length > 0) {
             const optsWrap = document.createElement("div");
@@ -103,6 +118,8 @@ export function renderMessages(forceScrollBottom = false) {
     }
 }
 
+hooks.renderMessages = renderMessages;
+
 export function reconcileOptimisticMessages(incomingMessages) {
     if (state.optimisticMessages.length === 0 || incomingMessages.length === 0) {
         return;
@@ -119,7 +136,10 @@ export function reconcileOptimisticMessages(incomingMessages) {
             state.optimisticMessages.splice(byLocalId, 1);
             continue;
         }
-        const byText = state.optimisticMessages.findIndex(o => o.text.trim() === (msg.text || "").trim());
+        const incomingTrimmed = (msg.text || "").trim();
+        const byText = incomingTrimmed.length > 0
+            ? state.optimisticMessages.findIndex(o => (o.text || "").trim() === incomingTrimmed)
+            : -1;
         if (byText >= 0) {
             state.optimisticMessages.splice(byText, 1);
         }
@@ -271,6 +291,7 @@ export async function selectSession(sessionId, pushHistory = true, options = {})
 
     els.chatEmptyState.hidden = true;
     els.chatActiveView.hidden = false;
+    renderStagedAttachments();
     if (cached && shouldMarkRead && cached.hasUnread) {
         setSessionReadState(sessionId, "read", true);
     }
@@ -407,10 +428,10 @@ export function autoGrowComposer() {
     el.style.height = `${Math.min(150, el.scrollHeight)}px`;
 }
 
-export async function sendMessageText(rawText) {
+export async function sendComposerPayload(rawText, stagedItems = []) {
     const sid = state.activeSessionId;
     const text = String(rawText ?? "").trim();
-    if (!sid || !text || state.sending) {
+    if (!sid || (!text && stagedItems.length === 0) || state.sending) {
         return;
     }
 
@@ -422,26 +443,62 @@ export async function sendMessageText(rawText) {
 
     state.sending = true;
     els.btnSendMsg.disabled = true;
+    if (els.btnAttachImage) {
+        els.btnAttachImage.disabled = true;
+    }
     showError("");
 
     const localId = makeLocalId();
+    const optimisticAttachments = stagedItems.map(item => ({
+        name: item.name,
+        path: "",
+        mimeType: item.mimeType,
+        sizeBytes: item.sizeBytes,
+        isImage: true,
+        localBlobUrl: item.previewUrl
+    }));
+
     const optimisticItem = {
         id: `opt-${localId}`,
         localId,
         role: "user",
         kind: "message",
         text,
+        attachments: optimisticAttachments.length > 0 ? optimisticAttachments : null,
         createdAt: Date.now(),
         optimistic: true,
-        statusLabel: L.sending
+        statusLabel: stagedItems.length > 0 ? L.uploadingImages : L.sending
     };
     state.optimisticMessages.push(optimisticItem);
     renderMessages(true);
 
     try {
+        const uploadedAttachments = [];
+        for (let i = 0; i < stagedItems.length; i++) {
+            const uploaded = await uploadSingleAttachment(sid, stagedItems[i], localId);
+            optimisticAttachments[i].path = uploaded.path;
+            uploadedAttachments.push({
+                name: uploaded.name,
+                path: uploaded.path,
+                mimeType: uploaded.mimeType,
+                sizeBytes: uploaded.sizeBytes,
+                sha256: uploaded.sha256
+            });
+        }
+
+        if (uploadedAttachments.length > 0) {
+            optimisticItem.statusLabel = L.sending;
+            renderMessages(true);
+        }
+
+        const payload = { text, localId };
+        if (uploadedAttachments.length > 0) {
+            payload.attachments = uploadedAttachments;
+        }
+
         await apiFetch(`/api/happier/sessions/${encodeURIComponent(sid)}/messages`, {
             method: "POST",
-            body: JSON.stringify({ text, localId })
+            body: JSON.stringify(payload)
         });
         optimisticItem.statusLabel = L.queued;
         renderMessages(true);
@@ -453,13 +510,47 @@ export async function sendMessageText(rawText) {
             state.optimisticMessages.splice(idx, 1);
         }
         renderMessages(false);
-        els.composerInput.value = text;
-        autoGrowComposer();
+
+        if (text && !els.composerInput.value) {
+            els.composerInput.value = text;
+            autoGrowComposer();
+        }
+        if (stagedItems.length > 0) {
+            const currentList = getStagedAttachments(sid);
+            currentList.unshift(...stagedItems);
+            if (state.activeSessionId === sid) {
+                renderStagedAttachments();
+            }
+        }
         showError(err.message);
     } finally {
         state.sending = false;
         els.btnSendMsg.disabled = false;
+        if (els.btnAttachImage) {
+            els.btnAttachImage.disabled = false;
+        }
     }
+}
+
+export async function sendMessageText(rawText) {
+    await sendComposerPayload(rawText, []);
+}
+
+export function submitComposer() {
+    const sid = state.activeSessionId;
+    if (!sid || state.sending) {
+        return;
+    }
+    const val = els.composerInput.value;
+    const stagedList = getStagedAttachments(sid);
+    if (!val.trim() && stagedList.length === 0) {
+        return;
+    }
+    const detached = stagedList.splice(0, stagedList.length);
+    els.composerInput.value = "";
+    autoGrowComposer();
+    renderStagedAttachments();
+    sendComposerPayload(val, detached);
 }
 
 export async function abortActiveSession() {

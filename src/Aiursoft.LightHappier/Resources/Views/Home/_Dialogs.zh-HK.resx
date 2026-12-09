@@ -58,4 +58,11 @@
     <value>工作區目錄</value>
   </data>
 
+  <data name="Image Preview" xml:space="preserve">
+    <value>圖片預覽</value>
+  </data>
+  <data name="Download" xml:space="preserve">
+    <value>下載</value>
+  </data>
+
 </root>

@@ -179,20 +179,89 @@ public sealed class HappierMessageDto
     [JsonProperty("options")]
     public List<string> Options { get; init; } = [];
 
+    [JsonProperty("attachments", NullValueHandling = NullValueHandling.Ignore)]
+    public List<HappierAttachmentDto>? Attachments { get; init; }
+
     [JsonProperty("createdAt")]
     public long CreatedAt { get; init; }
 }
 
-public sealed class HappierSendMessageRequest
+public sealed class HappierAttachmentDto
+{
+    [JsonProperty("name")]
+    public string Name { get; init; } = string.Empty;
+
+    [JsonProperty("path")]
+    public string Path { get; init; } = string.Empty;
+
+    [JsonProperty("mimeType")]
+    public string MimeType { get; init; } = "application/octet-stream";
+
+    [JsonProperty("sizeBytes")]
+    public long SizeBytes { get; init; }
+
+    [JsonProperty("sha256", NullValueHandling = NullValueHandling.Ignore)]
+    public string? Sha256 { get; init; }
+
+    [JsonProperty("isImage")]
+    public bool IsImage { get; init; }
+}
+
+public sealed class HappierUploadedAttachmentInput
 {
     [Required]
+    [MaxLength(256)]
+    [JsonProperty("name")]
+    public string Name { get; set; } = string.Empty;
+
+    [Required]
+    [MaxLength(1024)]
+    [JsonProperty("path")]
+    public string Path { get; set; } = string.Empty;
+
+    [Required]
+    [MaxLength(128)]
+    [JsonProperty("mimeType")]
+    public string MimeType { get; set; } = "image/png";
+
+    [Range(1, 20 * 1024 * 1024)]
+    [JsonProperty("sizeBytes")]
+    public long SizeBytes { get; set; }
+
+    [Required]
+    [MaxLength(64)]
+    [JsonProperty("sha256")]
+    public string Sha256 { get; set; } = string.Empty;
+}
+
+public sealed class HappierUploadAttachmentResponse
+{
+    [JsonProperty("ok")]
+    public bool Ok { get; init; }
+
+    [JsonProperty("messageLocalId")]
+    public string MessageLocalId { get; init; } = string.Empty;
+
+    [JsonProperty("transport")]
+    public string Transport { get; init; } = "session";
+
+    [JsonProperty("attachment")]
+    public required HappierAttachmentDto Attachment { get; init; }
+}
+
+public sealed class HappierSendMessageRequest
+{
     [MaxLength(65536)]
     [JsonProperty("text")]
-    public string Text { get; set; } = string.Empty;
+    public string? Text { get; set; } = string.Empty;
 
     [MaxLength(128)]
     [JsonProperty("localId")]
     public string? LocalId { get; set; }
+
+    [MaxLength(6)]
+    [JsonProperty("attachments")]
+    public List<HappierUploadedAttachmentInput>? Attachments { get; set; }
 }
 
 public sealed class HappierSendMessageResponse
