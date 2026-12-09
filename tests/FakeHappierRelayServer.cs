@@ -681,7 +681,30 @@ public sealed class FakeHappierRelayServer : IAsyncDisposable
             }
         });
 
-        // 4. Assistant response with trailing <options>
+        // 4. Assistant response with rich GFM Markdown, file:// reference, fenced C# block, and trailing <options>
+        const string richAgentMessage =
+            """
+            ### Root Cause Analysis
+
+            Found the bottleneck in [HappierService.cs](file:///home/anduin/Source/Repos/Aiursoft/aspnetcore-web/LightHappier/src/Aiursoft.LightHappier/Services/Happier/HappierService.cs#L120):
+
+            - Upstream `GET /v2/sessions` embeds multi-megabyte `agentState` blobs on every row.
+            - LightHappier strips `agentState` completely on the server.
+
+            | Endpoint | Raw Payload | LightHappier |
+            | --- | --- | --- |
+            | `/v2/sessions` | 29.4 MB | **~2 KB** |
+
+            ```csharp
+            public sealed record SessionSummary(string Id, bool Pinned);
+            ```
+
+            <options>
+            <option>Ship LightHappier</option>
+            <option>Run tests</option>
+            </options>
+            """;
+
         AppendEncryptedMessage(active, new JObject
         {
             ["role"] = "agent",
@@ -691,7 +714,7 @@ public sealed class FakeHappierRelayServer : IAsyncDisposable
                 ["data"] = new JObject
                 {
                     ["type"] = "message",
-                    ["message"] = "Found the root cause: `GET /v2/sessions` embeds multi-megabyte `agentState` blobs on every row. LightHappier strips `agentState` completely and drops payload size to **~2 KB**.\n\n<options>\n<option>Ship LightHappier</option>\n<option>Run tests</option>\n</options>"
+                    ["message"] = richAgentMessage
                 }
             }
         });
