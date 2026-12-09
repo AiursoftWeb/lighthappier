@@ -766,4 +766,115 @@ public class HappierApiControllerTests : TestBase
         Assert.AreEqual("sess-kill-fallback:killSession", killFallbackRpc!.Method);
         Assert.AreEqual("sess-kill-fallback", killFallbackRpc.SessionId);
     }
+
+    [TestMethod]
+    public async Task AccountSettingsOrderingModeAndWorkingIndicatorStyleSyncWithUpstream()
+    {
+        var now = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+        const long bucketMs = 5 * 60_000L;
+        var bucketRecent = (now / bucketMs) * bucketMs + 10_000;
+        var bucketMid = bucketRecent - (3 * bucketMs);
+        var bucketOld = bucketRecent - (10 * bucketMs);
+
+        // 3 pinned sessions whose pinnedAt, createdAt, and 5-minute meaningfulActivityAt buckets all differ:
+        // - pin-a: oldest pinnedAt (1000), oldest createdAt, OLDEST activity bucket
+        // - pin-b: middle pinnedAt (2000), newest createdAt, MIDDLE activity bucket
+        // - pin-c: newest pinnedAt (3000), middle createdAt, NEWEST activity bucket + green ready unread state
+        _fakeRelay!.UpsertCustomSession(
+            id: "pin-a",
+            title: "Pinned Alpha",
+            path: "/home/anduin/alpha",
+            backend: "agy",
+            active: true,
+            thinking: false,
+            seq: 4,
+            lastViewedSessionSeq: 4,
+            meaningfulActivityAt: bucketOld,
+            createdAt: now - 900_000);
+        _fakeRelay.UpsertCustomSession(
+            id: "pin-b",
+            title: "Pinned Beta",
+            path: "/home/anduin/beta",
+            backend: "agy",
+            active: true,
+            thinking: false,
+            seq: 4,
+            lastViewedSessionSeq: 4,
+            meaningfulActivityAt: bucketMid,
+            createdAt: now - 100_000);
+        _fakeRelay.UpsertCustomSession(
+            id: "pin-c",
+            title: "Pinned Gamma Ready",
+            path: "/home/anduin/gamma",
+            backend: "agy",
+            active: true,
+            thinking: false,
+            latestTurnStatus: "completed",
+            seq: 5,
+            lastViewedSessionSeq: 2,
+            meaningfulActivityAt: bucketRecent,
+            createdAt: now - 500_000);
+
+        _fakeRelay.SetPinned("pin-a", true, pinnedAt: 1000);
+        _fakeRelay.SetPinned("pin-b", true, pinnedAt: 2000);
+        _fakeRelay.SetPinned("pin-c", true, pinnedAt: 3000);
+        _fakeRelay.ExplicitPinnedOrder.AddRange(["pin-b", "pin-a"]);
+
+        await LoginAsAdmin();
+        var csrf = await GetAntiCsrfToken("/");
+
+        // 1. Default account settings ("custom" + "spinner"): ExplicitPinnedOrder (sortKey) -> pinnedAt asc
+        var defaultList = JsonConvert.DeserializeObject<HappierSessionListResponse>(
+            await (await Http.GetAsync("/api/happier/sessions?limit=60")).Content.ReadAsStringAsync())!;
+        Assert.AreEqual("custom", defaultList.OrderingMode);
+        Assert.AreEqual("spinner", defaultList.WorkingIndicatorStyle);
+        CollectionAssert.AreEqual(
+            new[] { "pin-b", "pin-a", "pin-c" },
+            defaultList.Sessions.Where(s => s.Section == "pinned").Select(s => s.Id).ToArray());
+
+        // 2. Account settings updated to sessionListOrderingModeV1 = "updated" & sessionListNarrowWorkingIndicatorStyle = "pulse"
+        _fakeRelay.SetAccountSettings(new JObject
+        {
+            ["sessionListOrderingModeV1"] = "updated",
+            ["sessionListNarrowWorkingIndicatorStyle"] = "pulse"
+        });
+
+        var updatedModeList = JsonConvert.DeserializeObject<HappierSessionListResponse>(
+            await (await Http.GetAsync("/api/happier/sessions?limit=60")).Content.ReadAsStringAsync())!;
+        Assert.AreEqual("updated", updatedModeList.OrderingMode);
+        Assert.AreEqual("pulse", updatedModeList.WorkingIndicatorStyle);
+        var expectedUpdatedPinned = new[] { "pin-c", "pin-b", "pin-a" };
+        CollectionAssert.AreEqual(
+            expectedUpdatedPinned,
+            updatedModeList.Sessions.Where(s => s.Section == "pinned").Select(s => s.Id).ToArray());
+
+        // Marking green ready pin-c as read clears its green state while preserving exact "updated" bucket order
+        using (var readReq = new HttpRequestMessage(HttpMethod.Post, "/api/happier/sessions/pin-c/read-state"))
+        {
+            readReq.Content = new StringContent("""{"state":"read"}""", Encoding.UTF8, "application/json");
+            readReq.Headers.Add("RequestVerificationToken", csrf);
+            (await Http.SendAsync(readReq)).EnsureSuccessStatusCode();
+        }
+
+        var afterReadUpdatedList = JsonConvert.DeserializeObject<HappierSessionListResponse>(
+            await (await Http.GetAsync("/api/happier/sessions?limit=60")).Content.ReadAsStringAsync())!;
+        Assert.AreEqual("quiet", afterReadUpdatedList.Sessions.Single(s => s.Id == "pin-c").AttentionState);
+        CollectionAssert.AreEqual(
+            expectedUpdatedPinned,
+            afterReadUpdatedList.Sessions.Where(s => s.Section == "pinned").Select(s => s.Id).ToArray());
+
+        // 3. Account settings switched to sessionListOrderingModeV1 = "created" -> orders pinned by createdAt desc
+        _fakeRelay.SetAccountSettings(new JObject
+        {
+            ["sessionListOrderingModeV1"] = "created"
+        });
+
+        var createdModeList = JsonConvert.DeserializeObject<HappierSessionListResponse>(
+            await (await Http.GetAsync("/api/happier/sessions?limit=60")).Content.ReadAsStringAsync())!;
+        Assert.AreEqual("created", createdModeList.OrderingMode);
+        Assert.AreEqual("spinner", createdModeList.WorkingIndicatorStyle);
+        CollectionAssert.AreEqual(
+            new[] { "pin-b", "pin-c", "pin-a" },
+            createdModeList.Sessions.Where(s => s.Section == "pinned").Select(s => s.Id).ToArray());
+    }
 }

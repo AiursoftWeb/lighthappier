@@ -33,8 +33,12 @@ export function renderAttentionIndicatorHtml(s) {
     const lastTs = s.meaningfulActivityAt || Math.max(s.updatedAt || 0, s.activeAt || 0, s.createdAt || 0);
 
     switch (att) {
-        case "working":
-            return `<span class="lh-dot-working${s.hasUnread ? " has-unread" : ""}" data-dot="working" title="${escapeHtml(L.thinking)}"></span>`;
+        case "working": {
+            const isPulse = state.workingIndicatorStyle === "pulse";
+            const workingStyle = isPulse ? "pulse" : "spinner";
+            const cls = `lh-dot-working${isPulse ? " is-pulse" : ""}${s.hasUnread ? " has-unread" : ""}`;
+            return `<span class="${cls}" data-dot="working" data-working-style="${workingStyle}" title="${escapeHtml(L.thinking)}"></span>`;
+        }
         case "ready":
             return `<span class="lh-dot lh-dot-ready" data-dot="ready" title="${escapeHtml(L.ready)}"></span>`;
         case "unread":
@@ -54,7 +58,8 @@ export function renderAttentionIndicatorHtml(s) {
 export function renderHeaderIndicatorHtml(s) {
     const att = s.attentionState || "quiet";
     if (att === "working" || s.thinking) {
-        return `<span class="lh-dot-working"></span>`;
+        const pulseCls = state.workingIndicatorStyle === "pulse" ? " is-pulse" : "";
+        return `<span class="lh-dot-working${pulseCls}"></span>`;
     }
     if (att === "permission" || att === "action") {
         return `<span class="lh-dot lh-dot-warn"></span>`;

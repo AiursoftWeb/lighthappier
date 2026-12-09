@@ -84,7 +84,7 @@ public sealed partial class FakeHappierRelayServer
                     ["scopeKey"] = "",
                     ["itemKind"] = "session",
                     ["itemKey"] = ExplicitPinnedOrder[i],
-                    ["position"] = i
+                    ["sortKey"] = $"{i + 1:D8}"
                 });
             }
 
@@ -95,6 +95,23 @@ public sealed partial class FakeHappierRelayServer
                     ["pins"] = pinsArr,
                     ["orderEntries"] = orderArr
                 }
+            };
+            return Results.Text(body.ToString(Formatting.None), "application/json");
+        });
+
+        app.MapGet("/v2/account/settings", (HttpContext ctx) =>
+        {
+            if (!IsAuthorized(ctx))
+            {
+                return Results.Unauthorized();
+            }
+
+            var body = new JObject
+            {
+                ["content"] = _accountSettingsContent is not null
+                    ? _accountSettingsContent.DeepClone()
+                    : JValue.CreateNull(),
+                ["version"] = _accountSettingsVersion
             };
             return Results.Text(body.ToString(Formatting.None), "application/json");
         });

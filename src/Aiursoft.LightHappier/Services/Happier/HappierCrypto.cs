@@ -30,6 +30,9 @@ public sealed record HappierCredentials(
 public static class HappierCrypto
 {
     public const string SerializedJsonSentinel = "__happierSerializedJsonValueV1";
+    public const byte AccountScopedMagicV1 = 0xA1;
+    public const byte AccountScopedKindAccountSettings = 1;
+    public const string AccountScopedKindAccountSettingsName = "account_settings";
     private const byte EncryptedDataKeyEnvelopeVersionV1 = 0;
     private const byte DataKeyBundleVersionV0 = 0;
     private const int AesGcmNonceBytes = 12;
@@ -197,6 +200,125 @@ public static class HappierCrypto
     {
         var contentSeed = DeriveSecretKeyTree(recoverySecret, "Happy EnCoder", ["content"]);
         return DeriveBoxSecretKeyFromSeed(contentSeed);
+    }
+
+    public static byte[] DeriveAccountScopedSecretboxKey(ReadOnlySpan<byte> machineKey, string kind)
+    {
+        var info = Encoding.UTF8.GetBytes($"happier:account_scoped:{kind}:v1");
+        return HMACSHA512.HashData(machineKey, info)[..32];
+    }
+
+    public static string SealAccountScopedBlob(
+        HappierCredentials credentials,
+        string kind,
+        byte kindByte,
+        JToken payload,
+        byte[]? nonce = null)
+    {
+        var machineKey = credentials.MachineKey
+                         ?? (credentials.LegacySecret is not null
+                             ? DeriveAccountMachineKeyFromRecoverySecret(credentials.LegacySecret)
+                             : throw new InvalidOperationException("Account encryption material is unavailable."));
+        var actualNonce = nonce ?? RandomNumberGenerator.GetBytes(TweetNaCl.NonceBytes);
+        if (actualNonce.Length != TweetNaCl.NonceBytes)
+        {
+            throw new ArgumentException("Secretbox nonce must be 24 bytes.", nameof(nonce));
+        }
+
+        var key = DeriveAccountScopedSecretboxKey(machineKey, kind);
+        var plaintext = Encoding.UTF8.GetBytes(payload.ToString(Formatting.None));
+        var boxed = TweetNaCl.SecretBox(plaintext, actualNonce, key);
+        var output = new byte[2 + actualNonce.Length + boxed.Length];
+        output[0] = AccountScopedMagicV1;
+        output[1] = kindByte;
+        Buffer.BlockCopy(actualNonce, 0, output, 2, actualNonce.Length);
+        Buffer.BlockCopy(boxed, 0, output, 2 + actualNonce.Length, boxed.Length);
+        return Convert.ToBase64String(output);
+    }
+
+    public static JToken? OpenAccountScopedBlob(
+        HappierCredentials credentials,
+        string kind,
+        byte kindByte,
+        string? ciphertextBase64)
+    {
+        if (string.IsNullOrWhiteSpace(ciphertextBase64))
+        {
+            return null;
+        }
+
+        var machineKey = credentials.MachineKey
+                         ?? (credentials.LegacySecret is not null
+                             ? DeriveAccountMachineKeyFromRecoverySecret(credentials.LegacySecret)
+                             : null);
+        if (machineKey is null)
+        {
+            return null;
+        }
+
+        byte[] bytes;
+        try
+        {
+            bytes = Convert.FromBase64String(ciphertextBase64.Trim());
+        }
+        catch
+        {
+            return null;
+        }
+
+        if (bytes.Length >= 2 + TweetNaCl.NonceBytes + TweetNaCl.OverheadBytes && bytes[0] == AccountScopedMagicV1)
+        {
+            if (bytes[1] != kindByte)
+            {
+                return null;
+            }
+
+            var v1Nonce = bytes.AsSpan(2, TweetNaCl.NonceBytes);
+            var v1Boxed = bytes.AsSpan(2 + TweetNaCl.NonceBytes);
+            var v1Key = DeriveAccountScopedSecretboxKey(machineKey, kind);
+            var v1Opened = TweetNaCl.SecretBoxOpen(v1Boxed, v1Nonce, v1Key);
+            if (v1Opened is not null)
+            {
+                try
+                {
+                    return ParseSerializedJsonValue(Encoding.UTF8.GetString(v1Opened));
+                }
+                catch
+                {
+                    // Fall through to legacy secretbox compatibility check.
+                }
+            }
+        }
+
+        if (bytes.Length < TweetNaCl.NonceBytes + TweetNaCl.OverheadBytes)
+        {
+            return null;
+        }
+
+        var legacyNonce = bytes.AsSpan(0, TweetNaCl.NonceBytes);
+        var legacyBoxed = bytes.AsSpan(TweetNaCl.NonceBytes);
+        byte[][] candidateKeys = credentials.LegacySecret is not null
+            ? [machineKey, credentials.LegacySecret]
+            : [machineKey];
+        foreach (var candidate in candidateKeys)
+        {
+            var opened = TweetNaCl.SecretBoxOpen(legacyBoxed, legacyNonce, candidate);
+            if (opened is null)
+            {
+                continue;
+            }
+
+            try
+            {
+                return ParseSerializedJsonValue(Encoding.UTF8.GetString(opened));
+            }
+            catch
+            {
+                // Try next candidate key.
+            }
+        }
+
+        return null;
     }
 
     public static byte[] DeriveSecretKeyTree(ReadOnlySpan<byte> masterSeed, string usage, IEnumerable<string> path)

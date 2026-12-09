@@ -50,7 +50,9 @@ public class HappierService(
             ? relayHttp.FetchRawArchivedSessionsListAsync(cfg, upstreamLimit, ct)
             : Task.FromResult<List<RawSessionRow>>([]);
         var pinnedOrderTask = pinSettingsService.FetchPinnedSessionOrderAsync(cfg, ct);
-        await Task.WhenAll(rawRowsTask, archivedRowsTask, pinnedOrderTask);
+        var listPrefsTask = pinSettingsService.FetchSessionListPreferencesAsync(cfg, ct);
+        await Task.WhenAll(rawRowsTask, archivedRowsTask, pinnedOrderTask, listPrefsTask);
+        var listPrefs = await listPrefsTask;
 
         var ordered = sessionProjector.ProjectAndOrderSessions(
             cfg,
@@ -58,7 +60,8 @@ public class HappierService(
             await archivedRowsTask,
             await pinnedOrderTask,
             clampedLimit,
-            includeArchived);
+            includeArchived,
+            listPrefs.OrderingMode);
 
         metadataService.CacheRecentDirectories(ordered);
 
@@ -66,6 +69,8 @@ public class HappierService(
         {
             Configured = true,
             ServerTimeMs = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(),
+            OrderingMode = listPrefs.OrderingMode,
+            WorkingIndicatorStyle = listPrefs.WorkingIndicatorStyle,
             Sessions = ordered
         };
     }
