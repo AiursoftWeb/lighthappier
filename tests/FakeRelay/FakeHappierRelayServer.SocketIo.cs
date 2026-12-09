@@ -206,6 +206,14 @@ public sealed partial class FakeHappierRelayServer
             return;
         }
 
+        if (method.EndsWith(":session.permission.respondToOccurrence.v1", StringComparison.Ordinal) ||
+            method.EndsWith(":session.structuredQuestion.respond.v1", StringComparison.Ordinal) ||
+            method.EndsWith(":permission", StringComparison.Ordinal))
+        {
+            await HandleSessionPermissionOrQuestionRpcAsync(ws, method, rawParams, connectedSessionId, ct);
+            return;
+        }
+
         if (method.EndsWith(":session.pendingQueue.wake.v1", StringComparison.Ordinal))
         {
             var s = _sessions[connectedSessionId!];
@@ -390,6 +398,98 @@ public sealed partial class FakeHappierRelayServer
             var spawnAck = new JArray(new JObject { ["ok"] = true, ["result"] = encRes });
             await SendFrameAsync(ws, $"43{ackId}{spawnAck.ToString(Formatting.None)}", ct);
         }
+    }
+
+    private async Task HandleSessionPermissionOrQuestionRpcAsync(
+        WebSocket ws,
+        string method,
+        string? rawParams,
+        string? connectedSessionId,
+        CancellationToken ct)
+    {
+        if ((SimulateOccurrencePermissionV1Unsupported &&
+             method.EndsWith(":session.permission.respondToOccurrence.v1", StringComparison.Ordinal)) ||
+            (SimulateStructuredQuestionV1Unsupported &&
+             method.EndsWith(":session.structuredQuestion.respond.v1", StringComparison.Ordinal)))
+        {
+            var unavailableAck = new JArray(new JObject
+            {
+                ["ok"] = false,
+                ["error"] = "RPC method not available",
+                ["errorCode"] = "RPC_METHOD_NOT_AVAILABLE"
+            });
+            await SendFrameAsync(ws, $"431{unavailableAck.ToString(Formatting.None)}", ct);
+            return;
+        }
+
+        var sid = connectedSessionId ?? method.Split(':')[0];
+        var s = _sessions[sid];
+        var sEnc = new HappierEncryptionContext(HappierEncryptionVariant.DataKey, s.Dek);
+        var decObj = HappierCrypto.DecryptFromBase64(sEnc, rawParams) as JObject;
+        Assert.IsNotNull(decObj, $"Session permission/question RPC ({method}) failed AES-256-GCM decryption.");
+        RpcCalls.Enqueue(new RecordedRpcCall(method, connectedSessionId, (JObject)decObj.DeepClone()));
+
+        var reqId = decObj["id"]?.Value<string>() ?? string.Empty;
+        var reqOcc = decObj["occurrenceId"]?.Value<string>();
+        var requestsObj = s.PlainAgentState?["requests"] as JObject;
+        var completedObj = s.PlainAgentState?["completedRequests"] as JObject;
+        var entry = requestsObj?[reqId] as JObject;
+
+        var entryOcc = entry?["occurrenceId"]?.Value<string>();
+        var occMismatch = !string.IsNullOrWhiteSpace(reqOcc) &&
+                          !string.IsNullOrWhiteSpace(entryOcc) &&
+                          !string.Equals(reqOcc, entryOcc, StringComparison.Ordinal);
+
+        if (entry is null || occMismatch)
+        {
+            var notFoundPayload = HappierCrypto.EncryptToBase64(sEnc, new JObject
+            {
+                ["ok"] = false,
+                ["errorCode"] = "permission_request_not_found",
+                ["errorMessage"] = "Pending permission request was not found.",
+                ["requestId"] = reqId
+            });
+            var errAck = new JArray(new JObject { ["ok"] = true, ["result"] = notFoundPayload });
+            await SendFrameAsync(ws, $"431{errAck.ToString(Formatting.None)}", ct);
+            return;
+        }
+
+        var now = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+        var completedRecord = new JObject
+        {
+            ["tool"] = entry["tool"],
+            ["completedAt"] = now,
+            ["status"] = decObj["approved"]?.Value<bool>() == false ? "denied" : "approved"
+        };
+        if (!string.IsNullOrWhiteSpace(entryOcc))
+        {
+            completedRecord["occurrenceId"] = entryOcc;
+        }
+
+        if (decObj["decision"] is not null)
+        {
+            completedRecord["decision"] = decObj["decision"];
+        }
+
+        if (decObj["structuredAnswersV1"] is not null)
+        {
+            completedRecord["structuredAnswersV1"] = decObj["structuredAnswersV1"];
+        }
+
+        if (decObj["answers"] is not null)
+        {
+            completedRecord["answers"] = decObj["answers"];
+        }
+
+        requestsObj!.Remove(reqId);
+        completedObj![reqId] = completedRecord;
+        s.AgentStateVersion++;
+        s.UpdatedAt = now;
+        RecomputePendingRequestCounts(s);
+
+        var okPayload = HappierCrypto.EncryptToBase64(sEnc, new JObject { ["ok"] = true });
+        var ack = new JArray(new JObject { ["ok"] = true, ["result"] = okPayload });
+        await SendFrameAsync(ws, $"431{ack.ToString(Formatting.None)}", ct);
     }
 
     private static async Task SendFrameAsync(WebSocket ws, string text, CancellationToken ct)

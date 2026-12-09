@@ -33,6 +33,10 @@ internal sealed record ParsedModelsState(
     List<HappierModelOptionDto> AvailableModels,
     JArray RawAvailableModels);
 
+internal sealed record CachedPendingRequestsSnapshot(
+    IReadOnlyList<HappierPendingRequestDto> Requests,
+    bool SupportsStructuredAnswersV1);
+
 internal sealed record RawSessionRow(
     string Id,
     int Seq,
@@ -58,7 +62,10 @@ internal sealed record RawSessionRow(
     string? EncryptionMode,
     string? DataEncryptionKey,
     int MetadataVersion,
-    string? Metadata);
+    string? Metadata,
+    bool HasProjectedPendingCounts = false,
+    int AgentStateVersion = 0,
+    string? AgentState = null);
 
 internal sealed record RawTranscriptRow(
     string Id,
@@ -109,6 +116,17 @@ internal static class HappierValueParsing
         if (string.IsNullOrWhiteSpace(clean) || clean.Length > 128)
         {
             throw new HappierApiException("Invalid session ID.", "invalid_session_id", 400);
+        }
+
+        return clean;
+    }
+
+    public static string RequireRequestId(string? requestId)
+    {
+        var clean = requestId?.Trim();
+        if (string.IsNullOrWhiteSpace(clean) || clean.Length > 512)
+        {
+            throw new HappierApiException("Invalid request ID.", "invalid_request_id", 400);
         }
 
         return clean;

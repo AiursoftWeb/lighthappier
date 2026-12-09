@@ -54,7 +54,18 @@ export const L = {
     loadingPreview: locEl?.dataset.loadingPreview || "Loading preview...",
     imageTooLarge: locEl?.dataset.imageTooLarge || "Each image must be 10 MB or smaller.",
     tooManyImages: locEl?.dataset.tooManyImages || "You can attach up to 6 images per message.",
-    unsupportedImage: locEl?.dataset.unsupportedImage || "Only PNG, JPEG, WebP, and GIF images are supported."
+    unsupportedImage: locEl?.dataset.unsupportedImage || "Only PNG, JPEG, WebP, and GIF images are supported.",
+    permTitle: locEl?.dataset.permTitle || "Permission required",
+    actionTitle: locEl?.dataset.actionTitle || "Approval required",
+    questionTitle: locEl?.dataset.questionTitle || "Question from agent",
+    approve: locEl?.dataset.approve || "Approve",
+    allowSession: locEl?.dataset.allowSession || "Allow for session",
+    deny: locEl?.dataset.deny || "Deny",
+    submitAnswer: locEl?.dataset.submitAnswer || "Submit answer",
+    dismiss: locEl?.dataset.dismiss || "Dismiss",
+    otherPlaceholder: locEl?.dataset.otherPlaceholder || "Type a custom answer...",
+    submitting: locEl?.dataset.submitting || "Submitting...",
+    selectAnswerHint: locEl?.dataset.selectAnswerHint || "Select or enter an answer first."
 };
 
 const csrfInput = document.querySelector('#csrf-form input[name="__RequestVerificationToken"]');
@@ -110,6 +121,7 @@ export const els = {
     btnLoadOlder: document.getElementById("btn-load-older"),
     messageList: document.getElementById("message-list"),
     thinkingBar: document.getElementById("thinking-bar"),
+    pendingRequestsDock: document.getElementById("pending-requests-dock"),
     composerForm: document.getElementById("composer-form"),
     composerAttachments: document.getElementById("composer-attachments"),
     composerFileInput: document.getElementById("composer-file-input"),
@@ -193,6 +205,10 @@ export const state = {
     inFlightAttachmentLoads: new Map(),
     pasteSeq: 0,
     dragDepth: 0,
+    pendingRequests: [],
+    pendingFingerprint: "",
+    respondingRequestIds: new Set(),
+    questionDrafts: new Map(),
     latestSeq: 0,
     oldestSeq: null,
     hasOlder: false,
@@ -222,5 +238,8 @@ export const syncState = {
 export const hooks = {
     renderSessionList: null,
     selectSession: null,
-    renderMessages: null
+    renderMessages: null,
+    pollDeltaSoon: null,
+    refreshSessionsSoon: null,
+    refreshActiveSessionWindow: null
 };

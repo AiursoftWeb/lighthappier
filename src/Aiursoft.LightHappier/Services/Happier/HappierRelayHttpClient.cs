@@ -47,7 +47,8 @@ public class HappierRelayHttpClient(IHttpClientFactory httpClientFactory) : ISco
     internal async Task<RawSessionRow> FetchSingleSessionAsync(
         ResolvedHappierConfig cfg,
         string sessionId,
-        CancellationToken ct)
+        CancellationToken ct,
+        bool includeAgentState = false)
     {
         var url = $"{cfg.ServerUrl}/v2/sessions/{Uri.EscapeDataString(sessionId)}";
         using var req = CreateAuthorizedRequest(HttpMethod.Get, url, cfg.Credentials!.Token);
@@ -69,7 +70,7 @@ public class HappierRelayHttpClient(IHttpClientFactory httpClientFactory) : ISco
                 await reader.ReadAsync(ct);
                 if (reader.TokenType == JsonToken.StartObject)
                 {
-                    found = await ReadSingleSessionObjectStreamingAsync(reader, ct);
+                    found = await ReadSingleSessionObjectStreamingAsync(reader, ct, includeAgentState);
                 }
 
                 break;
@@ -373,7 +374,7 @@ public class HappierRelayHttpClient(IHttpClientFactory httpClientFactory) : ISco
                 {
                     if (reader.TokenType == JsonToken.StartObject)
                     {
-                        var row = await ReadSingleSessionObjectStreamingAsync(reader, ct);
+                        var row = await ReadSingleSessionObjectStreamingAsync(reader, ct, includeAgentState: false);
                         if (!string.IsNullOrWhiteSpace(row.Id))
                         {
                             rows.Add(row);
@@ -388,7 +389,10 @@ public class HappierRelayHttpClient(IHttpClientFactory httpClientFactory) : ISco
         return rows;
     }
 
-    private static async Task<RawSessionRow> ReadSingleSessionObjectStreamingAsync(JsonTextReader reader, CancellationToken ct)
+    private static async Task<RawSessionRow> ReadSingleSessionObjectStreamingAsync(
+        JsonTextReader reader,
+        CancellationToken ct,
+        bool includeAgentState = false)
     {
         var id = string.Empty;
         var seq = 0;
@@ -411,10 +415,13 @@ public class HappierRelayHttpClient(IHttpClientFactory httpClientFactory) : ISco
         var pendingBlockedCount = 0;
         var pendingPermCount = 0;
         var pendingActionCount = 0;
+        var hasProjectedPendingCounts = false;
         string? encryptionMode = null;
         string? dataEncryptionKey = null;
         var metadataVersion = 0;
         string? metadata = null;
+        var agentStateVersion = 0;
+        string? agentState = null;
 
         while (await reader.ReadAsync(ct) && reader.TokenType != JsonToken.EndObject)
         {
@@ -424,11 +431,30 @@ public class HappierRelayHttpClient(IHttpClientFactory httpClientFactory) : ISco
             }
 
             var prop = (string?)reader.Value;
-            // CRITICAL: Skip multi-megabyte agentState blobs directly in the stream without allocating strings!
+            // CRITICAL: Skip multi-megabyte agentState blobs directly in the stream on list scans without allocating strings!
             if (string.Equals(prop, "agentState", StringComparison.Ordinal))
             {
                 await reader.ReadAsync(ct);
-                if (reader.TokenType is JsonToken.StartObject or JsonToken.StartArray)
+                if (!includeAgentState)
+                {
+                    if (reader.TokenType is JsonToken.StartObject or JsonToken.StartArray)
+                    {
+                        await reader.SkipAsync(ct);
+                    }
+
+                    continue;
+                }
+
+                if (reader.TokenType == JsonToken.String)
+                {
+                    agentState = reader.Value?.ToString();
+                }
+                else if (reader.TokenType == JsonToken.StartObject)
+                {
+                    var stateObj = await JObject.LoadAsync(reader, ct);
+                    agentState = stateObj.ToString(Formatting.None);
+                }
+                else if (reader.TokenType == JsonToken.StartArray)
                 {
                     await reader.SkipAsync(ct);
                 }
@@ -502,9 +528,11 @@ public class HappierRelayHttpClient(IHttpClientFactory httpClientFactory) : ISco
                     pendingBlockedCount = HappierValueParsing.ConvertToInt(reader.Value);
                     break;
                 case "pendingPermissionRequestCount":
+                    hasProjectedPendingCounts = reader.TokenType != JsonToken.Null;
                     pendingPermCount = HappierValueParsing.ConvertToInt(reader.Value);
                     break;
                 case "pendingUserActionRequestCount":
+                    hasProjectedPendingCounts = reader.TokenType != JsonToken.Null;
                     pendingActionCount = HappierValueParsing.ConvertToInt(reader.Value);
                     break;
                 case "encryptionMode":
@@ -527,6 +555,9 @@ public class HappierRelayHttpClient(IHttpClientFactory httpClientFactory) : ISco
                         metadata = metaObj.ToString(Formatting.None);
                     }
 
+                    break;
+                case "agentStateVersion":
+                    agentStateVersion = HappierValueParsing.ConvertToInt(reader.Value);
                     break;
                 default:
                     if (reader.TokenType is JsonToken.StartObject or JsonToken.StartArray)
@@ -563,6 +594,9 @@ public class HappierRelayHttpClient(IHttpClientFactory httpClientFactory) : ISco
             EncryptionMode: encryptionMode,
             DataEncryptionKey: dataEncryptionKey,
             MetadataVersion: metadataVersion,
-            Metadata: metadata);
+            Metadata: metadata,
+            HasProjectedPendingCounts: hasProjectedPendingCounts,
+            AgentStateVersion: agentStateVersion,
+            AgentState: agentState);
     }
 }

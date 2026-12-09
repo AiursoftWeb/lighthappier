@@ -26,6 +26,7 @@ import {
     renderStagedAttachments,
     uploadSingleAttachment
 } from "./attachments.mjs";
+import { clearPendingRequestsDock, syncPendingRequests } from "./pending-requests.mjs";
 
 function isNearBottom() {
     const el = els.chatScroll;
@@ -272,6 +273,7 @@ export async function selectSession(sessionId, pushHistory = true, options = {})
     }
 
     closeAllPopovers();
+    clearPendingRequestsDock();
     const shouldMarkRead = options.markRead !== false;
     clearTimeout(state.pollTimer);
     const cached = state.sessions.find(s => s.id === sessionId);
@@ -326,6 +328,7 @@ export async function fetchSessionWindow(forceScrollBottom = false) {
         state.hasOlder = Boolean(res.hasOlder);
         reconcileOptimisticMessages(state.messages);
         updateActiveSessionHeader(res.session);
+        syncPendingRequests(res.pendingRequests || []);
         renderMessages(forceScrollBottom);
     } catch (err) {
         showError(err.message);
@@ -380,6 +383,7 @@ export async function pollDelta() {
         }
 
         updateActiveSessionHeader(res.session);
+        syncPendingRequests(res.pendingRequests || []);
         const incoming = res.messages || [];
         if (res.latestSeq > state.latestSeq) {
             state.latestSeq = res.latestSeq;
@@ -417,10 +421,29 @@ export function scheduleNextPoll() {
     if (appEl) {
         appEl.dataset.chatPollPaused = "false";
     }
-    const fast = state.activeSession?.thinking || state.optimisticMessages.length > 0;
+    const fast =
+        state.activeSession?.thinking ||
+        state.optimisticMessages.length > 0 ||
+        state.pendingRequests.length > 0 ||
+        state.activeSession?.attentionState === "permission" ||
+        state.activeSession?.attentionState === "action";
     const intervalMs = fast ? 2500 : state.activeSession?.active ? 6000 : 15000;
     state.pollTimer = setTimeout(pollDelta, intervalMs);
 }
+
+hooks.pollDeltaSoon = (delayMs = 350) => {
+    clearTimeout(state.pollTimer);
+    state.pollTimer = setTimeout(pollDelta, delayMs);
+};
+
+hooks.refreshSessionsSoon = (delayMs = 600) => {
+    clearTimeout(state.listTimer);
+    state.listTimer = setTimeout(() => {
+        loadSessions(true);
+    }, delayMs);
+};
+
+hooks.refreshActiveSessionWindow = () => fetchSessionWindow(false);
 
 export function autoGrowComposer() {
     const el = els.composerInput;
@@ -599,6 +622,7 @@ export async function toggleShowArchived() {
 
     if (!state.showArchived && state.activeSession?.archived) {
         clearTimeout(state.pollTimer);
+        clearPendingRequestsDock();
         state.activeSessionId = null;
         state.activeSession = null;
         state.engagedSessionId = null;
@@ -645,6 +669,7 @@ export async function toggleSessionArchive(sessionId) {
             state.sessions = state.sessions.filter(x => x.id !== sessionId);
             if (state.activeSessionId === sessionId) {
                 clearTimeout(state.pollTimer);
+                clearPendingRequestsDock();
                 if (window.innerWidth >= 860 && state.sessions.length > 0) {
                     renderSessionList();
                     await selectSession(state.sessions[0].id, true, { markRead: false });
@@ -672,6 +697,9 @@ export async function toggleSessionArchive(sessionId) {
         if (state.activeSessionId === sessionId) {
             state.activeSession = normalized;
             syncChatHeaderControls(normalized);
+            if (nextArchived) {
+                clearPendingRequestsDock();
+            }
         }
         renderSessionList();
     } catch (err) {

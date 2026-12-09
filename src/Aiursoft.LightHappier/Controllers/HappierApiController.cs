@@ -160,6 +160,28 @@ public class HappierApiController(
         }
     }
 
+    [HttpPost("sessions/{sessionId}/requests/{requestId}/respond")]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> RespondToPendingRequest(
+        [FromRoute] string sessionId,
+        [FromRoute] string requestId,
+        [FromBody] HappierRespondRequestInput? model,
+        CancellationToken ct = default)
+    {
+        if (model is null || !ModelState.IsValid)
+        {
+            return BadRequest(new HappierErrorResponse
+            {
+                Error = "Invalid pending request response payload.",
+                Code = "invalid_request"
+            });
+        }
+
+        return await ExecuteApiAsync(
+            () => happierService.RespondToPendingRequestAsync(sessionId, requestId, model, ct),
+            "respond to pending session request");
+    }
+
     [HttpPost("sessions/{sessionId}/read-state")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> SetReadState(

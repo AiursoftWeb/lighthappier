@@ -86,7 +86,10 @@ export async function apiFetch(path, options = {}) {
 
     if (!resp.ok) {
         const errMsg = data?.error || `HTTP ${resp.status}`;
-        throw new Error(errMsg);
+        const err = new Error(errMsg);
+        err.status = resp.status;
+        err.code = data?.code || "";
+        throw err;
     }
 
     return data;

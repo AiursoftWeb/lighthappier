@@ -21,8 +21,23 @@
       <data name="Active" xml:space="preserve">
     <value>活跃</value>
   </data>
+  <data name="Allow for session" xml:space="preserve">
+    <value>本会话始终允许</value>
+  </data>
+  <data name="Approval required" xml:space="preserve">
+    <value>需要确认操作</value>
+  </data>
+  <data name="Approve" xml:space="preserve">
+    <value>允许</value>
+  </data>
   <data name="Create Session" xml:space="preserve">
     <value>创建会话</value>
+  </data>
+  <data name="Deny" xml:space="preserve">
+    <value>拒绝</value>
+  </data>
+  <data name="Dismiss" xml:space="preserve">
+    <value>跳过</value>
   </data>
   <data name="Failed" xml:space="preserve">
     <value>失败</value>
@@ -51,11 +66,17 @@
   <data name="No sessions found." xml:space="preserve">
     <value>未找到会话。</value>
   </data>
+  <data name="Permission required" xml:space="preserve">
+    <value>需要权限审批</value>
+  </data>
   <data name="Pin session" xml:space="preserve">
     <value>置顶会话</value>
   </data>
   <data name="Pinned" xml:space="preserve">
     <value>已固定</value>
+  </data>
+  <data name="Question from agent" xml:space="preserve">
+    <value>代理提问</value>
   </data>
   <data name="Queued" xml:space="preserve">
     <value>排队中</value>
@@ -72,6 +93,9 @@
   <data name="Saving..." xml:space="preserve">
     <value>保存中...</value>
   </data>
+  <data name="Select or enter an answer first." xml:space="preserve">
+    <value>请先选择或输入回答。</value>
+  </data>
   <data name="Sending..." xml:space="preserve">
     <value>发送中...</value>
   </data>
@@ -81,11 +105,20 @@
   <data name="Spawning..." xml:space="preserve">
     <value>正在生成...</value>
   </data>
+  <data name="Submit answer" xml:space="preserve">
+    <value>提交回答</value>
+  </data>
+  <data name="Submitting..." xml:space="preserve">
+    <value>提交中...</value>
+  </data>
   <data name="Tools" xml:space="preserve">
     <value>工具</value>
   </data>
   <data name="Total API payload transferred in this tab" xml:space="preserve">
     <value>此标签页中传输的 API 数据总量</value>
+  </data>
+  <data name="Type a custom answer..." xml:space="preserve">
+    <value>输入自定义回答...</value>
   </data>
   <data name="Unpin session" xml:space="preserve">
     <value>取消固定会话</value>
