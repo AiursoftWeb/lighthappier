@@ -291,6 +291,12 @@ a:hover {
     color: var(--fg-primary);
 }
 
+.icon-btn.is-active {
+    background: var(--accent-soft);
+    border-color: rgba(59, 130, 246, 0.32);
+    color: var(--accent);
+}
+
 .lh-input,
 .lh-select,
 .lh-textarea {
@@ -523,6 +529,10 @@ a:hover {
 .session-item.is-selected {
     background: var(--accent-soft);
     border-color: rgba(59, 130, 246, 0.35);
+}
+
+.session-item.is-archived:not(.is-selected) {
+    opacity: 0.72;
 }
 
 .session-agent-icon {
@@ -1690,6 +1700,20 @@ a:hover {
     max-height: 150px;
     line-height: 1.45;
     padding: 8px 11px;
+}
+
+.lh-stop-btn {
+    height: 38px;
+    padding: 0 13px;
+    background: rgba(239, 68, 68, 0.14);
+    border-color: rgba(239, 68, 68, 0.42);
+    color: var(--red);
+}
+
+.lh-stop-btn:hover:not(:disabled) {
+    background: var(--red);
+    border-color: var(--red);
+    color: #ffffff;
 }
 
 .lh-send-btn {

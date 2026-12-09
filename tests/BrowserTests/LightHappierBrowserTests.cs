@@ -265,4 +265,88 @@ public class LightHappierBrowserTests : BrowserTestBase
         await Page.Locator("#btn-clear-search").ClickAsync();
         await Expect(Page.Locator("#session-list .session-item")).ToHaveCountAsync(3);
     }
+
+    [TestMethod]
+    public async Task StopInFlightTurnAndArchiveUnarchiveSessionsInBrowser()
+    {
+        _fakeRelay!.UpsertCustomSession(
+            id: "sess-runaway",
+            title: "Runaway Agent Loop",
+            path: "/home/anduin/runaway",
+            backend: "agy",
+            active: true,
+            thinking: true,
+            latestTurnStatus: "running",
+            seq: 4,
+            lastViewedSessionSeq: 4);
+
+        await Page.SetViewportSizeAsync(1280, 800);
+        await Page.GotoAsync("/Account/Login?returnUrl=%2F");
+        var form = Page.Locator("form").Filter(new() { Has = Page.Locator("#EmailOrUserName") });
+        await form.Locator("#EmailOrUserName").FillAsync("admin@default.com");
+        await form.Locator("#Password").FillAsync("Admin@123456!");
+        await form.Locator("button[type=submit]").ClickAsync();
+        await Expect(Page).ToHaveURLAsync(new Regex(@"\/(?:#session=.*)?$"));
+
+        // 1. Working session is auto-selected at the top; Stop button + thinking indicator are prominently visible
+        var runawayRow = Page.Locator("[data-session-id='sess-runaway']");
+        await Expect(Page.Locator("#chat-title")).ToHaveTextAsync("Runaway Agent Loop");
+        await Expect(runawayRow.Locator("[data-dot='working']")).ToBeVisibleAsync();
+        await Expect(Page.Locator("#thinking-bar")).ToBeVisibleAsync();
+        await Expect(Page.Locator("#btn-abort-session")).ToBeVisibleAsync();
+        await Expect(Page.Locator("#abort-btn-label")).ToHaveTextAsync("Stop");
+
+        // 2. Clicking Stop aborts the in-flight turn over E2EE Socket.IO without killing the active session
+        await Page.Locator("#btn-abort-session").ClickAsync();
+        await Expect(Page.Locator("#btn-abort-session")).Not.ToBeVisibleAsync();
+        await Expect(Page.Locator("#thinking-bar")).Not.ToBeVisibleAsync();
+        await Expect(runawayRow.Locator("[data-dot='working']")).ToHaveCountAsync(0);
+        Assert.IsTrue(_fakeRelay.GetSession("sess-runaway").Active);
+        Assert.IsFalse(_fakeRelay.GetSession("sess-runaway").Thinking);
+
+        // 3. Archive an active session directly from the chat header "···" menu (auto-stops active runner + hides from sidebar)
+        await Page.Locator("#btn-chat-actions").ClickAsync();
+        await Expect(Page.Locator("#chat-action-menu")).ToBeVisibleAsync();
+        await Expect(Page.Locator("#chat-menu-label-archive")).ToHaveTextAsync("Archive session");
+        await Page.Locator("#chat-menu-archive").ClickAsync();
+
+        await Expect(runawayRow).ToHaveCountAsync(0);
+        await Expect(Page.Locator("#chat-title")).ToHaveTextAsync("Build Aiursoft.LightHappier");
+        Assert.IsFalse(_fakeRelay.GetSession("sess-runaway").Active);
+        Assert.IsGreaterThan(0L, _fakeRelay.GetSession("sess-runaway").ArchivedAt ?? 0L);
+
+        // 4. Archive an inactive session via its sidebar row "···" menu
+        var idleRow = Page.Locator("[data-session-id='sess-idle']");
+        await idleRow.HoverAsync();
+        await idleRow.Locator(".session-action-more").ClickAsync();
+        await Expect(Page.Locator("#row-action-menu")).ToBeVisibleAsync();
+        await Expect(Page.Locator("#menu-label-archive")).ToHaveTextAsync("Archive session");
+        await Page.Locator("#menu-btn-archive").ClickAsync();
+        await Expect(idleRow).ToHaveCountAsync(0);
+
+        // 5. Toggle "Show archived sessions" in the sidebar toolbar to reveal the ARCHIVED section
+        var archiveToggleBtn = Page.Locator("#btn-toggle-archived");
+        await Expect(archiveToggleBtn).ToHaveAttributeAsync("aria-pressed", "false");
+        await archiveToggleBtn.ClickAsync();
+        await Expect(archiveToggleBtn).ToHaveAttributeAsync("aria-pressed", "true");
+        await Expect(Page.Locator("[data-section-header='archived']")).ToHaveTextAsync("Archived");
+        await Expect(Page.Locator("[data-session-id='sess-runaway']")).ToHaveAttributeAsync("data-archived", "true");
+        await Expect(Page.Locator("[data-session-id='sess-idle']")).ToHaveAttributeAsync("data-archived", "true");
+        await Expect(Page.Locator("[data-session-id='sess-archived']")).ToHaveAttributeAsync("data-archived", "true");
+
+        // 6. Unarchive sess-idle via sidebar row "···" menu -> moves back to INACTIVE and stays visible after hiding archived
+        var archivedIdleRow = Page.Locator("[data-session-id='sess-idle']");
+        await archivedIdleRow.HoverAsync();
+        await archivedIdleRow.Locator(".session-action-more").ClickAsync();
+        await Expect(Page.Locator("#menu-label-archive")).ToHaveTextAsync("Unarchive session");
+        await Page.Locator("#menu-btn-archive").ClickAsync();
+
+        await Expect(archivedIdleRow).ToHaveAttributeAsync("data-archived", "false");
+        await Expect(archivedIdleRow).ToHaveAttributeAsync("data-section", "inactive");
+
+        await archiveToggleBtn.ClickAsync();
+        await Expect(archiveToggleBtn).ToHaveAttributeAsync("aria-pressed", "false");
+        await Expect(Page.Locator("[data-section-header='archived']")).ToHaveCountAsync(0);
+        await Expect(Page.Locator("[data-session-id='sess-idle']")).ToBeVisibleAsync();
+    }
 }

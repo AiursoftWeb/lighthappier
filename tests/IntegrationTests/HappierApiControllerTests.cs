@@ -603,4 +603,151 @@ public class HappierApiControllerTests : TestBase
         Assert.AreEqual("carbon", spawnWithModelRpc!.DecryptedParams?["modelId"]?.Value<string>());
         Assert.IsGreaterThan(0L, spawnWithModelRpc.DecryptedParams?["modelUpdatedAt"]?.Value<long>() ?? 0L);
     }
+
+    [TestMethod]
+    public async Task SessionAbortAndArchiveWithActiveRunnerAutoStopWorkflow()
+    {
+        var now = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+        _fakeRelay!.UpsertCustomSession(
+            id: "sess-runaway",
+            title: "Runaway Refactor Loop",
+            path: "/home/anduin/runaway",
+            backend: "agy",
+            active: true,
+            thinking: true,
+            latestTurnStatus: "running",
+            seq: 5,
+            lastViewedSessionSeq: 5,
+            meaningfulActivityAt: now);
+
+        _fakeRelay.UpsertCustomSession(
+            id: "sess-kill-fallback",
+            title: "Active Legacy Kill Fallback",
+            path: "/home/anduin/legacy-kill",
+            backend: "claude",
+            active: true,
+            thinking: false,
+            latestTurnStatus: "completed",
+            seq: 3,
+            lastViewedSessionSeq: 3,
+            meaningfulActivityAt: now - 5_000);
+
+        await LoginAsAdmin();
+        var csrf = await GetAntiCsrfToken("/");
+
+        // 1. CSRF required on abort & archive endpoints
+        using (var noCsrfAbort = new HttpRequestMessage(HttpMethod.Post, "/api/happier/sessions/sess-runaway/abort"))
+        {
+            noCsrfAbort.Content = new StringContent("{}", Encoding.UTF8, "application/json");
+            Assert.AreEqual(HttpStatusCode.BadRequest, (await Http.SendAsync(noCsrfAbort)).StatusCode);
+        }
+
+        using (var noCsrfArchive = new HttpRequestMessage(HttpMethod.Post, "/api/happier/sessions/sess-idle/archive"))
+        {
+            noCsrfArchive.Content = new StringContent("""{"archived":true}""", Encoding.UTF8, "application/json");
+            Assert.AreEqual(HttpStatusCode.BadRequest, (await Http.SendAsync(noCsrfArchive)).StatusCode);
+        }
+
+        // 2. Abort in-flight turn via session-scoped E2EE Socket.IO RPC (<sessionId>:abort)
+        //    Session stays online (Active == true) while Thinking clears immediately.
+        using (var abortReq = new HttpRequestMessage(HttpMethod.Post, "/api/happier/sessions/sess-runaway/abort"))
+        {
+            abortReq.Content = new StringContent("{}", Encoding.UTF8, "application/json");
+            abortReq.Headers.Add("RequestVerificationToken", csrf);
+            var abortResp = await Http.SendAsync(abortReq);
+            abortResp.EnsureSuccessStatusCode();
+            var abortDto = JsonConvert.DeserializeObject<HappierAbortSessionResponse>(await abortResp.Content.ReadAsStringAsync())!;
+            Assert.IsTrue(abortDto.Ok);
+            Assert.IsNotNull(abortDto.Session);
+            Assert.IsTrue(abortDto.Session.Active);
+            Assert.IsFalse(abortDto.Session.Thinking);
+            Assert.AreEqual("quiet", abortDto.Session.AttentionState);
+        }
+
+        Assert.IsTrue(_fakeRelay.RpcCalls.TryDequeue(out var abortRpc));
+        Assert.AreEqual("sess-runaway:abort", abortRpc!.Method);
+        Assert.AreEqual("sess-runaway", abortRpc.SessionId);
+        Assert.AreEqual(JTokenType.Object, abortRpc.DecryptedParams?.Type);
+
+        // 3. Archive an inactive session directly -> disappears from default list, appears under includeArchived=true
+        using (var archiveIdleReq = new HttpRequestMessage(HttpMethod.Post, "/api/happier/sessions/sess-idle/archive"))
+        {
+            archiveIdleReq.Content = new StringContent("""{"archived":true}""", Encoding.UTF8, "application/json");
+            archiveIdleReq.Headers.Add("RequestVerificationToken", csrf);
+            var archiveIdleResp = await Http.SendAsync(archiveIdleReq);
+            archiveIdleResp.EnsureSuccessStatusCode();
+            var archiveIdleDto = JsonConvert.DeserializeObject<HappierSetArchiveResponse>(await archiveIdleResp.Content.ReadAsStringAsync())!;
+            Assert.IsTrue(archiveIdleDto.Ok);
+            Assert.IsTrue(archiveIdleDto.Archived);
+            Assert.IsFalse(archiveIdleDto.StoppedActiveRunner);
+            Assert.IsGreaterThan(0L, archiveIdleDto.ArchivedAt ?? 0L);
+            Assert.AreEqual("archived", archiveIdleDto.Session?.Section);
+            Assert.IsTrue(archiveIdleDto.Session?.Archived ?? false);
+        }
+
+        var defaultList = JsonConvert.DeserializeObject<HappierSessionListResponse>(
+            await (await Http.GetAsync("/api/happier/sessions?limit=40")).Content.ReadAsStringAsync())!;
+        CollectionAssert.DoesNotContain(defaultList.Sessions.Select(s => s.Id).ToList(), "sess-idle");
+        CollectionAssert.DoesNotContain(defaultList.Sessions.Select(s => s.Id).ToList(), "sess-archived");
+
+        var withArchivedList = JsonConvert.DeserializeObject<HappierSessionListResponse>(
+            await (await Http.GetAsync("/api/happier/sessions?limit=40&includeArchived=true")).Content.ReadAsStringAsync())!;
+        var archivedRows = withArchivedList.Sessions.Where(s => s.Section == "archived").ToList();
+        CollectionAssert.AreEqual(new[] { "sess-idle", "sess-archived" }, archivedRows.Select(s => s.Id).ToArray());
+        Assert.IsTrue(archivedRows.All(s => s.Archived && s.AttentionState == "quiet" && !s.Thinking));
+
+        // 4. Unarchive restores the session back into the non-archived list
+        using (var unarchiveReq = new HttpRequestMessage(HttpMethod.Post, "/api/happier/sessions/sess-idle/archive"))
+        {
+            unarchiveReq.Content = new StringContent("""{"archived":false}""", Encoding.UTF8, "application/json");
+            unarchiveReq.Headers.Add("RequestVerificationToken", csrf);
+            var unarchiveResp = await Http.SendAsync(unarchiveReq);
+            unarchiveResp.EnsureSuccessStatusCode();
+            var unarchiveDto = JsonConvert.DeserializeObject<HappierSetArchiveResponse>(await unarchiveResp.Content.ReadAsStringAsync())!;
+            Assert.IsTrue(unarchiveDto.Ok);
+            Assert.IsFalse(unarchiveDto.Archived);
+            Assert.IsNull(unarchiveDto.ArchivedAt);
+            Assert.AreEqual("inactive", unarchiveDto.Session?.Section);
+        }
+
+        // 5. Archiving an ACTIVE session hits upstream 409 session_active, automatically invokes machine-scoped
+        //    E2EE <machineId>:stop-session with top-level session.write authorization, and retries archive cleanly
+        using (var archiveActiveReq = new HttpRequestMessage(HttpMethod.Post, "/api/happier/sessions/sess-runaway/archive"))
+        {
+            archiveActiveReq.Content = new StringContent("""{"archived":true}""", Encoding.UTF8, "application/json");
+            archiveActiveReq.Headers.Add("RequestVerificationToken", csrf);
+            var archiveActiveResp = await Http.SendAsync(archiveActiveReq);
+            archiveActiveResp.EnsureSuccessStatusCode();
+            var archiveActiveDto = JsonConvert.DeserializeObject<HappierSetArchiveResponse>(await archiveActiveResp.Content.ReadAsStringAsync())!;
+            Assert.IsTrue(archiveActiveDto.Ok);
+            Assert.IsTrue(archiveActiveDto.Archived);
+            Assert.IsTrue(archiveActiveDto.StoppedActiveRunner);
+            Assert.AreEqual("archived", archiveActiveDto.Session?.Section);
+        }
+
+        Assert.IsTrue(_fakeRelay.RpcCalls.TryDequeue(out var machineStopRpc));
+        Assert.AreEqual("machine-proart:stop-session", machineStopRpc!.Method);
+        Assert.IsNull(machineStopRpc.SessionId);
+        Assert.AreEqual("sess-runaway", machineStopRpc.DecryptedParams?["sessionId"]?.Value<string>());
+        Assert.AreEqual("session.write", machineStopRpc.Authorization?["kind"]?.Value<string>());
+        Assert.AreEqual("sess-runaway", machineStopRpc.Authorization?["sessionId"]?.Value<string>());
+
+        // 6. When machine stop-session is unavailable, active-session archive automatically falls back to <sessionId>:killSession
+        _fakeRelay.SimulateMachineStopUnsupported = true;
+        using (var archiveFallbackReq = new HttpRequestMessage(HttpMethod.Post, "/api/happier/sessions/sess-kill-fallback/archive"))
+        {
+            archiveFallbackReq.Content = new StringContent("""{"archived":true}""", Encoding.UTF8, "application/json");
+            archiveFallbackReq.Headers.Add("RequestVerificationToken", csrf);
+            var archiveFallbackResp = await Http.SendAsync(archiveFallbackReq);
+            archiveFallbackResp.EnsureSuccessStatusCode();
+            var archiveFallbackDto = JsonConvert.DeserializeObject<HappierSetArchiveResponse>(await archiveFallbackResp.Content.ReadAsStringAsync())!;
+            Assert.IsTrue(archiveFallbackDto.Ok);
+            Assert.IsTrue(archiveFallbackDto.Archived);
+            Assert.IsTrue(archiveFallbackDto.StoppedActiveRunner);
+        }
+
+        Assert.IsTrue(_fakeRelay.RpcCalls.TryDequeue(out var killFallbackRpc));
+        Assert.AreEqual("sess-kill-fallback:killSession", killFallbackRpc!.Method);
+        Assert.AreEqual("sess-kill-fallback", killFallbackRpc.SessionId);
+    }
 }

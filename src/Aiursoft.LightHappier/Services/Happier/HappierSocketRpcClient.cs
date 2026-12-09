@@ -41,7 +41,13 @@ public class HappierSocketRpcClient(ILogger<HappierSocketRpcClient> logger) : IS
         return $"40{auth.ToString(Formatting.None)}";
     }
 
-    public static string BuildRpcCallPacket(int ackId, string method, JToken? encodedParams, int timeoutMs, string? requestId = null)
+    public static string BuildRpcCallPacket(
+        int ackId,
+        string method,
+        JToken? encodedParams,
+        int timeoutMs,
+        string? requestId = null,
+        JObject? authorization = null)
     {
         var payload = new JObject
         {
@@ -52,6 +58,11 @@ public class HappierSocketRpcClient(ILogger<HappierSocketRpcClient> logger) : IS
         if (encodedParams is not null)
         {
             payload["params"] = encodedParams;
+        }
+
+        if (authorization is not null)
+        {
+            payload["authorization"] = authorization;
         }
 
         var args = new JArray("rpc-call", payload);
@@ -170,9 +181,10 @@ public class HappierSocketRpcClient(ILogger<HappierSocketRpcClient> logger) : IS
         JToken? encodedParams,
         string? sessionId = null,
         int timeoutMs = 20000,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default,
+        JObject? authorization = null)
     {
-        var rpcPacket = BuildRpcCallPacket(AckId, method, encodedParams, timeoutMs);
+        var rpcPacket = BuildRpcCallPacket(AckId, method, encodedParams, timeoutMs, authorization: authorization);
         return await ExchangeSingleAckAsync(
             serverUrl: serverUrl,
             token: token,

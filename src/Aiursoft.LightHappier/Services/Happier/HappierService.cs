@@ -178,18 +178,29 @@ public partial class HappierService(
         var upstreamLimit = Math.Clamp(clampedLimit + 20, 30, 140);
 
         var rawRowsTask = FetchRawSessionsListAsync(cfg, upstreamLimit, ct);
+        var archivedRowsTask = includeArchived
+            ? FetchRawArchivedSessionsListAsync(cfg, upstreamLimit, ct)
+            : Task.FromResult<List<RawSessionRow>>([]);
         var pinnedOrderTask = FetchPinnedSessionOrderAsync(cfg, ct);
-        await Task.WhenAll(rawRowsTask, pinnedOrderTask);
+        await Task.WhenAll(rawRowsTask, archivedRowsTask, pinnedOrderTask);
 
         var rawRows = await rawRowsTask;
+        var archivedRows = await archivedRowsTask;
         var pinnedOrderMap = await pinnedOrderTask;
 
         var pinnedList = new List<HappierSessionSummaryDto>();
         var activeList = new List<HappierSessionSummaryDto>();
         var inactiveList = new List<HappierSessionSummaryDto>();
+        var archivedList = new List<HappierSessionSummaryDto>();
 
-        foreach (var row in rawRows)
+        var seenIds = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var row in archivedRows.Concat(rawRows))
         {
+            if (string.IsNullOrWhiteSpace(row.Id) || !seenIds.Add(row.Id))
+            {
+                continue;
+            }
+
             if (!includeArchived && row.ArchivedAt is > 0)
             {
                 continue;
@@ -208,6 +219,9 @@ public partial class HappierService(
                     break;
                 case "active":
                     activeList.Add(summary);
+                    break;
+                case "archived":
+                    archivedList.Add(summary);
                     break;
                 default:
                     inactiveList.Add(summary);
@@ -234,12 +248,21 @@ public partial class HappierService(
             .ThenByDescending(s => s.CreatedAt)
             .ToList();
 
+        var orderedArchived = archivedList
+            .OrderByDescending(s => s.ArchivedAt ?? s.MeaningfulActivityAt)
+            .ThenByDescending(s => s.MeaningfulActivityAt)
+            .ThenByDescending(s => s.CreatedAt)
+            .ToList();
+
         var maxTake = Math.Max(clampedLimit, orderedPinned.Count);
-        var ordered = orderedPinned
+        var orderedNonArchived = orderedPinned
             .Concat(orderedActive)
             .Concat(orderedInactive)
-            .Take(maxTake)
-            .ToList();
+            .Take(maxTake);
+
+        var ordered = includeArchived
+            ? orderedNonArchived.Concat(orderedArchived.Take(clampedLimit)).ToList()
+            : orderedNonArchived.ToList();
 
         CacheRecentDirectories(ordered);
 
@@ -2397,14 +2420,22 @@ public partial class HappierService(
         var archived = row.ArchivedAt is > 0;
         var pinOrder = 0;
         var isPinned = !archived && pinnedOrderMap.TryGetValue(row.Id, out pinOrder);
-        var section = isPinned
-            ? "pinned"
-            : row.Active
-                ? "active"
-                : "inactive";
+        var section = archived
+            ? "archived"
+            : isPinned
+                ? "pinned"
+                : row.Active
+                    ? "active"
+                    : "inactive";
 
         var (attentionState, hasUnread, meaningfulAt) = DeriveSessionAttention(row);
-        var isWorking = string.Equals(attentionState, "working", StringComparison.Ordinal);
+        if (archived)
+        {
+            attentionState = "quiet";
+            hasUnread = false;
+        }
+
+        var isWorking = !archived && string.Equals(attentionState, "working", StringComparison.Ordinal);
 
         var summary = new HappierSessionSummaryDto
         {
@@ -2427,7 +2458,7 @@ public partial class HappierService(
             HasUnread = hasUnread,
             LastViewedSessionSeq = row.LastViewedSessionSeq,
             Active = row.Active,
-            Thinking = row.Thinking || isWorking,
+            Thinking = !archived && (row.Thinking || isWorking),
             LatestTurnStatus = row.LatestTurnStatus,
             PendingCount = row.PendingCount,
             PendingAttentionCount = row.PendingPermissionRequestCount + row.PendingUserActionRequestCount + row.PendingBlockedCount,
@@ -2436,7 +2467,8 @@ public partial class HappierService(
             UpdatedAt = row.UpdatedAt,
             ActiveAt = row.ActiveAt,
             MeaningfulActivityAt = meaningfulAt,
-            Archived = archived
+            Archived = archived,
+            ArchivedAt = archived ? row.ArchivedAt : null
         };
         return (summary, meta.IsSystemSession);
     }
