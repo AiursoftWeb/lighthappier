@@ -597,6 +597,20 @@
     }
 
     const baseDocumentTitle = (document.title || "LightHappier").trim() || "LightHappier";
+    const shortBrandTitle = /^Aiursoft\s+/i.test(baseDocumentTitle) && baseDocumentTitle.length > 14
+        ? baseDocumentTitle.replace(/^Aiursoft\s+/i, "").trim()
+        : baseDocumentTitle;
+
+    function resolveCoreDocumentTitle() {
+        const activeId = state.activeSessionId;
+        if (!activeId) {
+            return baseDocumentTitle;
+        }
+        const activeObj = state.sessions.find(s => s.id === activeId) ||
+            (state.activeSession?.id === activeId ? state.activeSession : null);
+        const sessionTitle = String(activeObj?.title || activeId || "").trim();
+        return sessionTitle ? `${sessionTitle} \u2014 ${shortBrandTitle}` : baseDocumentTitle;
+    }
     const faviconLinkEl = document.getElementById("app-favicon") || document.querySelector('link[rel~="icon"]');
     const defaultFaviconHref = faviconLinkEl?.getAttribute("href") || "/favicon.svg";
     let lastFaviconTone = "quiet";
@@ -657,13 +671,14 @@
         appEl.dataset.unreadCount = String(unreadCount);
         appEl.dataset.workingCount = String(workingCount);
 
-        let nextTitle = baseDocumentTitle;
+        const coreTitle = resolveCoreDocumentTitle();
+        let nextTitle = coreTitle;
         if (badgeCount > 0 && urgentCount > 0) {
-            nextTitle = `(${badgeCount} !) ${baseDocumentTitle}`;
+            nextTitle = `(${badgeCount} !) ${coreTitle}`;
         } else if (badgeCount > 0) {
-            nextTitle = `(${badgeCount}) ${baseDocumentTitle}`;
+            nextTitle = `(${badgeCount}) ${coreTitle}`;
         } else if (workingCount > 0) {
-            nextTitle = `[${workingCount} ${L.thinking}] ${baseDocumentTitle}`;
+            nextTitle = `[${workingCount} ${L.thinking}] ${coreTitle}`;
         }
 
         if (document.title !== nextTitle) {
@@ -1858,7 +1873,9 @@
         closeAllPopovers();
         const shouldMarkRead = options.markRead !== false;
         clearTimeout(state.pollTimer);
+        const cached = state.sessions.find(s => s.id === sessionId);
         state.activeSessionId = sessionId;
+        state.activeSession = cached || null;
         if (shouldMarkRead) {
             state.engagedSessionId = sessionId;
         }
@@ -1873,8 +1890,6 @@
 
         els.chatEmptyState.hidden = true;
         els.chatActiveView.hidden = false;
-
-        const cached = state.sessions.find(s => s.id === sessionId);
         if (cached && shouldMarkRead && cached.hasUnread) {
             setSessionReadState(sessionId, "read", true);
         }
@@ -2279,6 +2294,7 @@
         document.body.dataset.mobileView = "list";
         clearTimeout(state.pollTimer);
         state.activeSessionId = null;
+        state.activeSession = null;
         state.engagedSessionId = null;
         updateUrlHash(null, true);
         renderSessionList();
@@ -2293,6 +2309,7 @@
             document.body.dataset.mobileView = "list";
             clearTimeout(state.pollTimer);
             state.activeSessionId = null;
+            state.activeSession = null;
             state.engagedSessionId = null;
             renderSessionList();
         }

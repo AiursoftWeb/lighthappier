@@ -72,7 +72,7 @@ public class PwaAttentionVisibilityBrowserTests : BrowserTestBase
         var themeMeta = Page.Locator("#meta-theme-color");
         await Expect(themeMeta).ToHaveAttributeAsync("content", "#111827");
 
-        // 2. Unread ready session sets (1) title badge and green status favicon
+        // 2. Unread ready session on list view sets (1) title badge on base brand title and green status favicon
         var appEl = Page.Locator("#lh-app");
         await Expect(appEl).ToHaveAttributeAsync("data-badge-count", "1");
         await Expect(Page).ToHaveTitleAsync("(1) Aiursoft LightHappier");
@@ -97,7 +97,7 @@ public class PwaAttentionVisibilityBrowserTests : BrowserTestBase
         await Expect(Page).ToHaveTitleAsync("(2 !) Aiursoft LightHappier");
         await Expect(Page.Locator("#app-favicon")).ToHaveAttributeAsync("data-favicon-state", "urgent");
 
-        // Clicking sess-idle immediately clears its unread dot locally (badge drops 2 -> 1 while urgent remains)
+        // Clicking sess-idle opens the session ("<Session Title> — LightHappier") and clears its unread dot locally (2 -> 1)
         var urgent = _fakeRelay.GetSession("sess-urgent");
         urgent.PendingPermissionRequestCount = 0;
         active.Thinking = true;
@@ -105,10 +105,12 @@ public class PwaAttentionVisibilityBrowserTests : BrowserTestBase
         await Page.Locator(".session-item[data-session-id='sess-idle']").ClickAsync();
         await Expect(appEl).ToHaveAttributeAsync("data-unread-count", "0");
         await Expect(appEl).ToHaveAttributeAsync("data-badge-count", "1");
+        await Expect(Page).ToHaveTitleAsync("(1 !) Proart Caddy Log Audit \u2014 LightHappier");
+
+        // Navigating back to mobile list restores base brand title, and refreshing picks up [1 Working]
+        await Page.Locator("#btn-back-sessions").ClickAsync();
         await Expect(Page).ToHaveTitleAsync("(1 !) Aiursoft LightHappier");
 
-        // Refreshing sessions picks up resolved permission + active thinking state -> [1 Working]
-        await Page.Locator("#btn-back-sessions").ClickAsync();
         await Page.Locator("#btn-refresh-sessions").ClickAsync();
         await Expect(appEl).ToHaveAttributeAsync("data-badge-count", "0");
         await Expect(appEl).ToHaveAttributeAsync("data-urgent-count", "0");
@@ -116,18 +118,27 @@ public class PwaAttentionVisibilityBrowserTests : BrowserTestBase
         await Expect(Page).ToHaveTitleAsync("[1 Working] Aiursoft LightHappier");
         await Expect(Page.Locator("#app-favicon")).ToHaveAttributeAsync("data-favicon-state", "working");
 
-        // All sessions become quiet -> clean base title and original /favicon.svg restored
+        // All sessions become quiet -> clean base title and original /favicon.svg restored on list view
         active.Thinking = false;
         await Page.Locator("#btn-refresh-sessions").ClickAsync();
         await Expect(Page).ToHaveTitleAsync("Aiursoft LightHappier");
         await Expect(Page.Locator("#app-favicon")).ToHaveAttributeAsync("data-favicon-state", "quiet");
         await Expect(Page.Locator("#app-favicon")).ToHaveAttributeAsync("href", "/favicon.svg");
 
-        // 4. Foreground / Background / Offline adaptive sync lifecycle
+        // 4. Active session "<Session Title> — LightHappier" format, live rename, and adaptive sync lifecycle
         await Page.Locator(".session-item[data-session-id='sess-active']").ClickAsync();
+        await Expect(Page).ToHaveTitleAsync("Build Aiursoft.LightHappier \u2014 LightHappier");
         await Expect(appEl).ToHaveAttributeAsync("data-sync-mode", "foreground");
         await Expect(appEl).ToHaveAttributeAsync("data-chat-poll-paused", "false");
         await Expect(appEl).ToHaveAttributeAsync("data-list-interval-ms", "20000");
+
+        // Renaming the active session immediately updates document.title
+        await Page.Locator("#btn-chat-actions").ClickAsync();
+        await Page.Locator("#chat-menu-rename").ClickAsync();
+        await Expect(Page.Locator("#rename-dialog")).ToBeVisibleAsync();
+        await Page.Locator("#rename-title-input").FillAsync("Ship Session Page Title");
+        await Page.Locator("#btn-submit-rename").ClickAsync();
+        await Expect(Page).ToHaveTitleAsync("Ship Session Page Title \u2014 LightHappier");
 
         // Simulate tab hidden -> pauses chat delta polling and switches list cadence to low-power 120s
         await Page.EvaluateAsync("""
@@ -146,11 +157,13 @@ public class PwaAttentionVisibilityBrowserTests : BrowserTestBase
         await Expect(appEl).ToHaveAttributeAsync("data-list-interval-ms", "0");
         await Expect(Page.Locator("#offline-banner")).ToBeVisibleAsync();
 
-        // While offline/hidden, sess-idle finishes a new turn with unread output
+        // While offline/hidden, sess-idle finishes a new turn with unread output and upstream agent updates active session title
         idle.Seq = 9;
         idle.LastViewedSessionSeq = 6;
+        active.PlainMetadata["summary"]!["text"] = "Agent Updated Session Title";
+        active.MetadataVersion += 1;
 
-        // Restore connection and bring tab back to foreground -> instant deduplicated wakeup sync
+        // Restore connection and bring tab back to foreground -> instant deduplicated wakeup sync updates unread badge + upstream title
         await Page.EvaluateAsync("""
             () => {
                 Object.defineProperty(document, 'hidden', { configurable: true, get: () => false });
@@ -162,7 +175,7 @@ public class PwaAttentionVisibilityBrowserTests : BrowserTestBase
         await Expect(appEl).ToHaveAttributeAsync("data-sync-mode", "foreground");
         await Expect(appEl).ToHaveAttributeAsync("data-chat-poll-paused", "false");
         await Expect(appEl).ToHaveAttributeAsync("data-badge-count", "1");
-        await Expect(Page).ToHaveTitleAsync("(1) Aiursoft LightHappier");
+        await Expect(Page).ToHaveTitleAsync("(1) Agent Updated Session Title \u2014 LightHappier");
 
         // Toggling theme updates <meta name="theme-color"> for standalone OS window chrome
         await Page.EvaluateAsync("""
