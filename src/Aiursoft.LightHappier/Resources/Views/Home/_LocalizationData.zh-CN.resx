@@ -24,14 +24,41 @@
   <data name="Allow for session" xml:space="preserve">
     <value>本会话始终允许</value>
   </data>
+  <data name="Apply" xml:space="preserve">
+    <value>应用</value>
+  </data>
+  <data name="Applying on runner" xml:space="preserve">
+    <value>正在应用至运行器</value>
+  </data>
   <data name="Approval required" xml:space="preserve">
     <value>需要确认操作</value>
   </data>
   <data name="Approve" xml:space="preserve">
     <value>允许</value>
   </data>
+  <data name="Archive session" xml:space="preserve">
+    <value>归档会话</value>
+  </data>
+  <data name="Archived" xml:space="preserve">
+    <value>已归档</value>
+  </data>
+  <data name="Attach images (paste, drop, or pick)" xml:space="preserve">
+    <value>添加图片（支持粘贴截图、拖拽或选择文件）</value>
+  </data>
+  <data name="Copied" xml:space="preserve">
+    <value>已复制</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>复制</value>
+  </data>
   <data name="Create Session" xml:space="preserve">
     <value>创建会话</value>
+  </data>
+  <data name="Custom model..." xml:space="preserve">
+    <value>自定义模型...</value>
+  </data>
+  <data name="Default" xml:space="preserve">
+    <value>默认</value>
   </data>
   <data name="Deny" xml:space="preserve">
     <value>拒绝</value>
@@ -39,14 +66,23 @@
   <data name="Dismiss" xml:space="preserve">
     <value>跳过</value>
   </data>
+  <data name="Each image must be 10 MB or smaller." xml:space="preserve">
+    <value>单张图片大小不能超过 10 MB。</value>
+  </data>
   <data name="Failed" xml:space="preserve">
     <value>失败</value>
+  </data>
+  <data name="Hide archived sessions" xml:space="preserve">
+    <value>隐藏已归档会话</value>
   </data>
   <data name="Idle" xml:space="preserve">
     <value>空闲</value>
   </data>
   <data name="Inactive" xml:space="preserve">
     <value>未激活</value>
+  </data>
+  <data name="Loading preview..." xml:space="preserve">
+    <value>正在加载预览...</value>
   </data>
   <data name="Mark as read" xml:space="preserve">
     <value>标记为已读</value>
@@ -66,6 +102,12 @@
   <data name="No sessions found." xml:space="preserve">
     <value>未找到会话。</value>
   </data>
+  <data name="Offline — waiting for connection" xml:space="preserve">
+    <value>离线 — 等待连接</value>
+  </data>
+  <data name="Only PNG, JPEG, WebP, and GIF images are supported." xml:space="preserve">
+    <value>仅支持 PNG、JPEG、WebP 和 GIF 格式的图片。</value>
+  </data>
   <data name="Permission required" xml:space="preserve">
     <value>需要权限审批</value>
   </data>
@@ -83,6 +125,9 @@
   </data>
   <data name="Ready for review" xml:space="preserve">
     <value>待审核</value>
+  </data>
+  <data name="Remove image" xml:space="preserve">
+    <value>移除图片</value>
   </data>
   <data name="Rename session" xml:space="preserve">
     <value>重命名会话</value>
@@ -102,14 +147,32 @@
   <data name="Session actions" xml:space="preserve">
     <value>会话操作</value>
   </data>
+  <data name="Show archived sessions" xml:space="preserve">
+    <value>显示已归档的会话</value>
+  </data>
   <data name="Spawning..." xml:space="preserve">
     <value>正在生成...</value>
+  </data>
+  <data name="Stop" xml:space="preserve">
+    <value>停止</value>
+  </data>
+  <data name="Stopping..." xml:space="preserve">
+    <value>正在停止...</value>
   </data>
   <data name="Submit answer" xml:space="preserve">
     <value>提交回答</value>
   </data>
   <data name="Submitting..." xml:space="preserve">
     <value>提交中...</value>
+  </data>
+  <data name="Switch runtime model" xml:space="preserve">
+    <value>切换运行时模型</value>
+  </data>
+  <data name="Switching..." xml:space="preserve">
+    <value>切换中...</value>
+  </data>
+  <data name="Tap to preview" xml:space="preserve">
+    <value>点击预览</value>
   </data>
   <data name="Tools" xml:space="preserve">
     <value>工具</value>
@@ -120,36 +183,23 @@
   <data name="Type a custom answer..." xml:space="preserve">
     <value>输入自定义回答...</value>
   </data>
+  <data name="Unarchive session" xml:space="preserve">
+    <value>取消归档会话</value>
+  </data>
   <data name="Unpin session" xml:space="preserve">
     <value>取消固定会话</value>
-  </data>
-  <data name="Working" xml:space="preserve">
-    <value>工作中</value>
-  </data>
-
-  <data name="Attach images (paste, drop, or pick)" xml:space="preserve">
-    <value>添加图片（支持粘贴截图、拖拽或选择文件）</value>
-  </data>
-  <data name="Remove image" xml:space="preserve">
-    <value>移除图片</value>
   </data>
   <data name="Uploading images..." xml:space="preserve">
     <value>正在上传图片...</value>
   </data>
-  <data name="Tap to preview" xml:space="preserve">
-    <value>点击预览</value>
+  <data name="Use backend default model" xml:space="preserve">
+    <value>使用后端默认模型</value>
   </data>
-  <data name="Loading preview..." xml:space="preserve">
-    <value>正在加载预览...</value>
-  </data>
-  <data name="Each image must be 10 MB or smaller." xml:space="preserve">
-    <value>单张图片大小不能超过 10 MB。</value>
+  <data name="Working" xml:space="preserve">
+    <value>工作中</value>
   </data>
   <data name="You can attach up to 6 images per message." xml:space="preserve">
     <value>每条消息最多可添加 6 张图片。</value>
-  </data>
-  <data name="Only PNG, JPEG, WebP, and GIF images are supported." xml:space="preserve">
-    <value>仅支持 PNG、JPEG、WebP 和 GIF 格式的图片。</value>
   </data>
 
 </root>

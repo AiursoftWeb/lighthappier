@@ -18,8 +18,26 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-  <data name="Admin Console" xml:space="preserve">
+      <data name="Admin Console" xml:space="preserve">
     <value>Console d&apos;administration</value>
+  </data>
+  <data name="Archive session" xml:space="preserve">
+    <value>Archiver la session</value>
+  </data>
+  <data name="Backend" xml:space="preserve">
+    <value>Backend</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>Copier</value>
+  </data>
+  <data name="Directory" xml:space="preserve">
+    <value>Répertoire</value>
+  </data>
+  <data name="Font size" xml:space="preserve">
+    <value>Taille de police</value>
+  </data>
+  <data name="Large" xml:space="preserve">
+    <value>Grand</value>
   </data>
   <data name="Machine" xml:space="preserve">
     <value>Machine</value>
@@ -27,11 +45,20 @@
   <data name="Mark as unread" xml:space="preserve">
     <value>Marquer comme non lu</value>
   </data>
+  <data name="Medium" xml:space="preserve">
+    <value>Moyen</value>
+  </data>
+  <data name="Model" xml:space="preserve">
+    <value>Model</value>
+  </data>
   <data name="Number of recent messages" xml:space="preserve">
     <value>Nombre de messages récents</value>
   </data>
   <data name="Pin session" xml:space="preserve">
     <value>Épingler la session</value>
+  </data>
+  <data name="Recent messages" xml:space="preserve">
+    <value>Messages récents</value>
   </data>
   <data name="Refresh messages" xml:space="preserve">
     <value>Actualiser les messages</value>
@@ -39,14 +66,35 @@
   <data name="Rename session" xml:space="preserve">
     <value>Renommer la session</value>
   </data>
+  <data name="Session ID" xml:space="preserve">
+    <value>ID de session</value>
+  </data>
+  <data name="Session details" xml:space="preserve">
+    <value>Détails de la session</value>
+  </data>
   <data name="Sign out" xml:space="preserve">
     <value>Se déconnecter</value>
+  </data>
+  <data name="Small" xml:space="preserve">
+    <value>Petit</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>Statut</value>
+  </data>
+  <data name="Tab Traffic" xml:space="preserve">
+    <value>Trafic de l&apos;onglet</value>
   </data>
   <data name="Toggle theme" xml:space="preserve">
     <value>Changer de thème</value>
   </data>
   <data name="Total API payload transferred in this tab" xml:space="preserve">
     <value>Volume total de charge utile API transféré dans cet onglet</value>
+  </data>
+  <data name="Very large" xml:space="preserve">
+    <value>Très grande</value>
+  </data>
+  <data name="Very small" xml:space="preserve">
+    <value>Très petit</value>
   </data>
 
 </root>

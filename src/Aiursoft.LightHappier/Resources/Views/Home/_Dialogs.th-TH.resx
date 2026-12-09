@@ -18,8 +18,11 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-  <data name="Agent Backend" xml:space="preserve">
+      <data name="Agent Backend" xml:space="preserve">
     <value>Agent Backend</value>
+  </data>
+  <data name="Apply" xml:space="preserve">
+    <value>ใช้</value>
   </data>
   <data name="Cancel" xml:space="preserve">
     <value>ยกเลิก</value>
@@ -30,14 +33,29 @@
   <data name="Create Session" xml:space="preserve">
     <value>สร้างเซสชัน</value>
   </data>
+  <data name="Default (or pick / type e.g. neon, carbon)" xml:space="preserve">
+    <value>ค่าเริ่มต้น (หรือเลือก / พิมพ์ เช่น neon, carbon)</value>
+  </data>
+  <data name="Download" xml:space="preserve">
+    <value>ดาวน์โหลด</value>
+  </data>
   <data name="Enter session title..." xml:space="preserve">
     <value>กรอกชื่อเซสชัน...</value>
   </data>
   <data name="First Message (Optional)" xml:space="preserve">
     <value>ข้อความแรก (ไม่บังคับ)</value>
   </data>
+  <data name="Image Preview" xml:space="preserve">
+    <value>ภาพตัวอย่าง</value>
+  </data>
   <data name="Machine" xml:space="preserve">
     <value>เครื่อง</value>
+  </data>
+  <data name="Model (Optional)" xml:space="preserve">
+    <value>โมเดล (ไม่บังคับ)</value>
+  </data>
+  <data name="Model ID" xml:space="preserve">
+    <value>รหัสโมเดล</value>
   </data>
   <data name="New Happier Session" xml:space="preserve">
     <value>เซสชันใหม่ที่มีความสุขมากขึ้น</value>
@@ -48,14 +66,23 @@
   <data name="Permission Mode" xml:space="preserve">
     <value>โหมดการอนุญาต</value>
   </data>
+  <data name="Rename Session" xml:space="preserve">
+    <value>เปลี่ยนชื่อเซสชัน</value>
+  </data>
   <data name="Save" xml:space="preserve">
     <value>บันทึก</value>
   </data>
   <data name="Session Title" xml:space="preserve">
     <value>ชื่อเซสชัน</value>
   </data>
+  <data name="Switch Runtime Model" xml:space="preserve">
+    <value>สลับโมเดลรันไทม์</value>
+  </data>
   <data name="Workspace Directory" xml:space="preserve">
     <value>ไดเรกทอรีพื้นที่ทำงาน</value>
+  </data>
+  <data name="e.g. carbon, neon, claude-sonnet-4-6 (blank for Default)" xml:space="preserve">
+    <value>เช่น carbon, neon, claude-sonnet-4-6 (เว้นว่างสำหรับค่าเริ่มต้น)</value>
   </data>
 
 </root>

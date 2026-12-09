@@ -21,17 +21,68 @@
       <data name="Active" xml:space="preserve">
     <value>アクティブ</value>
   </data>
+  <data name="Allow for session" xml:space="preserve">
+    <value>セッション中に許可</value>
+  </data>
+  <data name="Apply" xml:space="preserve">
+    <value>適用</value>
+  </data>
+  <data name="Applying on runner" xml:space="preserve">
+    <value>ランナーに適用中</value>
+  </data>
+  <data name="Approval required" xml:space="preserve">
+    <value>承認が必要</value>
+  </data>
+  <data name="Approve" xml:space="preserve">
+    <value>承認</value>
+  </data>
+  <data name="Archive session" xml:space="preserve">
+    <value>セッションをアーカイブ</value>
+  </data>
+  <data name="Archived" xml:space="preserve">
+    <value>アーカイブ済み</value>
+  </data>
+  <data name="Attach images (paste, drop, or pick)" xml:space="preserve">
+    <value>画像を添付（貼り付け、ドロップ、または選択）</value>
+  </data>
+  <data name="Copied" xml:space="preserve">
+    <value>コピーしました</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>コピー</value>
+  </data>
   <data name="Create Session" xml:space="preserve">
     <value>セッションを作成</value>
   </data>
+  <data name="Custom model..." xml:space="preserve">
+    <value>カスタムモデル...</value>
+  </data>
+  <data name="Default" xml:space="preserve">
+    <value>デフォルト</value>
+  </data>
+  <data name="Deny" xml:space="preserve">
+    <value>拒否</value>
+  </data>
+  <data name="Dismiss" xml:space="preserve">
+    <value>閉じる</value>
+  </data>
+  <data name="Each image must be 10 MB or smaller." xml:space="preserve">
+    <value>各画像は10 MB以下である必要があります。</value>
+  </data>
   <data name="Failed" xml:space="preserve">
     <value>失敗</value>
+  </data>
+  <data name="Hide archived sessions" xml:space="preserve">
+    <value>アーカイブ済みセッションを非表示にする</value>
   </data>
   <data name="Idle" xml:space="preserve">
     <value>アイドル</value>
   </data>
   <data name="Inactive" xml:space="preserve">
     <value>非アクティブ</value>
+  </data>
+  <data name="Loading preview..." xml:space="preserve">
+    <value>プレビューを読み込み中...</value>
   </data>
   <data name="Mark as read" xml:space="preserve">
     <value>既読にする</value>
@@ -51,17 +102,32 @@
   <data name="No sessions found." xml:space="preserve">
     <value>セッションが見つかりません。</value>
   </data>
+  <data name="Offline — waiting for connection" xml:space="preserve">
+    <value>オフライン — 接続を待機中</value>
+  </data>
+  <data name="Only PNG, JPEG, WebP, and GIF images are supported." xml:space="preserve">
+    <value>対応する画像形式は、PNG、JPEG、WebP、GIF のみです。</value>
+  </data>
+  <data name="Permission required" xml:space="preserve">
+    <value>権限が必要です</value>
+  </data>
   <data name="Pin session" xml:space="preserve">
     <value>セッションをピン留め</value>
   </data>
   <data name="Pinned" xml:space="preserve">
     <value>ピン留め済み</value>
   </data>
+  <data name="Question from agent" xml:space="preserve">
+    <value>エージェントからの質問</value>
+  </data>
   <data name="Queued" xml:space="preserve">
     <value>キュー中</value>
   </data>
   <data name="Ready for review" xml:space="preserve">
     <value>レビュー待ち</value>
+  </data>
+  <data name="Remove image" xml:space="preserve">
+    <value>画像を削除</value>
   </data>
   <data name="Rename session" xml:space="preserve">
     <value>セッションの名前を変更</value>
@@ -72,14 +138,41 @@
   <data name="Saving..." xml:space="preserve">
     <value>保存中...</value>
   </data>
+  <data name="Select or enter an answer first." xml:space="preserve">
+    <value>先に回答を選択または入力してください。</value>
+  </data>
   <data name="Sending..." xml:space="preserve">
     <value>送信中...</value>
   </data>
   <data name="Session actions" xml:space="preserve">
     <value>セッション操作</value>
   </data>
+  <data name="Show archived sessions" xml:space="preserve">
+    <value>アーカイブされたセッションを表示</value>
+  </data>
   <data name="Spawning..." xml:space="preserve">
     <value>生成中...</value>
+  </data>
+  <data name="Stop" xml:space="preserve">
+    <value>停止</value>
+  </data>
+  <data name="Stopping..." xml:space="preserve">
+    <value>停止中...</value>
+  </data>
+  <data name="Submit answer" xml:space="preserve">
+    <value>回答を送信</value>
+  </data>
+  <data name="Submitting..." xml:space="preserve">
+    <value>送信しています...</value>
+  </data>
+  <data name="Switch runtime model" xml:space="preserve">
+    <value>ランタイムモデルを切り替え</value>
+  </data>
+  <data name="Switching..." xml:space="preserve">
+    <value>切り替え中...</value>
+  </data>
+  <data name="Tap to preview" xml:space="preserve">
+    <value>タップしてプレビュー</value>
   </data>
   <data name="Tools" xml:space="preserve">
     <value>ツール</value>
@@ -87,11 +180,26 @@
   <data name="Total API payload transferred in this tab" xml:space="preserve">
     <value>このタブで転送されたAPIペイロードの合計</value>
   </data>
+  <data name="Type a custom answer..." xml:space="preserve">
+    <value>カスタム回答を入力...</value>
+  </data>
+  <data name="Unarchive session" xml:space="preserve">
+    <value>アーカイブを解除</value>
+  </data>
   <data name="Unpin session" xml:space="preserve">
     <value>ピン留めを解除</value>
   </data>
+  <data name="Uploading images..." xml:space="preserve">
+    <value>画像をアップロード中...</value>
+  </data>
+  <data name="Use backend default model" xml:space="preserve">
+    <value>バックエンドのデフォルトモデルを使用</value>
+  </data>
   <data name="Working" xml:space="preserve">
     <value>処理中</value>
+  </data>
+  <data name="You can attach up to 6 images per message." xml:space="preserve">
+    <value>メッセージごとに最大6枚の画像を添付できます。</value>
   </data>
 
 </root>

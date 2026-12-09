@@ -21,6 +21,15 @@
       <data name="&quot;Fire-and-forget&quot; support for long-running tasks (like emails or AI), featuring a GUI for queue management, parallel processing, and cancellation." xml:space="preserve">
     <value>Hỗ trợ &quot;Fire-and-forget&quot; cho các tác vụ dài hạn (như email hoặc AI), đi kèm giao diện người dùng (GUI) để quản lý hàng đợi, xử lý song song và hủy bỏ.</value>
   </data>
+  <data name="1. Optimal Deployment Topology &amp; Link Bandwidth" xml:space="preserve">
+    <value>1. Tầm nhìn triển khai tối ưu &amp; Băng thông liên kết</value>
+  </data>
+  <data name="2. Three-Step Configuration Checklist" xml:space="preserve">
+    <value>2. Danh sách kiểm tra cấu hình ba bước</value>
+  </data>
+  <data name="3. How to Get the Best Daily Experience" xml:space="preserve">
+    <value>3. Cách đạt được trải nghiệm hàng ngày tốt nhất</value>
+  </data>
   <data name="A built-in Role-Based Access Control (RBAC) system for fine-grained permission management." xml:space="preserve">
     <value>Hệ thống Kiểm soát Truy cập Dựa trên Vai trò (RBAC) được tích hợp sẵn để quản lý quyền chi tiết.</value>
   </data>
@@ -39,8 +48,26 @@
   <data name="AI-Powered Translations" xml:space="preserve">
     <value>Bản dịch hỗ trợ bởi AI</value>
   </data>
+  <data name="Agent is actively thinking" xml:space="preserve">
+    <value>Agent đang tích cực suy nghĩ</value>
+  </data>
   <data name="All dependencies are automatically registered and always available via constructor injection." xml:space="preserve">
     <value>Tất cả các dependency đều được tự động đăng ký và luôn sẵn sàng để sử dụng thông qua constructor injection.</value>
+  </data>
+  <data name="All users granted TalkWithHappier share the configured Happier session pool equally. Assign it to your trusted OIDC or local role, and set spawn defaults:" xml:space="preserve">
+    <value>Tất cả người dùng được cấp quyền TalkWithHappier sẽ chia sẻ đều nhau nhóm phiên Happier đã cấu hình. Hãy gán nó cho vai trò OIDC hoặc vai trò cục bộ mà bạn tin tưởng, và thiết lập các giá trị mặc định khi khởi tạo:</value>
+  </data>
+  <data name="Amber dot:" xml:space="preserve">
+    <value>Điểm màu hổ phách:</value>
+  </data>
+  <data name="Approve &amp; submit MR" xml:space="preserve">
+    <value>Phê duyệt &amp; gửi MR</value>
+  </data>
+  <data name="Assign Role" xml:space="preserve">
+    <value>Gán vai trò</value>
+  </data>
+  <data name="Authorized" xml:space="preserve">
+    <value>Được ủy quyền</value>
   </data>
   <data name="Automatic Dark Mode" xml:space="preserve">
     <value>Chế độ Tối Tự động</value>
@@ -57,11 +84,26 @@
   <data name="Automatic, AI-driven translation into 28 languages." xml:space="preserve">
     <value>Dịch tự động, được hỗ trợ bởi AI sang 28 ngôn ngữ.</value>
   </data>
+  <data name="Awaiting permission / input" xml:space="preserve">
+    <value>Đang chờ cấp quyền / nhập liệu</value>
+  </data>
   <data name="Background Job Processing" xml:space="preserve">
     <value>Xử lý công việc nền</value>
   </data>
+  <data name="Blue spinner:" xml:space="preserve">
+    <value>Biểu tượng xoay màu xanh:</value>
+  </data>
   <data name="Built-in User Management" xml:space="preserve">
     <value>Quản lý Người dùng Tích hợp sẵn</value>
+  </data>
+  <data name="Choose Antigravity, Codex, Claude Code, Gemini CLI, or OpenCode" xml:space="preserve">
+    <value>Chọn Antigravity, Codex, Claude Code, Gemini CLI hoặc OpenCode</value>
+  </data>
+  <data name="Co-Located Loopback Bus" xml:space="preserve">
+    <value>Bus vòng lặp cùng vị trí</value>
+  </data>
+  <data name="Co-locate LightHappier next to your Happier server so ~30 MB E2EE agentState payloads stay on 10+ Gbps local loopback while mobile and FRP browsers transfer only ~2 KB per refresh." xml:space="preserve">
+    <value>Đặt LightHappier cùng vị trí với máy chủ Happier của bạn để các gói tin agentState E2EE ~30 MB được giữ trên vòng lặp cục bộ 10+ Gbps, trong khi các trình duyệt di động và FRP chỉ truyền ~2 KB mỗi lần làm mới.</value>
   </data>
   <data name="Comes with Docker support for simplified and consistent deployments." xml:space="preserve">
     <value>Được tích hợp hỗ trợ Docker để triển khai đơn giản và nhất quán.</value>
@@ -72,8 +114,32 @@
   <data name="Comprehensive Documentation" xml:space="preserve">
     <value>Tài liệu Toàn diện</value>
   </data>
+  <data name="Configure Now" xml:space="preserve">
+    <value>Cấu hình ngay</value>
+  </data>
+  <data name="Configure via Global Settings UI (persisted in SQLite/MySQL) or environment variables with double underscores (__)." xml:space="preserve">
+    <value>Cấu hình qua Giao diện Cài đặt Toàn cục (được lưu trữ trong SQLite/MySQL) hoặc các biến môi trường với hai dấu gạch dưới (__).</value>
+  </data>
+  <data name="Configured" xml:space="preserve">
+    <value>Đã cấu hình</value>
+  </data>
   <data name="Consistency Validation" xml:space="preserve">
     <value>Xác thực tính nhất quán</value>
+  </data>
+  <data name="Console Access &amp; Defaults" xml:space="preserve">
+    <value>Truy cập Console &amp; Mặc định</value>
+  </data>
+  <data name="Console Frontend Shell" xml:space="preserve">
+    <value>Giao diện frontend Console</value>
+  </data>
+  <data name="Daily Console Entry:" xml:space="preserve">
+    <value>Điểm truy cập Console hàng ngày:</value>
+  </data>
+  <data name="Decrypted titles/paths are cached by (sessionId, metadataVersion), and inactive tabs short-circuit via afterSeq delta checks." xml:space="preserve">
+    <value>Các tiêu đề/đường dẫn đã giải mã được lưu vào bộ nhớ đệm theo (sessionId, metadataVersion), và các tab không hoạt động sẽ bỏ qua qua các kiểm tra delta afterSeq.</value>
+  </data>
+  <data name="Designed specifically for checking and steering long-running AI agents from phones, tablets, high-speed rail, or FRP tunnels." xml:space="preserve">
+    <value>Được thiết kế đặc biệt để kiểm tra và điều hướng các tác nhân AI chạy dài từ điện thoại, máy tính bảng, tàu cao tốc, hoặc các đường hầm FRP.</value>
   </data>
   <data name="Develop exclusively in UTC while the system automatically converts and displays dates in the user&apos;s local time zone." xml:space="preserve">
     <value>Phát triển riêng biệt bằng múi giờ UTC, trong khi hệ thống tự động chuyển đổi và hiển thị ngày tháng theo múi giờ địa phương của người dùng.</value>
@@ -84,8 +150,17 @@
   <data name="Dockerized for Easy Deployment" xml:space="preserve">
     <value>Docker hóa để triển khai dễ dàng</value>
   </data>
+  <data name="Down from ~30 MB on native clients (under 5 Kbps idle polling over 4G/5G or FRP)." xml:space="preserve">
+    <value>Giảm từ ~30 MB trên các client bản địa (dưới 5 Kbps khi polling ở trạng thái chờ qua 4G/5G hoặc FRP).</value>
+  </data>
   <data name="Dynamic Navigation Bar" xml:space="preserve">
     <value>Thanh Điều Hướng Động</value>
+  </data>
+  <data name="E2EE access.key Material" xml:space="preserve">
+    <value>Vật liệu khóa truy cập E2EE</value>
+  </data>
+  <data name="E2EE ciphertext cannot be compressed by Caddy/Nginx:" xml:space="preserve">
+    <value>Văn bản mã hóa E2EE không thể được nén bởi Caddy/Nginx:</value>
   </data>
   <data name="Easily switch between database providers, including SQLite, MySQL, SQL Server, and an in-memory database for testing." xml:space="preserve">
     <value>Chuyển đổi dễ dàng giữa các nhà cung cấp cơ sở dữ liệu, bao gồm SQLite, MySQL, SQL Server và cơ sở dữ liệu trong bộ nhớ dành cho kiểm thử.</value>
@@ -96,32 +171,95 @@
   <data name="Effortlessly write integration tests using in-memory databases, temporary file systems, built-in mocking, and real-world HTTP request simulation." xml:space="preserve">
     <value>Viết thử nghiệm tích hợp một cách dễ dàng bằng cách sử dụng cơ sở dữ liệu trong bộ nhớ, hệ thống tệp tạm thời, mô phỏng tích hợp sẵn và mô phỏng yêu cầu HTTP thực tế.</value>
   </data>
+  <data name="Encrypted at rest via ASP.NET Core DataProtection." xml:space="preserve">
+    <value>Được mã hóa khi lưu trữ qua ASP.NET Core DataProtection.</value>
+  </data>
+  <data name="External WAN URL" xml:space="preserve">
+    <value>URL WAN bên ngoài</value>
+  </data>
   <data name="Features a built-in file management system with automatic avatar compression and privacy protection." xml:space="preserve">
     <value>Tích hợp hệ thống quản lý tập tin tích hợp sẵn với nén ảnh đại diện tự động và bảo vệ quyền riêng tư.</value>
   </data>
   <data name="Features a built-in file management system with automatic avatar compression." xml:space="preserve">
     <value>Tích hợp hệ thống quản lý tập tin với tính năng nén avatar tự động.</value>
   </data>
+  <data name="Finished &amp; unread (auto-clears)" xml:space="preserve">
+    <value>Đã hoàn thành &amp; chưa đọc (tự xóa)</value>
+  </data>
   <data name="Global Settings" xml:space="preserve">
     <value>Cài đặt toàn cục</value>
+  </data>
+  <data name="Go to / Console Now" xml:space="preserve">
+    <value>Đi tới / Console ngay</value>
+  </data>
+  <data name="Golden Rule: Co-locate on Same Host" xml:space="preserve">
+    <value>Quy tắc vàng: Đặt cùng trên cùng một máy chủ</value>
+  </data>
+  <data name="Grant Role &amp; Tune Defaults" xml:space="preserve">
+    <value>Gán vai trò &amp; Điều chỉnh mặc định</value>
+  </data>
+  <data name="Grant TalkWithHappier to your role in Administration → Roles to unlock the / console." xml:space="preserve">
+    <value>Cấp quyền TalkWithHappier cho vai trò của bạn trong Quản trị → Vai trò để mở khóa console /.</value>
+  </data>
+  <data name="Green dot:" xml:space="preserve">
+    <value>Điểm xanh:</value>
+  </data>
+  <data name="Handcrafted Vanilla HTML/CSS/JS with on-demand GFM Markdown &amp; dual-theme highlight.js." xml:space="preserve">
+    <value>HTML/CSS/JS thuần tự viết tay với Markdown GFM theo yêu cầu và highlight.js hai giao diện.</value>
   </data>
   <data name="Handle recurring jobs like cleanup and synchronization with a comprehensive GUI for monitoring execution history and logs." xml:space="preserve">
     <value>Xử lý các công việc lặp lại như dọn dẹp và đồng bộ hóa với giao diện người dùng toàn diện để theo dõi lịch sử thực thi và nhật ký.</value>
   </data>
+  <data name="Happier&apos;s /v2/sessions endpoint returns high-entropy encrypted agentState (~29–37 MB) on every poll, bypassing Brotli/Gzip and saturating under 1 MB/s cellular or FRP links." xml:space="preserve">
+    <value>Endpoint /v2/sessions của Happier trả về agentState đã mã hóa có entropy cao (~29–37 MB) ở mỗi lần poll, bỏ qua Brotli/Gzip và làm bão hòa các kết nối di động hoặc FRP dưới 1 MB/s.</value>
+  </data>
   <data name="Hello World!" xml:space="preserve">
     <value>Xin chào Thế giới!</value>
+  </data>
+  <data name="Idle &amp; already reviewed" xml:space="preserve">
+    <value>Nghỉ &amp; đã xem</value>
+  </data>
+  <data name="Import access.key JSON" xml:space="preserve">
+    <value>Nhập JSON access.key</value>
   </data>
   <data name="Includes extensive documentation and practical examples to get you started quickly." xml:space="preserve">
     <value>Bao gồm tài liệu phong phú và các ví dụ thực tế để giúp bạn bắt đầu nhanh chóng.</value>
   </data>
+  <data name="Install / as Standalone PWA" xml:space="preserve">
+    <value>Cài đặt / dưới dạng PWA độc lập</value>
+  </data>
   <data name="Integrated File Management" xml:space="preserve">
     <value>Quản lý Tập tin Tích hợp</value>
+  </data>
+  <data name="JsonTextReader discards multi-MB agentState ciphertext blobs in-stream without buffering." xml:space="preserve">
+    <value>JsonTextReader loại bỏ các khối văn bản mã hóa agentState nhiều MB ngay trong luồng mà không cần đệm.</value>
+  </data>
+  <data name="Keep the 30 MB pipe inside kernel memory:" xml:space="preserve">
+    <value>Giữ đường ống 30 MB trong bộ nhớ kernel:</value>
+  </data>
+  <data name="Launch Console" xml:space="preserve">
+    <value>Mở Bảng điều khiển</value>
   </data>
   <data name="LightHappier Administration" xml:space="preserve">
     <value>Quản trị LightHappier</value>
   </data>
+  <data name="LightHappier deployment topology and link bandwidth diagram" xml:space="preserve">
+    <value>Sơ đồ toplogy triển khai và băng thông liên kết của LightHappier</value>
+  </data>
+  <data name="Live Instance Readiness Check" xml:space="preserve">
+    <value>Kiểm tra Sẵn sàng Thước Thực Hiện Trực Tiếp</value>
+  </data>
+  <data name="Local / Co-located" xml:space="preserve">
+    <value>Cục bộ / Cùng vị trí</value>
+  </data>
+  <data name="Manage Roles" xml:space="preserve">
+    <value>Quản lý vai trò</value>
+  </data>
   <data name="Manage users, roles, OIDC permissions, and upstream Happier connection settings." xml:space="preserve">
     <value>Quản lý người dùng, vai trò, quyền OIDC và cài đặt kết nối Happier thượng nguồn.</value>
+  </data>
+  <data name="Metadata &amp; delta caching:" xml:space="preserve">
+    <value>Dữ liệu mô tả &amp; bộ đệm delta:</value>
   </data>
   <data name="Models are validated on both client and server sides based on data annotations." xml:space="preserve">
     <value>Các mô hình được xác thực ở cả phía client và phía server dựa trên các chú thích dữ liệu.</value>
@@ -132,11 +270,59 @@
   <data name="Multiple Database Support" xml:space="preserve">
     <value>Hỗ trợ Đa Cơ sở Dữ liệu</value>
   </data>
+  <data name="No dot:" xml:space="preserve">
+    <value>Không có chấm:</value>
+  </data>
+  <data name="Not Configured" xml:space="preserve">
+    <value>Chưa cấu hình</value>
+  </data>
+  <data name="On any machine already logged into Happier CLI, print your credential file and paste the entire JSON into Happier_AccessKeyJson:" xml:space="preserve">
+    <value>Trên bất kỳ máy nào đã đăng nhập vào Happier CLI, in tệp thông tin xác thực của bạn và dán toàn bộ JSON vào Happier_AccessKeyJson:</value>
+  </data>
+  <data name="One-Tap Reply Chips &amp; Windowing" xml:space="preserve">
+    <value>Chips trả lời một chạm &amp; Cửa sổ hóa</value>
+  </data>
+  <data name="Open Global Settings" xml:space="preserve">
+    <value>Mở Cài đặt toàn cục</value>
+  </data>
   <data name="Open LightHappier Console" xml:space="preserve">
     <value>Mở Console LightHappier</value>
   </data>
+  <data name="Open the root console (/) in iOS Safari or Android Chrome and tap Add to Home Screen for full-screen standalone mode, live unread badges, and adaptive wake-up sync:" xml:space="preserve">
+    <value>Mở bảng điều khiển gốc (/) trong iOS Safari hoặc Android Chrome và nhấn Thêm vào màn hình chính để sử dụng chế độ độc lập toàn màn hình, huy hiệu chưa đọc trực tiếp và đồng bộ đánh thức thích ứng:</value>
+  </data>
   <data name="OpenID Connect Integration" xml:space="preserve">
     <value>Tích hợp OpenID Connect</value>
+  </data>
+  <data name="Optimal" xml:space="preserve">
+    <value>Tối ưu</value>
+  </data>
+  <data name="Optimal: multi-megabyte agentState streams stay on internal loopback/LAN with zero WAN bandwidth overhead." xml:space="preserve">
+    <value>Tối ưu: các luồng agentState hàng nhiều megabyte được giữ trên loopback/LAN nội bộ với chi phí băng thông WAN bằng không.</value>
+  </data>
+  <data name="Paste the JSON content of ~/.happier/access.key into Happier_AccessKeyJson to connect your Happier session pool." xml:space="preserve">
+    <value>Dán nội dung JSON của ~/.happier/access.key vào Happier_AccessKeyJson để kết nối pool phiên Happier của bạn.</value>
+  </data>
+  <data name="Pending" xml:space="preserve">
+    <value>Chờ xử lý</value>
+  </data>
+  <data name="Permission Missing" xml:space="preserve">
+    <value>Thiếu quyền</value>
+  </data>
+  <data name="Pick target workstation/container &amp; auto-completed workspace path" xml:space="preserve">
+    <value>Chọn máy trạm/containơ đích &amp; đường dẫn workspace hoàn thành tự động</value>
+  </data>
+  <data name="Pin/unpin or E2EE-rename sessions from the ··· menu" xml:space="preserve">
+    <value>Ghim/bỏ ghim hoặc đổi tên phiên E2EE từ menu ···</value>
+  </data>
+  <data name="Pinned, Active, and Inactive groups stay synchronized with full Happier clients:" xml:space="preserve">
+    <value>Các nhóm Đã ghim, Hoạt động và Không hoạt động luôn được đồng bộ hóa với các client Happier đầy đủ:</value>
+  </data>
+  <data name="Point to Local Relay" xml:space="preserve">
+    <value>Chỉ định đến Relay cục bộ</value>
+  </data>
+  <data name="Public / Cellular Link" xml:space="preserve">
+    <value>Liên kết công cộng / di động</value>
   </data>
   <data name="Quick Actions" xml:space="preserve">
     <value>Thao tác nhanh</value>
@@ -147,17 +333,35 @@
   <data name="Read the document" xml:space="preserve">
     <value>Đọc tài liệu</value>
   </data>
+  <data name="Ready" xml:space="preserve">
+    <value>Sẵn sàng</value>
+  </data>
+  <data name="Ready to unwrap session metadata &amp; recent messages server-side and encrypt outgoing replies (stored encrypted via DataProtection)." xml:space="preserve">
+    <value>Sẵn sàng giải mã thông tin metadata phiên &amp; các tin nhắn gần đây phía máy chủ và mã hóa các phản hồi gửi đi (được lưu trữ dưới dạng mã hóa qua DataProtection).</value>
+  </data>
+  <data name="Recommended Docker Co-Location Example (docker-compose.yml)" xml:space="preserve">
+    <value>Ví dụ vị trí Docker được khuyến nghị (docker-compose.yml)</value>
+  </data>
   <data name="Responsive Design" xml:space="preserve">
     <value>Thiết kế đáp ứng</value>
   </data>
   <data name="Robust Integration Testing" xml:space="preserve">
     <value>Kiểm thử tích hợp mạnh mẽ</value>
   </data>
+  <data name="Run tests first" xml:space="preserve">
+    <value>Chạy thử trước</value>
+  </data>
   <data name="Scheduled Task Management" xml:space="preserve">
     <value>Quản lý tác vụ định kỳ</value>
   </data>
   <data name="Seamlessly integrate with any OpenID Connect provider, with automatic role synchronization." xml:space="preserve">
     <value>Tích hợp liền mạch với mọi nhà cung cấp OpenID Connect, kèm theo đồng bộ hóa vai trò tự động.</value>
+  </data>
+  <data name="Set Happier__ServerUrl via environment variable (or Happier_ServerUrl in Global Settings) to your internal relay address:" xml:space="preserve">
+    <value>Đặt Happier__ServerUrl qua biến môi trường (hoặc Happier_ServerUrl trong Cài đặt Toàn cục) thành địa chỉ relay nội bộ của bạn:</value>
+  </data>
+  <data name="Sign in" xml:space="preserve">
+    <value>Đăng nhập</value>
   </data>
   <data name="Smart Configuration Overrides" xml:space="preserve">
     <value>Ghi đè cấu hình thông minh</value>
@@ -168,11 +372,29 @@
   <data name="Smart dark mode that automatically adapts to the user&apos;s system settings." xml:space="preserve">
     <value>Chế độ tối thông minh tự động điều chỉnh theo cài đặt hệ thống của người dùng.</value>
   </data>
+  <data name="Spawn &amp; Manage Remotely" xml:space="preserve">
+    <value>Khởi tạo &amp; Quản lý từ xa</value>
+  </data>
+  <data name="Spawn defaults:" xml:space="preserve">
+    <value>Mặc định khi tạo phiên:</value>
+  </data>
   <data name="Start a new project" xml:space="preserve">
     <value>Bắt đầu một dự án mới</value>
   </data>
+  <data name="Streaming Deserializer" xml:space="preserve">
+    <value>Trình phân tích chuỗi</value>
+  </data>
   <data name="Supports both environment variables and database-backed settings, with automatic priority given to environment variables for seamless overrides." xml:space="preserve">
     <value>Hỗ trợ cả biến môi trường và cài đặt dựa trên cơ sở dữ liệu, với ưu tiên tự động dành cho biến môi trường để ghi đè một cách liền mạch.</value>
+  </data>
+  <data name="Switch between the last 8 / 12 / 25 / 40 messages on demand and track cumulative session bytes in the topbar KB badge." xml:space="preserve">
+    <value>Chuyển đổi giữa 8 / 12 / 25 / 40 tin nhắn gần nhất theo yêu cầu và theo dõi số byte phiên tích lũy trong huy hiệu KB trên thanh trên cùng.</value>
+  </data>
+  <data name="TalkWithHappier permission required:" xml:space="preserve">
+    <value>Cần quyền TalkWithHappier:</value>
+  </data>
+  <data name="Tap + New in the / console to wake any online Happier daemon machine over encrypted Socket.IO machine RPC:" xml:space="preserve">
+    <value>Nhấn + New trong console / để đánh thức bất kỳ máy daemon Happier nào đang trực tuyến qua RPC Socket.IO máy mã hóa:</value>
   </data>
   <data name="The navigation bar automatically adjusts based on user roles and permissions." xml:space="preserve">
     <value>Thanh điều hướng sẽ tự động điều chỉnh dựa trên vai trò và quyền của người dùng.</value>
@@ -180,11 +402,62 @@
   <data name="This is a template project, where we start the voyager..." xml:space="preserve">
     <value>Đây là một dự án mẫu, nơi chúng ta bắt đầu hành trình khám phá...</value>
   </data>
+  <data name="Tip: if LightHappier runs on the same host as happier-server, point Happier_ServerUrl to http://happier:3005 or http://127.0.0.1:3005 to avoid external traffic." xml:space="preserve">
+    <value>Mẹo: nếu LightHappier chạy trên cùng một host với happier-server, hãy trỏ Happier_ServerUrl đến http://happier:3005 hoặc http://127.0.0.1:3005 để tránh lưu lượng mạng ngoài.</value>
+  </data>
+  <data name="Trailing option blocks render as touch-friendly pills so you can approve plans or pick options on mobile with one tap:" xml:space="preserve">
+    <value>Các khối tùy chọn phía sau hiển thị dưới dạng nút tròn thân thiện với cảm ứng, giúp bạn phê duyệt kế hoạch hoặc chọn tùy chọn trên thiết bị di động chỉ với một lần chạm:</value>
+  </data>
+  <data name="Two-Way Attention Dots" xml:space="preserve">
+    <value>Điểm Chú Ý Hai Chiều</value>
+  </data>
+  <data name="Ultra-Light E2EE Console · ~2 KB / refresh" xml:space="preserve">
+    <value>Console E2EE siêu nhẹ · ~2 KB / lần làm mới</value>
+  </data>
+  <data name="Upstream Relay Link" xml:space="preserve">
+    <value>Liên kết trung chuyển phía thượng nguồn</value>
+  </data>
+  <data name="Visible only to signed-in authorized users" xml:space="preserve">
+    <value>Chỉ hiển thị cho người dùng đã đăng nhập và được ủy quyền</value>
+  </data>
+  <data name="WAN URL" xml:space="preserve">
+    <value>URL WAN</value>
+  </data>
   <data name="Welcome" xml:space="preserve">
     <value>Chào mừng</value>
   </data>
+  <data name="When LightHappier connects to http://happier:3005 on the same Docker bridge, the 30 MB stream completes in ~30 ms locally and never touches your public NIC." xml:space="preserve">
+    <value>Khi LightHappier kết nối đến http://happier:3005 trên cùng một cầu Docker, luồng 30 MB hoàn thành trong ~30 ms cục bộ và không bao giờ chạm đến NIC công khai của bạn.</value>
+  </data>
+  <data name="Why Co-Location Makes It Blazingly Fast" xml:space="preserve">
+    <value>Tại sao vị trí đồng bộ giúp tốc độ cực nhanh</value>
+  </data>
+  <data name="Why LightHappier should always sit right next to happier-server (:3005) on the same host or Docker network" xml:space="preserve">
+    <value>Tại sao LightHappier luôn phải đặt ngay cạnh happier-server (:3005) trên cùng một host hoặc mạng Docker</value>
+  </data>
   <data name="Why use the Aiursoft Template?" xml:space="preserve">
     <value>Tại sao nên sử dụng Mẫu Aiursoft?</value>
+  </data>
+  <data name="Your account can view, reply to, rename, pin, and spawn sessions at /." xml:space="preserve">
+    <value>Tài khoản của bạn có thể xem, trả lời, đổi tên, ghim và tạo phiên tại /.</value>
+  </data>
+  <data name="Your account is signed in, but needs an administrator to grant the TalkWithHappier permission to your role before opening the / console." xml:space="preserve">
+    <value>Tài khoản của bạn đã đăng nhập, nhưng cần một quản trị viên cấp quyền TalkWithHappier cho vai trò của bạn trước khi mở console /.</value>
+  </data>
+  <data name="initial UI" xml:space="preserve">
+    <value>giao diện ban đầu</value>
+  </data>
+  <data name="local" xml:space="preserve">
+    <value>cục bộ</value>
+  </data>
+  <data name="refresh" xml:space="preserve">
+    <value>làm mới</value>
+  </data>
+  <data name="skipped" xml:space="preserve">
+    <value>bỏ qua</value>
+  </data>
+  <data name="~30 MB internal relay fetch finishes in ~30 ms on Docker bridge with 0 WAN cost." xml:space="preserve">
+    <value>Việc lấy dữ liệu trung chuyển nội bộ ~30 MB hoàn tất trong ~30 ms trên cầu Docker với chi phí WAN bằng 0.</value>
   </data>
 
 </root>

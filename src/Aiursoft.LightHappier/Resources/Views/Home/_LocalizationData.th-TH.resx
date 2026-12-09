@@ -21,17 +21,68 @@
       <data name="Active" xml:space="preserve">
     <value>ใช้งานอยู่</value>
   </data>
+  <data name="Allow for session" xml:space="preserve">
+    <value>อนุญาตสำหรับเซสชันนี้</value>
+  </data>
+  <data name="Apply" xml:space="preserve">
+    <value>ใช้</value>
+  </data>
+  <data name="Applying on runner" xml:space="preserve">
+    <value>กำลังประยุกต์ใช้บนรันเนอร์</value>
+  </data>
+  <data name="Approval required" xml:space="preserve">
+    <value>ต้องได้รับอนุมัติ</value>
+  </data>
+  <data name="Approve" xml:space="preserve">
+    <value>อนุมัติ</value>
+  </data>
+  <data name="Archive session" xml:space="preserve">
+    <value>เก็บเซสชันเป็นเอกสาร</value>
+  </data>
+  <data name="Archived" xml:space="preserve">
+    <value>ถูกจัดเก็บถาวร</value>
+  </data>
+  <data name="Attach images (paste, drop, or pick)" xml:space="preserve">
+    <value>แนบรูปภาพ (วาง เลื่อน หรือเลือก)</value>
+  </data>
+  <data name="Copied" xml:space="preserve">
+    <value>คัดลอกแล้ว</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>คัดลอก</value>
+  </data>
   <data name="Create Session" xml:space="preserve">
     <value>สร้างเซสชัน</value>
   </data>
+  <data name="Custom model..." xml:space="preserve">
+    <value>โมเดลแบบกำหนดเอง...</value>
+  </data>
+  <data name="Default" xml:space="preserve">
+    <value>ค่าเริ่มต้น</value>
+  </data>
+  <data name="Deny" xml:space="preserve">
+    <value>ปฏิเสธ</value>
+  </data>
+  <data name="Dismiss" xml:space="preserve">
+    <value>ปิด</value>
+  </data>
+  <data name="Each image must be 10 MB or smaller." xml:space="preserve">
+    <value>รูปภาพแต่ละไฟล์ต้องมีขนาดไม่เกิน 10 MB</value>
+  </data>
   <data name="Failed" xml:space="preserve">
     <value>ล้มเหลว</value>
+  </data>
+  <data name="Hide archived sessions" xml:space="preserve">
+    <value>ซ่อนเซสชันที่เก็บถาวร</value>
   </data>
   <data name="Idle" xml:space="preserve">
     <value>ว่าง</value>
   </data>
   <data name="Inactive" xml:space="preserve">
     <value>ไม่ใช้งาน</value>
+  </data>
+  <data name="Loading preview..." xml:space="preserve">
+    <value>กำลังโหลดตัวอย่าง...</value>
   </data>
   <data name="Mark as read" xml:space="preserve">
     <value>ทำเครื่องหมายว่าอ่านแล้ว</value>
@@ -51,17 +102,32 @@
   <data name="No sessions found." xml:space="preserve">
     <value>ไม่พบเซสชัน</value>
   </data>
+  <data name="Offline — waiting for connection" xml:space="preserve">
+    <value>ออฟไลน์ — รอคอยการเชื่อมต่อ</value>
+  </data>
+  <data name="Only PNG, JPEG, WebP, and GIF images are supported." xml:space="preserve">
+    <value>รองรับเฉพาะรูปภาพ PNG, JPEG, WebP และ GIF เท่านั้น</value>
+  </data>
+  <data name="Permission required" xml:space="preserve">
+    <value>ต้องได้รับอนุญาต</value>
+  </data>
   <data name="Pin session" xml:space="preserve">
     <value>ปักหมุดเซสชัน</value>
   </data>
   <data name="Pinned" xml:space="preserve">
     <value>ปักหมุด</value>
   </data>
+  <data name="Question from agent" xml:space="preserve">
+    <value>คำถามจากเอเจนต์</value>
+  </data>
   <data name="Queued" xml:space="preserve">
     <value>อยู่ในคิว</value>
   </data>
   <data name="Ready for review" xml:space="preserve">
     <value>พร้อมสำหรับตรวจสอบ</value>
+  </data>
+  <data name="Remove image" xml:space="preserve">
+    <value>ลบรูปภาพ</value>
   </data>
   <data name="Rename session" xml:space="preserve">
     <value>เปลี่ยนชื่อเซสชัน</value>
@@ -72,14 +138,41 @@
   <data name="Saving..." xml:space="preserve">
     <value>กำลังบันทึก...</value>
   </data>
+  <data name="Select or enter an answer first." xml:space="preserve">
+    <value>เลือกหรือป้อนคำตอบก่อน</value>
+  </data>
   <data name="Sending..." xml:space="preserve">
     <value>กำลังส่ง...</value>
   </data>
   <data name="Session actions" xml:space="preserve">
     <value>การดำเนินการเซสชัน</value>
   </data>
+  <data name="Show archived sessions" xml:space="preserve">
+    <value>แสดงเซสชันที่เก็บถาวร</value>
+  </data>
   <data name="Spawning..." xml:space="preserve">
     <value>กำลังสร้าง...</value>
+  </data>
+  <data name="Stop" xml:space="preserve">
+    <value>หยุด</value>
+  </data>
+  <data name="Stopping..." xml:space="preserve">
+    <value>กำลังหยุด...</value>
+  </data>
+  <data name="Submit answer" xml:space="preserve">
+    <value>ส่งคำตอบ</value>
+  </data>
+  <data name="Submitting..." xml:space="preserve">
+    <value>กำลังส่ง...</value>
+  </data>
+  <data name="Switch runtime model" xml:space="preserve">
+    <value>สลับโมเดลรันไทม์</value>
+  </data>
+  <data name="Switching..." xml:space="preserve">
+    <value>กำลังสลับ...</value>
+  </data>
+  <data name="Tap to preview" xml:space="preserve">
+    <value>แตะเพื่อแสดงตัวอย่าง</value>
   </data>
   <data name="Tools" xml:space="preserve">
     <value>เครื่องมือ</value>
@@ -87,11 +180,26 @@
   <data name="Total API payload transferred in this tab" xml:space="preserve">
     <value>ปริมาณ API payload ทั้งหมดที่ส่งในแท็บนี้</value>
   </data>
+  <data name="Type a custom answer..." xml:space="preserve">
+    <value>พิมพ์คำตอบแบบกำหนดเอง...</value>
+  </data>
+  <data name="Unarchive session" xml:space="preserve">
+    <value>ยกเลิกการเก็บถาวรเซสชัน</value>
+  </data>
   <data name="Unpin session" xml:space="preserve">
     <value>เลิกปักหมุดเซสชัน</value>
   </data>
+  <data name="Uploading images..." xml:space="preserve">
+    <value>กำลังอัปโหลดรูปภาพ...</value>
+  </data>
+  <data name="Use backend default model" xml:space="preserve">
+    <value>ใช้โมเดลเริ่มต้นของแบ็กเอนด์</value>
+  </data>
   <data name="Working" xml:space="preserve">
     <value>กำลังทำงาน</value>
+  </data>
+  <data name="You can attach up to 6 images per message." xml:space="preserve">
+    <value>คุณสามารถแนบรูปภาพได้สูงสุด 6 รูปต่อข้อความ</value>
   </data>
 
 </root>

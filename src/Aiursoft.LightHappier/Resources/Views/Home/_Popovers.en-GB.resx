@@ -18,8 +18,20 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-  <data name="Admin Console" xml:space="preserve">
+      <data name="Admin Console" xml:space="preserve">
     <value>Admin Console</value>
+  </data>
+  <data name="Archive session" xml:space="preserve">
+    <value>Archive session</value>
+  </data>
+  <data name="Backend" xml:space="preserve">
+    <value>Backend</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>Copy</value>
+  </data>
+  <data name="Directory" xml:space="preserve">
+    <value>Directory</value>
   </data>
   <data name="Font size" xml:space="preserve">
     <value>Font size</value>
@@ -36,11 +48,17 @@
   <data name="Medium" xml:space="preserve">
     <value>Medium</value>
   </data>
+  <data name="Model" xml:space="preserve">
+    <value>Model</value>
+  </data>
   <data name="Number of recent messages" xml:space="preserve">
     <value>Number of recent messages</value>
   </data>
   <data name="Pin session" xml:space="preserve">
     <value>Pin session</value>
+  </data>
+  <data name="Recent messages" xml:space="preserve">
+    <value>Recent messages</value>
   </data>
   <data name="Refresh messages" xml:space="preserve">
     <value>Refresh messages</value>
@@ -48,11 +66,23 @@
   <data name="Rename session" xml:space="preserve">
     <value>Rename Session</value>
   </data>
+  <data name="Session ID" xml:space="preserve">
+    <value>Session ID</value>
+  </data>
+  <data name="Session details" xml:space="preserve">
+    <value>Session details</value>
+  </data>
   <data name="Sign out" xml:space="preserve">
     <value>Sign out</value>
   </data>
   <data name="Small" xml:space="preserve">
     <value>Small</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Tab Traffic" xml:space="preserve">
+    <value>Tab Traffic</value>
   </data>
   <data name="Toggle theme" xml:space="preserve">
     <value>Toggle theme</value>

@@ -18,11 +18,17 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-  <data name="Admin Console" xml:space="preserve">
+      <data name="Admin Console" xml:space="preserve">
     <value>管理コンソール</value>
   </data>
   <data name="Agent is thinking..." xml:space="preserve">
     <value>エージェントが考え中...</value>
+  </data>
+  <data name="Applying on runner" xml:space="preserve">
+    <value>ランナーに適用中</value>
+  </data>
+  <data name="Attach images (paste, drop, or pick)" xml:space="preserve">
+    <value>画像を添付（貼り付け、ドラッグ＆ドロップ、または選択）</value>
   </data>
   <data name="Back to sessions" xml:space="preserve">
     <value>セッションに戻る</value>
@@ -36,6 +42,9 @@
   <data name="Connect to your Happier sessions over mobile or low-bandwidth links in kilobytes instead of megabytes." xml:space="preserve">
     <value>モバイルや低帯域の回線でも、メガバイトではなくキロバイト単位でHappierセッションに接続できます。</value>
   </data>
+  <data name="Default" xml:space="preserve">
+    <value>デフォルト</value>
+  </data>
   <data name="Filter sessions..." xml:space="preserve">
     <value>セッションをフィルタ...</value>
   </data>
@@ -48,11 +57,17 @@
   <data name="Loading sessions..." xml:space="preserve">
     <value>セッションを読み込み中...</value>
   </data>
+  <data name="More options" xml:space="preserve">
+    <value>その他のオプション</value>
+  </data>
   <data name="New" xml:space="preserve">
     <value>新規</value>
   </data>
   <data name="New Session" xml:space="preserve">
     <value>新しいセッション</value>
+  </data>
+  <data name="Offline — background polling paused. Changes will sync automatically as soon as your connection returns." xml:space="preserve">
+    <value>オフライン — 背景ポーリングを一時停止中。接続が復旧すると、変更は自動的に同期されます。</value>
   </data>
   <data name="Only the last few messages are fetched on demand — zero agentState bloat." xml:space="preserve">
     <value>直近のメッセージのみオンデマンドで取得されます — agentStateの肥大化ゼロ。</value>
@@ -75,6 +90,12 @@
   <data name="Send" xml:space="preserve">
     <value>送信</value>
   </data>
+  <data name="Send (Ctrl+Enter)" xml:space="preserve">
+    <value>送信 (Ctrl+Enter)</value>
+  </data>
+  <data name="Send a message or paste screenshot... (Enter for newline, Ctrl+Enter to send)" xml:space="preserve">
+    <value>メッセージを送信するか、スクリーンショットを貼り付けてください...（Enterで改行、Ctrl+Enterで送信）</value>
+  </data>
   <data name="Send a message... (Enter to send, Shift+Enter for newline)" xml:space="preserve">
     <value>メッセージを送信...（Enterで送信、Shift+Enterで改行）</value>
   </data>
@@ -84,8 +105,14 @@
   <data name="Session actions" xml:space="preserve">
     <value>セッション操作</value>
   </data>
+  <data name="Session details" xml:space="preserve">
+    <value>セッション詳細</value>
+  </data>
   <data name="Sessions" xml:space="preserve">
     <value>セッション</value>
+  </data>
+  <data name="Show archived sessions" xml:space="preserve">
+    <value>アーカイブされたセッションを表示</value>
   </data>
   <data name="Sign in" xml:space="preserve">
     <value>サインイン</value>
@@ -96,8 +123,20 @@
   <data name="Signed in as" xml:space="preserve">
     <value>ログイン中：</value>
   </data>
+  <data name="Staged image attachments" xml:space="preserve">
+    <value>保留中の画像添付ファイル</value>
+  </data>
   <data name="Start New Session" xml:space="preserve">
     <value>新しいセッションを開始</value>
+  </data>
+  <data name="Stop" xml:space="preserve">
+    <value>停止</value>
+  </data>
+  <data name="Stop current response" xml:space="preserve">
+    <value>現在の応答を停止</value>
+  </data>
+  <data name="Switch runtime model" xml:space="preserve">
+    <value>ランタイムモデルを切り替え</value>
   </data>
   <data name="Ultra-Light Web Console" xml:space="preserve">
     <value>超軽量 Web コンソール</value>

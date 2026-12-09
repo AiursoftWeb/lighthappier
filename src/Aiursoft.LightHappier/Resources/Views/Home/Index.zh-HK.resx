@@ -18,11 +18,17 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-  <data name="Admin Console" xml:space="preserve">
+      <data name="Admin Console" xml:space="preserve">
     <value>管理控制台</value>
   </data>
   <data name="Agent is thinking..." xml:space="preserve">
     <value>代理正在思考中...</value>
+  </data>
+  <data name="Applying on runner" xml:space="preserve">
+    <value>正在執行器上套用</value>
+  </data>
+  <data name="Attach images (paste, drop, or pick)" xml:space="preserve">
+    <value>附加圖片（支援貼上截圖、拖放或揀選檔案）</value>
   </data>
   <data name="Back to sessions" xml:space="preserve">
     <value>返回工作階段</value>
@@ -36,6 +42,9 @@
   <data name="Connect to your Happier sessions over mobile or low-bandwidth links in kilobytes instead of megabytes." xml:space="preserve">
     <value>透過流動裝置或低頻寬連線，以千位元而非兆位元存取你的 Happier 工作階段。</value>
   </data>
+  <data name="Default" xml:space="preserve">
+    <value>預設</value>
+  </data>
   <data name="Filter sessions..." xml:space="preserve">
     <value>篩選會話...</value>
   </data>
@@ -48,11 +57,17 @@
   <data name="Loading sessions..." xml:space="preserve">
     <value>載入工作階段中...</value>
   </data>
+  <data name="More options" xml:space="preserve">
+    <value>更多選項</value>
+  </data>
   <data name="New" xml:space="preserve">
     <value>新</value>
   </data>
   <data name="New Session" xml:space="preserve">
     <value>新連線</value>
+  </data>
+  <data name="Offline — background polling paused. Changes will sync automatically as soon as your connection returns." xml:space="preserve">
+    <value>離線 — 背景輪詢已暫停。連線恢復後，變更將自動同步。</value>
   </data>
   <data name="Only the last few messages are fetched on demand — zero agentState bloat." xml:space="preserve">
     <value>只按需擷取最後幾則訊息 — agentState 零膨脹。</value>
@@ -75,6 +90,12 @@
   <data name="Send" xml:space="preserve">
     <value>發送</value>
   </data>
+  <data name="Send (Ctrl+Enter)" xml:space="preserve">
+    <value>傳送（Ctrl+Enter）</value>
+  </data>
+  <data name="Send a message or paste screenshot... (Enter for newline, Ctrl+Enter to send)" xml:space="preserve">
+    <value>傳送訊息或貼上截圖...（Enter 換行，Ctrl+Enter 傳送）</value>
+  </data>
   <data name="Send a message... (Enter to send, Shift+Enter for newline)" xml:space="preserve">
     <value>傳送訊息...（Enter 傳送，Shift+Enter 換行）</value>
   </data>
@@ -84,8 +105,14 @@
   <data name="Session actions" xml:space="preserve">
     <value>工作階段操作</value>
   </data>
+  <data name="Session details" xml:space="preserve">
+    <value>會話詳情</value>
+  </data>
   <data name="Sessions" xml:space="preserve">
     <value>工作階段</value>
+  </data>
+  <data name="Show archived sessions" xml:space="preserve">
+    <value>顯示已歸檔的會話</value>
   </data>
   <data name="Sign in" xml:space="preserve">
     <value>登入</value>
@@ -96,33 +123,26 @@
   <data name="Signed in as" xml:space="preserve">
     <value>已登入為</value>
   </data>
+  <data name="Staged image attachments" xml:space="preserve">
+    <value>待傳送嘅圖片附件</value>
+  </data>
   <data name="Start New Session" xml:space="preserve">
     <value>開始新會話</value>
+  </data>
+  <data name="Stop" xml:space="preserve">
+    <value>停止</value>
+  </data>
+  <data name="Stop current response" xml:space="preserve">
+    <value>停止目前回應</value>
+  </data>
+  <data name="Switch runtime model" xml:space="preserve">
+    <value>切換運行時模型</value>
   </data>
   <data name="Ultra-Light Web Console" xml:space="preserve">
     <value>極輕網頁控制台</value>
   </data>
   <data name="Your account needs the TalkWithHappier permission to access Happier sessions." xml:space="preserve">
     <value>您的帳戶需要 TalkWithHappier 權限才能存取 Happier 會話。</value>
-  </data>
-
-  <data name="Staged image attachments" xml:space="preserve">
-    <value>待傳送嘅圖片附件</value>
-  </data>
-  <data name="Attach images (paste, drop, or pick)" xml:space="preserve">
-    <value>附加圖片（支援貼上截圖、拖放或揀選檔案）</value>
-  </data>
-  <data name="Send a message or paste screenshot... (Enter for newline, Ctrl+Enter to send)" xml:space="preserve">
-    <value>傳送訊息或貼上截圖...（Enter 換行，Ctrl+Enter 傳送）</value>
-  </data>
-  <data name="Send (Ctrl+Enter)" xml:space="preserve">
-    <value>傳送（Ctrl+Enter）</value>
-  </data>
-  <data name="Stop current response" xml:space="preserve">
-    <value>停止目前回應</value>
-  </data>
-  <data name="Stop" xml:space="preserve">
-    <value>停止</value>
   </data>
 
 </root>

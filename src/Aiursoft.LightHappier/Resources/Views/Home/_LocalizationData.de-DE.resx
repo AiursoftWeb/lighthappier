@@ -21,17 +21,68 @@
       <data name="Active" xml:space="preserve">
     <value>Aktiv</value>
   </data>
+  <data name="Allow for session" xml:space="preserve">
+    <value>Für Sitzung zulassen</value>
+  </data>
+  <data name="Apply" xml:space="preserve">
+    <value>Anwenden</value>
+  </data>
+  <data name="Applying on runner" xml:space="preserve">
+    <value>Wird auf Runner angewendet</value>
+  </data>
+  <data name="Approval required" xml:space="preserve">
+    <value>Genehmigung erforderlich</value>
+  </data>
+  <data name="Approve" xml:space="preserve">
+    <value>Genehmigen</value>
+  </data>
+  <data name="Archive session" xml:space="preserve">
+    <value>Sitzung archivieren</value>
+  </data>
+  <data name="Archived" xml:space="preserve">
+    <value>Archiviert</value>
+  </data>
+  <data name="Attach images (paste, drop, or pick)" xml:space="preserve">
+    <value>Bilder anhängen (einfügen, ablegen oder auswählen)</value>
+  </data>
+  <data name="Copied" xml:space="preserve">
+    <value>Kopiert</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>Kopieren</value>
+  </data>
   <data name="Create Session" xml:space="preserve">
     <value>Sitzung erstellen</value>
   </data>
+  <data name="Custom model..." xml:space="preserve">
+    <value>Eigener Modell...</value>
+  </data>
+  <data name="Default" xml:space="preserve">
+    <value>Standard</value>
+  </data>
+  <data name="Deny" xml:space="preserve">
+    <value>Ablehnen</value>
+  </data>
+  <data name="Dismiss" xml:space="preserve">
+    <value>Schließen</value>
+  </data>
+  <data name="Each image must be 10 MB or smaller." xml:space="preserve">
+    <value>Jedes Bild muss 10 MB oder kleiner sein.</value>
+  </data>
   <data name="Failed" xml:space="preserve">
     <value>Fehlgeschlagen</value>
+  </data>
+  <data name="Hide archived sessions" xml:space="preserve">
+    <value>Archivierte Sitzungen ausblenden</value>
   </data>
   <data name="Idle" xml:space="preserve">
     <value>Inaktiv</value>
   </data>
   <data name="Inactive" xml:space="preserve">
     <value>Inaktiv</value>
+  </data>
+  <data name="Loading preview..." xml:space="preserve">
+    <value>Vorschau wird geladen...</value>
   </data>
   <data name="Mark as read" xml:space="preserve">
     <value>Als gelesen markieren</value>
@@ -51,17 +102,32 @@
   <data name="No sessions found." xml:space="preserve">
     <value>Keine Sitzungen gefunden.</value>
   </data>
+  <data name="Offline — waiting for connection" xml:space="preserve">
+    <value>Offline — Warte auf Verbindung</value>
+  </data>
+  <data name="Only PNG, JPEG, WebP, and GIF images are supported." xml:space="preserve">
+    <value>Es werden nur PNG-, JPEG-, WebP- und GIF-Bilder unterstützt.</value>
+  </data>
+  <data name="Permission required" xml:space="preserve">
+    <value>Berechtigung erforderlich</value>
+  </data>
   <data name="Pin session" xml:space="preserve">
     <value>Sitzung anheften</value>
   </data>
   <data name="Pinned" xml:space="preserve">
     <value>Angeheftet</value>
   </data>
+  <data name="Question from agent" xml:space="preserve">
+    <value>Frage vom Agenten</value>
+  </data>
   <data name="Queued" xml:space="preserve">
     <value>In Warteschlange</value>
   </data>
   <data name="Ready for review" xml:space="preserve">
     <value>Bereit zur Überprüfung</value>
+  </data>
+  <data name="Remove image" xml:space="preserve">
+    <value>Bild entfernen</value>
   </data>
   <data name="Rename session" xml:space="preserve">
     <value>Sitzung umbenennen</value>
@@ -72,14 +138,41 @@
   <data name="Saving..." xml:space="preserve">
     <value>Wird gespeichert...</value>
   </data>
+  <data name="Select or enter an answer first." xml:space="preserve">
+    <value>Wählen Sie zuerst eine Antwort aus oder geben Sie eine ein.</value>
+  </data>
   <data name="Sending..." xml:space="preserve">
     <value>Wird gesendet...</value>
   </data>
   <data name="Session actions" xml:space="preserve">
     <value>Sitzungsaktionen</value>
   </data>
+  <data name="Show archived sessions" xml:space="preserve">
+    <value>Archivierte Sitzungen anzeigen</value>
+  </data>
   <data name="Spawning..." xml:space="preserve">
     <value>Wird gestartet...</value>
+  </data>
+  <data name="Stop" xml:space="preserve">
+    <value>Stoppen</value>
+  </data>
+  <data name="Stopping..." xml:space="preserve">
+    <value>Wird gestoppt...</value>
+  </data>
+  <data name="Submit answer" xml:space="preserve">
+    <value>Antwort senden</value>
+  </data>
+  <data name="Submitting..." xml:space="preserve">
+    <value>Wird gesendet...</value>
+  </data>
+  <data name="Switch runtime model" xml:space="preserve">
+    <value>Laufzeitmodell wechseln</value>
+  </data>
+  <data name="Switching..." xml:space="preserve">
+    <value>Wechseln...</value>
+  </data>
+  <data name="Tap to preview" xml:space="preserve">
+    <value>Tippen für Vorschau</value>
   </data>
   <data name="Tools" xml:space="preserve">
     <value>Werkzeuge</value>
@@ -87,11 +180,26 @@
   <data name="Total API payload transferred in this tab" xml:space="preserve">
     <value>Gesamtes API-Payload in diesem Tab übertragen</value>
   </data>
+  <data name="Type a custom answer..." xml:space="preserve">
+    <value>Eigene Antwort eingeben...</value>
+  </data>
+  <data name="Unarchive session" xml:space="preserve">
+    <value>Sitzung entarchivieren</value>
+  </data>
   <data name="Unpin session" xml:space="preserve">
     <value>Session lösen</value>
   </data>
+  <data name="Uploading images..." xml:space="preserve">
+    <value>Bilder werden hochgeladen...</value>
+  </data>
+  <data name="Use backend default model" xml:space="preserve">
+    <value>Standardmodell des Backends verwenden</value>
+  </data>
   <data name="Working" xml:space="preserve">
     <value>Arbeitet</value>
+  </data>
+  <data name="You can attach up to 6 images per message." xml:space="preserve">
+    <value>Sie können pro Nachricht bis zu 6 Bilder anhängen.</value>
   </data>
 
 </root>

@@ -18,8 +18,26 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-  <data name="Admin Console" xml:space="preserve">
+      <data name="Admin Console" xml:space="preserve">
     <value>관리자 콘솔</value>
+  </data>
+  <data name="Archive session" xml:space="preserve">
+    <value>세션 아카이브</value>
+  </data>
+  <data name="Backend" xml:space="preserve">
+    <value>백엔드</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>복사</value>
+  </data>
+  <data name="Directory" xml:space="preserve">
+    <value>디렉터리</value>
+  </data>
+  <data name="Font size" xml:space="preserve">
+    <value>글꼴 크기</value>
+  </data>
+  <data name="Large" xml:space="preserve">
+    <value>크게</value>
   </data>
   <data name="Machine" xml:space="preserve">
     <value>머신</value>
@@ -27,11 +45,20 @@
   <data name="Mark as unread" xml:space="preserve">
     <value>읽지 않음으로 표시</value>
   </data>
+  <data name="Medium" xml:space="preserve">
+    <value>보통</value>
+  </data>
+  <data name="Model" xml:space="preserve">
+    <value>Model</value>
+  </data>
   <data name="Number of recent messages" xml:space="preserve">
     <value>최근 메시지 수</value>
   </data>
   <data name="Pin session" xml:space="preserve">
     <value>세션 고정</value>
+  </data>
+  <data name="Recent messages" xml:space="preserve">
+    <value>최근 메시지</value>
   </data>
   <data name="Refresh messages" xml:space="preserve">
     <value>메시지 새로고침</value>
@@ -39,14 +66,35 @@
   <data name="Rename session" xml:space="preserve">
     <value>세션 이름 변경</value>
   </data>
+  <data name="Session ID" xml:space="preserve">
+    <value>세션 ID</value>
+  </data>
+  <data name="Session details" xml:space="preserve">
+    <value>세션 정보</value>
+  </data>
   <data name="Sign out" xml:space="preserve">
     <value>로그아웃</value>
+  </data>
+  <data name="Small" xml:space="preserve">
+    <value>작게</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>상태</value>
+  </data>
+  <data name="Tab Traffic" xml:space="preserve">
+    <value>탭 트래픽</value>
   </data>
   <data name="Toggle theme" xml:space="preserve">
     <value>테마 전환</value>
   </data>
   <data name="Total API payload transferred in this tab" xml:space="preserve">
     <value>이 탭에서 전송된 총 API 페이로드</value>
+  </data>
+  <data name="Very large" xml:space="preserve">
+    <value>매우 큼</value>
+  </data>
+  <data name="Very small" xml:space="preserve">
+    <value>매우 작음</value>
   </data>
 
 </root>

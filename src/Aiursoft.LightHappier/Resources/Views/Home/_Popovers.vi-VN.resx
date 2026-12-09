@@ -18,8 +18,26 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-  <data name="Admin Console" xml:space="preserve">
+      <data name="Admin Console" xml:space="preserve">
     <value>Bảng điều khiển quản trị</value>
+  </data>
+  <data name="Archive session" xml:space="preserve">
+    <value>Lưu trữ phiên</value>
+  </data>
+  <data name="Backend" xml:space="preserve">
+    <value>Hậu端</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>Sao chép</value>
+  </data>
+  <data name="Directory" xml:space="preserve">
+    <value>Thư mục</value>
+  </data>
+  <data name="Font size" xml:space="preserve">
+    <value>Cỡ chữ</value>
+  </data>
+  <data name="Large" xml:space="preserve">
+    <value>Lớn</value>
   </data>
   <data name="Machine" xml:space="preserve">
     <value>Máy</value>
@@ -27,11 +45,20 @@
   <data name="Mark as unread" xml:space="preserve">
     <value>Đánh dấu là chưa đọc</value>
   </data>
+  <data name="Medium" xml:space="preserve">
+    <value>Trung bình</value>
+  </data>
+  <data name="Model" xml:space="preserve">
+    <value>Model</value>
+  </data>
   <data name="Number of recent messages" xml:space="preserve">
     <value>Số lượng tin nhắn gần đây</value>
   </data>
   <data name="Pin session" xml:space="preserve">
     <value>Ghim phiên</value>
+  </data>
+  <data name="Recent messages" xml:space="preserve">
+    <value>Tin nhắn gần đây</value>
   </data>
   <data name="Refresh messages" xml:space="preserve">
     <value>Làm mới tin nhắn</value>
@@ -39,14 +66,35 @@
   <data name="Rename session" xml:space="preserve">
     <value>Đổi tên phiên</value>
   </data>
+  <data name="Session ID" xml:space="preserve">
+    <value>ID phiên</value>
+  </data>
+  <data name="Session details" xml:space="preserve">
+    <value>Chi tiết phiên</value>
+  </data>
   <data name="Sign out" xml:space="preserve">
     <value>Đăng xuất</value>
+  </data>
+  <data name="Small" xml:space="preserve">
+    <value>Nhỏ</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>Trạng thái</value>
+  </data>
+  <data name="Tab Traffic" xml:space="preserve">
+    <value>Lượng traffic tab</value>
   </data>
   <data name="Toggle theme" xml:space="preserve">
     <value>Chuyển đổi giao diện</value>
   </data>
   <data name="Total API payload transferred in this tab" xml:space="preserve">
     <value>Tổng tải trọng API đã truyền trong tab này</value>
+  </data>
+  <data name="Very large" xml:space="preserve">
+    <value>Rất lớn</value>
+  </data>
+  <data name="Very small" xml:space="preserve">
+    <value>Rất nhỏ</value>
   </data>
 
 </root>
