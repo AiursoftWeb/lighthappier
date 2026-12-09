@@ -1,21 +1,520 @@
-<div class="text-center mt-5">
-    <h1 class="display-4">@Localizer["LightHappier Administration"]</h1>
-    <p>@Localizer["Manage users, roles, OIDC permissions, and upstream Happier connection settings."]</p>
-</div>
+@model Aiursoft.LightHappier.Models.DashboardViewModels.IndexViewModel
 
-<div class="container-fluid p-5">
-    <div class="row mb-2 mb-xl-3">
-        <div class="col-auto d-none d-sm-block">
-            <h3>@Localizer["Quick Actions"]</h3>
+@section styles {
+    <link rel="stylesheet" href="~/styles/dashboard-guide.css" asp-append-version="true" />
+}
+
+<div class="container-fluid py-4 px-3 px-xl-4">
+    <!-- Hero Banner -->
+    <div class="lh-guide-hero p-4 p-lg-4 mb-4 shadow-sm">
+        <div class="row align-items-center g-3">
+            <div class="col-lg-8">
+                <div class="lh-guide-pill mb-2">
+                    <span class="lh-guide-pulse" aria-hidden="true"></span>
+                    <span>@Localizer["Ultra-Light E2EE Console · ~2 KB / refresh"]</span>
+                </div>
+                <h1 class="display-4 fw-bold lh-guide-hero-title mb-2">@Localizer["LightHappier Administration"]</h1>
+                <p class="text-muted mb-0">
+                    @Localizer["Co-locate LightHappier next to your Happier server so ~30 MB E2EE agentState payloads stay on 10+ Gbps local loopback while mobile and FRP browsers transfer only ~2 KB per refresh."]
+                </p>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+                <div class="d-flex flex-wrap gap-2 justify-content-lg-end">
+                    <a href="/" class="btn btn-primary shadow-sm">
+                        <i class="align-middle me-1" data-lucide="zap"></i> @Localizer["Open LightHappier Console"]
+                    </a>
+                    @if (!Model.IsAuthenticated)
+                    {
+                        <a asp-controller="Account" asp-action="Login" asp-route-returnUrl="/Dashboard/Index" class="btn btn-outline-primary shadow-sm">
+                            <i class="align-middle me-1" data-lucide="user"></i> @Localizer["Sign in"]
+                        </a>
+                    }
+                    else
+                    {
+                        <a asp-controller="GlobalSettings" asp-action="Index" class="btn btn-outline-primary shadow-sm">
+                            <i class="align-middle me-1" data-lucide="settings-2"></i> @Localizer["Global Settings"]
+                        </a>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Live Instance Readiness Strip (Authorized users only) -->
+    @if (Model.ShowLiveDiagnostics)
+    {
+        <div id="lh-live-readiness" class="mb-4">
+            <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2">
+                <h2 class="h5 fw-bold mb-0">
+                    <i class="align-middle me-1 text-primary" data-lucide="shield-check"></i>
+                    @Localizer["Live Instance Readiness Check"]
+                </h2>
+                <span class="small text-muted">@Localizer["Visible only to signed-in authorized users"]</span>
+            </div>
+            <div class="row g-3">
+                <!-- 1. Upstream Relay Loopback Check -->
+                <div class="col-lg-4">
+                    <div id="lh-check-relay" class="card h-100 shadow-sm lh-check-card @(Model.IsCoLocatedInternalUrl ? "lh-check-card-ok" : "lh-check-card-warn")">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center justify-content-between mb-2">
+                                <span class="fw-bold">
+                                    <i class="align-middle me-1" data-lucide="server"></i>
+                                    @Localizer["Upstream Relay Link"]
+                                </span>
+                                @if (Model.IsCoLocatedInternalUrl)
+                                {
+                                    <span class="badge text-bg-success">@Localizer["Local / Co-located"]</span>
+                                }
+                                else
+                                {
+                                    <span class="badge text-bg-warning">@Localizer["External WAN URL"]</span>
+                                }
+                            </div>
+                            <div class="mb-2">
+                                <code class="small">@Model.HappierServerUrl</code>
+                            </div>
+                            @if (Model.IsCoLocatedInternalUrl)
+                            {
+                                <p class="small text-muted mb-0">
+                                    @Localizer["Optimal: multi-megabyte agentState streams stay on internal loopback/LAN with zero WAN bandwidth overhead."]
+                                </p>
+                            }
+                            else
+                            {
+                                <p class="small text-muted mb-0">
+                                    @Localizer["Tip: if LightHappier runs on the same host as happier-server, point Happier_ServerUrl to http://happier:3005 or http://127.0.0.1:3005 to avoid external traffic."]
+                                </p>
+                            }
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Access Key E2EE Check -->
+                <div class="col-lg-4">
+                    <div id="lh-check-credentials" class="card h-100 shadow-sm lh-check-card @(Model.HappierConfigured ? "lh-check-card-ok" : "lh-check-card-warn")">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center justify-content-between mb-2">
+                                <span class="fw-bold">
+                                    <i class="align-middle me-1" data-lucide="lock"></i>
+                                    @Localizer["E2EE access.key Material"]
+                                </span>
+                                @if (Model.HappierConfigured)
+                                {
+                                    <span class="badge text-bg-success">@Localizer["Configured"] (@Model.EncryptionVariant)</span>
+                                }
+                                else
+                                {
+                                    <span class="badge text-bg-warning">@Localizer["Not Configured"]</span>
+                                }
+                            </div>
+                            @if (Model.HappierConfigured)
+                            {
+                                <p class="small text-muted mb-0">
+                                    @Localizer["Ready to unwrap session metadata & recent messages server-side and encrypt outgoing replies (stored encrypted via DataProtection)."]
+                                </p>
+                            }
+                            else
+                            {
+                                <p class="small text-muted mb-2">
+                                    @Localizer["Paste the JSON content of ~/.happier/access.key into Happier_AccessKeyJson to connect your Happier session pool."]
+                                </p>
+                                @if (Model.CanManageGlobalSettings)
+                                {
+                                    <a asp-controller="GlobalSettings" asp-action="Index" class="btn btn-sm btn-warning">
+                                        @Localizer["Configure Now"]
+                                    </a>
+                                }
+                            }
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Session Permission & Defaults Check -->
+                <div class="col-lg-4">
+                    <div id="lh-check-access" class="card h-100 shadow-sm lh-check-card @(Model.CanTalkWithHappier ? "lh-check-card-ok" : "lh-check-card-warn")">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center justify-content-between mb-2">
+                                <span class="fw-bold">
+                                    <i class="align-middle me-1" data-lucide="users"></i>
+                                    @Localizer["Console Access & Defaults"]
+                                </span>
+                                @if (Model.CanTalkWithHappier)
+                                {
+                                    <span class="badge text-bg-success">TalkWithHappier</span>
+                                }
+                                else
+                                {
+                                    <span class="badge text-bg-warning">@Localizer["Permission Missing"]</span>
+                                }
+                            </div>
+                            <div class="small mb-1">
+                                <span class="text-muted">@Localizer["Spawn defaults:"]</span>
+                                <code>@Model.DefaultBackend</code> · <code>@Model.DefaultPermissionMode</code> · <code>@Model.DefaultDirectory</code>
+                            </div>
+                            @if (Model.CanTalkWithHappier)
+                            {
+                                <p class="small text-muted mb-0">
+                                    @Localizer["Your account can view, reply to, rename, pin, and spawn sessions at /."]
+                                </p>
+                            }
+                            else
+                            {
+                                <p class="small text-muted mb-0">
+                                    @Localizer["Grant TalkWithHappier to your role in Administration → Roles to unlock the / console."]
+                                </p>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    else if (Model.IsAuthenticated)
+    {
+        <div id="lh-permission-notice" class="alert alert-warning d-flex align-items-center gap-2 shadow-sm mb-4" role="alert">
+            <i class="align-middle flex-shrink-0" data-lucide="alert-triangle"></i>
+            <div>
+                <strong>@Localizer["TalkWithHappier permission required:"]</strong>
+                @Localizer["Your account is signed in, but needs an administrator to grant the TalkWithHappier permission to your role before opening the / console."]
+            </div>
+        </div>
+    }
+
+    <!-- 4-Card Performance & Bandwidth KPI Strip -->
+    <div class="row g-3 mb-4">
+        <div class="col-sm-6 col-xl-3">
+            <div class="card h-100 shadow-sm lh-metric-card">
+                <div class="card-body">
+                    <div class="text-muted small fw-semibold mb-1">@Localizer["Public / Cellular Link"]</div>
+                    <div class="lh-metric-value text-success mb-1">~2 KB <span class="fs-6 fw-normal text-muted">/ @Localizer["refresh"]</span></div>
+                    <div class="small text-muted">@Localizer["Down from ~30 MB on native clients (under 5 Kbps idle polling over 4G/5G or FRP)."]</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+            <div class="card h-100 shadow-sm lh-metric-card">
+                <div class="card-body">
+                    <div class="text-muted small fw-semibold mb-1">@Localizer["Streaming Deserializer"]</div>
+                    <div class="lh-metric-value text-primary mb-1">99.8% <span class="fs-6 fw-normal text-muted">@Localizer["skipped"]</span></div>
+                    <div class="small text-muted">@Localizer["JsonTextReader discards multi-MB agentState ciphertext blobs in-stream without buffering."]</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+            <div class="card h-100 shadow-sm lh-metric-card">
+                <div class="card-body">
+                    <div class="text-muted small fw-semibold mb-1">@Localizer["Co-Located Loopback Bus"]</div>
+                    <div class="lh-metric-value text-warning mb-1">10+ Gbps <span class="fs-6 fw-normal text-muted">@Localizer["local"]</span></div>
+                    <div class="small text-muted">@Localizer["~30 MB internal relay fetch finishes in ~30 ms on Docker bridge with 0 WAN cost."]</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+            <div class="card h-100 shadow-sm lh-metric-card">
+                <div class="card-body">
+                    <div class="text-muted small fw-semibold mb-1">@Localizer["Console Frontend Shell"]</div>
+                    <div class="lh-metric-value text-info mb-1">~10 KB <span class="fs-6 fw-normal text-muted">@Localizer["initial UI"]</span></div>
+                    <div class="small text-muted">@Localizer["Handcrafted Vanilla HTML/CSS/JS with on-demand GFM Markdown & dual-theme highlight.js."]</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 1: Deployment Topology & Co-Location Guide -->
+    <div id="lh-topology-section" class="card shadow-sm mb-4">
+        <div class="card-header d-flex align-items-center justify-content-between flex-wrap gap-2">
+            <div>
+                <h2 class="card-title h5 fw-bold mb-1">
+                    <i class="align-middle me-1 text-primary" data-lucide="layers"></i>
+                    @Localizer["1. Optimal Deployment Topology & Link Bandwidth"]
+                </h2>
+                <h6 class="card-subtitle text-muted mb-0">
+                    @Localizer["Why LightHappier should always sit right next to happier-server (:3005) on the same host or Docker network"]
+                </h6>
+            </div>
+            <span class="badge text-bg-primary">@Localizer["Golden Rule: Co-locate on Same Host"]</span>
+        </div>
+        <div class="card-body">
+            <div class="lh-topology-frame mb-3">
+                <img id="lh-topology-diagram"
+                     src="~/images/topology.svg"
+                     asp-append-version="true"
+                     alt="@Localizer["LightHappier deployment topology and link bandwidth diagram"]"
+                     class="lh-topology-img" />
+            </div>
+
+            <div class="row g-3 align-items-stretch">
+                <div class="col-lg-6">
+                    <div class="p-3 rounded-3 border h-100">
+                        <div class="fw-bold mb-2">
+                            <i class="align-middle me-1 text-success" data-lucide="check-circle"></i>
+                            @Localizer["Why Co-Location Makes It Blazingly Fast"]
+                        </div>
+                        <ul class="small text-muted mb-0 ps-3">
+                            <li class="mb-2">
+                                <strong>@Localizer["E2EE ciphertext cannot be compressed by Caddy/Nginx:"]</strong>
+                                @Localizer["Happier's /v2/sessions endpoint returns high-entropy encrypted agentState (~29–37 MB) on every poll, bypassing Brotli/Gzip and saturating under 1 MB/s cellular or FRP links."]
+                            </li>
+                            <li class="mb-2">
+                                <strong>@Localizer["Keep the 30 MB pipe inside kernel memory:"]</strong>
+                                @Localizer["When LightHappier connects to http://happier:3005 on the same Docker bridge, the 30 MB stream completes in ~30 ms locally and never touches your public NIC."]
+                            </li>
+                            <li>
+                                <strong>@Localizer["Metadata & delta caching:"]</strong>
+                                @Localizer["Decrypted titles/paths are cached by (sessionId, metadataVersion), and inactive tabs short-circuit via afterSeq delta checks."]
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="h-100 d-flex flex-column">
+                        <div class="fw-bold small mb-2">
+                            <i class="align-middle me-1 text-primary" data-lucide="database"></i>
+                            @Localizer["Recommended Docker Co-Location Example (docker-compose.yml)"]
+                        </div>
+                        <pre class="lh-code-box flex-grow-1"><code><span class="lh-hl-comment"># Share the same Docker network as happier-server (:3005)</span>
+<span class="lh-hl-key">services</span>:
+  <span class="lh-hl-key">lighthappier</span>:
+    <span class="lh-hl-key">image</span>: <span class="lh-hl-val">aiursoft/lighthappier:latest</span>
+    <span class="lh-hl-key">restart</span>: <span class="lh-hl-val">unless-stopped</span>
+    <span class="lh-hl-key">volumes</span>:
+      - <span class="lh-hl-val">lighthappier-data:/data</span>
+    <span class="lh-hl-key">environment</span>:
+      <span class="lh-hl-key">Happier__ServerUrl</span>: <span class="lh-hl-val">http://happier:3005</span></code></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 2: 3-Step Configuration Guide -->
+    <div id="lh-setup-steps" class="mb-4">
+        <div class="mb-3">
+            <h2 class="h5 fw-bold mb-1">
+                <i class="align-middle me-1 text-primary" data-lucide="settings-2"></i>
+                @Localizer["2. Three-Step Configuration Checklist"]
+            </h2>
+            <p class="small text-muted mb-0">
+                @Localizer["Configure via Global Settings UI (persisted in SQLite/MySQL) or environment variables with double underscores (__)."]
+            </p>
         </div>
 
-        <div class="col-auto ms-auto text-end mt-n1">
-            <a href="/" class="btn btn-primary me-2 shadow-sm">
-                <i class="align-middle" data-lucide="zap"></i> @Localizer["Open LightHappier Console"]
-            </a>
-            <a asp-controller="GlobalSettings" asp-action="Index" class="btn btn-outline-primary shadow-sm">
-                <i class="align-middle" data-lucide="settings-2"></i> @Localizer["Global Settings"]
-            </a>
+        <div class="row g-3">
+            <!-- Step 1 -->
+            <div class="col-lg-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body d-flex flex-column">
+                        <div class="d-flex align-items-center justify-content-between mb-3">
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="lh-step-number">1</span>
+                                <h3 class="h6 fw-bold mb-0">@Localizer["Point to Local Relay"]</h3>
+                            </div>
+                            @if (Model.ShowLiveDiagnostics)
+                            {
+                                <span class="badge @(Model.IsCoLocatedInternalUrl ? "text-bg-success" : "text-bg-warning")">
+                                    @(Model.IsCoLocatedInternalUrl ? Localizer["Optimal"] : Localizer["WAN URL"])
+                                </span>
+                            }
+                        </div>
+                        <p class="small text-muted">
+                            @Localizer["Set Happier__ServerUrl via environment variable (or Happier_ServerUrl in Global Settings) to your internal relay address:"]
+                        </p>
+                        <pre class="lh-code-box mb-3"><code><span class="lh-hl-comment"># Shared Docker network:</span>
+<span class="lh-hl-val">http://happier:3005</span>
+
+<span class="lh-hl-comment"># Host network / systemd:</span>
+<span class="lh-hl-val">http://127.0.0.1:3005</span></code></pre>
+                        <div class="mt-auto">
+                            <a asp-controller="GlobalSettings" asp-action="Index" class="btn btn-sm btn-outline-primary">
+                                <i class="align-middle me-1" data-lucide="settings-2"></i> @Localizer["Open Global Settings"]
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="col-lg-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body d-flex flex-column">
+                        <div class="d-flex align-items-center justify-content-between mb-3">
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="lh-step-number">2</span>
+                                <h3 class="h6 fw-bold mb-0">@Localizer["Import access.key JSON"]</h3>
+                            </div>
+                            @if (Model.ShowLiveDiagnostics)
+                            {
+                                <span class="badge @(Model.HappierConfigured ? "text-bg-success" : "text-bg-warning")">
+                                    @(Model.HappierConfigured ? Localizer["Ready"] : Localizer["Pending"])
+                                </span>
+                            }
+                        </div>
+                        <p class="small text-muted">
+                            @Localizer["On any machine already logged into Happier CLI, print your credential file and paste the entire JSON into Happier_AccessKeyJson:"]
+                        </p>
+                        <pre class="lh-code-box mb-3"><code><span class="lh-hl-comment"># Copy full JSON output:</span>
+cat ~/.happier/access.key
+<span class="lh-hl-comment"># Supports dataKey (X25519 + AES-256-GCM)</span>
+<span class="lh-hl-comment"># and legacy (XSalsa20-Poly1305)</span></code></pre>
+                        <div class="small text-muted mt-auto">
+                            <i class="align-middle me-1 text-success" data-lucide="lock"></i>
+                            @Localizer["Encrypted at rest via ASP.NET Core DataProtection."]
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="col-lg-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body d-flex flex-column">
+                        <div class="d-flex align-items-center justify-content-between mb-3">
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="lh-step-number">3</span>
+                                <h3 class="h6 fw-bold mb-0">@Localizer["Grant Role & Tune Defaults"]</h3>
+                            </div>
+                            @if (Model.ShowLiveDiagnostics)
+                            {
+                                <span class="badge @(Model.CanTalkWithHappier ? "text-bg-success" : "text-bg-warning")">
+                                    @(Model.CanTalkWithHappier ? Localizer["Authorized"] : Localizer["Assign Role"])
+                                </span>
+                            }
+                        </div>
+                        <p class="small text-muted">
+                            @Localizer["All users granted TalkWithHappier share the configured Happier session pool equally. Assign it to your trusted OIDC or local role, and set spawn defaults:"]
+                        </p>
+                        <ul class="small text-muted ps-3 mb-3">
+                            <li><code>Happier_DefaultBackend</code>: <code>agy</code>, <code>codex</code>, <code>claude</code>, <code>gemini</code>, <code>opencode</code></li>
+                            <li><code>Happier_DefaultDirectory</code> &amp; <code>Happier_DefaultPermissionMode</code> (<code>yolo</code> / <code>default</code>)</li>
+                        </ul>
+                        <div class="mt-auto d-flex flex-wrap gap-2">
+                            @if (!Model.IsAuthenticated || Model.CanReadRoles)
+                            {
+                                <a asp-controller="Roles" asp-action="Index" class="btn btn-sm btn-outline-primary">
+                                    <i class="align-middle me-1" data-lucide="shield-check"></i> @Localizer["Manage Roles"]
+                                </a>
+                            }
+                            <a href="/" class="btn btn-sm btn-primary">
+                                <i class="align-middle me-1" data-lucide="zap"></i> @Localizer["Launch Console"]
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 3: Pro Workflow Tips -->
+    <div id="lh-pro-tips">
+        <div class="mb-3">
+            <h2 class="h5 fw-bold mb-1">
+                <i class="align-middle me-1 text-primary" data-lucide="rocket"></i>
+                @Localizer["3. How to Get the Best Daily Experience"]
+            </h2>
+            <p class="small text-muted mb-0">
+                @Localizer["Designed specifically for checking and steering long-running AI agents from phones, tablets, high-speed rail, or FRP tunnels."]
+            </p>
+        </div>
+
+        <div class="row g-3">
+            <!-- Tip 1: Attention Dots -->
+            <div class="col-md-6 col-xl-3">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <h3 class="h6 fw-bold mb-2">
+                            <i class="align-middle me-1 text-primary" data-lucide="refresh-cw"></i>
+                            @Localizer["Two-Way Attention Dots"]
+                        </h3>
+                        <p class="small text-muted mb-3">
+                            @Localizer["Pinned, Active, and Inactive groups stay synchronized with full Happier clients:"]
+                        </p>
+                        <div class="lh-dot-legend">
+                            <div class="lh-dot-row">
+                                <span class="lh-demo-dot lh-demo-dot-working" aria-hidden="true"></span>
+                                <span><strong>@Localizer["Blue spinner:"]</strong> @Localizer["Agent is actively thinking"]</span>
+                            </div>
+                            <div class="lh-dot-row">
+                                <span class="lh-demo-dot lh-demo-dot-ready" aria-hidden="true"></span>
+                                <span><strong>@Localizer["Green dot:"]</strong> @Localizer["Finished & unread (auto-clears)"]</span>
+                            </div>
+                            <div class="lh-dot-row">
+                                <span class="lh-demo-dot lh-demo-dot-attention" aria-hidden="true"></span>
+                                <span><strong>@Localizer["Amber dot:"]</strong> @Localizer["Awaiting permission / input"]</span>
+                            </div>
+                            <div class="lh-dot-row">
+                                <span class="lh-demo-dot lh-demo-dot-quiet" aria-hidden="true"></span>
+                                <span><strong>@Localizer["No dot:"]</strong> @Localizer["Idle & already reviewed"]</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tip 2: One-Tap Options & Windowing -->
+            <div class="col-md-6 col-xl-3">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <h3 class="h6 fw-bold mb-2">
+                            <i class="align-middle me-1 text-success" data-lucide="zap"></i>
+                            @Localizer["One-Tap Reply Chips & Windowing"]
+                        </h3>
+                        <p class="small text-muted mb-3">
+                            @Localizer["Trailing option blocks render as touch-friendly pills so you can approve plans or pick options on mobile with one tap:"]
+                        </p>
+                        <div class="d-flex flex-wrap gap-1 mb-3">
+                            <span class="lh-chip-demo">@Localizer["Approve & submit MR"]</span>
+                            <span class="lh-chip-demo">@Localizer["Run tests first"]</span>
+                        </div>
+                        <p class="small text-muted mb-0">
+                            @Localizer["Switch between the last 8 / 12 / 25 / 40 messages on demand and track cumulative session bytes in the topbar KB badge."]
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tip 3: Remote Spawning -->
+            <div class="col-md-6 col-xl-3">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <h3 class="h6 fw-bold mb-2">
+                            <i class="align-middle me-1 text-info" data-lucide="plus-circle"></i>
+                            @Localizer["Spawn & Manage Remotely"]
+                        </h3>
+                        <p class="small text-muted mb-2">
+                            @Localizer["Tap + New in the / console to wake any online Happier daemon machine over encrypted Socket.IO machine RPC:"]
+                        </p>
+                        <ul class="small text-muted ps-3 mb-0">
+                            <li class="mb-1">@Localizer["Pick target workstation/container & auto-completed workspace path"]</li>
+                            <li class="mb-1">@Localizer["Choose Antigravity, Codex, Claude Code, Gemini CLI, or OpenCode"]</li>
+                            <li>@Localizer["Pin/unpin or E2EE-rename sessions from the ··· menu"]</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tip 4: Mobile Bookmark -->
+            <div class="col-md-6 col-xl-3">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body d-flex flex-column">
+                        <h3 class="h6 fw-bold mb-2">
+                            <i class="align-middle me-1 text-warning" data-lucide="rocket"></i>
+                            @Localizer["Pin / to Mobile Home Screen"]
+                        </h3>
+                        <p class="small text-muted mb-3">
+                            @Localizer["Bookmark the root console path (/) rather than /dashboard on iOS Safari or Android Chrome and choose Add to Home Screen:"]
+                        </p>
+                        <div class="p-2 rounded border bg-body-tertiary small mb-3">
+                            <div class="fw-semibold">@Localizer["Daily Console Entry:"]</div>
+                            <code>@(Context.Request.Scheme)://@(Context.Request.Host)/</code>
+                        </div>
+                        <div class="mt-auto">
+                            <a href="/" class="btn btn-sm btn-outline-primary w-100">
+                                @Localizer["Go to / Console Now"] &rarr;
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 </div>
