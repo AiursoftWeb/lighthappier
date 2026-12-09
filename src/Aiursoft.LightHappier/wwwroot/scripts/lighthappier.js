@@ -41,7 +41,9 @@
         modelSwitching: locEl?.dataset.modelSwitching || "Switching...",
         modelPending: locEl?.dataset.modelPending || "Applying on runner",
         switchModel: locEl?.dataset.switchModel || "Switch runtime model",
-        apply: locEl?.dataset.apply || "Apply"
+        apply: locEl?.dataset.apply || "Apply",
+        offline: locEl?.dataset.offline || "Offline — waiting for connection",
+        netTooltip: locEl?.dataset.netTooltip || "Total API payload transferred in this tab"
     };
 
     const csrfInput = document.querySelector('#csrf-form input[name="__RequestVerificationToken"]');
@@ -594,6 +596,105 @@
         });
     }
 
+    const baseDocumentTitle = (document.title || "LightHappier").trim() || "LightHappier";
+    const faviconLinkEl = document.getElementById("app-favicon") || document.querySelector('link[rel~="icon"]');
+    const defaultFaviconHref = faviconLinkEl?.getAttribute("href") || "/favicon.svg";
+    let lastFaviconTone = "quiet";
+    let lastAppliedAppBadge = -1;
+
+    function buildBadgedFaviconDataUri(dotColor) {
+        const svg =
+            `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">` +
+            `<rect x="4" y="4" width="52" height="52" rx="14" fill="#0f172a" stroke="#334155" stroke-width="2.5"/>` +
+            `<path d="M33.5 13L18 33h11.5L26.5 47 42 27H30.5L33.5 13z" fill="#60a5fa"/>` +
+            `<circle cx="50" cy="50" r="12.5" fill="${dotColor}" stroke="#090d16" stroke-width="3.5"/>` +
+            `</svg>`;
+        return `data:image/svg+xml,${encodeURIComponent(svg)}`;
+    }
+
+    function syncStatusFavicon(tone) {
+        if (!faviconLinkEl || tone === lastFaviconTone) {
+            return;
+        }
+        lastFaviconTone = tone;
+        faviconLinkEl.dataset.faviconState = tone;
+
+        const colorByTone = {
+            failed: "#ef4444",
+            urgent: "#f59e0b",
+            ready: "#22c55e",
+            working: "#3b82f6"
+        };
+        const dotColor = colorByTone[tone];
+        faviconLinkEl.setAttribute("href", dotColor ? buildBadgedFaviconDataUri(dotColor) : defaultFaviconHref);
+    }
+
+    function syncAttentionBadges() {
+        let urgentCount = 0;
+        let failedCount = 0;
+        let unreadCount = 0;
+        let workingCount = 0;
+
+        for (const s of state.sessions) {
+            const att = s.attentionState || (s.thinking ? "working" : "quiet");
+            if (att === "failed") {
+                urgentCount += 1;
+                failedCount += 1;
+            } else if (att === "action" || att === "permission") {
+                urgentCount += 1;
+            } else if (att === "ready" || att === "unread" || (s.hasUnread && att !== "working")) {
+                unreadCount += 1;
+            }
+
+            if (att === "working" || s.thinking) {
+                workingCount += 1;
+            }
+        }
+
+        const badgeCount = urgentCount + unreadCount;
+        appEl.dataset.badgeCount = String(badgeCount);
+        appEl.dataset.urgentCount = String(urgentCount);
+        appEl.dataset.unreadCount = String(unreadCount);
+        appEl.dataset.workingCount = String(workingCount);
+
+        let nextTitle = baseDocumentTitle;
+        if (badgeCount > 0 && urgentCount > 0) {
+            nextTitle = `(${badgeCount} !) ${baseDocumentTitle}`;
+        } else if (badgeCount > 0) {
+            nextTitle = `(${badgeCount}) ${baseDocumentTitle}`;
+        } else if (workingCount > 0) {
+            nextTitle = `[${workingCount} ${L.thinking}] ${baseDocumentTitle}`;
+        }
+
+        if (document.title !== nextTitle) {
+            document.title = nextTitle;
+        }
+
+        if (badgeCount !== lastAppliedAppBadge) {
+            lastAppliedAppBadge = badgeCount;
+            try {
+                if (badgeCount > 0 && typeof navigator.setAppBadge === "function") {
+                    Promise.resolve(navigator.setAppBadge(badgeCount)).catch(() => {});
+                } else if (badgeCount === 0 && typeof navigator.clearAppBadge === "function") {
+                    Promise.resolve(navigator.clearAppBadge()).catch(() => {});
+                }
+            } catch {
+                // App Badging API may be restricted in non-installed contexts.
+            }
+        }
+
+        const faviconTone = failedCount > 0
+            ? "failed"
+            : urgentCount > 0
+                ? "urgent"
+                : unreadCount > 0
+                    ? "ready"
+                    : workingCount > 0
+                        ? "working"
+                        : "quiet";
+        syncStatusFavicon(faviconTone);
+    }
+
     function formatRelativeTime(epochMs) {
         if (!epochMs) {
             return "";
@@ -892,6 +993,7 @@
 
     function renderSessionList() {
         sortSessionsInPlace();
+        syncAttentionBadges();
 
         const q = state.filterQuery.trim().toLowerCase();
         const filtered = q
@@ -1611,51 +1713,141 @@
         }
     }
 
-    async function loadSessions(silent = false) {
-        if (appEl.dataset.configured !== "true") {
-            els.sessionList.innerHTML = `<div class="lh-empty-hint">${escapeHtml(L.noSessions)}</div>`;
+    const offlineBannerEl = document.getElementById("offline-banner");
+    const syncCadence = {
+        fgWorkingListMs: Number(appEl.dataset.fgWorkingListMs || 10000),
+        fgActiveListMs: Number(appEl.dataset.fgActiveListMs || 20000),
+        fgIdleListMs: Number(appEl.dataset.fgIdleListMs || 35000),
+        bgWorkingListMs: Number(appEl.dataset.bgWorkingListMs || 30000),
+        bgIdleListMs: Number(appEl.dataset.bgIdleListMs || 120000),
+        resumeDedupeMs: Number(appEl.dataset.resumeDedupeMs || 1200)
+    };
+    const syncState = {
+        inFlightSessions: null,
+        lastListSyncAt: 0
+    };
+
+    function isBrowserOffline() {
+        return navigator.onLine === false;
+    }
+
+    function updateOfflineUi(offline) {
+        if (offlineBannerEl) {
+            offlineBannerEl.hidden = !offline;
+        }
+        if (els.netBadge) {
+            els.netBadge.classList.toggle("is-offline", offline);
+            els.netBadge.title = offline ? L.offline : L.netTooltip;
+        }
+    }
+
+    function computeAdaptiveListIntervalMs() {
+        if (appEl.dataset.configured !== "true" || isBrowserOffline()) {
+            return 0;
+        }
+
+        const hasWorkingOrPending = state.sessions.some(s =>
+            s.thinking ||
+            s.attentionState === "working" ||
+            s.attentionState === "pending" ||
+            s.attentionState === "permission" ||
+            s.attentionState === "action");
+        const hasActive = state.sessions.some(s => s.active);
+
+        if (document.hidden) {
+            return hasWorkingOrPending ? syncCadence.bgWorkingListMs : syncCadence.bgIdleListMs;
+        }
+        if (hasWorkingOrPending) {
+            return syncCadence.fgWorkingListMs;
+        }
+        return hasActive ? syncCadence.fgActiveListMs : syncCadence.fgIdleListMs;
+    }
+
+    function scheduleNextListSync() {
+        clearTimeout(state.listTimer);
+        const offline = isBrowserOffline();
+        updateOfflineUi(offline);
+
+        if (offline) {
+            appEl.dataset.syncMode = "offline";
+            appEl.dataset.listIntervalMs = "0";
             return;
         }
 
-        try {
-            if (!silent) {
-                showError("");
-            }
-            const prevModelsBySession = new Map();
-            for (const existing of state.sessions) {
-                if (Array.isArray(existing.availableModels) && existing.availableModels.length > 0) {
-                    prevModelsBySession.set(existing.id, existing.availableModels);
-                }
-            }
-
-            const res = await apiFetch("/api/happier/sessions?limit=60");
-            state.sessions = (res.sessions || []).map(raw => {
-                const normalized = normalizeSession(raw);
-                if (!Array.isArray(normalized.availableModels) && prevModelsBySession.has(normalized.id)) {
-                    normalized.availableModels = prevModelsBySession.get(normalized.id);
-                }
-                return normalized;
-            });
-            renderSessionList();
-
-            const hashSession = readHashSessionId();
-            if (!state.activeSessionId && hashSession) {
-                await selectSession(hashSession, false, { markRead: true });
-            } else if (!state.activeSessionId && window.innerWidth >= 860 && state.sessions.length > 0) {
-                // Passive desktop boot preview: show the first session without wiping its unread dot until user interacts.
-                await selectSession(state.sessions[0].id, false, { markRead: false });
-            } else if (state.activeSessionId) {
-                const updatedActive = state.sessions.find(s => s.id === state.activeSessionId);
-                if (updatedActive) {
-                    state.activeSession = updatedActive;
-                    syncChatHeaderControls(updatedActive);
-                }
-            }
-        } catch (err) {
-            if (!silent) {
-                showError(err.message);
-            }
+        appEl.dataset.syncMode = document.hidden ? "background" : "foreground";
+        const intervalMs = computeAdaptiveListIntervalMs();
+        appEl.dataset.listIntervalMs = String(intervalMs);
+        if (intervalMs > 0) {
+            state.listTimer = setTimeout(() => {
+                loadSessions(true);
+            }, intervalMs);
         }
+    }
+
+    async function loadSessions(silent = false) {
+        if (appEl.dataset.configured !== "true") {
+            syncAttentionBadges();
+            els.sessionList.innerHTML = `<div class="lh-empty-hint">${escapeHtml(L.noSessions)}</div>`;
+            scheduleNextListSync();
+            return;
+        }
+
+        if (silent && isBrowserOffline()) {
+            scheduleNextListSync();
+            return;
+        }
+
+        if (syncState.inFlightSessions) {
+            return syncState.inFlightSessions;
+        }
+
+        syncState.inFlightSessions = (async () => {
+            try {
+                if (!silent) {
+                    showError("");
+                }
+                const prevModelsBySession = new Map();
+                for (const existing of state.sessions) {
+                    if (Array.isArray(existing.availableModels) && existing.availableModels.length > 0) {
+                        prevModelsBySession.set(existing.id, existing.availableModels);
+                    }
+                }
+
+                const res = await apiFetch("/api/happier/sessions?limit=60");
+                syncState.lastListSyncAt = Date.now();
+                state.sessions = (res.sessions || []).map(raw => {
+                    const normalized = normalizeSession(raw);
+                    if (!Array.isArray(normalized.availableModels) && prevModelsBySession.has(normalized.id)) {
+                        normalized.availableModels = prevModelsBySession.get(normalized.id);
+                    }
+                    return normalized;
+                });
+                renderSessionList();
+
+                const hashSession = readHashSessionId();
+                if (!state.activeSessionId && hashSession) {
+                    await selectSession(hashSession, false, { markRead: true });
+                } else if (!state.activeSessionId && window.innerWidth >= 860 && state.sessions.length > 0) {
+                    // Passive desktop boot preview: show the first session without wiping its unread dot until user interacts.
+                    await selectSession(state.sessions[0].id, false, { markRead: false });
+                } else if (state.activeSessionId) {
+                    const updatedActive = state.sessions.find(s => s.id === state.activeSessionId);
+                    if (updatedActive) {
+                        state.activeSession = updatedActive;
+                        syncChatHeaderControls(updatedActive);
+                    }
+                }
+            } catch (err) {
+                if (!silent) {
+                    showError(err.message);
+                }
+            } finally {
+                syncState.inFlightSessions = null;
+                scheduleNextListSync();
+            }
+        })();
+
+        return syncState.inFlightSessions;
     }
 
     async function selectSession(sessionId, pushHistory = true, options = {}) {
@@ -1757,7 +1949,7 @@
 
     async function pollDelta() {
         const sid = state.activeSessionId;
-        if (!sid || document.hidden || state.loadingChat) {
+        if (!sid || document.hidden || isBrowserOffline() || state.loadingChat) {
             scheduleNextPoll();
             return;
         }
@@ -1796,10 +1988,12 @@
 
     function scheduleNextPoll() {
         clearTimeout(state.pollTimer);
-        if (!state.activeSessionId || document.hidden) {
+        if (!state.activeSessionId || document.hidden || isBrowserOffline()) {
+            appEl.dataset.chatPollPaused = "true";
             return;
         }
 
+        appEl.dataset.chatPollPaused = "false";
         const fast = state.activeSession?.thinking || state.optimisticMessages.length > 0;
         const intervalMs = fast ? 2500 : state.activeSession?.active ? 6000 : 15000;
         state.pollTimer = setTimeout(pollDelta, intervalMs);
@@ -2002,11 +2196,19 @@
         }
     }
 
+    function syncThemeColorMeta(theme) {
+        const themeMeta = document.getElementById("meta-theme-color");
+        if (themeMeta) {
+            themeMeta.setAttribute("content", theme === "dark" ? "#111827" : "#ffffff");
+        }
+    }
+
     async function toggleTheme() {
         closeAllPopovers();
         const html = document.documentElement;
         const nextTheme = html.dataset.theme === "dark" ? "light" : "dark";
         html.dataset.theme = nextTheme;
+        syncThemeColorMeta(nextTheme);
         try {
             await fetch("/api/switch-theme", {
                 method: "POST",
@@ -2294,22 +2496,67 @@
     els.spawnForm?.addEventListener("submit", submitSpawnSession);
     els.btnThemeToggle?.addEventListener("click", toggleTheme);
 
+    function resumeForegroundSync(forceImmediate = false) {
+        if (document.hidden || isBrowserOffline()) {
+            scheduleNextPoll();
+            scheduleNextListSync();
+            return;
+        }
+
+        if (state.sessions.length > 0) {
+            renderSessionList();
+        }
+
+        const elapsed = Date.now() - syncState.lastListSyncAt;
+        if (forceImmediate || elapsed >= syncCadence.resumeDedupeMs) {
+            loadSessions(true);
+        } else {
+            scheduleNextListSync();
+        }
+
+        if (state.activeSessionId) {
+            pollDelta();
+        } else {
+            scheduleNextPoll();
+        }
+    }
+
     document.addEventListener("visibilitychange", () => {
         if (document.hidden) {
             clearTimeout(state.pollTimer);
+            appEl.dataset.chatPollPaused = "true";
+            scheduleNextListSync();
         } else {
-            loadSessions(true);
-            if (state.activeSessionId) {
-                pollDelta();
-            }
+            resumeForegroundSync(false);
         }
     });
 
-    // Initial boot
-    loadSessions(false);
-    state.listTimer = setInterval(() => {
-        if (!document.hidden) {
-            loadSessions(true);
+    window.addEventListener("pageshow", e => {
+        if (e.persisted) {
+            resumeForegroundSync(true);
         }
-    }, 20000);
+    });
+
+    window.addEventListener("focus", () => {
+        if (!document.hidden && Date.now() - syncState.lastListSyncAt >= syncCadence.fgWorkingListMs) {
+            resumeForegroundSync(false);
+        }
+    });
+
+    window.addEventListener("online", () => {
+        updateOfflineUi(false);
+        resumeForegroundSync(true);
+    });
+
+    window.addEventListener("offline", () => {
+        clearTimeout(state.pollTimer);
+        clearTimeout(state.listTimer);
+        appEl.dataset.chatPollPaused = "true";
+        scheduleNextListSync();
+    });
+
+    // Initial boot
+    syncThemeColorMeta(document.documentElement.dataset.theme || "dark");
+    scheduleNextPoll();
+    loadSessions(false);
 })();
