@@ -112,8 +112,11 @@
   <data name="Attach images (paste, drop, or pick)" xml:space="preserve">
     <value>附加圖片（支援貼上截圖、拖放或揀選檔案）</value>
   </data>
-  <data name="Send a message or paste screenshot... (Enter to send, Shift+Enter for newline)" xml:space="preserve">
-    <value>傳送訊息或貼上截圖...（Enter 傳送，Shift+Enter 換行）</value>
+  <data name="Send a message or paste screenshot... (Enter for newline, Ctrl+Enter to send)" xml:space="preserve">
+    <value>傳送訊息或貼上截圖...（Enter 換行，Ctrl+Enter 傳送）</value>
+  </data>
+  <data name="Send (Ctrl+Enter)" xml:space="preserve">
+    <value>傳送（Ctrl+Enter）</value>
   </data>
   <data name="Stop current response" xml:space="preserve">
     <value>停止目前回應</value>

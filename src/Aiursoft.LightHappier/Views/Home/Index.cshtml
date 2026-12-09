@@ -241,7 +241,7 @@ else
                                           class="lh-textarea"
                                           rows="1"
                                           maxlength="65536"
-                                          placeholder="@Localizer["Send a message or paste screenshot... (Enter to send, Shift+Enter for newline)"]"></textarea>
+                                          placeholder="@Localizer["Send a message or paste screenshot... (Enter for newline, Ctrl+Enter to send)"]"></textarea>
                                 <button type="button"
                                         id="btn-abort-session"
                                         class="btn lh-stop-btn"
@@ -251,7 +251,10 @@ else
                                     <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2.5"/></svg>
                                     <span id="abort-btn-label">@Localizer["Stop"]</span>
                                 </button>
-                                <button type="submit" id="btn-send-msg" class="btn btn-primary lh-send-btn">
+                                <button type="submit"
+                                        id="btn-send-msg"
+                                        class="btn btn-primary lh-send-btn"
+                                        title="@Localizer["Send (Ctrl+Enter)"]">
                                     <span>@Localizer["Send"]</span>
                                 </button>
                             </div>

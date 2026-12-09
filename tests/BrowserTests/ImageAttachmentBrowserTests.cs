@@ -170,7 +170,7 @@ public class ImageAttachmentBrowserTests : BrowserTestBase
         await Expect(Page.Locator("#composer-attachments")).ToContainTextAsync("screenshot-1.png");
 
         await Page.Locator("#composer-input").FillAsync("Please inspect this pasted screenshot");
-        await Page.Locator("#composer-input").PressAsync("Enter");
+        await Page.Locator("#composer-input").PressAsync("Control+Enter");
 
         await Expect(Page.Locator("#message-list")).ToContainTextAsync("Please inspect this pasted screenshot");
         await Expect(Page.Locator(".msg-attachment-pill").Filter(new() { HasText = "screenshot-1.png" })).ToBeVisibleAsync();

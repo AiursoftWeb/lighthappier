@@ -310,7 +310,7 @@ function bootLightHappier() {
 
     els.composerInput?.addEventListener("input", autoGrowComposer);
     els.composerInput?.addEventListener("keydown", e => {
-        if (e.key === "Enter" && !e.shiftKey && !e.isComposing) {
+        if (e.key === "Enter" && (e.ctrlKey || e.metaKey) && !e.isComposing) {
             e.preventDefault();
             submitComposer();
         }

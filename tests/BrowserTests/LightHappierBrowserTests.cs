@@ -463,4 +463,33 @@ public class LightHappierBrowserTests : BrowserTestBase
         await Expect(pinnedRows.Nth(1)).ToHaveAttributeAsync("data-session-id", "pin-working-pulse");
         await Expect(pinnedRows.Nth(2)).ToHaveAttributeAsync("data-session-id", "pin-oldest-act");
     }
+    [TestMethod]
+    public async Task ComposerEnterInsertsNewlineAndCtrlEnterSendsMessage()
+    {
+        await Page.SetViewportSizeAsync(1280, 800);
+        await Page.GotoAsync("/Account/Login?returnUrl=%2F");
+        var form = Page.Locator("form").Filter(new() { Has = Page.Locator("#EmailOrUserName") });
+        await form.Locator("#EmailOrUserName").FillAsync("admin@default.com");
+        await form.Locator("#Password").FillAsync("Admin@123456!");
+        await form.Locator("button[type=submit]").ClickAsync();
+        await Expect(Page).ToHaveURLAsync(new Regex(@"\/(?:#session=.*)?$"));
+
+        var composer = Page.Locator("#composer-input");
+        await Expect(composer).ToBeVisibleAsync();
+
+        var initialCount = _fakeRelay!.ReceivedPendingRecords.Count;
+        await composer.ClickAsync();
+        await composer.PressSequentiallyAsync("Line one");
+        await composer.PressAsync("Enter");
+        await composer.PressSequentiallyAsync("Line two");
+
+        await Expect(composer).ToHaveValueAsync("Line one\nLine two");
+        Assert.AreEqual(initialCount, _fakeRelay.ReceivedPendingRecords.Count, "Pressing Enter must insert a newline instead of sending.");
+
+        await composer.PressAsync("Control+Enter");
+        await Expect(composer).ToHaveValueAsync("");
+        await Expect(Page.Locator("#message-list")).ToContainTextAsync("Line one");
+        await Expect(Page.Locator("#message-list")).ToContainTextAsync("Line two");
+        Assert.AreEqual(initialCount + 1, _fakeRelay.ReceivedPendingRecords.Count);
+    }
 }
