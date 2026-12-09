@@ -377,4 +377,90 @@ public class LightHappierBrowserTests : BrowserTestBase
         await Expect(Page.Locator("[data-section-header='archived']")).ToHaveCountAsync(0);
         await Expect(Page.Locator("[data-session-id='sess-idle']")).ToBeVisibleAsync();
     }
+
+    [TestMethod]
+    public async Task AccountUpdatedOrderingModeAndPulseWorkingIndicatorMatchUpstreamUi()
+    {
+        var now = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+        const long bucketMs = 5 * 60_000L;
+        var bucketRecent = (now / bucketMs) * bucketMs + 10_000;
+        var bucketMid = bucketRecent - (4 * bucketMs);
+        var bucketOld = bucketRecent - (12 * bucketMs);
+
+        _fakeRelay!.SetAccountSettings(new JObject
+        {
+            ["sessionListOrderingModeV1"] = "updated",
+            ["sessionListNarrowWorkingIndicatorStyle"] = "pulse"
+        });
+
+        // Pin 3 sessions where oldest pinnedAt has oldest activity, while newest pinnedAt has newest activity + green ready dot
+        _fakeRelay.UpsertCustomSession(
+            id: "pin-oldest-act",
+            title: "Pinned Oldest Activity",
+            path: "/home/anduin/old",
+            backend: "agy",
+            active: true,
+            thinking: false,
+            seq: 3,
+            lastViewedSessionSeq: 3,
+            meaningfulActivityAt: bucketOld,
+            createdAt: now - 900_000);
+        _fakeRelay.UpsertCustomSession(
+            id: "pin-working-pulse",
+            title: "Pinned Working Pulse",
+            path: "/home/anduin/work",
+            backend: "agy",
+            active: true,
+            thinking: true,
+            latestTurnStatus: "running",
+            seq: 4,
+            lastViewedSessionSeq: 4,
+            meaningfulActivityAt: bucketMid,
+            createdAt: now - 600_000);
+        _fakeRelay.UpsertCustomSession(
+            id: "pin-recent-ready",
+            title: "Pinned Recent Ready",
+            path: "/home/anduin/recent",
+            backend: "agy",
+            active: true,
+            thinking: false,
+            latestTurnStatus: "completed",
+            seq: 6,
+            lastViewedSessionSeq: 2,
+            meaningfulActivityAt: bucketRecent,
+            createdAt: now - 300_000);
+
+        _fakeRelay.SetPinned("pin-oldest-act", true, pinnedAt: 1000);
+        _fakeRelay.SetPinned("pin-working-pulse", true, pinnedAt: 2000);
+        _fakeRelay.SetPinned("pin-recent-ready", true, pinnedAt: 3000);
+
+        await Page.SetViewportSizeAsync(1280, 800);
+        await Page.GotoAsync("/Account/Login?returnUrl=%2F");
+        var form = Page.Locator("form").Filter(new() { Has = Page.Locator("#EmailOrUserName") });
+        await form.Locator("#EmailOrUserName").FillAsync("admin@default.com");
+        await form.Locator("#Password").FillAsync("Admin@123456!");
+        await form.Locator("button[type=submit]").ClickAsync();
+        await Expect(Page).ToHaveURLAsync(new Regex(@"\/(?:#session=.*)?$"));
+
+        var pinnedRows = Page.Locator("#session-list .session-item[data-section='pinned']");
+        await Expect(pinnedRows).ToHaveCountAsync(3);
+        await Expect(pinnedRows.Nth(0)).ToHaveAttributeAsync("data-session-id", "pin-recent-ready");
+        await Expect(pinnedRows.Nth(1)).ToHaveAttributeAsync("data-session-id", "pin-working-pulse");
+        await Expect(pinnedRows.Nth(2)).ToHaveAttributeAsync("data-session-id", "pin-oldest-act");
+
+        // Working row honors sessionListNarrowWorkingIndicatorStyle = "pulse"
+        var workingDot = Page.Locator("[data-session-id='pin-working-pulse'] [data-dot='working']");
+        await Expect(workingDot).ToBeVisibleAsync();
+        await Expect(workingDot).ToHaveAttributeAsync("data-working-style", "pulse");
+        await Expect(workingDot).ToHaveClassAsync(new Regex(@"\bis-pulse\b"));
+
+        // Clicking green ready pinned row clears its green dot while keeping exact pinned row order
+        var readyRow = Page.Locator("[data-session-id='pin-recent-ready']");
+        await Expect(readyRow.Locator("[data-dot='ready']")).ToBeVisibleAsync();
+        await readyRow.Locator(".session-main").ClickAsync();
+        await Expect(readyRow.Locator("[data-dot]")).ToHaveCountAsync(0);
+        await Expect(pinnedRows.Nth(0)).ToHaveAttributeAsync("data-session-id", "pin-recent-ready");
+        await Expect(pinnedRows.Nth(1)).ToHaveAttributeAsync("data-session-id", "pin-working-pulse");
+        await Expect(pinnedRows.Nth(2)).ToHaveAttributeAsync("data-session-id", "pin-oldest-act");
+    }
 }

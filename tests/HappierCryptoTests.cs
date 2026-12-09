@@ -304,4 +304,74 @@ public class HappierCryptoTests
         var err = HappierSocketRpcClient.TryParseConnectErrorPacket("""44{"message":"invalid-token"}""");
         Assert.AreEqual("invalid-token", err);
     }
+
+    [TestMethod]
+    public void AccountScopedBlob_InteroperatesWithUpstreamProtocolVectorAndFallbacks()
+    {
+        var machineKey = Enumerable.Range(1, 32).Select(i => (byte)i).ToArray();
+        var nonce = Enumerable.Range(101, 24).Select(i => (byte)i).ToArray();
+        var creds = new HappierCredentials(
+            Token: "jwt-1",
+            AccountVariant: HappierEncryptionVariant.DataKey,
+            MachineKey: machineKey,
+            PublicKey: TweetNaCl.ScalarMultBase(machineKey),
+            LegacySecret: null);
+
+        var payload = new JObject
+        {
+            ["sessionListOrderingModeV1"] = "updated",
+            ["sessionListNarrowWorkingIndicatorStyle"] = "pulse"
+        };
+
+        const string upstreamProtocolVector =
+            "oQFlZmdoaWprbG1ub3BxcnN0dXZ3eHl6e3ydZpKI/pcwh1TtkFJor5Xvw7hbyZa5oSC51xpR2SZVPPMvg9TneHulx4vLka73AzHvTutXpWI7UfP0X2GomEeedHBaVUOdJLOntrnpGw44WT/S5EMZ0CNt88EXcq0oqUoYUzGznE9S8A==";
+
+        var sealedCipher = HappierCrypto.SealAccountScopedBlob(
+            creds,
+            HappierCrypto.AccountScopedKindAccountSettingsName,
+            HappierCrypto.AccountScopedKindAccountSettings,
+            payload,
+            nonce);
+        Assert.AreEqual(upstreamProtocolVector, sealedCipher);
+
+        var opened = HappierCrypto.OpenAccountScopedBlob(
+            creds,
+            HappierCrypto.AccountScopedKindAccountSettingsName,
+            HappierCrypto.AccountScopedKindAccountSettings,
+            upstreamProtocolVector) as JObject;
+        Assert.IsNotNull(opened);
+        Assert.AreEqual("updated", opened["sessionListOrderingModeV1"]?.Value<string>());
+        Assert.AreEqual("pulse", opened["sessionListNarrowWorkingIndicatorStyle"]?.Value<string>());
+
+        // Rejects mismatched kindByte
+        Assert.IsNull(HappierCrypto.OpenAccountScopedBlob(creds, "automation_template_payload", 2, upstreamProtocolVector));
+
+        // Legacy recovery-secret account credentials roundtrip
+        var recoverySecret = Enumerable.Range(201, 32).Select(i => (byte)i).ToArray();
+        var legacyCreds = HappierCrypto.TryParseCredentials(
+            $$"""{"token":"jwt-legacy","secret":"{{Convert.ToBase64String(recoverySecret)}}"}""")!;
+        var legacySealed = HappierCrypto.SealAccountScopedBlob(
+            legacyCreds,
+            HappierCrypto.AccountScopedKindAccountSettingsName,
+            HappierCrypto.AccountScopedKindAccountSettings,
+            new JObject { ["sessionListOrderingModeV1"] = "created" });
+        var legacyOpened = HappierCrypto.OpenAccountScopedBlob(
+            legacyCreds,
+            HappierCrypto.AccountScopedKindAccountSettingsName,
+            HappierCrypto.AccountScopedKindAccountSettings,
+            legacySealed) as JObject;
+        Assert.IsNotNull(legacyOpened);
+        Assert.AreEqual("created", legacyOpened["sessionListOrderingModeV1"]?.Value<string>());
+
+        // Unprefixed legacy secretbox fallback
+        var unprefixedLegacy = Convert.ToBase64String(
+            HappierCrypto.EncryptLegacy(new JObject { ["sessionListOrderingModeV1"] = "updated" }, recoverySecret, nonce));
+        var fallbackOpened = HappierCrypto.OpenAccountScopedBlob(
+            legacyCreds,
+            HappierCrypto.AccountScopedKindAccountSettingsName,
+            HappierCrypto.AccountScopedKindAccountSettings,
+            unprefixedLegacy) as JObject;
+        Assert.IsNotNull(fallbackOpened);
+        Assert.AreEqual("updated", fallbackOpened["sessionListOrderingModeV1"]?.Value<string>());
+    }
 }

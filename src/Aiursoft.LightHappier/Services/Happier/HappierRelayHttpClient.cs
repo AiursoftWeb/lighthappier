@@ -223,6 +223,26 @@ public class HappierRelayHttpClient(IHttpClientFactory httpClientFactory) : ISco
         return (resp.StatusCode, root?["snapshot"] as JObject);
     }
 
+    internal async Task<(HttpStatusCode StatusCode, JObject? Content, int Version)> FetchAccountSettingsEnvelopeAsync(
+        ResolvedHappierConfig cfg,
+        CancellationToken ct)
+    {
+        var url = $"{cfg.ServerUrl}/v2/account/settings";
+        using var req = CreateAuthorizedRequest(HttpMethod.Get, url, cfg.Credentials!.Token);
+        var client = httpClientFactory.CreateClient("Happier");
+        using var resp = await client.SendAsync(req, ct);
+        if (!resp.IsSuccessStatusCode)
+        {
+            return (resp.StatusCode, null, 0);
+        }
+
+        var rawBody = await resp.Content.ReadAsStringAsync(ct);
+        var root = HappierValueParsing.ParseLooseJson(rawBody) as JObject;
+        var content = root?["content"] as JObject;
+        var version = root?["version"]?.Type == JTokenType.Integer ? root["version"]!.Value<int>() : 0;
+        return (resp.StatusCode, content, version);
+    }
+
     internal async Task<JObject?> PatchSessionMetadataOnceAsync(
         ResolvedHappierConfig cfg,
         string cleanSessionId,

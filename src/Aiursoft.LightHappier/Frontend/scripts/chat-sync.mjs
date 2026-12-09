@@ -231,6 +231,12 @@ export async function loadSessions(silent = false) {
                 : "/api/happier/sessions?limit=60";
             const res = await apiFetch(listUrl);
             syncState.lastListSyncAt = Date.now();
+            if (res.orderingMode === "updated" || res.orderingMode === "created" || res.orderingMode === "custom") {
+                state.orderingMode = res.orderingMode;
+            }
+            if (res.workingIndicatorStyle === "pulse" || res.workingIndicatorStyle === "spinner") {
+                state.workingIndicatorStyle = res.workingIndicatorStyle;
+            }
             state.sessions = (res.sessions || []).map(raw => {
                 const normalized = normalizeSession(raw);
                 if (!Array.isArray(normalized.availableModels) && prevModelsBySession.has(normalized.id)) {

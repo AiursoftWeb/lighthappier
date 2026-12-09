@@ -1,6 +1,6 @@
 import { state } from "./context.mjs";
 
-const INACTIVE_ORDERING_BUCKET_MS = 5 * 60_000;
+const UPDATED_ORDERING_BUCKET_MS = 5 * 60_000;
 
 function compareIdsOrdinal(a, b) {
     const idA = String(a || "");
@@ -8,10 +8,23 @@ function compareIdsOrdinal(a, b) {
     return idA < idB ? -1 : (idA > idB ? 1 : 0);
 }
 
-function getInactiveUpdatedBucket(meaningfulActivityAt) {
+function getUpdatedBucket(meaningfulActivityAt) {
     return typeof meaningfulActivityAt === "number" && meaningfulActivityAt > 0
-        ? Math.floor(meaningfulActivityAt / INACTIVE_ORDERING_BUCKET_MS)
+        ? Math.floor(meaningfulActivityAt / UPDATED_ORDERING_BUCKET_MS)
         : 0;
+}
+
+function compareByCreatedDesc(a, b) {
+    const createdDiff = (b.createdAt || 0) - (a.createdAt || 0);
+    return createdDiff !== 0 ? createdDiff : compareIdsOrdinal(a.id, b.id);
+}
+
+function compareByUpdatedBucket(a, b) {
+    const bucketDiff = getUpdatedBucket(b.meaningfulActivityAt) - getUpdatedBucket(a.meaningfulActivityAt);
+    if (bucketDiff !== 0) {
+        return bucketDiff;
+    }
+    return compareByCreatedDesc(a, b);
 }
 
 export function rememberSessionModels(session) {
@@ -98,6 +111,10 @@ export function normalizeSession(s) {
 }
 
 export function sortSessionsInPlace() {
+    const mode = state.orderingMode === "updated" || state.orderingMode === "created"
+        ? state.orderingMode
+        : "custom";
+
     state.sessions.sort((a, b) => {
         const secDiff = getSectionRank(a.section) - getSectionRank(b.section);
         if (secDiff !== 0) {
@@ -109,30 +126,30 @@ export function sortSessionsInPlace() {
             if (archDiff !== 0) {
                 return archDiff;
             }
-            const createdDiff = (b.createdAt || 0) - (a.createdAt || 0);
-            return createdDiff !== 0 ? createdDiff : compareIdsOrdinal(a.id, b.id);
+            return compareByCreatedDesc(a, b);
         }
 
         if (a.section === "pinned") {
+            if (mode === "updated") {
+                return compareByUpdatedBucket(a, b);
+            }
+            if (mode === "created") {
+                return compareByCreatedDesc(a, b);
+            }
             const orderA = typeof a.pinnedOrder === "number" ? a.pinnedOrder : Number.MAX_SAFE_INTEGER;
             const orderB = typeof b.pinnedOrder === "number" ? b.pinnedOrder : Number.MAX_SAFE_INTEGER;
             if (orderA !== orderB) {
                 return orderA - orderB;
             }
-            const createdDiff = (b.createdAt || 0) - (a.createdAt || 0);
-            return createdDiff !== 0 ? createdDiff : compareIdsOrdinal(a.id, b.id);
+            return compareByCreatedDesc(a, b);
         }
 
         if (a.section === "active") {
-            const createdDiff = (b.createdAt || 0) - (a.createdAt || 0);
-            return createdDiff !== 0 ? createdDiff : compareIdsOrdinal(a.id, b.id);
+            return mode === "updated"
+                ? compareByUpdatedBucket(a, b)
+                : compareByCreatedDesc(a, b);
         }
 
-        const bucketDiff = getInactiveUpdatedBucket(b.meaningfulActivityAt) - getInactiveUpdatedBucket(a.meaningfulActivityAt);
-        if (bucketDiff !== 0) {
-            return bucketDiff;
-        }
-        const createdDiff = (b.createdAt || 0) - (a.createdAt || 0);
-        return createdDiff !== 0 ? createdDiff : compareIdsOrdinal(a.id, b.id);
+        return compareByUpdatedBucket(a, b);
     });
 }

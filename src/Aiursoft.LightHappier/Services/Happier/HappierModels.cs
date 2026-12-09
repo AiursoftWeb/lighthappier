@@ -32,6 +32,12 @@ public sealed class HappierSessionListResponse
     [JsonProperty("serverTimeMs")]
     public long ServerTimeMs { get; init; }
 
+    [JsonProperty("orderingMode")]
+    public string OrderingMode { get; init; } = "custom";
+
+    [JsonProperty("workingIndicatorStyle")]
+    public string WorkingIndicatorStyle { get; init; } = "spinner";
+
     [JsonProperty("sessions")]
     public List<HappierSessionSummaryDto> Sessions { get; init; } = [];
 }

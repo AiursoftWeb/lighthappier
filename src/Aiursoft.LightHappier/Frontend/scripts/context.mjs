@@ -182,6 +182,8 @@ export const SUPPORTED_IMAGE_MIMES = new Set(["image/png", "image/jpeg", "image/
 
 export const state = {
     totalBytes: 0,
+    orderingMode: "custom",
+    workingIndicatorStyle: "spinner",
     sessions: [],
     filterQuery: "",
     showArchived: false,

@@ -5,7 +5,7 @@ namespace Aiursoft.LightHappier.Services.Happier;
 public class HappierSessionProjector(HappierMetadataService metadataService) : IScopedDependency
 {
     private const long TerminalActivitySkewMs = 1000;
-    private const long InactiveOrderingBucketMs = 5 * 60_000L;
+    private const long UpdatedOrderingBucketMs = 5 * 60_000L;
 
     internal List<HappierSessionSummaryDto> ProjectAndOrderSessions(
         ResolvedHappierConfig cfg,
@@ -13,8 +13,10 @@ public class HappierSessionProjector(HappierMetadataService metadataService) : I
         IEnumerable<RawSessionRow> archivedRows,
         IReadOnlyDictionary<string, int> pinnedOrderMap,
         int clampedLimit,
-        bool includeArchived)
+        bool includeArchived,
+        string orderingMode = "custom")
     {
+        var normalizedMode = HappierPinSettingsService.NormalizeOrderingMode(orderingMode);
         var pinnedList = new List<HappierSessionSummaryDto>();
         var activeList = new List<HappierSessionSummaryDto>();
         var inactiveList = new List<HappierSessionSummaryDto>();
@@ -56,22 +58,22 @@ public class HappierSessionProjector(HappierMetadataService metadataService) : I
             }
         }
 
-        var orderedPinned = pinnedList
-            .OrderBy(s => s.PinnedOrder ?? int.MaxValue)
-            .ThenByDescending(s => s.CreatedAt)
-            .ThenBy(s => s.Id, StringComparer.Ordinal)
-            .ToList();
+        var orderedPinned = normalizedMode switch
+        {
+            "updated" => OrderByUpdatedBucket(pinnedList),
+            "created" => OrderByCreatedDesc(pinnedList),
+            _ => pinnedList
+                .OrderBy(s => s.PinnedOrder ?? int.MaxValue)
+                .ThenByDescending(s => s.CreatedAt)
+                .ThenBy(s => s.Id, StringComparer.Ordinal)
+                .ToList()
+        };
 
-        var orderedActive = activeList
-            .OrderByDescending(s => s.CreatedAt)
-            .ThenBy(s => s.Id, StringComparer.Ordinal)
-            .ToList();
+        var orderedActive = normalizedMode == "updated"
+            ? OrderByUpdatedBucket(activeList)
+            : OrderByCreatedDesc(activeList);
 
-        var orderedInactive = inactiveList
-            .OrderByDescending(s => GetInactiveUpdatedBucket(s.MeaningfulActivityAt))
-            .ThenByDescending(s => s.CreatedAt)
-            .ThenBy(s => s.Id, StringComparer.Ordinal)
-            .ToList();
+        var orderedInactive = OrderByUpdatedBucket(inactiveList);
 
         var orderedArchived = archivedList
             .OrderByDescending(s => s.ArchivedAt ?? s.MeaningfulActivityAt)
@@ -89,6 +91,19 @@ public class HappierSessionProjector(HappierMetadataService metadataService) : I
             ? orderedNonArchived.Concat(orderedArchived.Take(clampedLimit)).ToList()
             : orderedNonArchived.ToList();
     }
+
+    private static List<HappierSessionSummaryDto> OrderByUpdatedBucket(List<HappierSessionSummaryDto> items) =>
+        items
+            .OrderByDescending(s => GetUpdatedBucket(s.MeaningfulActivityAt))
+            .ThenByDescending(s => s.CreatedAt)
+            .ThenBy(s => s.Id, StringComparer.Ordinal)
+            .ToList();
+
+    private static List<HappierSessionSummaryDto> OrderByCreatedDesc(List<HappierSessionSummaryDto> items) =>
+        items
+            .OrderByDescending(s => s.CreatedAt)
+            .ThenBy(s => s.Id, StringComparer.Ordinal)
+            .ToList();
 
     internal (HappierSessionSummaryDto Summary, bool IsSystemSession) BuildSessionSummary(
         ResolvedHappierConfig cfg,
@@ -153,8 +168,8 @@ public class HappierSessionProjector(HappierMetadataService metadataService) : I
         return (summary, meta.IsSystemSession);
     }
 
-    private static long GetInactiveUpdatedBucket(long meaningfulActivityAt) =>
-        meaningfulActivityAt > 0 ? meaningfulActivityAt / InactiveOrderingBucketMs : 0L;
+    private static long GetUpdatedBucket(long meaningfulActivityAt) =>
+        meaningfulActivityAt > 0 ? meaningfulActivityAt / UpdatedOrderingBucketMs : 0L;
 
     internal static (string AttentionState, bool HasUnread, long MeaningfulActivityAt) DeriveSessionAttention(RawSessionRow row)
     {

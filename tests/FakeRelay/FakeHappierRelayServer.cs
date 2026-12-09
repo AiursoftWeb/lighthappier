@@ -53,11 +53,14 @@ public sealed partial class FakeHappierRelayServer : IAsyncDisposable
     private sealed record FakePinRecord(string? SortKey, long PinnedAt);
 
     private WebApplication? _app;
+    private readonly HappierCredentials _accountCredentials;
     private readonly byte[] _accountPublicKey;
     private readonly byte[] _machineDek;
     private readonly string _machineDekEnvelopeB64;
     private readonly ConcurrentDictionary<string, FakeSessionRecord> _sessions = new(StringComparer.Ordinal);
     private readonly ConcurrentDictionary<string, FakePinRecord> _pins = new(StringComparer.Ordinal);
+    private JObject? _accountSettingsContent;
+    private int _accountSettingsVersion;
 
     public string BaseUrl { get; private set; } = string.Empty;
     public string Token => "fake-happier-jwt-token";
@@ -96,6 +99,7 @@ public sealed partial class FakeHappierRelayServer : IAsyncDisposable
                 ["machineKey"] = Convert.ToBase64String(accountMachineKey)
             }
         }.ToString(Formatting.None);
+        _accountCredentials = HappierCrypto.TryParseCredentials(AccessKeyJson)!;
 
         SeedDefaultSessions();
     }
@@ -103,6 +107,37 @@ public sealed partial class FakeHappierRelayServer : IAsyncDisposable
     public FakeSessionRecord GetSession(string sessionId) => _sessions[sessionId];
 
     public bool IsPinned(string sessionId) => _pins.ContainsKey(sessionId);
+
+    public void SetAccountSettings(JObject? settings, bool plain = false)
+    {
+        _accountSettingsVersion++;
+        if (settings is null)
+        {
+            _accountSettingsContent = null;
+            return;
+        }
+
+        if (plain)
+        {
+            _accountSettingsContent = new JObject
+            {
+                ["t"] = "plain",
+                ["v"] = settings.DeepClone()
+            };
+            return;
+        }
+
+        var cipher = HappierCrypto.SealAccountScopedBlob(
+            _accountCredentials,
+            HappierCrypto.AccountScopedKindAccountSettingsName,
+            HappierCrypto.AccountScopedKindAccountSettings,
+            settings);
+        _accountSettingsContent = new JObject
+        {
+            ["t"] = "encrypted",
+            ["c"] = cipher
+        };
+    }
 
     public void SetPinned(string sessionId, bool pinned, string? sortKey = null, long? pinnedAt = null)
     {
