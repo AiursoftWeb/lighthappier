@@ -69,9 +69,32 @@ public class LightHappierBrowserTests : BrowserTestBase
             homeAssetPaths.Any(p => p.StartsWith("/node_modules/@aiursoft/uistack/", StringComparison.OrdinalIgnoreCase)),
             "Home console must not load any UiStack framework assets.");
 
-        // 1. Session list & auto-selected active session
+        // 1. Session list & auto-selected active session with minimal single-line chrome
         await Expect(Page.Locator("#session-list .session-item").First).ToContainTextAsync("Build Aiursoft.LightHappier");
         await Expect(Page.Locator("#chat-title")).ToHaveTextAsync("Build Aiursoft.LightHappier");
+
+        // Low-frequency metadata & tab traffic counter are tucked inside the ⓘ popover by default
+        var infoPopover = Page.Locator("#session-info-popover");
+        await Expect(infoPopover).Not.ToBeVisibleAsync();
+        await Expect(Page.Locator("#net-badge")).Not.ToBeVisibleAsync();
+
+        await Page.Locator("#btn-session-info").ClickAsync();
+        await Expect(infoPopover).ToBeVisibleAsync();
+        await Expect(Page.Locator("#info-backend")).ToHaveTextAsync("agy");
+        await Expect(Page.Locator("#info-host")).ToHaveTextAsync("proart-worker");
+        await Expect(Page.Locator("#info-path")).ToHaveTextAsync("/home/anduin/Source/Repos/Aiursoft/aspnetcore-web/LightHappier");
+        await Expect(Page.Locator("#info-session-id")).ToHaveTextAsync("sess-active");
+        await Expect(Page.Locator("#net-badge")).ToContainTextAsync("KB");
+        await Page.Locator("#btn-session-info").ClickAsync();
+        await Expect(infoPopover).Not.ToBeVisibleAsync();
+
+        // Topbar low-frequency utilities live under the global ··· menu
+        await Page.Locator("#btn-topbar-menu").ClickAsync();
+        await Expect(Page.Locator("#topbar-menu")).ToBeVisibleAsync();
+        var initialTheme = await Page.Locator("html").GetAttributeAsync("data-theme");
+        await Page.Locator("#btn-theme-toggle").ClickAsync();
+        await Expect(Page.Locator("#topbar-menu")).Not.ToBeVisibleAsync();
+        await Expect(Page.Locator("html")).ToHaveAttributeAsync("data-theme", initialTheme == "dark" ? "light" : "dark");
 
         // 2. Runtime model picker displays discovered active model ("Neon") and switches neon -> carbon live over E2EE Socket.IO
         var modelPickerBtn = Page.Locator("#btn-model-picker");
@@ -168,6 +191,9 @@ public class LightHappierBrowserTests : BrowserTestBase
         await Expect(Page.Locator("[data-section-header='active']")).ToHaveTextAsync("Active");
         await Expect(Page.Locator("[data-section-header='inactive']")).ToHaveTextAsync("Inactive");
 
+        // Sidebar rows only expose a single ··· trigger instead of duplicate pin/more buttons
+        await Expect(Page.Locator(".session-action-pin")).ToHaveCountAsync(0);
+
         // 2. Dot colors & dot-first ordering:
         //    - sess-working is first with blue spinner (data-dot="working")
         //    - sess-active is second with green dot (data-dot="ready", preserved during passive preview)
@@ -189,7 +215,7 @@ public class LightHappierBrowserTests : BrowserTestBase
         await Expect(activeRow).ToHaveAttributeAsync("data-attention", "quiet");
         await Expect(activeRow.Locator("[data-dot]")).ToHaveCountAsync(0);
 
-        // 4. Row action menu ("...") -> Mark as unread restores the green dot
+        // 4. Row action menu ("···") -> Mark as unread restores the green dot
         await activeRow.HoverAsync();
         await activeRow.Locator(".session-action-more").ClickAsync();
         await Expect(Page.Locator("#row-action-menu")).ToBeVisibleAsync();
@@ -200,16 +226,26 @@ public class LightHappierBrowserTests : BrowserTestBase
         await activeRow.Locator(".session-main").ClickAsync();
         await Expect(activeRow.Locator("[data-dot]")).ToHaveCountAsync(0);
 
-        // 5. Pinning sess-idle hoists it into a new PINNED section at the very top
+        // 5. Pinning sess-idle via sidebar "···" menu hoists it into a new PINNED section at the very top
         await idleRow.HoverAsync();
-        await idleRow.Locator(".session-action-pin").ClickAsync();
+        await idleRow.Locator(".session-action-more").ClickAsync();
+        await Expect(Page.Locator("#row-action-menu")).ToBeVisibleAsync();
+        await Page.Locator("#menu-btn-pin").ClickAsync();
         await Expect(Page.Locator("[data-section-header='pinned']")).ToHaveTextAsync("Pinned");
         await Expect(Page.Locator("#session-list .session-item").First).ToHaveAttributeAsync("data-session-id", "sess-idle");
         await Expect(idleRow).ToHaveAttributeAsync("data-section", "pinned");
         await Expect(idleRow).ToHaveAttributeAsync("data-pinned", "true");
 
-        // 6. Renaming sess-active via chat header pencil button syncs E2EE metadata upstream
-        await Page.Locator("#btn-rename-chat").ClickAsync();
+        // 6. Renaming & changing recent messages window via chat header "···" menu syncs upstream cleanly
+        await Page.Locator("#btn-chat-actions").ClickAsync();
+        var chatActionMenu = Page.Locator("#chat-action-menu");
+        await Expect(chatActionMenu).ToBeVisibleAsync();
+        await chatActionMenu.Locator("[data-msg-limit='25']").ClickAsync();
+        await Expect(chatActionMenu).Not.ToBeVisibleAsync();
+
+        await Page.Locator("#btn-chat-actions").ClickAsync();
+        await Expect(chatActionMenu.Locator("[data-msg-limit='25']")).ToHaveClassAsync(new Regex(@"\bis-active\b"));
+        await Page.Locator("#chat-menu-rename").ClickAsync();
         await Expect(Page.Locator("#rename-dialog")).ToBeVisibleAsync();
         await Page.Locator("#rename-title-input").FillAsync("Happier Parity Verified");
         await Page.Locator("#btn-submit-rename").ClickAsync();

@@ -80,7 +80,6 @@ else
                     <span class="lh-logo-mark" aria-hidden="true">&#9889;</span>
                     <span id="main-slogan" class="lh-brand-name">@Model.AppName</span>
                 </div>
-                <span id="net-badge" class="lh-net-badge" title="@Localizer["Total API payload transferred in this tab"]">0.0 KB</span>
             </div>
 
             <div class="lh-topbar-right">
@@ -88,15 +87,15 @@ else
                     <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>
                     <span>@Localizer["New"]</span>
                 </button>
-                <button type="button" id="btn-theme-toggle" class="icon-btn" title="@Localizer["Toggle theme"]" aria-label="@Localizer["Toggle theme"]">
-                    <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+                <button type="button"
+                        id="btn-topbar-menu"
+                        class="icon-btn"
+                        title="@Localizer["More options"]"
+                        aria-label="@Localizer["More options"]"
+                        aria-haspopup="menu"
+                        aria-expanded="false">
+                    <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>
                 </button>
-                <a class="icon-btn" href="/Dashboard/Index" title="@Localizer["Admin Console"]" aria-label="@Localizer["Admin Console"]">
-                    <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
-                </a>
-                <a class="icon-btn" href="/Account/LogOff" title="@Localizer["Sign out"] (@Model.UserDisplayName)" aria-label="@Localizer["Sign out"]">
-                    <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-                </a>
             </div>
         </header>
 
@@ -151,45 +150,37 @@ else
                             <div class="lh-chat-title-row">
                                 <span id="chat-status-dot" class="lh-header-indicator"></span>
                                 <h2 id="chat-title" class="lh-chat-title">&mdash;</h2>
-                                <button type="button"
-                                        id="btn-rename-chat"
-                                        class="icon-btn icon-btn-xs"
-                                        title="@Localizer["Rename session"]"
-                                        aria-label="@Localizer["Rename session"]">
-                                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-                                </button>
-                                <button type="button"
-                                        id="btn-pin-chat"
-                                        class="icon-btn icon-btn-xs"
-                                        title="@Localizer["Pin session"]"
-                                        aria-label="@Localizer["Pin session"]">
-                                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 1 1 0 0 0 1-1V4a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v1a1 1 0 0 0 1 1 1 1 0 0 1 1 1z"/></svg>
-                                </button>
-                                <span id="chat-backend-badge" class="lh-pill" hidden></span>
-                                <button type="button"
-                                        id="btn-model-picker"
-                                        class="lh-model-pill"
-                                        title="@Localizer["Switch runtime model"]"
-                                        aria-label="@Localizer["Switch runtime model"]"
-                                        aria-haspopup="menu"
-                                        aria-expanded="false">
-                                    <span id="chat-model-label" class="lh-model-pill-label">@Localizer["Default"]</span>
-                                    <span id="chat-model-sync" class="lh-model-sync-dot" hidden title="@Localizer["Applying on runner"]"></span>
-                                    <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-                                </button>
                             </div>
-                            <div id="chat-subtitle" class="lh-chat-subtitle"></div>
                         </div>
                         <div class="lh-chat-controls">
-                            <label class="lh-limit-label" for="msg-limit-select">@Localizer["Last"]</label>
-                            <select id="msg-limit-select" class="lh-select lh-select-sm" title="@Localizer["Number of recent messages"]">
-                                <option value="8">8</option>
-                                <option value="12" selected>12</option>
-                                <option value="25">25</option>
-                                <option value="40">40</option>
-                            </select>
-                            <button type="button" id="btn-refresh-chat" class="icon-btn" title="@Localizer["Refresh messages"]" aria-label="@Localizer["Refresh messages"]">
-                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+                            <button type="button"
+                                    id="btn-model-picker"
+                                    class="lh-model-pill"
+                                    title="@Localizer["Switch runtime model"]"
+                                    aria-label="@Localizer["Switch runtime model"]"
+                                    aria-haspopup="menu"
+                                    aria-expanded="false">
+                                <span id="chat-model-label" class="lh-model-pill-label">@Localizer["Default"]</span>
+                                <span id="chat-model-sync" class="lh-model-sync-dot" hidden title="@Localizer["Applying on runner"]"></span>
+                                <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                            </button>
+                            <button type="button"
+                                    id="btn-session-info"
+                                    class="icon-btn"
+                                    title="@Localizer["Session details"]"
+                                    aria-label="@Localizer["Session details"]"
+                                    aria-haspopup="dialog"
+                                    aria-expanded="false">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                            </button>
+                            <button type="button"
+                                    id="btn-chat-actions"
+                                    class="icon-btn"
+                                    title="@Localizer["Session actions"]"
+                                    aria-label="@Localizer["Session actions"]"
+                                    aria-haspopup="menu"
+                                    aria-expanded="false">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>
                             </button>
                         </div>
                     </div>
@@ -219,6 +210,23 @@ else
             </main>
         </div>
 
+        <div id="topbar-menu" class="lh-action-menu lh-topbar-menu" role="menu" hidden>
+            <button type="button" id="btn-theme-toggle" class="lh-action-menu-item" role="menuitem">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+                <span>@Localizer["Toggle theme"]</span>
+            </button>
+            <a class="lh-action-menu-item" role="menuitem" href="/Dashboard/Index">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+                <span>@Localizer["Admin Console"]</span>
+            </a>
+            <div class="lh-menu-divider" role="separator"></div>
+            <a class="lh-action-menu-item" role="menuitem" href="/Account/LogOff">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                <span class="lh-menu-item-grow">@Localizer["Sign out"]</span>
+                <span class="lh-menu-item-hint">@Model.UserDisplayName</span>
+            </a>
+        </div>
+
         <div id="row-action-menu" class="lh-action-menu" role="menu" hidden>
             <button type="button" id="menu-btn-rename" class="lh-action-menu-item" role="menuitem">
                 <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
@@ -232,6 +240,73 @@ else
                 <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/></svg>
                 <span id="menu-label-read">@Localizer["Mark as unread"]</span>
             </button>
+        </div>
+
+        <div id="chat-action-menu" class="lh-action-menu lh-chat-menu" role="menu" hidden>
+            <button type="button" id="chat-menu-rename" class="lh-action-menu-item" role="menuitem">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                <span>@Localizer["Rename session"]</span>
+            </button>
+            <button type="button" id="chat-menu-pin" class="lh-action-menu-item" role="menuitem">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 1 1 0 0 0 1-1V4a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v1a1 1 0 0 0 1 1 1 1 0 0 1 1 1z"/></svg>
+                <span id="chat-menu-label-pin">@Localizer["Pin session"]</span>
+            </button>
+            <button type="button" id="chat-menu-read" class="lh-action-menu-item" role="menuitem">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/></svg>
+                <span id="chat-menu-label-read">@Localizer["Mark as unread"]</span>
+            </button>
+            <button type="button" id="chat-menu-refresh" class="lh-action-menu-item" role="menuitem">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+                <span>@Localizer["Refresh messages"]</span>
+            </button>
+            <div class="lh-menu-divider" role="separator"></div>
+            <div class="lh-window-section">
+                <span class="lh-window-label">@Localizer["Recent messages"]</span>
+                <div class="lh-window-pills" role="group" aria-label="@Localizer["Number of recent messages"]">
+                    <button type="button" class="lh-window-pill" data-msg-limit="8">8</button>
+                    <button type="button" class="lh-window-pill is-active" data-msg-limit="12">12</button>
+                    <button type="button" class="lh-window-pill" data-msg-limit="25">25</button>
+                    <button type="button" class="lh-window-pill" data-msg-limit="40">40</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="session-info-popover" class="lh-action-menu lh-info-popover" role="dialog" aria-label="@Localizer["Session details"]" hidden>
+            <div class="lh-info-row">
+                <span class="lh-info-label">@Localizer["Status"]</span>
+                <span id="info-status" class="lh-info-val">&mdash;</span>
+            </div>
+            <div class="lh-info-row">
+                <span class="lh-info-label">@Localizer["Backend"]</span>
+                <span id="info-backend" class="lh-info-val">&mdash;</span>
+            </div>
+            <div class="lh-info-row">
+                <span class="lh-info-label">@Localizer["Model"]</span>
+                <span id="info-model" class="lh-info-val">&mdash;</span>
+            </div>
+            <div id="info-row-host" class="lh-info-row">
+                <span class="lh-info-label">@Localizer["Machine"]</span>
+                <span id="info-host" class="lh-info-val">&mdash;</span>
+            </div>
+            <div id="info-row-path" class="lh-info-row lh-info-row-stack">
+                <div class="lh-info-row-head">
+                    <span class="lh-info-label">@Localizer["Directory"]</span>
+                    <button type="button" id="btn-copy-info-path" class="lh-info-copy-btn">@Localizer["Copy"]</button>
+                </div>
+                <code id="info-path" class="lh-info-code">&mdash;</code>
+            </div>
+            <div class="lh-info-row lh-info-row-stack">
+                <div class="lh-info-row-head">
+                    <span class="lh-info-label">@Localizer["Session ID"]</span>
+                    <button type="button" id="btn-copy-info-id" class="lh-info-copy-btn">@Localizer["Copy"]</button>
+                </div>
+                <code id="info-session-id" class="lh-info-code">&mdash;</code>
+            </div>
+            <div class="lh-menu-divider" role="separator"></div>
+            <div class="lh-info-row">
+                <span class="lh-info-label">@Localizer["Tab Traffic"]</span>
+                <span id="net-badge" class="lh-net-badge" title="@Localizer["Total API payload transferred in this tab"]">0.0 KB</span>
+            </div>
         </div>
 
         <div id="model-picker-menu" class="lh-action-menu lh-model-menu" role="menu" hidden></div>

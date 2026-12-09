@@ -53,6 +53,8 @@
         btnBack: document.getElementById("btn-back-sessions"),
         btnNewSession: document.getElementById("btn-new-session"),
         btnEmptyNew: document.getElementById("btn-empty-new"),
+        btnTopbarMenu: document.getElementById("btn-topbar-menu"),
+        topbarMenu: document.getElementById("topbar-menu"),
         btnThemeToggle: document.getElementById("btn-theme-toggle"),
         sessionSearch: document.getElementById("session-search"),
         btnClearSearch: document.getElementById("btn-clear-search"),
@@ -62,16 +64,31 @@
         chatActiveView: document.getElementById("chat-active-view"),
         chatStatusDot: document.getElementById("chat-status-dot"),
         chatTitle: document.getElementById("chat-title"),
-        btnRenameChat: document.getElementById("btn-rename-chat"),
-        btnPinChat: document.getElementById("btn-pin-chat"),
-        chatBackendBadge: document.getElementById("chat-backend-badge"),
         btnModelPicker: document.getElementById("btn-model-picker"),
         chatModelLabel: document.getElementById("chat-model-label"),
         chatModelSync: document.getElementById("chat-model-sync"),
         modelPickerMenu: document.getElementById("model-picker-menu"),
-        chatSubtitle: document.getElementById("chat-subtitle"),
-        msgLimitSelect: document.getElementById("msg-limit-select"),
-        btnRefreshChat: document.getElementById("btn-refresh-chat"),
+        btnSessionInfo: document.getElementById("btn-session-info"),
+        sessionInfoPopover: document.getElementById("session-info-popover"),
+        infoStatus: document.getElementById("info-status"),
+        infoBackend: document.getElementById("info-backend"),
+        infoModel: document.getElementById("info-model"),
+        infoRowHost: document.getElementById("info-row-host"),
+        infoHost: document.getElementById("info-host"),
+        infoRowPath: document.getElementById("info-row-path"),
+        infoPath: document.getElementById("info-path"),
+        btnCopyInfoPath: document.getElementById("btn-copy-info-path"),
+        infoSessionId: document.getElementById("info-session-id"),
+        btnCopyInfoId: document.getElementById("btn-copy-info-id"),
+        btnChatActions: document.getElementById("btn-chat-actions"),
+        chatActionMenu: document.getElementById("chat-action-menu"),
+        chatMenuRename: document.getElementById("chat-menu-rename"),
+        chatMenuPin: document.getElementById("chat-menu-pin"),
+        chatMenuLabelPin: document.getElementById("chat-menu-label-pin"),
+        chatMenuRead: document.getElementById("chat-menu-read"),
+        chatMenuLabelRead: document.getElementById("chat-menu-label-read"),
+        chatMenuRefresh: document.getElementById("chat-menu-refresh"),
+        windowLimitPills: Array.from(document.querySelectorAll("[data-msg-limit]")),
         chatScroll: document.getElementById("chat-scroll"),
         olderWrap: document.getElementById("older-wrap"),
         btnLoadOlder: document.getElementById("btn-load-older"),
@@ -113,7 +130,6 @@
         spawnInitialMsg: document.getElementById("spawn-initial-msg")
     };
 
-    const PIN_ICON_SVG = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 1 1 0 0 0 1-1V4a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v1a1 1 0 0 0 1 1 1 1 0 0 1 1 1z"/></svg>';
     const MORE_ICON_SVG = '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>';
     const CHECK_ICON_SVG = '<svg class="lh-model-option-check" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
     const EDIT_ICON_SVG = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
@@ -128,7 +144,10 @@
         engagedSessionId: null,
         menuSessionId: null,
         renameSessionId: null,
+        topbarMenuOpen: false,
         modelMenuOpen: false,
+        infoPopoverOpen: false,
+        chatMenuOpen: false,
         switchingModel: false,
         modelsByBackend: new Map(),
         spawnModelsByBackend: {},
@@ -138,7 +157,7 @@
         latestSeq: 0,
         oldestSeq: null,
         hasOlder: false,
-        messageLimit: Number(els.msgLimitSelect?.value || 12),
+        messageLimit: 12,
         pollTimer: null,
         listTimer: null,
         loadingChat: false,
@@ -147,17 +166,20 @@
 
     let cachedMarkdownRenderer = null;
 
+    function formatTransferredBytes(bytes) {
+        if (bytes < 1024 * 1024) {
+            return `${(bytes / 1024).toFixed(1)} KB`;
+        }
+        return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+    }
+
     function addTransferredBytes(rawText) {
         if (!rawText) {
             return;
         }
         state.totalBytes += encoder.encode(rawText).length;
         if (els.netBadge) {
-            if (state.totalBytes < 1024 * 1024) {
-                els.netBadge.textContent = `${(state.totalBytes / 1024).toFixed(1)} KB`;
-            } else {
-                els.netBadge.textContent = `${(state.totalBytes / (1024 * 1024)).toFixed(2)} MB`;
-            }
+            els.netBadge.textContent = formatTransferredBytes(state.totalBytes);
         }
     }
 
@@ -247,6 +269,18 @@
         } catch {
             return false;
         }
+    }
+
+    function flashCopyFeedback(btnEl) {
+        if (!btnEl) {
+            return;
+        }
+        btnEl.textContent = L.copied;
+        btnEl.classList.add("is-copied");
+        setTimeout(() => {
+            btnEl.textContent = L.copy;
+            btnEl.classList.remove("is-copied");
+        }, 1400);
     }
 
     function normalizeFileUrl(href) {
@@ -668,6 +702,194 @@
         return `<span class="lh-header-dot-idle"></span>`;
     }
 
+    function positionFloatingMenu(menuEl, anchorRect, alignRight = true) {
+        if (!menuEl || !anchorRect) {
+            return;
+        }
+        const menuWidth = menuEl.offsetWidth || 200;
+        const menuHeight = menuEl.offsetHeight || 160;
+        const desiredLeft = alignRight ? anchorRect.right - menuWidth : anchorRect.left;
+        const left = Math.max(8, Math.min(window.innerWidth - menuWidth - 8, desiredLeft));
+        const top = Math.max(8, Math.min(window.innerHeight - menuHeight - 8, anchorRect.bottom + 5));
+        menuEl.style.left = `${left}px`;
+        menuEl.style.top = `${top}px`;
+    }
+
+    function closeAllPopovers(except = null) {
+        if (except !== "topbar" && state.topbarMenuOpen) {
+            state.topbarMenuOpen = false;
+            if (els.topbarMenu) {
+                els.topbarMenu.hidden = true;
+            }
+            els.btnTopbarMenu?.setAttribute("aria-expanded", "false");
+        }
+
+        if (except !== "row" && state.menuSessionId) {
+            state.menuSessionId = null;
+            if (els.rowActionMenu) {
+                els.rowActionMenu.hidden = true;
+            }
+            renderSessionList();
+        }
+
+        if (except !== "model" && state.modelMenuOpen) {
+            state.modelMenuOpen = false;
+            if (els.modelPickerMenu) {
+                els.modelPickerMenu.hidden = true;
+            }
+            els.btnModelPicker?.setAttribute("aria-expanded", "false");
+        }
+
+        if (except !== "info" && state.infoPopoverOpen) {
+            state.infoPopoverOpen = false;
+            if (els.sessionInfoPopover) {
+                els.sessionInfoPopover.hidden = true;
+            }
+            els.btnSessionInfo?.setAttribute("aria-expanded", "false");
+        }
+
+        if (except !== "chat" && state.chatMenuOpen) {
+            state.chatMenuOpen = false;
+            if (els.chatActionMenu) {
+                els.chatActionMenu.hidden = true;
+            }
+            els.btnChatActions?.setAttribute("aria-expanded", "false");
+        }
+    }
+
+    function toggleTopbarMenu() {
+        if (!els.topbarMenu || !els.btnTopbarMenu) {
+            return;
+        }
+        if (state.topbarMenuOpen) {
+            closeAllPopovers();
+            return;
+        }
+        closeAllPopovers("topbar");
+        els.topbarMenu.hidden = false;
+        state.topbarMenuOpen = true;
+        els.btnTopbarMenu.setAttribute("aria-expanded", "true");
+        positionFloatingMenu(els.topbarMenu, els.btnTopbarMenu.getBoundingClientRect(), true);
+    }
+
+    function formatSessionStatusLabel(session) {
+        const att = session.attentionState || "quiet";
+        if (session.thinking || att === "working") {
+            return L.thinking;
+        }
+        if (att === "permission" || att === "action") {
+            return L.attention;
+        }
+        if (att === "failed") {
+            return L.failed;
+        }
+        if (att === "ready") {
+            return L.ready;
+        }
+        return session.active ? L.online : L.idle;
+    }
+
+    function populateSessionInfoPopover(session) {
+        if (!session || !els.sessionInfoPopover) {
+            return;
+        }
+
+        if (els.infoStatus) {
+            els.infoStatus.textContent = formatSessionStatusLabel(session);
+        }
+        if (els.infoBackend) {
+            els.infoBackend.textContent = session.backend || "\u2014";
+        }
+        if (els.infoModel) {
+            const currentId = String(session.currentModelId || "").trim();
+            const models = resolveAvailableModels(session);
+            const matched = currentId ? models.find(m => m.id === currentId) : null;
+            if (currentId) {
+                let modelText = matched?.name && matched.name.toLowerCase() !== currentId.toLowerCase()
+                    ? `${matched.name} (${currentId})`
+                    : currentId;
+                if (session.modelPendingSync) {
+                    modelText += ` \u00b7 ${L.modelPending}`;
+                }
+                els.infoModel.textContent = modelText;
+            } else {
+                els.infoModel.textContent = L.modelDefault;
+            }
+        }
+        if (els.infoRowHost && els.infoHost) {
+            if (session.host) {
+                els.infoRowHost.hidden = false;
+                els.infoHost.textContent = session.host;
+            } else {
+                els.infoRowHost.hidden = true;
+            }
+        }
+        if (els.infoRowPath && els.infoPath) {
+            if (session.path) {
+                els.infoRowPath.hidden = false;
+                els.infoPath.textContent = session.path;
+            } else {
+                els.infoRowPath.hidden = true;
+            }
+        }
+        if (els.infoSessionId) {
+            els.infoSessionId.textContent = session.id || "\u2014";
+        }
+        if (els.netBadge) {
+            els.netBadge.textContent = formatTransferredBytes(state.totalBytes);
+        }
+    }
+
+    function toggleSessionInfoPopover() {
+        const session = state.activeSession;
+        if (!session || !els.sessionInfoPopover || !els.btnSessionInfo) {
+            return;
+        }
+        if (state.infoPopoverOpen) {
+            closeAllPopovers();
+            return;
+        }
+        closeAllPopovers("info");
+        populateSessionInfoPopover(session);
+        els.sessionInfoPopover.hidden = false;
+        state.infoPopoverOpen = true;
+        els.btnSessionInfo.setAttribute("aria-expanded", "true");
+        positionFloatingMenu(els.sessionInfoPopover, els.btnSessionInfo.getBoundingClientRect(), true);
+    }
+
+    function syncChatActionMenuState(session) {
+        if (!session) {
+            return;
+        }
+        if (els.chatMenuLabelPin) {
+            els.chatMenuLabelPin.textContent = session.pinned ? L.unpinSession : L.pinSession;
+        }
+        if (els.chatMenuLabelRead) {
+            els.chatMenuLabelRead.textContent = session.hasUnread ? L.markRead : L.markUnread;
+        }
+        for (const pill of els.windowLimitPills) {
+            const limitVal = Number(pill.dataset.msgLimit || 0);
+            pill.classList.toggle("is-active", limitVal === state.messageLimit);
+        }
+    }
+
+    function toggleChatActionMenu() {
+        const session = state.activeSession;
+        if (!session || !els.chatActionMenu || !els.btnChatActions) {
+            return;
+        }
+        if (state.chatMenuOpen) {
+            closeAllPopovers();
+            return;
+        }
+        closeAllPopovers("chat");
+        syncChatActionMenuState(session);
+        els.chatActionMenu.hidden = false;
+        state.chatMenuOpen = true;
+        els.btnChatActions.setAttribute("aria-expanded", "true");
+        positionFloatingMenu(els.chatActionMenu, els.btnChatActions.getBoundingClientRect(), true);
+    }
+
     function renderSessionList() {
         sortSessionsInPlace();
 
@@ -731,7 +953,6 @@
                     badges.push(`<span class="lh-pill">${escapeHtml(L.queued)} ${s.pendingCount}</span>`);
                 }
 
-                const pinTitle = s.pinned ? L.unpinSession : L.pinSession;
                 const subText = compactPath(s.path) || s.host || s.id;
 
                 row.innerHTML = `
@@ -746,10 +967,6 @@
                     <div class="session-tail">
                         <div class="session-actions">
                             <button type="button"
-                                    class="session-action-btn session-action-pin${s.pinned ? " is-pinned" : ""}"
-                                    title="${escapeHtml(pinTitle)}"
-                                    aria-label="${escapeHtml(pinTitle)}">${PIN_ICON_SVG}</button>
-                            <button type="button"
                                     class="session-action-btn session-action-more"
                                     title="${escapeHtml(L.moreActions)}"
                                     aria-label="${escapeHtml(L.moreActions)}">${MORE_ICON_SVG}</button>
@@ -758,14 +975,7 @@
                     </div>
                 `;
 
-                const pinBtn = row.querySelector(".session-action-pin");
                 const moreBtn = row.querySelector(".session-action-more");
-
-                pinBtn?.addEventListener("click", e => {
-                    e.stopPropagation();
-                    closeActionMenu();
-                    toggleSessionPin(s.id);
-                });
 
                 moreBtn?.addEventListener("click", e => {
                     e.stopPropagation();
@@ -782,7 +992,7 @@
                     if (e.target.closest(".session-actions")) {
                         return;
                     }
-                    closeActionMenu();
+                    closeAllPopovers();
                     if (state.activeSessionId === s.id) {
                         state.engagedSessionId = s.id;
                         if (s.hasUnread) {
@@ -799,7 +1009,7 @@
                     }
                     if (e.key === "Enter" || e.key === " ") {
                         e.preventDefault();
-                        closeActionMenu();
+                        closeAllPopovers();
                         selectSession(s.id, true, { markRead: true });
                     }
                 });
@@ -817,7 +1027,12 @@
             return;
         }
 
-        closeModelPickerMenu();
+        if (state.menuSessionId === sessionId && !els.rowActionMenu.hidden) {
+            closeAllPopovers();
+            return;
+        }
+
+        closeAllPopovers("row");
         state.menuSessionId = sessionId;
         if (els.menuLabelPin) {
             els.menuLabelPin.textContent = s.pinned ? L.unpinSession : L.pinSession;
@@ -833,15 +1048,6 @@
         const top = Math.max(8, Math.min(window.innerHeight - menuHeight - 8, anchorY));
         els.rowActionMenu.style.left = `${left}px`;
         els.rowActionMenu.style.top = `${top}px`;
-        renderSessionList();
-    }
-
-    function closeActionMenu() {
-        if (!els.rowActionMenu || els.rowActionMenu.hidden) {
-            return;
-        }
-        els.rowActionMenu.hidden = true;
-        state.menuSessionId = null;
         renderSessionList();
     }
 
@@ -875,7 +1081,7 @@
             if (state.activeSessionId) {
                 switchSessionModel(state.activeSessionId, modelId);
             } else {
-                closeModelPickerMenu();
+                closeAllPopovers();
             }
         });
         return btn;
@@ -887,7 +1093,7 @@
             return;
         }
 
-        closeActionMenu();
+        closeAllPopovers("model");
         const currentId = String(session.currentModelId || "").trim();
         const available = resolveAvailableModels(session);
         const frag = document.createDocumentFragment();
@@ -940,7 +1146,7 @@
         customBtn.dataset.modelCustom = "true";
         customBtn.innerHTML = `${EDIT_ICON_SVG}<span>${escapeHtml(L.modelCustom)}</span>`;
         customBtn.addEventListener("click", () => {
-            closeModelPickerMenu();
+            closeAllPopovers();
             openCustomModelDialog();
         });
         frag.appendChild(customBtn);
@@ -949,30 +1155,12 @@
         els.modelPickerMenu.hidden = false;
         state.modelMenuOpen = true;
         els.btnModelPicker.setAttribute("aria-expanded", "true");
-
-        const rect = els.btnModelPicker.getBoundingClientRect();
-        const menuWidth = els.modelPickerMenu.offsetWidth || 250;
-        const menuHeight = els.modelPickerMenu.offsetHeight || 220;
-        const left = Math.max(8, Math.min(window.innerWidth - menuWidth - 8, rect.left));
-        const top = Math.max(8, Math.min(window.innerHeight - menuHeight - 8, rect.bottom + 5));
-        els.modelPickerMenu.style.left = `${left}px`;
-        els.modelPickerMenu.style.top = `${top}px`;
-    }
-
-    function closeModelPickerMenu() {
-        if (!els.modelPickerMenu || els.modelPickerMenu.hidden) {
-            state.modelMenuOpen = false;
-            els.btnModelPicker?.setAttribute("aria-expanded", "false");
-            return;
-        }
-        els.modelPickerMenu.hidden = true;
-        state.modelMenuOpen = false;
-        els.btnModelPicker?.setAttribute("aria-expanded", "false");
+        positionFloatingMenu(els.modelPickerMenu, els.btnModelPicker.getBoundingClientRect(), true);
     }
 
     function toggleModelPickerMenu() {
         if (state.modelMenuOpen) {
-            closeModelPickerMenu();
+            closeAllPopovers();
         } else {
             openModelPickerMenu();
         }
@@ -982,6 +1170,7 @@
         if (!state.activeSession || !els.modelDialog || !els.customModelInput) {
             return;
         }
+        closeAllPopovers();
         els.customModelInput.value = state.activeSession.currentModelId || "";
         showError("");
         els.modelDialog.showModal();
@@ -991,7 +1180,7 @@
 
     async function switchSessionModel(sessionId, nextModelId) {
         const targetId = String(nextModelId ?? "").trim();
-        closeModelPickerMenu();
+        closeAllPopovers();
         if (!sessionId || state.switchingModel) {
             return false;
         }
@@ -1171,7 +1360,7 @@
             return;
         }
 
-        closeActionMenu();
+        closeAllPopovers();
         state.renameSessionId = sessionId;
         els.renameTitleInput.value = s.title || "";
         showError("");
@@ -1225,20 +1414,6 @@
         els.chatTitle.textContent = session.title || session.id;
         els.chatStatusDot.innerHTML = renderHeaderIndicatorHtml(session);
 
-        if (els.btnPinChat) {
-            const pinLabel = session.pinned ? L.unpinSession : L.pinSession;
-            els.btnPinChat.title = pinLabel;
-            els.btnPinChat.setAttribute("aria-label", pinLabel);
-            els.btnPinChat.classList.toggle("is-active", Boolean(session.pinned));
-        }
-
-        if (session.backend) {
-            els.chatBackendBadge.textContent = session.backend;
-            els.chatBackendBadge.hidden = false;
-        } else {
-            els.chatBackendBadge.hidden = true;
-        }
-
         if (els.btnModelPicker && els.chatModelLabel) {
             const currentId = String(session.currentModelId || "").trim();
             const models = resolveAvailableModels(session);
@@ -1258,20 +1433,18 @@
             }
 
             const tooltip = currentId
-                ? `${L.switchModel} (${currentId}${session.modelPendingSync ? ` · ${L.modelPending}` : ""})`
+                ? `${L.switchModel} (${currentId}${session.modelPendingSync ? ` \u00b7 ${L.modelPending}` : ""})`
                 : L.switchModel;
             els.btnModelPicker.title = tooltip;
         }
 
-        const statusWord = session.thinking ? L.thinking : session.active ? L.online : L.idle;
-        const subParts = [statusWord];
-        if (session.host) {
-            subParts.push(session.host);
+        if (state.infoPopoverOpen) {
+            populateSessionInfoPopover(session);
         }
-        if (session.path) {
-            subParts.push(session.path);
+        if (state.chatMenuOpen) {
+            syncChatActionMenuState(session);
         }
-        els.chatSubtitle.textContent = subParts.join(" \u00b7 ");
+
         els.thinkingBar.hidden = !session.thinking;
     }
 
@@ -1490,7 +1663,7 @@
             return;
         }
 
-        closeModelPickerMenu();
+        closeAllPopovers();
         const shouldMarkRead = options.markRead !== false;
         clearTimeout(state.pollTimer);
         state.activeSessionId = sessionId;
@@ -1720,7 +1893,7 @@
     }
 
     async function openSpawnDialog() {
-        closeModelPickerMenu();
+        closeAllPopovers();
         showError("");
         els.spawnDialog.showModal();
 
@@ -1830,6 +2003,7 @@
     }
 
     async function toggleTheme() {
+        closeAllPopovers();
         const html = document.documentElement;
         const nextTheme = html.dataset.theme === "dark" ? "light" : "dark";
         html.dataset.theme = nextTheme;
@@ -1863,12 +2037,7 @@
             const codeEl = copyBtn.closest(".lh-code-block")?.querySelector("pre code");
             const ok = await copyTextToClipboard(codeEl?.textContent || "");
             if (ok) {
-                copyBtn.textContent = L.copied;
-                copyBtn.classList.add("is-copied");
-                setTimeout(() => {
-                    copyBtn.textContent = L.copy;
-                    copyBtn.classList.remove("is-copied");
-                }, 1600);
+                flashCopyFeedback(copyBtn);
             }
             return;
         }
@@ -1904,7 +2073,7 @@
 
     // Event bindings
     els.btnBack?.addEventListener("click", () => {
-        closeModelPickerMenu();
+        closeAllPopovers();
         document.body.dataset.mobileView = "list";
         clearTimeout(state.pollTimer);
         state.activeSessionId = null;
@@ -1914,7 +2083,7 @@
     });
 
     window.addEventListener("popstate", () => {
-        closeModelPickerMenu();
+        closeAllPopovers();
         const sid = readHashSessionId();
         if (sid) {
             selectSession(sid, false, { markRead: true });
@@ -1952,42 +2121,46 @@
             return;
         }
         if (e.key === "Escape") {
-            if (state.menuSessionId) {
-                closeActionMenu();
-            }
-            if (state.modelMenuOpen) {
-                closeModelPickerMenu();
-            }
+            closeAllPopovers();
         }
     });
 
     document.addEventListener("click", e => {
+        if (state.topbarMenuOpen && !e.target.closest("#topbar-menu") && !e.target.closest("#btn-topbar-menu")) {
+            closeAllPopovers();
+        }
         if (state.menuSessionId && !e.target.closest("#row-action-menu") && !e.target.closest(".session-action-more")) {
-            closeActionMenu();
+            closeAllPopovers();
         }
         if (state.modelMenuOpen && !e.target.closest("#model-picker-menu") && !e.target.closest("#btn-model-picker")) {
-            closeModelPickerMenu();
+            closeAllPopovers();
+        }
+        if (state.infoPopoverOpen && !e.target.closest("#session-info-popover") && !e.target.closest("#btn-session-info")) {
+            closeAllPopovers();
+        }
+        if (state.chatMenuOpen && !e.target.closest("#chat-action-menu") && !e.target.closest("#btn-chat-actions")) {
+            closeAllPopovers();
         }
     });
 
     els.sessionList?.addEventListener("scroll", () => {
         if (state.menuSessionId) {
-            closeActionMenu();
+            closeAllPopovers();
         }
     });
 
     window.addEventListener("resize", () => {
-        if (state.menuSessionId) {
-            closeActionMenu();
-        }
-        if (state.modelMenuOpen) {
-            closeModelPickerMenu();
-        }
+        closeAllPopovers();
+    });
+
+    els.btnTopbarMenu?.addEventListener("click", e => {
+        e.stopPropagation();
+        toggleTopbarMenu();
     });
 
     els.menuBtnRename?.addEventListener("click", () => {
         const sid = state.menuSessionId;
-        closeActionMenu();
+        closeAllPopovers();
         if (sid) {
             openRenameDialog(sid);
         }
@@ -1995,7 +2168,7 @@
 
     els.menuBtnPin?.addEventListener("click", () => {
         const sid = state.menuSessionId;
-        closeActionMenu();
+        closeAllPopovers();
         if (sid) {
             toggleSessionPin(sid);
         }
@@ -2004,21 +2177,9 @@
     els.menuBtnRead?.addEventListener("click", () => {
         const sid = state.menuSessionId;
         const s = state.sessions.find(x => x.id === sid);
-        closeActionMenu();
+        closeAllPopovers();
         if (sid && s) {
             setSessionReadState(sid, s.hasUnread ? "read" : "unread", false);
-        }
-    });
-
-    els.btnRenameChat?.addEventListener("click", () => {
-        if (state.activeSessionId) {
-            openRenameDialog(state.activeSessionId);
-        }
-    });
-
-    els.btnPinChat?.addEventListener("click", () => {
-        if (state.activeSessionId) {
-            toggleSessionPin(state.activeSessionId);
         }
     });
 
@@ -2026,6 +2187,74 @@
         e.stopPropagation();
         toggleModelPickerMenu();
     });
+
+    els.btnSessionInfo?.addEventListener("click", e => {
+        e.stopPropagation();
+        toggleSessionInfoPopover();
+    });
+
+    els.btnCopyInfoPath?.addEventListener("click", async () => {
+        const path = state.activeSession?.path || "";
+        if (path && await copyTextToClipboard(path)) {
+            flashCopyFeedback(els.btnCopyInfoPath);
+        }
+    });
+
+    els.btnCopyInfoId?.addEventListener("click", async () => {
+        const sid = state.activeSession?.id || "";
+        if (sid && await copyTextToClipboard(sid)) {
+            flashCopyFeedback(els.btnCopyInfoId);
+        }
+    });
+
+    els.btnChatActions?.addEventListener("click", e => {
+        e.stopPropagation();
+        toggleChatActionMenu();
+    });
+
+    els.chatMenuRename?.addEventListener("click", () => {
+        const sid = state.activeSessionId;
+        closeAllPopovers();
+        if (sid) {
+            openRenameDialog(sid);
+        }
+    });
+
+    els.chatMenuPin?.addEventListener("click", () => {
+        const sid = state.activeSessionId;
+        closeAllPopovers();
+        if (sid) {
+            toggleSessionPin(sid);
+        }
+    });
+
+    els.chatMenuRead?.addEventListener("click", () => {
+        const sid = state.activeSessionId;
+        const s = state.sessions.find(x => x.id === sid) || state.activeSession;
+        closeAllPopovers();
+        if (sid && s) {
+            setSessionReadState(sid, s.hasUnread ? "read" : "unread", false);
+        }
+    });
+
+    els.chatMenuRefresh?.addEventListener("click", () => {
+        closeAllPopovers();
+        fetchSessionWindow(false);
+    });
+
+    for (const pill of els.windowLimitPills) {
+        pill.addEventListener("click", () => {
+            const nextLimit = Number(pill.dataset.msgLimit || 12);
+            if (!nextLimit || nextLimit === state.messageLimit) {
+                closeAllPopovers();
+                return;
+            }
+            state.messageLimit = nextLimit;
+            syncChatActionMenuState(state.activeSession);
+            closeAllPopovers();
+            fetchSessionWindow(true);
+        });
+    }
 
     els.btnCloseRename?.addEventListener("click", () => els.renameDialog?.close());
     els.btnCancelRename?.addEventListener("click", () => els.renameDialog?.close());
@@ -2036,13 +2265,7 @@
     els.modelForm?.addEventListener("submit", submitCustomModel);
 
     els.btnRefreshSessions?.addEventListener("click", () => loadSessions(false));
-    els.btnRefreshChat?.addEventListener("click", () => fetchSessionWindow(false));
     els.btnLoadOlder?.addEventListener("click", loadOlderMessages);
-
-    els.msgLimitSelect?.addEventListener("change", () => {
-        state.messageLimit = Number(els.msgLimitSelect.value || 12);
-        fetchSessionWindow(true);
-    });
 
     els.composerInput?.addEventListener("input", autoGrowComposer);
     els.composerInput?.addEventListener("keydown", e => {
