@@ -118,6 +118,9 @@ public sealed class HappierSessionSummaryDto
 
     [JsonProperty("archived")]
     public bool Archived { get; init; }
+
+    [JsonProperty("archivedAt", NullValueHandling = NullValueHandling.Ignore)]
+    public long? ArchivedAt { get; init; }
 }
 
 public sealed class HappierModelOptionDto
@@ -285,6 +288,40 @@ public sealed class HappierSetModelResponse
 
     [JsonProperty("metadataVersion")]
     public int MetadataVersion { get; init; }
+
+    [JsonProperty("session", NullValueHandling = NullValueHandling.Ignore)]
+    public HappierSessionSummaryDto? Session { get; init; }
+}
+
+public sealed class HappierAbortSessionResponse
+{
+    [JsonProperty("ok")]
+    public bool Ok { get; init; }
+
+    [JsonProperty("session", NullValueHandling = NullValueHandling.Ignore)]
+    public HappierSessionSummaryDto? Session { get; init; }
+}
+
+public sealed class HappierSetArchiveRequest
+{
+    [Required]
+    [JsonProperty("archived")]
+    public bool? Archived { get; set; }
+}
+
+public sealed class HappierSetArchiveResponse
+{
+    [JsonProperty("ok")]
+    public bool Ok { get; init; }
+
+    [JsonProperty("archived")]
+    public bool Archived { get; init; }
+
+    [JsonProperty("archivedAt")]
+    public long? ArchivedAt { get; init; }
+
+    [JsonProperty("stoppedActiveRunner")]
+    public bool StoppedActiveRunner { get; init; }
 
     [JsonProperty("session", NullValueHandling = NullValueHandling.Ignore)]
     public HappierSessionSummaryDto? Session { get; init; }

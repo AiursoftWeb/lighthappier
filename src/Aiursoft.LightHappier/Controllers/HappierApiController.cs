@@ -150,6 +150,38 @@ public class HappierApiController(
             "switch session model");
     }
 
+    [HttpPost("sessions/{sessionId}/abort")]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> AbortSession(
+        [FromRoute] string sessionId,
+        CancellationToken ct = default)
+    {
+        return await ExecuteApiAsync(
+            () => happierService.AbortSessionAsync(sessionId, ct),
+            "abort active session turn");
+    }
+
+    [HttpPost("sessions/{sessionId}/archive")]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> SetArchive(
+        [FromRoute] string sessionId,
+        [FromBody] HappierSetArchiveRequest? model,
+        CancellationToken ct = default)
+    {
+        if (model is null || !ModelState.IsValid || model.Archived is null)
+        {
+            return BadRequest(new HappierErrorResponse
+            {
+                Error = "Invalid archive request payload.",
+                Code = "invalid_request"
+            });
+        }
+
+        return await ExecuteApiAsync(
+            () => happierService.SetSessionArchiveAsync(sessionId, model, ct),
+            "archive or unarchive session");
+    }
+
     [HttpGet("spawn-targets")]
     public async Task<IActionResult> SpawnTargets(CancellationToken ct = default)
     {

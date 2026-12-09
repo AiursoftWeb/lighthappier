@@ -137,6 +137,14 @@ else
                                 aria-label="@Localizer["Clear search"]"
                                 hidden>&times;</button>
                     </div>
+                    <button type="button"
+                            id="btn-toggle-archived"
+                            class="icon-btn"
+                            title="@Localizer["Show archived sessions"]"
+                            aria-label="@Localizer["Show archived sessions"]"
+                            aria-pressed="false">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="5" rx="1"/><path d="M4 9v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9"/><path d="M10 13h4"/></svg>
+                    </button>
                     <button type="button" id="btn-refresh-sessions" class="icon-btn" title="@Localizer["Refresh sessions"]" aria-label="@Localizer["Refresh sessions"]">
                         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
                     </button>
@@ -213,6 +221,15 @@ else
                                   rows="1"
                                   maxlength="65536"
                                   placeholder="@Localizer["Send a message... (Enter to send, Shift+Enter for newline)"]"></textarea>
+                        <button type="button"
+                                id="btn-abort-session"
+                                class="btn lh-stop-btn"
+                                title="@Localizer["Stop current response"]"
+                                aria-label="@Localizer["Stop current response"]"
+                                hidden>
+                            <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2.5"/></svg>
+                            <span id="abort-btn-label">@Localizer["Stop"]</span>
+                        </button>
                         <button type="submit" id="btn-send-msg" class="btn btn-primary lh-send-btn">
                             <span>@Localizer["Send"]</span>
                         </button>
@@ -251,6 +268,11 @@ else
                 <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/></svg>
                 <span id="menu-label-read">@Localizer["Mark as unread"]</span>
             </button>
+            <div class="lh-menu-divider" role="separator"></div>
+            <button type="button" id="menu-btn-archive" class="lh-action-menu-item" role="menuitem">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="5" rx="1"/><path d="M4 9v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9"/><path d="M10 13h4"/></svg>
+                <span id="menu-label-archive">@Localizer["Archive session"]</span>
+            </button>
         </div>
 
         <div id="chat-action-menu" class="lh-action-menu lh-chat-menu" role="menu" hidden>
@@ -269,6 +291,10 @@ else
             <button type="button" id="chat-menu-refresh" class="lh-action-menu-item" role="menuitem">
                 <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
                 <span>@Localizer["Refresh messages"]</span>
+            </button>
+            <button type="button" id="chat-menu-archive" class="lh-action-menu-item" role="menuitem">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="5" rx="1"/><path d="M4 9v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9"/><path d="M10 13h4"/></svg>
+                <span id="chat-menu-label-archive">@Localizer["Archive session"]</span>
             </button>
             <div class="lh-menu-divider" role="separator"></div>
             <div class="lh-window-section">
@@ -437,9 +463,14 @@ else
              data-section-pinned="@Localizer["Pinned"]"
              data-section-active="@Localizer["Active"]"
              data-section-inactive="@Localizer["Inactive"]"
+             data-section-archived="@Localizer["Archived"]"
              data-pin-session="@Localizer["Pin session"]"
              data-unpin-session="@Localizer["Unpin session"]"
              data-rename-session="@Localizer["Rename session"]"
+             data-archive-session="@Localizer["Archive session"]"
+             data-unarchive-session="@Localizer["Unarchive session"]"
+             data-show-archived="@Localizer["Show archived sessions"]"
+             data-hide-archived="@Localizer["Hide archived sessions"]"
              data-mark-read="@Localizer["Mark as read"]"
              data-mark-unread="@Localizer["Mark as unread"]"
              data-more-actions="@Localizer["Session actions"]"
@@ -447,8 +478,11 @@ else
              data-status-ready="@Localizer["Ready for review"]"
              data-status-online="@Localizer["Active"]"
              data-status-idle="@Localizer["Idle"]"
+             data-status-archived="@Localizer["Archived"]"
              data-status-attention="@Localizer["Needs attention"]"
              data-status-failed="@Localizer["Failed"]"
+             data-stop="@Localizer["Stop"]"
+             data-stopping="@Localizer["Stopping..."]"
              data-queued="@Localizer["Queued"]"
              data-sending="@Localizer["Sending..."]"
              data-saving="@Localizer["Saving..."]"

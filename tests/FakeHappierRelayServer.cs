@@ -30,14 +30,18 @@ public sealed class FakeHappierRelayServer : IAsyncDisposable
         public long CreatedAt { get; init; }
         public long UpdatedAt { get; set; }
         public long? MeaningfulActivityAt { get; set; }
-        public long? ArchivedAt { get; init; }
+        public long? ArchivedAt { get; set; }
         public int MetadataVersion { get; set; } = 1;
         public required JObject PlainMetadata { get; set; }
         public required string HugeAgentState { get; init; }
         public List<JObject> Messages { get; } = [];
     }
 
-    public sealed record RecordedRpcCall(string Method, string? SessionId, JToken? DecryptedParams);
+    public sealed record RecordedRpcCall(
+        string Method,
+        string? SessionId,
+        JToken? DecryptedParams,
+        JObject? Authorization = null);
     public sealed record RecordedReadStateCall(string SessionId, string State, int? ResultingLastViewedSeq);
     public sealed record RecordedPinCall(string SessionId, bool Pinned);
     public sealed record RecordedMetadataSocketCall(
@@ -60,6 +64,7 @@ public sealed class FakeHappierRelayServer : IAsyncDisposable
     public string AccessKeyJson { get; }
     public int MessagesEndpointHitCount;
     public bool SimulateProviderSafeUnsupported { get; set; }
+    public bool SimulateMachineStopUnsupported { get; set; }
     public bool SimulateNextPatchVersionMismatch { get; set; }
     public bool SimulateNextSocketMetadataVersionMismatch { get; set; }
     public bool SimulateSocketMetadataUnavailable { get; set; }
@@ -164,7 +169,33 @@ public sealed class FakeHappierRelayServer : IAsyncDisposable
             }
 
             var arr = new JArray();
-            foreach (var s in _sessions.Values.OrderByDescending(x => x.UpdatedAt))
+            foreach (var s in _sessions.Values
+                         .Where(x => x.ArchivedAt is null or <= 0)
+                         .OrderByDescending(x => x.UpdatedAt))
+            {
+                arr.Add(SerializeSessionJson(s));
+            }
+
+            var body = new JObject
+            {
+                ["sessions"] = arr,
+                ["nextCursor"] = null,
+                ["hasNext"] = false
+            };
+            return Results.Text(body.ToString(Formatting.None), "application/json");
+        });
+
+        _app.MapGet("/v2/sessions/archived", (HttpContext ctx) =>
+        {
+            if (!IsAuthorized(ctx))
+            {
+                return Results.Unauthorized();
+            }
+
+            var arr = new JArray();
+            foreach (var s in _sessions.Values
+                         .Where(x => x.ArchivedAt is > 0)
+                         .OrderByDescending(x => x.ArchivedAt))
             {
                 arr.Add(SerializeSessionJson(s));
             }
@@ -262,6 +293,63 @@ public sealed class FakeHappierRelayServer : IAsyncDisposable
                 ["session"] = SerializeSessionJson(s)
             };
             return Results.Text(body.ToString(Formatting.None), "application/json");
+        });
+
+        _app.MapPost("/v2/sessions/{sessionId}/archive", (HttpContext ctx, string sessionId) =>
+        {
+            if (!IsAuthorized(ctx))
+            {
+                return Results.Unauthorized();
+            }
+
+            if (!_sessions.TryGetValue(sessionId, out var s))
+            {
+                return Results.NotFound(new { error = "Session not found" });
+            }
+
+            if (s.Active)
+            {
+                var conflict = new JObject
+                {
+                    ["error"] = "Cannot archive an active session",
+                    ["code"] = "session_active"
+                };
+                return Results.Text(conflict.ToString(Formatting.None), "application/json", statusCode: 409);
+            }
+
+            var now = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+            s.ArchivedAt ??= now;
+            s.UpdatedAt = now;
+
+            var ok = new JObject
+            {
+                ["success"] = true,
+                ["archivedAt"] = s.ArchivedAt.Value
+            };
+            return Results.Text(ok.ToString(Formatting.None), "application/json");
+        });
+
+        _app.MapPost("/v2/sessions/{sessionId}/unarchive", (HttpContext ctx, string sessionId) =>
+        {
+            if (!IsAuthorized(ctx))
+            {
+                return Results.Unauthorized();
+            }
+
+            if (!_sessions.TryGetValue(sessionId, out var s))
+            {
+                return Results.NotFound(new { error = "Session not found" });
+            }
+
+            s.ArchivedAt = null;
+            s.UpdatedAt = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+
+            var ok = new JObject
+            {
+                ["success"] = true,
+                ["archivedAt"] = JValue.CreateNull()
+            };
+            return Results.Text(ok.ToString(Formatting.None), "application/json");
         });
 
         _app.MapPost("/v2/sessions/{sessionId}/read-state", async (HttpContext ctx, string sessionId) =>
@@ -653,6 +741,92 @@ public sealed class FakeHappierRelayServer : IAsyncDisposable
 
                     var wakeRes = HappierCrypto.EncryptToBase64(sEnc, new JObject { ["woken"] = true });
                     var ack = new JArray(new JObject { ["ok"] = true, ["result"] = wakeRes });
+                    await SendFrameAsync(ws, $"431{ack.ToString(Formatting.None)}", ct);
+                    continue;
+                }
+
+                if (method.EndsWith(":abort", StringComparison.Ordinal))
+                {
+                    var sid = connectedSessionId ?? method.Split(':')[0];
+                    var s = _sessions[sid];
+                    var sEnc = new HappierEncryptionContext(HappierEncryptionVariant.DataKey, s.Dek);
+                    var decAbort = HappierCrypto.DecryptFromBase64(sEnc, rawParams);
+                    Assert.IsNotNull(decAbort, "Session abort RPC ciphertext failed AES-256-GCM decryption.");
+                    RpcCalls.Enqueue(new RecordedRpcCall(method, connectedSessionId, decAbort));
+
+                    s.Thinking = false;
+                    s.RuntimeActivityState = "idle";
+                    s.RuntimeActivityActiveCount = 0;
+                    s.LatestTurnStatus = "aborted";
+                    s.UpdatedAt = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+
+                    // Real Happier ACP/CLI abort handlers return undefined -> { "ok": true } with no result property
+                    var ack = new JArray(new JObject { ["ok"] = true });
+                    await SendFrameAsync(ws, $"431{ack.ToString(Formatting.None)}", ct);
+                    continue;
+                }
+
+                if (method.EndsWith(":stop-session", StringComparison.Ordinal))
+                {
+                    if (SimulateMachineStopUnsupported)
+                    {
+                        var notFoundAck = new JArray(new JObject
+                        {
+                            ["ok"] = false,
+                            ["error"] = "RPC method not available",
+                            ["errorCode"] = "RPC_METHOD_NOT_AVAILABLE"
+                        });
+                        await SendFrameAsync(ws, $"431{notFoundAck.ToString(Formatting.None)}", ct);
+                        continue;
+                    }
+
+                    var machineEnc = new HappierEncryptionContext(HappierEncryptionVariant.DataKey, _machineDek);
+                    var decStop = HappierCrypto.DecryptFromBase64(machineEnc, rawParams) as JObject;
+                    Assert.IsNotNull(decStop, "Machine stop-session RPC ciphertext failed AES-256-GCM decryption.");
+
+                    var authObj = reqPayload["authorization"] as JObject;
+                    var targetSid = decStop["sessionId"]?.Value<string>() ?? string.Empty;
+                    Assert.AreEqual("session.write", authObj?["kind"]?.Value<string>());
+                    Assert.AreEqual(targetSid, authObj?["sessionId"]?.Value<string>());
+
+                    RpcCalls.Enqueue(new RecordedRpcCall(
+                        method,
+                        connectedSessionId,
+                        decStop,
+                        (JObject?)authObj?.DeepClone()));
+
+                    if (_sessions.TryGetValue(targetSid, out var targetSession))
+                    {
+                        targetSession.Active = false;
+                        targetSession.Thinking = false;
+                        targetSession.RuntimeActivityState = "idle";
+                        targetSession.RuntimeActivityActiveCount = 0;
+                        targetSession.UpdatedAt = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+                    }
+
+                    var stopRes = HappierCrypto.EncryptToBase64(machineEnc, new JObject { ["ok"] = true });
+                    var ack = new JArray(new JObject { ["ok"] = true, ["result"] = stopRes });
+                    await SendFrameAsync(ws, $"431{ack.ToString(Formatting.None)}", ct);
+                    continue;
+                }
+
+                if (method.EndsWith(":killSession", StringComparison.Ordinal))
+                {
+                    var sid = connectedSessionId ?? method.Split(':')[0];
+                    var s = _sessions[sid];
+                    var sEnc = new HappierEncryptionContext(HappierEncryptionVariant.DataKey, s.Dek);
+                    var decKill = HappierCrypto.DecryptFromBase64(sEnc, rawParams);
+                    Assert.IsNotNull(decKill, "Session killSession RPC ciphertext failed AES-256-GCM decryption.");
+                    RpcCalls.Enqueue(new RecordedRpcCall(method, connectedSessionId, decKill));
+
+                    s.Active = false;
+                    s.Thinking = false;
+                    s.RuntimeActivityState = "idle";
+                    s.RuntimeActivityActiveCount = 0;
+                    s.UpdatedAt = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+
+                    var killRes = HappierCrypto.EncryptToBase64(sEnc, new JObject { ["status"] = "requested" });
+                    var ack = new JArray(new JObject { ["ok"] = true, ["result"] = killRes });
                     await SendFrameAsync(ws, $"431{ack.ToString(Formatting.None)}", ct);
                     continue;
                 }

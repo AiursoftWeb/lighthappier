@@ -13,9 +13,14 @@
         sectionPinned: locEl?.dataset.sectionPinned || "Pinned",
         sectionActive: locEl?.dataset.sectionActive || "Active",
         sectionInactive: locEl?.dataset.sectionInactive || "Inactive",
+        sectionArchived: locEl?.dataset.sectionArchived || "Archived",
         pinSession: locEl?.dataset.pinSession || "Pin session",
         unpinSession: locEl?.dataset.unpinSession || "Unpin session",
         renameSession: locEl?.dataset.renameSession || "Rename session",
+        archiveSession: locEl?.dataset.archiveSession || "Archive session",
+        unarchiveSession: locEl?.dataset.unarchiveSession || "Unarchive session",
+        showArchived: locEl?.dataset.showArchived || "Show archived sessions",
+        hideArchived: locEl?.dataset.hideArchived || "Hide archived sessions",
         markRead: locEl?.dataset.markRead || "Mark as read",
         markUnread: locEl?.dataset.markUnread || "Mark as unread",
         moreActions: locEl?.dataset.moreActions || "Session actions",
@@ -23,8 +28,11 @@
         ready: locEl?.dataset.statusReady || "Ready for review",
         online: locEl?.dataset.statusOnline || "Active",
         idle: locEl?.dataset.statusIdle || "Idle",
+        archivedStatus: locEl?.dataset.statusArchived || "Archived",
         attention: locEl?.dataset.statusAttention || "Needs attention",
         failed: locEl?.dataset.statusFailed || "Failed",
+        stop: locEl?.dataset.stop || "Stop",
+        stopping: locEl?.dataset.stopping || "Stopping...",
         queued: locEl?.dataset.queued || "Queued",
         sending: locEl?.dataset.sending || "Sending...",
         saving: locEl?.dataset.saving || "Saving...",
@@ -60,6 +68,7 @@
         btnThemeToggle: document.getElementById("btn-theme-toggle"),
         sessionSearch: document.getElementById("session-search"),
         btnClearSearch: document.getElementById("btn-clear-search"),
+        btnToggleArchived: document.getElementById("btn-toggle-archived"),
         btnRefreshSessions: document.getElementById("btn-refresh-sessions"),
         sessionList: document.getElementById("session-list"),
         chatEmptyState: document.getElementById("chat-empty-state"),
@@ -90,6 +99,8 @@
         chatMenuRead: document.getElementById("chat-menu-read"),
         chatMenuLabelRead: document.getElementById("chat-menu-label-read"),
         chatMenuRefresh: document.getElementById("chat-menu-refresh"),
+        chatMenuArchive: document.getElementById("chat-menu-archive"),
+        chatMenuLabelArchive: document.getElementById("chat-menu-label-archive"),
         windowLimitPills: Array.from(document.querySelectorAll("[data-msg-limit]")),
         chatScroll: document.getElementById("chat-scroll"),
         olderWrap: document.getElementById("older-wrap"),
@@ -98,6 +109,8 @@
         thinkingBar: document.getElementById("thinking-bar"),
         composerForm: document.getElementById("composer-form"),
         composerInput: document.getElementById("composer-input"),
+        btnAbortSession: document.getElementById("btn-abort-session"),
+        abortBtnLabel: document.getElementById("abort-btn-label"),
         btnSendMsg: document.getElementById("btn-send-msg"),
         rowActionMenu: document.getElementById("row-action-menu"),
         menuBtnRename: document.getElementById("menu-btn-rename"),
@@ -105,6 +118,8 @@
         menuLabelPin: document.getElementById("menu-label-pin"),
         menuBtnRead: document.getElementById("menu-btn-read"),
         menuLabelRead: document.getElementById("menu-label-read"),
+        menuBtnArchive: document.getElementById("menu-btn-archive"),
+        menuLabelArchive: document.getElementById("menu-label-archive"),
         renameDialog: document.getElementById("rename-dialog"),
         renameForm: document.getElementById("rename-form"),
         renameTitleInput: document.getElementById("rename-title-input"),
@@ -141,6 +156,7 @@
         totalBytes: 0,
         sessions: [],
         filterQuery: "",
+        showArchived: false,
         activeSessionId: null,
         activeSession: null,
         engagedSessionId: null,
@@ -163,7 +179,9 @@
         pollTimer: null,
         listTimer: null,
         loadingChat: false,
-        sending: false
+        sending: false,
+        aborting: false,
+        archivingSessionIds: new Set()
     };
 
     let cachedMarkdownRenderer = null;
@@ -534,27 +552,33 @@
         if (section === "active") {
             return 1;
         }
+        if (section === "archived") {
+            return 3;
+        }
         return 2;
     }
 
     function normalizeSession(s) {
         rememberSessionModels(s);
-        const pinned = Boolean(s.pinned);
-        const section = pinned ? "pinned" : (s.active ? "active" : "inactive");
+        const archived = Boolean(s.archived);
+        const pinned = !archived && Boolean(s.pinned);
+        const section = archived ? "archived" : (pinned ? "pinned" : (s.active ? "active" : "inactive"));
         const meaningfulActivityAt = s.meaningfulActivityAt || Math.max(s.updatedAt || 0, s.createdAt || 0);
-        const attentionState = s.attentionState || (s.thinking ? "working" : "quiet");
+        const attentionState = archived ? "quiet" : (s.attentionState || (s.thinking ? "working" : "quiet"));
         const normalized = {
             ...s,
+            archived,
             pinned,
             section,
             meaningfulActivityAt,
             attentionState,
-            hasUnread: Boolean(s.hasUnread),
+            thinking: !archived && Boolean(s.thinking),
+            hasUnread: !archived && Boolean(s.hasUnread),
             modelPendingSync: Boolean(s.modelPendingSync)
         };
 
         const clientReadSeq = state.markedReadSeq.get(normalized.id);
-        if (typeof clientReadSeq === "number" && (normalized.seq || 0) <= clientReadSeq) {
+        if (!archived && typeof clientReadSeq === "number" && (normalized.seq || 0) <= clientReadSeq) {
             applyLocalReadState(normalized, "read");
         }
         return normalized;
@@ -565,6 +589,14 @@
             const secDiff = getSectionRank(a.section) - getSectionRank(b.section);
             if (secDiff !== 0) {
                 return secDiff;
+            }
+
+            if (a.section === "archived") {
+                const archDiff = (b.archivedAt || b.meaningfulActivityAt || 0) - (a.archivedAt || a.meaningfulActivityAt || 0);
+                if (archDiff !== 0) {
+                    return archDiff;
+                }
+                return (b.createdAt || 0) - (a.createdAt || 0);
             }
 
             const rankA = getAttentionRank(a.attentionState);
@@ -636,6 +668,9 @@
         let workingCount = 0;
 
         for (const s of state.sessions) {
+            if (s.archived) {
+                continue;
+            }
             const att = s.attentionState || (s.thinking ? "working" : "quiet");
             if (att === "failed") {
                 urgentCount += 1;
@@ -874,6 +909,9 @@
     }
 
     function formatSessionStatusLabel(session) {
+        if (session.archived) {
+            return L.archivedStatus;
+        }
         const att = session.attentionState || "quiet";
         if (session.thinking || att === "working") {
             return L.thinking;
@@ -962,11 +1000,23 @@
         if (!session) {
             return;
         }
+        if (els.chatMenuPin) {
+            els.chatMenuPin.hidden = Boolean(session.archived);
+        }
         if (els.chatMenuLabelPin) {
             els.chatMenuLabelPin.textContent = session.pinned ? L.unpinSession : L.pinSession;
         }
+        if (els.chatMenuRead) {
+            els.chatMenuRead.hidden = Boolean(session.archived);
+        }
         if (els.chatMenuLabelRead) {
             els.chatMenuLabelRead.textContent = session.hasUnread ? L.markRead : L.markUnread;
+        }
+        if (els.chatMenuLabelArchive) {
+            els.chatMenuLabelArchive.textContent = session.archived ? L.unarchiveSession : L.archiveSession;
+        }
+        if (els.chatMenuArchive) {
+            els.chatMenuArchive.disabled = state.archivingSessionIds.has(session.id);
         }
         for (const pill of els.windowLimitPills) {
             const limitVal = Number(pill.dataset.msgLimit || 0);
@@ -1012,7 +1062,8 @@
         const sections = [
             { key: "pinned", label: L.sectionPinned, items: [] },
             { key: "active", label: L.sectionActive, items: [] },
-            { key: "inactive", label: L.sectionInactive, items: [] }
+            { key: "inactive", label: L.sectionInactive, items: [] },
+            { key: "archived", label: L.sectionArchived, items: [] }
         ];
 
         for (const s of filtered) {
@@ -1020,6 +1071,8 @@
                 sections[0].items.push(s);
             } else if (s.section === "active") {
                 sections[1].items.push(s);
+            } else if (s.section === "archived") {
+                sections[3].items.push(s);
             } else {
                 sections[2].items.push(s);
             }
@@ -1040,13 +1093,14 @@
             for (const s of sec.items) {
                 const isQuiet = (s.attentionState || "quiet") === "quiet";
                 const row = document.createElement("div");
-                row.className = `session-item ${isQuiet ? "is-quiet" : "is-emphasized"}${s.id === state.activeSessionId ? " is-selected" : ""}${s.id === state.menuSessionId ? " is-menu-open" : ""}`;
+                row.className = `session-item ${isQuiet ? "is-quiet" : "is-emphasized"}${s.archived ? " is-archived" : ""}${s.id === state.activeSessionId ? " is-selected" : ""}${s.id === state.menuSessionId ? " is-menu-open" : ""}`;
                 row.setAttribute("role", "listitem");
                 row.tabIndex = 0;
                 row.dataset.sessionId = s.id;
                 row.dataset.section = s.section;
                 row.dataset.attention = s.attentionState || "quiet";
                 row.dataset.pinned = s.pinned ? "true" : "false";
+                row.dataset.archived = s.archived ? "true" : "false";
 
                 const badges = [];
                 if (s.pendingAttentionCount > 0) {
@@ -1136,11 +1190,23 @@
 
         closeAllPopovers("row");
         state.menuSessionId = sessionId;
+        if (els.menuBtnPin) {
+            els.menuBtnPin.hidden = Boolean(s.archived);
+        }
         if (els.menuLabelPin) {
             els.menuLabelPin.textContent = s.pinned ? L.unpinSession : L.pinSession;
         }
+        if (els.menuBtnRead) {
+            els.menuBtnRead.hidden = Boolean(s.archived);
+        }
         if (els.menuLabelRead) {
             els.menuLabelRead.textContent = s.hasUnread ? L.markRead : L.markUnread;
+        }
+        if (els.menuLabelArchive) {
+            els.menuLabelArchive.textContent = s.archived ? L.unarchiveSession : L.archiveSession;
+        }
+        if (els.menuBtnArchive) {
+            els.menuBtnArchive.disabled = state.archivingSessionIds.has(s.id);
         }
 
         els.rowActionMenu.hidden = false;
@@ -1547,7 +1613,156 @@
             syncChatActionMenuState(session);
         }
 
+        const isWorking = Boolean(session.thinking || session.attentionState === "working");
+        if (els.btnAbortSession) {
+            els.btnAbortSession.hidden = !(isWorking || state.aborting);
+            els.btnAbortSession.disabled = state.aborting;
+        }
+        if (els.abortBtnLabel) {
+            els.abortBtnLabel.textContent = state.aborting ? L.stopping : L.stop;
+        }
+
         els.thinkingBar.hidden = !session.thinking;
+    }
+
+    async function abortActiveSession() {
+        const sid = state.activeSessionId;
+        if (!sid || state.aborting) {
+            return;
+        }
+
+        state.aborting = true;
+        if (state.activeSession) {
+            syncChatHeaderControls(state.activeSession);
+        }
+        showError("");
+
+        try {
+            const res = await apiFetch(`/api/happier/sessions/${encodeURIComponent(sid)}/abort`, {
+                method: "POST",
+                body: JSON.stringify({})
+            });
+            state.aborting = false;
+            if (res?.session && state.activeSessionId === sid) {
+                updateActiveSessionHeader(res.session);
+            } else if (state.activeSession && state.activeSession.id === sid) {
+                state.activeSession.thinking = false;
+                if (state.activeSession.attentionState === "working") {
+                    state.activeSession.attentionState = "quiet";
+                }
+                syncChatHeaderControls(state.activeSession);
+                renderSessionList();
+            }
+            clearTimeout(state.pollTimer);
+            state.pollTimer = setTimeout(pollDelta, 350);
+        } catch (err) {
+            state.aborting = false;
+            if (state.activeSession && state.activeSession.id === sid) {
+                syncChatHeaderControls(state.activeSession);
+            }
+            showError(err.message);
+        }
+    }
+
+    function syncArchivedToggleButton() {
+        if (!els.btnToggleArchived) {
+            return;
+        }
+        const active = Boolean(state.showArchived);
+        els.btnToggleArchived.classList.toggle("is-active", active);
+        els.btnToggleArchived.setAttribute("aria-pressed", active ? "true" : "false");
+        const label = active ? L.hideArchived : L.showArchived;
+        els.btnToggleArchived.title = label;
+        els.btnToggleArchived.setAttribute("aria-label", label);
+    }
+
+    async function toggleShowArchived() {
+        closeAllPopovers();
+        state.showArchived = !state.showArchived;
+        syncArchivedToggleButton();
+
+        if (!state.showArchived && state.activeSession?.archived) {
+            clearTimeout(state.pollTimer);
+            state.activeSessionId = null;
+            state.activeSession = null;
+            state.engagedSessionId = null;
+            document.body.dataset.mobileView = "list";
+            els.chatActiveView.hidden = true;
+            els.chatEmptyState.hidden = false;
+            updateUrlHash(null, true);
+        }
+
+        await loadSessions(false);
+    }
+
+    async function toggleSessionArchive(sessionId) {
+        if (!sessionId || state.archivingSessionIds.has(sessionId)) {
+            return;
+        }
+
+        const existing = state.sessions.find(x => x.id === sessionId) ||
+            (state.activeSession?.id === sessionId ? state.activeSession : null);
+        if (!existing) {
+            return;
+        }
+
+        const nextArchived = !Boolean(existing.archived);
+        state.archivingSessionIds.add(sessionId);
+        showError("");
+
+        try {
+            const res = await apiFetch(`/api/happier/sessions/${encodeURIComponent(sessionId)}/archive`, {
+                method: "POST",
+                body: JSON.stringify({ archived: nextArchived })
+            });
+
+            const updatedRaw = res?.session || {
+                ...existing,
+                archived: nextArchived,
+                archivedAt: nextArchived ? Date.now() : null,
+                active: nextArchived ? false : existing.active,
+                thinking: nextArchived ? false : existing.thinking
+            };
+            const normalized = normalizeSession(updatedRaw);
+
+            if (nextArchived && !state.showArchived) {
+                state.sessions = state.sessions.filter(x => x.id !== sessionId);
+                if (state.activeSessionId === sessionId) {
+                    clearTimeout(state.pollTimer);
+                    if (window.innerWidth >= 860 && state.sessions.length > 0) {
+                        renderSessionList();
+                        await selectSession(state.sessions[0].id, true, { markRead: false });
+                        return;
+                    }
+                    state.activeSessionId = null;
+                    state.activeSession = null;
+                    state.engagedSessionId = null;
+                    document.body.dataset.mobileView = "list";
+                    els.chatActiveView.hidden = true;
+                    els.chatEmptyState.hidden = false;
+                    updateUrlHash(null, true);
+                }
+                renderSessionList();
+                return;
+            }
+
+            const idx = state.sessions.findIndex(x => x.id === sessionId);
+            if (idx >= 0) {
+                state.sessions[idx] = normalized;
+            } else {
+                state.sessions.push(normalized);
+            }
+
+            if (state.activeSessionId === sessionId) {
+                state.activeSession = normalized;
+                syncChatHeaderControls(normalized);
+            }
+            renderSessionList();
+        } catch (err) {
+            showError(err.message);
+        } finally {
+            state.archivingSessionIds.delete(sessionId);
+        }
     }
 
     function updateActiveSessionHeader(rawSession) {
@@ -1560,21 +1775,27 @@
         if (idx >= 0) {
             const prev = state.sessions[idx];
             if (rawSession.pinned === undefined) {
-                merged.pinned = prev.pinned;
-                merged.pinnedOrder = prev.pinnedOrder;
-                merged.section = prev.pinned ? "pinned" : (merged.active ? "active" : "inactive");
+                merged.pinned = !merged.archived && prev.pinned;
+                merged.pinnedOrder = merged.pinned ? prev.pinnedOrder : null;
+                merged.section = merged.archived ? "archived" : (merged.pinned ? "pinned" : (merged.active ? "active" : "inactive"));
             }
             if (!Array.isArray(rawSession.availableModels) && Array.isArray(prev.availableModels)) {
                 merged.availableModels = prev.availableModels;
             }
-            state.sessions[idx] = merged;
+            if (merged.archived && !state.showArchived) {
+                state.sessions.splice(idx, 1);
+            } else {
+                state.sessions[idx] = merged;
+            }
         } else {
             if (!Array.isArray(merged.availableModels) &&
                 state.activeSession?.id === merged.id &&
                 Array.isArray(state.activeSession.availableModels)) {
                 merged.availableModels = state.activeSession.availableModels;
             }
-            state.sessions.unshift(merged);
+            if (!merged.archived || state.showArchived) {
+                state.sessions.unshift(merged);
+            }
         }
 
         if (state.engagedSessionId === merged.id && !document.hidden && merged.hasUnread) {
@@ -1747,12 +1968,13 @@
         }
 
         const hasWorkingOrPending = state.sessions.some(s =>
-            s.thinking ||
-            s.attentionState === "working" ||
-            s.attentionState === "pending" ||
-            s.attentionState === "permission" ||
-            s.attentionState === "action");
-        const hasActive = state.sessions.some(s => s.active);
+            !s.archived && (
+                s.thinking ||
+                s.attentionState === "working" ||
+                s.attentionState === "pending" ||
+                s.attentionState === "permission" ||
+                s.attentionState === "action"));
+        const hasActive = state.sessions.some(s => !s.archived && s.active);
 
         if (document.hidden) {
             return hasWorkingOrPending ? syncCadence.bgWorkingListMs : syncCadence.bgIdleListMs;
@@ -1813,7 +2035,10 @@
                     }
                 }
 
-                const res = await apiFetch("/api/happier/sessions?limit=60");
+                const listUrl = state.showArchived
+                    ? "/api/happier/sessions?limit=60&includeArchived=true"
+                    : "/api/happier/sessions?limit=60";
+                const res = await apiFetch(listUrl);
                 syncState.lastListSyncAt = Date.now();
                 state.sessions = (res.sessions || []).map(raw => {
                     const normalized = normalizeSession(raw);
@@ -1828,8 +2053,9 @@
                 if (!state.activeSessionId && hashSession) {
                     await selectSession(hashSession, false, { markRead: true });
                 } else if (!state.activeSessionId && window.innerWidth >= 860 && state.sessions.length > 0) {
-                    // Passive desktop boot preview: show the first session without wiping its unread dot until user interacts.
-                    await selectSession(state.sessions[0].id, false, { markRead: false });
+                    // Passive desktop boot preview: show the first non-archived session without wiping its unread dot until user interacts.
+                    const bootTarget = state.sessions.find(s => !s.archived) || state.sessions[0];
+                    await selectSession(bootTarget.id, false, { markRead: false });
                 } else if (state.activeSessionId) {
                     const updatedActive = state.sessions.find(s => s.id === state.activeSessionId);
                     if (updatedActive) {
@@ -2385,6 +2611,14 @@
         }
     });
 
+    els.menuBtnArchive?.addEventListener("click", () => {
+        const sid = state.menuSessionId;
+        closeAllPopovers();
+        if (sid) {
+            toggleSessionArchive(sid);
+        }
+    });
+
     els.btnModelPicker?.addEventListener("click", e => {
         e.stopPropagation();
         toggleModelPickerMenu();
@@ -2444,6 +2678,14 @@
         fetchSessionWindow(false);
     });
 
+    els.chatMenuArchive?.addEventListener("click", () => {
+        const sid = state.activeSessionId;
+        closeAllPopovers();
+        if (sid) {
+            toggleSessionArchive(sid);
+        }
+    });
+
     for (const pill of els.windowLimitPills) {
         pill.addEventListener("click", () => {
             const nextLimit = Number(pill.dataset.msgLimit || 12);
@@ -2466,8 +2708,10 @@
     els.btnCancelModel?.addEventListener("click", () => els.modelDialog?.close());
     els.modelForm?.addEventListener("submit", submitCustomModel);
 
+    els.btnToggleArchived?.addEventListener("click", toggleShowArchived);
     els.btnRefreshSessions?.addEventListener("click", () => loadSessions(false));
     els.btnLoadOlder?.addEventListener("click", loadOlderMessages);
+    els.btnAbortSession?.addEventListener("click", abortActiveSession);
 
     els.composerInput?.addEventListener("input", autoGrowComposer);
     els.composerInput?.addEventListener("keydown", e => {
@@ -2557,6 +2801,7 @@
 
     // Initial boot
     syncThemeColorMeta(document.documentElement.dataset.theme || "dark");
+    syncArchivedToggleButton();
     scheduleNextPoll();
     loadSessions(false);
 })();
