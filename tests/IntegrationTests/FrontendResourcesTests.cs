@@ -15,4 +15,13 @@ public class FrontendResourcesTests : TestBase
         Assert.AreEqual(contentType, response.Content.Headers.ContentType?.MediaType);
         Assert.IsGreaterThan(0, (await response.Content.ReadAsByteArrayAsync()).Length);
     }
+
+    [TestMethod]
+    public async Task ServesSharedMarkdownUiBundle()
+    {
+        var response = await Http.GetAsync("/node_modules/@aiursoft/uistack-markdown-ui/dist/index.global.js");
+        response.EnsureSuccessStatusCode();
+        Assert.AreEqual("text/javascript", response.Content.Headers.ContentType?.MediaType);
+        Assert.IsGreaterThan(0, (await response.Content.ReadAsByteArrayAsync()).Length);
+    }
 }

@@ -6,10 +6,12 @@
   "license": "MIT",
   "dependencies": {
     "@aiursoft/uistack": "^2.0.47",
+    "@aiursoft/uistack-markdown-ui": "1.2.35",
     "dropify": "^0.2.2"
   },
   "keep": {
     "@aiursoft/uistack": "dist",
+    "@aiursoft/uistack-markdown-ui": "dist",
     "dropify": "dist"
   },
   "scripts": {

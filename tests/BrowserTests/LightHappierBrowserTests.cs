@@ -64,7 +64,7 @@ public class LightHappierBrowserTests : BrowserTestBase
         await form.Locator("button[type=submit]").ClickAsync();
         await Expect(Page).ToHaveURLAsync(new Regex(@"\/(?:#session=.*)?$"));
 
-        // Verify zero UiStack assets were requested by the handcrafted console
+        // Verify zero heavy UiStack AdminKit assets were requested by the handcrafted console
         Assert.IsFalse(
             homeAssetPaths.Any(p => p.StartsWith("/node_modules/@aiursoft/uistack/", StringComparison.OrdinalIgnoreCase)),
             "Home console must not load any UiStack framework assets.");
@@ -73,8 +73,19 @@ public class LightHappierBrowserTests : BrowserTestBase
         await Expect(Page.Locator("#session-list .session-item").First).ToContainTextAsync("Build Aiursoft.LightHappier");
         await Expect(Page.Locator("#chat-title")).ToHaveTextAsync("Build Aiursoft.LightHappier");
 
-        // 2. Last N messages, collapsed tool summary, and <options> chips
+        // 2. Last N messages, collapsed tool summary, rich @aiursoft/uistack-markdown-ui GFM rendering, and <options> chips
         await Expect(Page.Locator(".tool-pill-line")).ToContainTextAsync("run_command \u00d72");
+        var mdBody = Page.Locator(".msg-row-agent .msg-body.markdown-content").First;
+        await Expect(mdBody.Locator("h3")).ToHaveTextAsync("Root Cause Analysis");
+        await Expect(mdBody.Locator(".lh-table-wrap table.lh-md-table")).ToContainTextAsync("~2 KB");
+        await Expect(mdBody.Locator(".lh-code-block .lh-code-lang")).ToHaveTextAsync("csharp");
+        await Expect(mdBody.Locator(".lh-code-block .lh-code-copy")).ToHaveTextAsync("Copy");
+        await Expect(mdBody.Locator("code.hljs.language-csharp .hljs-keyword").First).ToHaveTextAsync("public");
+        await Expect(mdBody.Locator(".lh-file-ref")).ToHaveTextAsync("HappierService.cs");
+        await Expect(mdBody.Locator(".lh-file-ref")).ToHaveAttributeAsync(
+            "data-file-path",
+            new Regex(@"HappierService\.cs:L120$"));
+
         var runTestsChip = Page.Locator(".option-chip", new() { HasTextString = "Run tests" });
         await Expect(runTestsChip).ToBeVisibleAsync();
 
