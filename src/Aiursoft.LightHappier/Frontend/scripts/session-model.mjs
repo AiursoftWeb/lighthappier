@@ -1,5 +1,19 @@
 import { state } from "./context.mjs";
 
+const INACTIVE_ORDERING_BUCKET_MS = 5 * 60_000;
+
+function compareIdsOrdinal(a, b) {
+    const idA = String(a || "");
+    const idB = String(b || "");
+    return idA < idB ? -1 : (idA > idB ? 1 : 0);
+}
+
+function getInactiveUpdatedBucket(meaningfulActivityAt) {
+    return typeof meaningfulActivityAt === "number" && meaningfulActivityAt > 0
+        ? Math.floor(meaningfulActivityAt / INACTIVE_ORDERING_BUCKET_MS)
+        : 0;
+}
+
 export function rememberSessionModels(session) {
     if (!session || !Array.isArray(session.availableModels) || session.availableModels.length === 0) {
         return;
@@ -22,27 +36,6 @@ export function resolveAvailableModels(session) {
         return state.spawnModelsByBackend[backendKey];
     }
     return [];
-}
-
-export function getAttentionRank(attentionState) {
-    switch (attentionState) {
-        case "action":
-            return 0;
-        case "permission":
-            return 1;
-        case "failed":
-            return 2;
-        case "working":
-            return 3;
-        case "ready":
-            return 4;
-        case "unread":
-            return 5;
-        case "pending":
-            return 6;
-        default:
-            return 10;
-    }
 }
 
 export function getSectionRank(section) {
@@ -83,7 +76,7 @@ export function normalizeSession(s) {
     const archived = Boolean(s.archived);
     const pinned = !archived && Boolean(s.pinned);
     const section = archived ? "archived" : (pinned ? "pinned" : (s.active ? "active" : "inactive"));
-    const meaningfulActivityAt = s.meaningfulActivityAt || Math.max(s.updatedAt || 0, s.createdAt || 0);
+    const meaningfulActivityAt = s.meaningfulActivityAt || s.createdAt || s.updatedAt || 0;
     const attentionState = archived ? "quiet" : (s.attentionState || (s.thinking ? "working" : "quiet"));
     const normalized = {
         ...s,
@@ -116,34 +109,30 @@ export function sortSessionsInPlace() {
             if (archDiff !== 0) {
                 return archDiff;
             }
-            return (b.createdAt || 0) - (a.createdAt || 0);
-        }
-
-        const rankA = getAttentionRank(a.attentionState);
-        const rankB = getAttentionRank(b.attentionState);
-        if (rankA !== rankB) {
-            return rankA - rankB;
+            const createdDiff = (b.createdAt || 0) - (a.createdAt || 0);
+            return createdDiff !== 0 ? createdDiff : compareIdsOrdinal(a.id, b.id);
         }
 
         if (a.section === "pinned") {
-            if (rankA < 10) {
-                const actDiff = (b.meaningfulActivityAt || 0) - (a.meaningfulActivityAt || 0);
-                if (actDiff !== 0) {
-                    return actDiff;
-                }
-            }
             const orderA = typeof a.pinnedOrder === "number" ? a.pinnedOrder : Number.MAX_SAFE_INTEGER;
             const orderB = typeof b.pinnedOrder === "number" ? b.pinnedOrder : Number.MAX_SAFE_INTEGER;
             if (orderA !== orderB) {
                 return orderA - orderB;
             }
-            return (b.meaningfulActivityAt || 0) - (a.meaningfulActivityAt || 0);
+            const createdDiff = (b.createdAt || 0) - (a.createdAt || 0);
+            return createdDiff !== 0 ? createdDiff : compareIdsOrdinal(a.id, b.id);
         }
 
-        const actDiff = (b.meaningfulActivityAt || 0) - (a.meaningfulActivityAt || 0);
-        if (actDiff !== 0) {
-            return actDiff;
+        if (a.section === "active") {
+            const createdDiff = (b.createdAt || 0) - (a.createdAt || 0);
+            return createdDiff !== 0 ? createdDiff : compareIdsOrdinal(a.id, b.id);
         }
-        return (b.createdAt || 0) - (a.createdAt || 0);
+
+        const bucketDiff = getInactiveUpdatedBucket(b.meaningfulActivityAt) - getInactiveUpdatedBucket(a.meaningfulActivityAt);
+        if (bucketDiff !== 0) {
+            return bucketDiff;
+        }
+        const createdDiff = (b.createdAt || 0) - (a.createdAt || 0);
+        return createdDiff !== 0 ? createdDiff : compareIdsOrdinal(a.id, b.id);
     });
 }

@@ -25,7 +25,7 @@ public sealed partial class FakeHappierRelayServer : IAsyncDisposable
         public bool HasRuntimeIssue { get; set; }
         public string? RuntimeActivityState { get; set; }
         public int? RuntimeActivityActiveCount { get; set; }
-        public long CreatedAt { get; init; }
+        public long CreatedAt { get; set; }
         public long UpdatedAt { get; set; }
         public long? MeaningfulActivityAt { get; set; }
         public long? ArchivedAt { get; set; }
@@ -130,7 +130,8 @@ public sealed partial class FakeHappierRelayServer : IAsyncDisposable
         int? lastViewedSessionSeq = 3,
         long? meaningfulActivityAt = null,
         int pendingPermissionRequestCount = 0,
-        bool hasRuntimeIssue = false)
+        bool hasRuntimeIssue = false,
+        long? createdAt = null)
     {
         var record = CreateSessionRecord(
             id: id,
@@ -142,6 +143,11 @@ public sealed partial class FakeHappierRelayServer : IAsyncDisposable
         record.Seq = seq;
         record.LatestTurnStatus = latestTurnStatus;
         record.LastViewedSessionSeq = lastViewedSessionSeq;
+        if (createdAt.HasValue)
+        {
+            record.CreatedAt = createdAt.Value;
+        }
+
         if (meaningfulActivityAt.HasValue)
         {
             record.MeaningfulActivityAt = meaningfulActivityAt.Value;

@@ -239,7 +239,8 @@ public class HappierApiControllerTests : TestBase
         // Explicit orderEntries puts sess-pin-quiet-a ahead of sess-pin-quiet-b despite sortKey
         _fakeRelay.ExplicitPinnedOrder.AddRange(["sess-pin-quiet-a", "sess-pin-quiet-b", "sess-pin-ready"]);
 
-        // Seed ACTIVE attention rows (permission > working > ready > quiet)
+        // Seed ACTIVE rows with deterministic CreatedAt (upstream default: attentionPromotion=off, ordered by CreatedAt desc)
+        _fakeRelay.GetSession("sess-active").CreatedAt = now - 100_000;
         _fakeRelay.UpsertCustomSession(
             id: "sess-working",
             title: "Active Working Agent",
@@ -250,7 +251,8 @@ public class HappierApiControllerTests : TestBase
             latestTurnStatus: "running",
             seq: 6,
             lastViewedSessionSeq: 6,
-            meaningfulActivityAt: now - 30_000);
+            meaningfulActivityAt: now - 30_000,
+            createdAt: now - 200_000);
         _fakeRelay.UpsertCustomSession(
             id: "sess-perm",
             title: "Active Needs Permission",
@@ -262,7 +264,8 @@ public class HappierApiControllerTests : TestBase
             seq: 5,
             lastViewedSessionSeq: 5,
             meaningfulActivityAt: now - 40_000,
-            pendingPermissionRequestCount: 2);
+            pendingPermissionRequestCount: 2,
+            createdAt: now - 300_000);
         _fakeRelay.UpsertCustomSession(
             id: "sess-active-quiet",
             title: "Active Already Read",
@@ -273,9 +276,12 @@ public class HappierApiControllerTests : TestBase
             latestTurnStatus: "completed",
             seq: 7,
             lastViewedSessionSeq: 7,
-            meaningfulActivityAt: now + 5_000);
+            meaningfulActivityAt: now + 5_000,
+            createdAt: now - 400_000);
 
-        // Seed INACTIVE failed row (must float above quiet sess-idle inside INACTIVE)
+        // Seed INACTIVE failed row in an older 5-minute activity bucket than sess-idle (dots must NOT reorder rows)
+        _fakeRelay.GetSession("sess-idle").CreatedAt = now - 600_000;
+        _fakeRelay.GetSession("sess-idle").MeaningfulActivityAt = now - 30_000;
         _fakeRelay.UpsertCustomSession(
             id: "sess-failed",
             title: "Inactive Runtime Failure",
@@ -286,34 +292,34 @@ public class HappierApiControllerTests : TestBase
             latestTurnStatus: "completed",
             seq: 4,
             lastViewedSessionSeq: 4,
-            meaningfulActivityAt: now - 500_000,
-            hasRuntimeIssue: true);
+            meaningfulActivityAt: now - 900_000,
+            hasRuntimeIssue: true,
+            createdAt: now - 800_000);
 
         await LoginAsAdmin();
         var csrf = await GetAntiCsrfToken("/");
 
-        // 1. Verify grouping (PINNED -> ACTIVE -> INACTIVE) and dot-first ordering within each section
+        // 1. Verify grouping (PINNED -> ACTIVE -> INACTIVE) and upstream-aligned stable ordering (no dot-driven jumping!)
         var listResp = await Http.GetAsync("/api/happier/sessions?limit=60");
         listResp.EnsureSuccessStatusCode();
         var listRaw = await listResp.Content.ReadAsStringAsync();
         Assert.IsLessThan(5120, Encoding.UTF8.GetByteCount(listRaw), "9-session list JSON must stay under 5 KB.");
 
         var listDto = JsonConvert.DeserializeObject<HappierSessionListResponse>(listRaw)!;
+        var expectedStableOrder = new[]
+        {
+            "sess-pin-quiet-a",
+            "sess-pin-quiet-b",
+            "sess-pin-ready",
+            "sess-active",
+            "sess-working",
+            "sess-perm",
+            "sess-active-quiet",
+            "sess-idle",
+            "sess-failed"
+        };
         var ids = listDto.Sessions.Select(s => s.Id).ToArray();
-        CollectionAssert.AreEqual(
-            new[]
-            {
-                "sess-pin-ready",
-                "sess-pin-quiet-a",
-                "sess-pin-quiet-b",
-                "sess-perm",
-                "sess-working",
-                "sess-active",
-                "sess-active-quiet",
-                "sess-failed",
-                "sess-idle"
-            },
-            ids);
+        CollectionAssert.AreEqual(expectedStableOrder, ids);
 
         var byId = listDto.Sessions.ToDictionary(s => s.Id, StringComparer.Ordinal);
         Assert.AreEqual("pinned", byId["sess-pin-ready"].Section);
@@ -366,6 +372,10 @@ public class HappierApiControllerTests : TestBase
         var sessActiveAfterRead = afterReadList.Sessions.Single(s => s.Id == "sess-active");
         Assert.AreEqual("quiet", sessActiveAfterRead.AttentionState);
         Assert.IsFalse(sessActiveAfterRead.HasUnread);
+        CollectionAssert.AreEqual(
+            expectedStableOrder,
+            afterReadList.Sessions.Select(s => s.Id).ToArray(),
+            "Marking a green ready session as read must NEVER change sidebar row order.");
 
         using (var markUnreadReq = new HttpRequestMessage(HttpMethod.Post, "/api/happier/sessions/sess-active/read-state"))
         {
@@ -380,6 +390,10 @@ public class HappierApiControllerTests : TestBase
         var sessActiveAfterUnread = afterUnreadList.Sessions.Single(s => s.Id == "sess-active");
         Assert.AreEqual("ready", sessActiveAfterUnread.AttentionState);
         Assert.IsTrue(sessActiveAfterUnread.HasUnread);
+        CollectionAssert.AreEqual(
+            expectedStableOrder,
+            afterUnreadList.Sessions.Select(s => s.Id).ToArray(),
+            "Marking a session as unread must NEVER change sidebar row order.");
 
         // 3. Two-way Pin & Unpin Sync (no duplicate rows across PINNED and INACTIVE)
         using (var pinReq = new HttpRequestMessage(HttpMethod.Post, "/api/happier/sessions/sess-idle/pin"))
