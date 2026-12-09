@@ -18,14 +18,8 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Active" xml:space="preserve">
-    <value>Активна</value>
-  </data>
   <data name="Admin Console" xml:space="preserve">
     <value>Адміністративна консоль</value>
-  </data>
-  <data name="Agent Backend" xml:space="preserve">
-    <value>Бекенд агента</value>
   </data>
   <data name="Agent is thinking..." xml:space="preserve">
     <value>Агент думає...</value>
@@ -33,14 +27,8 @@
   <data name="Back to sessions" xml:space="preserve">
     <value>Повернутися до сесій</value>
   </data>
-  <data name="Cancel" xml:space="preserve">
-    <value>Скасувати</value>
-  </data>
   <data name="Clear search" xml:space="preserve">
     <value>Очистити пошук</value>
-  </data>
-  <data name="Close" xml:space="preserve">
-    <value>Закрити</value>
   </data>
   <data name="Configure in Global Settings" xml:space="preserve">
     <value>Налаштувати в глобальних налаштуваннях</value>
@@ -48,32 +36,11 @@
   <data name="Connect to your Happier sessions over mobile or low-bandwidth links in kilobytes instead of megabytes." xml:space="preserve">
     <value>Підключайтеся до своїх сесій Happier через мобільні або канали з низькою пропускною здатністю в кілобайтах, а не в мегабайтах.</value>
   </data>
-  <data name="Create Session" xml:space="preserve">
-    <value>Створити сесію</value>
-  </data>
-  <data name="Enter session title..." xml:space="preserve">
-    <value>Введіть назву сесії...</value>
-  </data>
-  <data name="Failed" xml:space="preserve">
-    <value>Помилка</value>
-  </data>
   <data name="Filter sessions..." xml:space="preserve">
     <value>Фільтрувати сесії...</value>
   </data>
-  <data name="First Message (Optional)" xml:space="preserve">
-    <value>Перше повідомлення (необов&apos;язково)</value>
-  </data>
   <data name="Happier access.key is not configured yet." xml:space="preserve">
     <value>Happier access.key ще не налаштовано.</value>
-  </data>
-  <data name="Idle" xml:space="preserve">
-    <value>Бездіяльність</value>
-  </data>
-  <data name="Inactive" xml:space="preserve">
-    <value>Неактивні</value>
-  </data>
-  <data name="Last" xml:space="preserve">
-    <value>Останні</value>
   </data>
   <data name="Load older messages" xml:space="preserve">
     <value>Завантажити старіші повідомлення</value>
@@ -81,83 +48,26 @@
   <data name="Loading sessions..." xml:space="preserve">
     <value>Завантаження сесій...</value>
   </data>
-  <data name="Machine" xml:space="preserve">
-    <value>Машина</value>
-  </data>
-  <data name="Mark as read" xml:space="preserve">
-    <value>Позначити як прочитане</value>
-  </data>
-  <data name="Mark as unread" xml:space="preserve">
-    <value>Позначити як непрочитане</value>
-  </data>
-  <data name="Needs attention" xml:space="preserve">
-    <value>Потребує уваги</value>
-  </data>
   <data name="New" xml:space="preserve">
     <value>Нове</value>
-  </data>
-  <data name="New Happier Session" xml:space="preserve">
-    <value>Нова щасливіша сесія</value>
   </data>
   <data name="New Session" xml:space="preserve">
     <value>Нова сесія</value>
   </data>
-  <data name="No machines found" xml:space="preserve">
-    <value>Не знайдено машин</value>
-  </data>
-  <data name="No messages in this window yet." xml:space="preserve">
-    <value>Поки немає повідомлень у цьому вікні.</value>
-  </data>
-  <data name="No sessions found." xml:space="preserve">
-    <value>Сесій не знайдено.</value>
-  </data>
-  <data name="Number of recent messages" xml:space="preserve">
-    <value>Кількість останніх повідомлень</value>
-  </data>
   <data name="Only the last few messages are fetched on demand — zero agentState bloat." xml:space="preserve">
     <value>Завантажуються лише останні кілька повідомлень за запитом — нульове роздування agentState.</value>
-  </data>
-  <data name="Optional prompt to kick off right away..." xml:space="preserve">
-    <value>Необов&apos;язковий запит для негайного запуску...</value>
-  </data>
-  <data name="Permission Mode" xml:space="preserve">
-    <value>Режим дозволів</value>
   </data>
   <data name="Permission Required" xml:space="preserve">
     <value>Потрібні дозволи</value>
   </data>
-  <data name="Pin session" xml:space="preserve">
-    <value>Закріпити сесію</value>
-  </data>
-  <data name="Pinned" xml:space="preserve">
-    <value>Закріплені</value>
-  </data>
-  <data name="Queued" xml:space="preserve">
-    <value>У черзі</value>
-  </data>
   <data name="Quick Reply" xml:space="preserve">
     <value>Швидка відповідь</value>
-  </data>
-  <data name="Ready for review" xml:space="preserve">
-    <value>Готово до перегляду</value>
   </data>
   <data name="Recent Messages" xml:space="preserve">
     <value>Останні повідомлення</value>
   </data>
-  <data name="Refresh messages" xml:space="preserve">
-    <value>Оновити повідомлення</value>
-  </data>
   <data name="Refresh sessions" xml:space="preserve">
     <value>Оновити сесії</value>
-  </data>
-  <data name="Rename session" xml:space="preserve">
-    <value>Перейменувати сесію</value>
-  </data>
-  <data name="Save" xml:space="preserve">
-    <value>Зберегти</value>
-  </data>
-  <data name="Saving..." xml:space="preserve">
-    <value>Збереження...</value>
   </data>
   <data name="Select a session or start a new one" xml:space="preserve">
     <value>Оберіть сесію або розпочніть нову</value>
@@ -168,14 +78,8 @@
   <data name="Send a message... (Enter to send, Shift+Enter for newline)" xml:space="preserve">
     <value>Надіслати повідомлення... (Enter для відправлення, Shift+Enter для нового рядка)</value>
   </data>
-  <data name="Sending..." xml:space="preserve">
-    <value>Надсилання...</value>
-  </data>
   <data name="Session List" xml:space="preserve">
     <value>Список сесій</value>
-  </data>
-  <data name="Session Title" xml:space="preserve">
-    <value>Назва сесії</value>
   </data>
   <data name="Session actions" xml:space="preserve">
     <value>Дії сесії</value>
@@ -192,32 +96,11 @@
   <data name="Signed in as" xml:space="preserve">
     <value>Увійдено як</value>
   </data>
-  <data name="Spawning..." xml:space="preserve">
-    <value>Створення...</value>
-  </data>
   <data name="Start New Session" xml:space="preserve">
     <value>Розпочати нову сесію</value>
   </data>
-  <data name="Toggle theme" xml:space="preserve">
-    <value>Перемкнути тему</value>
-  </data>
-  <data name="Tools" xml:space="preserve">
-    <value>Інструменти</value>
-  </data>
-  <data name="Total API payload transferred in this tab" xml:space="preserve">
-    <value>Загальний обсяг API-даних, переданих у цій вкладці</value>
-  </data>
   <data name="Ultra-Light Web Console" xml:space="preserve">
     <value>Надлегка веб-консоль</value>
-  </data>
-  <data name="Unpin session" xml:space="preserve">
-    <value>Зняти закріплення сесії</value>
-  </data>
-  <data name="Working" xml:space="preserve">
-    <value>Працює</value>
-  </data>
-  <data name="Workspace Directory" xml:space="preserve">
-    <value>Каталог робочої області</value>
   </data>
   <data name="Your account needs the TalkWithHappier permission to access Happier sessions." xml:space="preserve">
     <value>Вашому обліковому запису потрібен дозвіл TalkWithHappier для доступу до сесій Happier.</value>

@@ -21,7 +21,7 @@
     <link id="app-favicon" rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
-    <link rel="stylesheet" href="/styles/lighthappier.css" asp-append-version="true" />
+    <link rel="stylesheet" href="/styles/lighthappier.min.css" asp-append-version="true" />
 </head>
 <body data-mobile-view="list">
 <form id="csrf-form" hidden>@Html.AntiForgeryToken()</form>
@@ -158,7 +158,7 @@ else
                 <div id="chat-empty-state" class="lh-chat-placeholder">
                     <div class="lh-placeholder-card">
                         <h2>@Localizer["Select a session or start a new one"]</h2>
-                        <p>@Localizer["Only the last few messages are fetched on demand \u2014 zero agentState bloat."]</p>
+                        <p>@Localizer["Only the last few messages are fetched on demand — zero agentState bloat."]</p>
                         <button type="button" id="btn-empty-new" class="btn btn-primary">@Localizer["Start New Session"]</button>
                     </div>
                 </div>
@@ -238,274 +238,13 @@ else
             </main>
         </div>
 
-        <div id="topbar-menu" class="lh-action-menu lh-topbar-menu" role="menu" hidden>
-            <button type="button" id="btn-theme-toggle" class="lh-action-menu-item" role="menuitem">
-                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
-                <span>@Localizer["Toggle theme"]</span>
-            </button>
-            <a class="lh-action-menu-item" role="menuitem" href="/Dashboard/Index">
-                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
-                <span>@Localizer["Admin Console"]</span>
-            </a>
-            <div class="lh-menu-divider" role="separator"></div>
-            <a class="lh-action-menu-item" role="menuitem" href="/Account/LogOff">
-                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-                <span class="lh-menu-item-grow">@Localizer["Sign out"]</span>
-                <span class="lh-menu-item-hint">@Model.UserDisplayName</span>
-            </a>
-        </div>
-
-        <div id="row-action-menu" class="lh-action-menu" role="menu" hidden>
-            <button type="button" id="menu-btn-rename" class="lh-action-menu-item" role="menuitem">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-                <span id="menu-label-rename">@Localizer["Rename session"]</span>
-            </button>
-            <button type="button" id="menu-btn-pin" class="lh-action-menu-item" role="menuitem">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 1 1 0 0 0 1-1V4a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v1a1 1 0 0 0 1 1 1 1 0 0 1 1 1z"/></svg>
-                <span id="menu-label-pin">@Localizer["Pin session"]</span>
-            </button>
-            <button type="button" id="menu-btn-read" class="lh-action-menu-item" role="menuitem">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/></svg>
-                <span id="menu-label-read">@Localizer["Mark as unread"]</span>
-            </button>
-            <div class="lh-menu-divider" role="separator"></div>
-            <button type="button" id="menu-btn-archive" class="lh-action-menu-item" role="menuitem">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="5" rx="1"/><path d="M4 9v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9"/><path d="M10 13h4"/></svg>
-                <span id="menu-label-archive">@Localizer["Archive session"]</span>
-            </button>
-        </div>
-
-        <div id="chat-action-menu" class="lh-action-menu lh-chat-menu" role="menu" hidden>
-            <button type="button" id="chat-menu-rename" class="lh-action-menu-item" role="menuitem">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-                <span>@Localizer["Rename session"]</span>
-            </button>
-            <button type="button" id="chat-menu-pin" class="lh-action-menu-item" role="menuitem">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 1 1 0 0 0 1-1V4a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v1a1 1 0 0 0 1 1 1 1 0 0 1 1 1z"/></svg>
-                <span id="chat-menu-label-pin">@Localizer["Pin session"]</span>
-            </button>
-            <button type="button" id="chat-menu-read" class="lh-action-menu-item" role="menuitem">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/></svg>
-                <span id="chat-menu-label-read">@Localizer["Mark as unread"]</span>
-            </button>
-            <button type="button" id="chat-menu-refresh" class="lh-action-menu-item" role="menuitem">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
-                <span>@Localizer["Refresh messages"]</span>
-            </button>
-            <button type="button" id="chat-menu-archive" class="lh-action-menu-item" role="menuitem">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="5" rx="1"/><path d="M4 9v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9"/><path d="M10 13h4"/></svg>
-                <span id="chat-menu-label-archive">@Localizer["Archive session"]</span>
-            </button>
-            <div class="lh-menu-divider" role="separator"></div>
-            <div class="lh-window-section">
-                <span class="lh-window-label">@Localizer["Recent messages"]</span>
-                <div class="lh-window-pills" role="group" aria-label="@Localizer["Number of recent messages"]">
-                    <button type="button" class="lh-window-pill" data-msg-limit="8">8</button>
-                    <button type="button" class="lh-window-pill is-active" data-msg-limit="12">12</button>
-                    <button type="button" class="lh-window-pill" data-msg-limit="25">25</button>
-                    <button type="button" class="lh-window-pill" data-msg-limit="40">40</button>
-                </div>
-            </div>
-        </div>
-
-        <div id="session-info-popover" class="lh-action-menu lh-info-popover" role="dialog" aria-label="@Localizer["Session details"]" hidden>
-            <div class="lh-info-row">
-                <span class="lh-info-label">@Localizer["Status"]</span>
-                <span id="info-status" class="lh-info-val">&mdash;</span>
-            </div>
-            <div class="lh-info-row">
-                <span class="lh-info-label">@Localizer["Backend"]</span>
-                <span id="info-backend" class="lh-info-val">&mdash;</span>
-            </div>
-            <div class="lh-info-row">
-                <span class="lh-info-label">@Localizer["Model"]</span>
-                <span id="info-model" class="lh-info-val">&mdash;</span>
-            </div>
-            <div id="info-row-host" class="lh-info-row">
-                <span class="lh-info-label">@Localizer["Machine"]</span>
-                <span id="info-host" class="lh-info-val">&mdash;</span>
-            </div>
-            <div id="info-row-path" class="lh-info-row lh-info-row-stack">
-                <div class="lh-info-row-head">
-                    <span class="lh-info-label">@Localizer["Directory"]</span>
-                    <button type="button" id="btn-copy-info-path" class="lh-info-copy-btn">@Localizer["Copy"]</button>
-                </div>
-                <code id="info-path" class="lh-info-code">&mdash;</code>
-            </div>
-            <div class="lh-info-row lh-info-row-stack">
-                <div class="lh-info-row-head">
-                    <span class="lh-info-label">@Localizer["Session ID"]</span>
-                    <button type="button" id="btn-copy-info-id" class="lh-info-copy-btn">@Localizer["Copy"]</button>
-                </div>
-                <code id="info-session-id" class="lh-info-code">&mdash;</code>
-            </div>
-            <div class="lh-menu-divider" role="separator"></div>
-            <div class="lh-info-row">
-                <span class="lh-info-label">@Localizer["Tab Traffic"]</span>
-                <span id="net-badge" class="lh-net-badge" title="@Localizer["Total API payload transferred in this tab"]">0.0 KB</span>
-            </div>
-        </div>
-
-        <div id="model-picker-menu" class="lh-action-menu lh-model-menu" role="menu" hidden></div>
-
-        <dialog id="rename-dialog" class="lh-dialog">
-            <form id="rename-form" method="dialog" class="lh-dialog-card">
-                <div class="lh-dialog-header">
-                    <h3>@Localizer["Rename Session"]</h3>
-                    <button type="button" id="btn-close-rename" class="icon-btn" aria-label="@Localizer["Close"]">&#10005;</button>
-                </div>
-                <div class="lh-dialog-body">
-                    <label class="lh-field">
-                        <span>@Localizer["Session Title"]</span>
-                        <input type="text"
-                               id="rename-title-input"
-                               class="lh-input"
-                               maxlength="512"
-                               placeholder="@Localizer["Enter session title..."]"
-                               required />
-                    </label>
-                </div>
-                <div class="lh-dialog-footer">
-                    <button type="button" id="btn-cancel-rename" class="btn btn-ghost">@Localizer["Cancel"]</button>
-                    <button type="submit" id="btn-submit-rename" class="btn btn-primary">@Localizer["Save"]</button>
-                </div>
-            </form>
-        </dialog>
-
-        <dialog id="model-dialog" class="lh-dialog">
-            <form id="model-form" method="dialog" class="lh-dialog-card">
-                <div class="lh-dialog-header">
-                    <h3>@Localizer["Switch Runtime Model"]</h3>
-                    <button type="button" id="btn-close-model" class="icon-btn" aria-label="@Localizer["Close"]">&#10005;</button>
-                </div>
-                <div class="lh-dialog-body">
-                    <label class="lh-field">
-                        <span>@Localizer["Model ID"]</span>
-                        <input type="text"
-                               id="custom-model-input"
-                               class="lh-input"
-                               maxlength="128"
-                               placeholder="@Localizer["e.g. carbon, neon, claude-sonnet-4-6 (blank for Default)"]" />
-                    </label>
-                </div>
-                <div class="lh-dialog-footer">
-                    <button type="button" id="btn-cancel-model" class="btn btn-ghost">@Localizer["Cancel"]</button>
-                    <button type="submit" id="btn-submit-model" class="btn btn-primary">@Localizer["Apply"]</button>
-                </div>
-            </form>
-        </dialog>
-
-        <dialog id="spawn-dialog" class="lh-dialog">
-            <form id="spawn-form" method="dialog" class="lh-dialog-card">
-                <div class="lh-dialog-header">
-                    <h3>@Localizer["New Happier Session"]</h3>
-                    <button type="button" id="btn-close-spawn" class="icon-btn" aria-label="@Localizer["Close"]">&#10005;</button>
-                </div>
-                <div class="lh-dialog-body">
-                    <label class="lh-field">
-                        <span>@Localizer["Machine"]</span>
-                        <select id="spawn-machine" class="lh-select" required></select>
-                    </label>
-                    <label class="lh-field">
-                        <span>@Localizer["Workspace Directory"]</span>
-                        <input type="text"
-                               id="spawn-directory"
-                               class="lh-input"
-                               list="recent-dirs-list"
-                               value="@Model.DefaultDirectory"
-                               required />
-                        <datalist id="recent-dirs-list"></datalist>
-                    </label>
-                    <div class="lh-field-grid">
-                        <label class="lh-field">
-                            <span>@Localizer["Agent Backend"]</span>
-                            <select id="spawn-backend" class="lh-select"></select>
-                        </label>
-                        <label class="lh-field">
-                            <span>@Localizer["Permission Mode"]</span>
-                            <select id="spawn-perm" class="lh-select">
-                                <option value="yolo">yolo</option>
-                                <option value="default">default</option>
-                                <option value="safe-yolo">safe-yolo</option>
-                                <option value="read-only">read-only</option>
-                            </select>
-                        </label>
-                    </div>
-                    <label class="lh-field">
-                        <span>@Localizer["Model (Optional)"]</span>
-                        <input type="text"
-                               id="spawn-model"
-                               class="lh-input"
-                               list="spawn-models-list"
-                               maxlength="128"
-                               placeholder="@Localizer["Default (or pick / type e.g. neon, carbon)"]" />
-                        <datalist id="spawn-models-list"></datalist>
-                    </label>
-                    <label class="lh-field">
-                        <span>@Localizer["First Message (Optional)"]</span>
-                        <textarea id="spawn-initial-msg"
-                                  class="lh-textarea"
-                                  rows="3"
-                                  placeholder="@Localizer["Optional prompt to kick off right away..."]"></textarea>
-                    </label>
-                </div>
-                <div class="lh-dialog-footer">
-                    <button type="button" id="btn-cancel-spawn" class="btn btn-ghost">@Localizer["Cancel"]</button>
-                    <button type="submit" id="btn-submit-spawn" class="btn btn-primary">@Localizer["Create Session"]</button>
-                </div>
-            </form>
-        </dialog>
-
-        <div id="loc-data"
-             hidden
-             data-no-sessions="@Localizer["No sessions found."]"
-             data-no-messages="@Localizer["No messages in this window yet."]"
-             data-section-pinned="@Localizer["Pinned"]"
-             data-section-active="@Localizer["Active"]"
-             data-section-inactive="@Localizer["Inactive"]"
-             data-section-archived="@Localizer["Archived"]"
-             data-pin-session="@Localizer["Pin session"]"
-             data-unpin-session="@Localizer["Unpin session"]"
-             data-rename-session="@Localizer["Rename session"]"
-             data-archive-session="@Localizer["Archive session"]"
-             data-unarchive-session="@Localizer["Unarchive session"]"
-             data-show-archived="@Localizer["Show archived sessions"]"
-             data-hide-archived="@Localizer["Hide archived sessions"]"
-             data-mark-read="@Localizer["Mark as read"]"
-             data-mark-unread="@Localizer["Mark as unread"]"
-             data-more-actions="@Localizer["Session actions"]"
-             data-status-thinking="@Localizer["Working"]"
-             data-status-ready="@Localizer["Ready for review"]"
-             data-status-online="@Localizer["Active"]"
-             data-status-idle="@Localizer["Idle"]"
-             data-status-archived="@Localizer["Archived"]"
-             data-status-attention="@Localizer["Needs attention"]"
-             data-status-failed="@Localizer["Failed"]"
-             data-stop="@Localizer["Stop"]"
-             data-stopping="@Localizer["Stopping..."]"
-             data-queued="@Localizer["Queued"]"
-             data-sending="@Localizer["Sending..."]"
-             data-saving="@Localizer["Saving..."]"
-             data-save="@Localizer["Save"]"
-             data-spawning="@Localizer["Spawning..."]"
-             data-create-session="@Localizer["Create Session"]"
-             data-tools-prefix="@Localizer["Tools"]"
-             data-no-machines="@Localizer["No machines found"]"
-             data-copy="@Localizer["Copy"]"
-             data-copied="@Localizer["Copied"]"
-             data-model-default="@Localizer["Default"]"
-             data-model-default-desc="@Localizer["Use backend default model"]"
-             data-model-custom="@Localizer["Custom model..."]"
-             data-model-switching="@Localizer["Switching..."]"
-             data-model-pending="@Localizer["Applying on runner"]"
-             data-switch-model="@Localizer["Switch runtime model"]"
-             data-apply="@Localizer["Apply"]"
-             data-offline="@Localizer["Offline — waiting for connection"]"
-             data-net-tooltip="@Localizer["Total API payload transferred in this tab"]"></div>
+        <partial name="_Popovers" model="Model" />
+        <partial name="_Dialogs" model="Model" />
+        <partial name="_LocalizationData" />
     </div>
 
     <script id="lh-markdown-ui-script" src="~/node_modules/@@aiursoft/uistack-markdown-ui/dist/index.global.js" asp-append-version="true" async></script>
-    <script src="/scripts/lighthappier.js" asp-append-version="true" defer></script>
+    <script src="/scripts/lighthappier.min.js" asp-append-version="true" defer></script>
 }
 </body>
 </html>

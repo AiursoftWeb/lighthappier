@@ -18,14 +18,8 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Active" xml:space="preserve">
-    <value>Activ</value>
-  </data>
   <data name="Admin Console" xml:space="preserve">
     <value>Consolă de administrare</value>
-  </data>
-  <data name="Agent Backend" xml:space="preserve">
-    <value>Backend agent</value>
   </data>
   <data name="Agent is thinking..." xml:space="preserve">
     <value>Agentul gândește...</value>
@@ -33,14 +27,8 @@
   <data name="Back to sessions" xml:space="preserve">
     <value>Înapoi la sesiuni</value>
   </data>
-  <data name="Cancel" xml:space="preserve">
-    <value>Anulează</value>
-  </data>
   <data name="Clear search" xml:space="preserve">
     <value>Șterge căutarea</value>
-  </data>
-  <data name="Close" xml:space="preserve">
-    <value>Închide</value>
   </data>
   <data name="Configure in Global Settings" xml:space="preserve">
     <value>Configurează în Setările globale</value>
@@ -48,32 +36,11 @@
   <data name="Connect to your Happier sessions over mobile or low-bandwidth links in kilobytes instead of megabytes." xml:space="preserve">
     <value>Conectați-vă la sesiunile Happier prin conexiuni mobile sau cu lățime de bandă redusă, în kilobyte în loc de megabyte.</value>
   </data>
-  <data name="Create Session" xml:space="preserve">
-    <value>Creează sesiune</value>
-  </data>
-  <data name="Enter session title..." xml:space="preserve">
-    <value>Introdu titlul sesiunii...</value>
-  </data>
-  <data name="Failed" xml:space="preserve">
-    <value>Eșuat</value>
-  </data>
   <data name="Filter sessions..." xml:space="preserve">
     <value>Filtrează sesiunile...</value>
   </data>
-  <data name="First Message (Optional)" xml:space="preserve">
-    <value>Prima mesaj (Opțional)</value>
-  </data>
   <data name="Happier access.key is not configured yet." xml:space="preserve">
     <value>Happier access.key nu este configurat încă.</value>
-  </data>
-  <data name="Idle" xml:space="preserve">
-    <value>Inactiv</value>
-  </data>
-  <data name="Inactive" xml:space="preserve">
-    <value>Inactivă</value>
-  </data>
-  <data name="Last" xml:space="preserve">
-    <value>Ultimele</value>
   </data>
   <data name="Load older messages" xml:space="preserve">
     <value>Încarcă mesaje mai vechi</value>
@@ -81,83 +48,26 @@
   <data name="Loading sessions..." xml:space="preserve">
     <value>Se încarcă sesiunile...</value>
   </data>
-  <data name="Machine" xml:space="preserve">
-    <value>Mașină</value>
-  </data>
-  <data name="Mark as read" xml:space="preserve">
-    <value>Marchează ca citit</value>
-  </data>
-  <data name="Mark as unread" xml:space="preserve">
-    <value>Marchează ca necitit</value>
-  </data>
-  <data name="Needs attention" xml:space="preserve">
-    <value>Necesită atenție</value>
-  </data>
   <data name="New" xml:space="preserve">
     <value>Nou</value>
-  </data>
-  <data name="New Happier Session" xml:space="preserve">
-    <value>Sesiune nouă mai fericită</value>
   </data>
   <data name="New Session" xml:space="preserve">
     <value>Sesiune nouă</value>
   </data>
-  <data name="No machines found" xml:space="preserve">
-    <value>Nicio mașină găsită</value>
-  </data>
-  <data name="No messages in this window yet." xml:space="preserve">
-    <value>Nu există încă mesaje în această fereastră.</value>
-  </data>
-  <data name="No sessions found." xml:space="preserve">
-    <value>Nu s-au găsit sesiuni.</value>
-  </data>
-  <data name="Number of recent messages" xml:space="preserve">
-    <value>Numărul de mesaje recente</value>
-  </data>
   <data name="Only the last few messages are fetched on demand — zero agentState bloat." xml:space="preserve">
     <value>Doar ultimele câteva mesaje sunt preludate la cerere — zero umflare a agentState.</value>
-  </data>
-  <data name="Optional prompt to kick off right away..." xml:space="preserve">
-    <value>Prompt opțional pentru a începe imediat...</value>
-  </data>
-  <data name="Permission Mode" xml:space="preserve">
-    <value>Mod de permisiuni</value>
   </data>
   <data name="Permission Required" xml:space="preserve">
     <value>Permisiune necesară</value>
   </data>
-  <data name="Pin session" xml:space="preserve">
-    <value>Fixează sesiunea</value>
-  </data>
-  <data name="Pinned" xml:space="preserve">
-    <value>Fixate</value>
-  </data>
-  <data name="Queued" xml:space="preserve">
-    <value>În coadă</value>
-  </data>
   <data name="Quick Reply" xml:space="preserve">
     <value>Răspuns rapid</value>
-  </data>
-  <data name="Ready for review" xml:space="preserve">
-    <value>Gata de revizuit</value>
   </data>
   <data name="Recent Messages" xml:space="preserve">
     <value>Mesaje recente</value>
   </data>
-  <data name="Refresh messages" xml:space="preserve">
-    <value>Reîmprospătează mesajele</value>
-  </data>
   <data name="Refresh sessions" xml:space="preserve">
     <value>Reîmprospătează sesiunile</value>
-  </data>
-  <data name="Rename session" xml:space="preserve">
-    <value>Redenumește sesiunea</value>
-  </data>
-  <data name="Save" xml:space="preserve">
-    <value>Salvează</value>
-  </data>
-  <data name="Saving..." xml:space="preserve">
-    <value>Se salvează...</value>
   </data>
   <data name="Select a session or start a new one" xml:space="preserve">
     <value>Selectați o sesiune sau începeți una nouă</value>
@@ -168,14 +78,8 @@
   <data name="Send a message... (Enter to send, Shift+Enter for newline)" xml:space="preserve">
     <value>Trimiteți un mesaj... (Enter pentru a trimite, Shift+Enter pentru linie nouă)</value>
   </data>
-  <data name="Sending..." xml:space="preserve">
-    <value>Se trimite...</value>
-  </data>
   <data name="Session List" xml:space="preserve">
     <value>Lista sesiunilor</value>
-  </data>
-  <data name="Session Title" xml:space="preserve">
-    <value>Titlul sesiunii</value>
   </data>
   <data name="Session actions" xml:space="preserve">
     <value>Acțiuni sesiune</value>
@@ -192,32 +96,11 @@
   <data name="Signed in as" xml:space="preserve">
     <value>Autentificat ca</value>
   </data>
-  <data name="Spawning..." xml:space="preserve">
-    <value>Se creează...</value>
-  </data>
   <data name="Start New Session" xml:space="preserve">
     <value>Începe o sesiune nouă</value>
   </data>
-  <data name="Toggle theme" xml:space="preserve">
-    <value>Comută tema</value>
-  </data>
-  <data name="Tools" xml:space="preserve">
-    <value>Unelte</value>
-  </data>
-  <data name="Total API payload transferred in this tab" xml:space="preserve">
-    <value>Total API payload transferred in this tab</value>
-  </data>
   <data name="Ultra-Light Web Console" xml:space="preserve">
     <value>Consolă web ultraligră</value>
-  </data>
-  <data name="Unpin session" xml:space="preserve">
-    <value>Deștampilează sesiunea</value>
-  </data>
-  <data name="Working" xml:space="preserve">
-    <value>Se lucrează</value>
-  </data>
-  <data name="Workspace Directory" xml:space="preserve">
-    <value>Directoriu de lucru</value>
   </data>
   <data name="Your account needs the TalkWithHappier permission to access Happier sessions." xml:space="preserve">
     <value>Contul dumneavoastră are nevoie de permisiunea TalkWithHappier pentru a accesa sesiunile Happier.</value>

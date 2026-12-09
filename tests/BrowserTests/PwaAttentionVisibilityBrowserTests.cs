@@ -1,6 +1,8 @@
 using System.Text.RegularExpressions;
 using static Microsoft.Playwright.Assertions;
 
+using Aiursoft.LightHappier.Tests.FakeRelay;
+
 namespace Aiursoft.LightHappier.Tests.BrowserTests;
 
 [TestClass]

@@ -1,0 +1,90 @@
+.mobile-only {
+    display: none;
+}
+
+/* Touch devices: always show the compact ··· action menu trigger */
+@media (hover: none) {
+    .session-actions {
+        display: inline-flex;
+    }
+}
+
+/* Mobile Layout (< 860px) */
+@media (max-width: 859px) {
+    .lh-sidebar {
+        width: 100%;
+        border-right: none;
+    }
+
+    body[data-mobile-view="list"] .lh-chat-pane {
+        display: none;
+    }
+
+    body[data-mobile-view="list"] #btn-back-sessions {
+        display: none;
+    }
+
+    body[data-mobile-view="chat"] .lh-sidebar {
+        display: none;
+    }
+
+    body[data-mobile-view="chat"] .mobile-only {
+        display: inline-flex;
+    }
+
+    .msg-row {
+        max-width: 95%;
+    }
+
+    .lh-model-pill {
+        max-width: 120px;
+    }
+}
+
+/* PWA Standalone, Safe-Area & Offline Badge Polish */
+.lh-topbar {
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-left: max(12px, env(safe-area-inset-left, 0px));
+    padding-right: max(12px, env(safe-area-inset-right, 0px));
+    height: calc(48px + env(safe-area-inset-top, 0px));
+}
+
+.gate-shell {
+    padding-top: max(24px, env(safe-area-inset-top, 0px));
+    padding-right: max(24px, env(safe-area-inset-right, 0px));
+    padding-bottom: max(24px, env(safe-area-inset-bottom, 0px));
+    padding-left: max(24px, env(safe-area-inset-left, 0px));
+}
+
+.lh-sidebar {
+    padding-left: env(safe-area-inset-left, 0px);
+}
+
+.lh-session-list {
+    padding-bottom: max(8px, env(safe-area-inset-bottom, 0px));
+}
+
+.lh-composer {
+    padding-left: max(14px, env(safe-area-inset-left, 0px));
+    padding-right: max(14px, env(safe-area-inset-right, 0px));
+}
+
+.lh-net-badge.is-offline {
+    border-color: rgba(245, 158, 11, 0.45);
+    background: rgba(245, 158, 11, 0.14);
+    color: var(--dot-warn);
+}
+
+@media (display-mode: standalone) {
+    html,
+    body,
+    .lh-shell {
+        overscroll-behavior-y: none;
+    }
+
+    .lh-session-list,
+    .lh-chat-scroll {
+        overscroll-behavior-y: contain;
+        -webkit-overflow-scrolling: touch;
+    }
+}
