@@ -102,6 +102,9 @@
   <data name="Features a built-in file management system with automatic avatar compression." xml:space="preserve">
     <value>Har ett inbyggt filhanteringssystem med automatisk komprimering av avatarer.</value>
   </data>
+  <data name="Global Settings" xml:space="preserve">
+    <value>Globala inställningar</value>
+  </data>
   <data name="Handle recurring jobs like cleanup and synchronization with a comprehensive GUI for monitoring execution history and logs." xml:space="preserve">
     <value>Hantera återkommande jobb som rengöring och synkronisering med en omfattande GUI för att övervaka utförandehistorik och loggar.</value>
   </data>
@@ -114,6 +117,12 @@
   <data name="Integrated File Management" xml:space="preserve">
     <value>Integrerad filhantering</value>
   </data>
+  <data name="LightHappier Administration" xml:space="preserve">
+    <value>LightHappier Administration</value>
+  </data>
+  <data name="Manage users, roles, OIDC permissions, and upstream Happier connection settings." xml:space="preserve">
+    <value>Hantera användare, roller, OIDC-behörigheter och inställningar för upströmskopplingen till Happier.</value>
+  </data>
   <data name="Models are validated on both client and server sides based on data annotations." xml:space="preserve">
     <value>Modeller valideras på både klient- och serversidan baserat på dataannotationer.</value>
   </data>
@@ -123,8 +132,14 @@
   <data name="Multiple Database Support" xml:space="preserve">
     <value>Stöd för flera databaser</value>
   </data>
+  <data name="Open LightHappier Console" xml:space="preserve">
+    <value>Öppna LightHappier-konsolen</value>
+  </data>
   <data name="OpenID Connect Integration" xml:space="preserve">
     <value>OpenID Connect-integration</value>
+  </data>
+  <data name="Quick Actions" xml:space="preserve">
+    <value>Snabba åtgärder</value>
   </data>
   <data name="RBAC Authorization" xml:space="preserve">
     <value>RBAC-auktorisering</value>
