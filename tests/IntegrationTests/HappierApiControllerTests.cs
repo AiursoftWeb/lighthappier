@@ -497,6 +497,7 @@ public class HappierApiControllerTests : TestBase
         Assert.AreEqual("sess-active", socketMetaCall!.SessionId);
         Assert.AreEqual(2, socketMetaCall.ExpectedVersion);
         Assert.AreEqual(3, socketMetaCall.ResultingVersion);
+        Assert.AreEqual("carbon", socketMetaCall.DecryptedMetadata["modelOverrideV1"]?["modelId"]?.Value<string>());
 
         var updatedPlain = _fakeRelay.GetSession("sess-active").PlainMetadata;
         Assert.AreEqual("carbon", updatedPlain["modelOverrideV1"]?["modelId"]?.Value<string>());
