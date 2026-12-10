@@ -18,11 +18,17 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-  <data name="Admin Console" xml:space="preserve">
+      <data name="Admin Console" xml:space="preserve">
     <value>Administrationskonsol</value>
   </data>
   <data name="Agent is thinking..." xml:space="preserve">
     <value>Agenten tänker...</value>
+  </data>
+  <data name="Applying on runner" xml:space="preserve">
+    <value>Tillämpas på körare</value>
+  </data>
+  <data name="Attach images (paste, drop, or pick)" xml:space="preserve">
+    <value>Bifoga bilder (klistra in, släpp eller välj)</value>
   </data>
   <data name="Back to sessions" xml:space="preserve">
     <value>Tillbaka till sessioner</value>
@@ -36,6 +42,9 @@
   <data name="Connect to your Happier sessions over mobile or low-bandwidth links in kilobytes instead of megabytes." xml:space="preserve">
     <value>Anslut till dina Happier-sessioner via mobil eller länkar med låg båndbredd i kilobyte istället för megabyte.</value>
   </data>
+  <data name="Default" xml:space="preserve">
+    <value>Standard</value>
+  </data>
   <data name="Filter sessions..." xml:space="preserve">
     <value>Filtrera sessioner...</value>
   </data>
@@ -48,11 +57,17 @@
   <data name="Loading sessions..." xml:space="preserve">
     <value>Läser in sessioner...</value>
   </data>
+  <data name="More options" xml:space="preserve">
+    <value>Fler alternativ</value>
+  </data>
   <data name="New" xml:space="preserve">
     <value>Ny</value>
   </data>
   <data name="New Session" xml:space="preserve">
     <value>Ny session</value>
+  </data>
+  <data name="Offline — background polling paused. Changes will sync automatically as soon as your connection returns." xml:space="preserve">
+    <value>Offline — bakgrundsövervakning pausad. Ändringar synkroniseras automatiskt så snart anslutningen återställs.</value>
   </data>
   <data name="Only the last few messages are fetched on demand — zero agentState bloat." xml:space="preserve">
     <value>Endast de senaste meddelandena hämtas vid behov — ingen agentState-uppblåsning.</value>
@@ -75,6 +90,12 @@
   <data name="Send" xml:space="preserve">
     <value>Skicka</value>
   </data>
+  <data name="Send (Ctrl+Enter)" xml:space="preserve">
+    <value>Skicka (Ctrl+Enter)</value>
+  </data>
+  <data name="Send a message or paste screenshot... (Enter for newline, Ctrl+Enter to send)" xml:space="preserve">
+    <value>Skicka ett meddelande eller klistra in en skärmdump... (Enter för ny rad, Ctrl+Enter för att skicka)</value>
+  </data>
   <data name="Send a message... (Enter to send, Shift+Enter for newline)" xml:space="preserve">
     <value>Skicka ett meddelande... (Enter för att skicka, Shift+Enter för ny rad)</value>
   </data>
@@ -84,8 +105,14 @@
   <data name="Session actions" xml:space="preserve">
     <value>Sessionåtgärder</value>
   </data>
+  <data name="Session details" xml:space="preserve">
+    <value>Sessionsdetaljer</value>
+  </data>
   <data name="Sessions" xml:space="preserve">
     <value>Sessioner</value>
+  </data>
+  <data name="Show archived sessions" xml:space="preserve">
+    <value>Visa arkiverade sessioner</value>
   </data>
   <data name="Sign in" xml:space="preserve">
     <value>Logga in</value>
@@ -96,8 +123,20 @@
   <data name="Signed in as" xml:space="preserve">
     <value>Inloggad som</value>
   </data>
+  <data name="Staged image attachments" xml:space="preserve">
+    <value>Inställda bilagda bilder</value>
+  </data>
   <data name="Start New Session" xml:space="preserve">
     <value>Starta ny session</value>
+  </data>
+  <data name="Stop" xml:space="preserve">
+    <value>Stopp</value>
+  </data>
+  <data name="Stop current response" xml:space="preserve">
+    <value>Stoppa nuvarande svar</value>
+  </data>
+  <data name="Switch runtime model" xml:space="preserve">
+    <value>Byt körmodell</value>
   </data>
   <data name="Ultra-Light Web Console" xml:space="preserve">
     <value>Ultra-Lätt Webbkonsol</value>

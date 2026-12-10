@@ -18,11 +18,17 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-  <data name="Admin Console" xml:space="preserve">
+      <data name="Admin Console" xml:space="preserve">
     <value>Consolă de administrare</value>
   </data>
   <data name="Agent is thinking..." xml:space="preserve">
     <value>Agentul gândește...</value>
+  </data>
+  <data name="Applying on runner" xml:space="preserve">
+    <value>Se aplică pe runner</value>
+  </data>
+  <data name="Attach images (paste, drop, or pick)" xml:space="preserve">
+    <value>Atașează imagini (lipiți, glisați sau selectați)</value>
   </data>
   <data name="Back to sessions" xml:space="preserve">
     <value>Înapoi la sesiuni</value>
@@ -36,6 +42,9 @@
   <data name="Connect to your Happier sessions over mobile or low-bandwidth links in kilobytes instead of megabytes." xml:space="preserve">
     <value>Conectați-vă la sesiunile Happier prin conexiuni mobile sau cu lățime de bandă redusă, în kilobyte în loc de megabyte.</value>
   </data>
+  <data name="Default" xml:space="preserve">
+    <value>Implicit</value>
+  </data>
   <data name="Filter sessions..." xml:space="preserve">
     <value>Filtrează sesiunile...</value>
   </data>
@@ -48,11 +57,17 @@
   <data name="Loading sessions..." xml:space="preserve">
     <value>Se încarcă sesiunile...</value>
   </data>
+  <data name="More options" xml:space="preserve">
+    <value>Mai multe opțiuni</value>
+  </data>
   <data name="New" xml:space="preserve">
     <value>Nou</value>
   </data>
   <data name="New Session" xml:space="preserve">
     <value>Sesiune nouă</value>
+  </data>
+  <data name="Offline — background polling paused. Changes will sync automatically as soon as your connection returns." xml:space="preserve">
+    <value>Offline — interogarea în fundal este în pauză. Modificările se vor sincroniza automat de îndată ce conexiunea se va restabili.</value>
   </data>
   <data name="Only the last few messages are fetched on demand — zero agentState bloat." xml:space="preserve">
     <value>Doar ultimele câteva mesaje sunt preludate la cerere — zero umflare a agentState.</value>
@@ -75,6 +90,12 @@
   <data name="Send" xml:space="preserve">
     <value>Trimite</value>
   </data>
+  <data name="Send (Ctrl+Enter)" xml:space="preserve">
+    <value>Trimite (Ctrl+Enter)</value>
+  </data>
+  <data name="Send a message or paste screenshot... (Enter for newline, Ctrl+Enter to send)" xml:space="preserve">
+    <value>Trimite un mesaj sau lipește o captură de ecran... (Enter pentru linie nouă, Ctrl+Enter pentru a trimite)</value>
+  </data>
   <data name="Send a message... (Enter to send, Shift+Enter for newline)" xml:space="preserve">
     <value>Trimiteți un mesaj... (Enter pentru a trimite, Shift+Enter pentru linie nouă)</value>
   </data>
@@ -84,8 +105,14 @@
   <data name="Session actions" xml:space="preserve">
     <value>Acțiuni sesiune</value>
   </data>
+  <data name="Session details" xml:space="preserve">
+    <value>Detalii sesiune</value>
+  </data>
   <data name="Sessions" xml:space="preserve">
     <value>Sesiuni</value>
+  </data>
+  <data name="Show archived sessions" xml:space="preserve">
+    <value>Afișează sesiunile arhivate</value>
   </data>
   <data name="Sign in" xml:space="preserve">
     <value>Autentificare</value>
@@ -96,8 +123,20 @@
   <data name="Signed in as" xml:space="preserve">
     <value>Autentificat ca</value>
   </data>
+  <data name="Staged image attachments" xml:space="preserve">
+    <value>Imagini atașate în așteptare</value>
+  </data>
   <data name="Start New Session" xml:space="preserve">
     <value>Începe o sesiune nouă</value>
+  </data>
+  <data name="Stop" xml:space="preserve">
+    <value>Stop</value>
+  </data>
+  <data name="Stop current response" xml:space="preserve">
+    <value>Oprește răspunsul curent</value>
+  </data>
+  <data name="Switch runtime model" xml:space="preserve">
+    <value>Comută modelul de runtime</value>
   </data>
   <data name="Ultra-Light Web Console" xml:space="preserve">
     <value>Consolă web ultraligră</value>

@@ -21,6 +21,15 @@
       <data name="&quot;Fire-and-forget&quot; support for long-running tasks (like emails or AI), featuring a GUI for queue management, parallel processing, and cancellation." xml:space="preserve">
     <value>Uzun süre çalışan görevler için &quot;fire-and-forget&quot; desteği (e-postalar veya AI gibi), kuyruk yönetimi, paralel işlem ve iptal için grafik arayüzle birlikte.</value>
   </data>
+  <data name="1. Optimal Deployment Topology &amp; Link Bandwidth" xml:space="preserve">
+    <value>1. Optimal Dağıtım Topolojisi ve Bağlantı Bant Genişliği</value>
+  </data>
+  <data name="2. Three-Step Configuration Checklist" xml:space="preserve">
+    <value>2. Üç Aşamalı Yapılandırma Kontrol Listesi</value>
+  </data>
+  <data name="3. How to Get the Best Daily Experience" xml:space="preserve">
+    <value>3. En İyi Günlük Deneyimi Nasıl Alınır</value>
+  </data>
   <data name="A built-in Role-Based Access Control (RBAC) system for fine-grained permission management." xml:space="preserve">
     <value>Hassas izin yönetimi için yerleşik bir Rol Tabanlı Erişim Kontrolü (RBAC) sistemi.</value>
   </data>
@@ -39,8 +48,26 @@
   <data name="AI-Powered Translations" xml:space="preserve">
     <value>Yapay Zeka Destekli Çeviriler</value>
   </data>
+  <data name="Agent is actively thinking" xml:space="preserve">
+    <value>Ajan aktif olarak düşünüyor</value>
+  </data>
   <data name="All dependencies are automatically registered and always available via constructor injection." xml:space="preserve">
     <value>Tüm bağımlılıklar otomatik olarak kaydedilir ve constructor injection yoluyla her zaman kullanılabilir.</value>
+  </data>
+  <data name="All users granted TalkWithHappier share the configured Happier session pool equally. Assign it to your trusted OIDC or local role, and set spawn defaults:" xml:space="preserve">
+    <value>TalkWithHappier yetkisi verilen tüm kullanıcılar, yapılandırılmış Happier oturum havuzunu eşit şekilde paylaşır. Bunu güvenilir OIDC veya yerel rolünüze atayın ve başlatma varsayılanlarını ayarlayın:</value>
+  </data>
+  <data name="Amber dot:" xml:space="preserve">
+    <value>Turuncu nokta:</value>
+  </data>
+  <data name="Approve &amp; submit MR" xml:space="preserve">
+    <value>Onayla ve MR gönder</value>
+  </data>
+  <data name="Assign Role" xml:space="preserve">
+    <value>Rol Ata</value>
+  </data>
+  <data name="Authorized" xml:space="preserve">
+    <value>Yetkili</value>
   </data>
   <data name="Automatic Dark Mode" xml:space="preserve">
     <value>Otomatik Karanlık Mod</value>
@@ -57,11 +84,26 @@
   <data name="Automatic, AI-driven translation into 28 languages." xml:space="preserve">
     <value>Otomatik, yapay zeka destekli 28 dilde çeviri.</value>
   </data>
+  <data name="Awaiting permission / input" xml:space="preserve">
+    <value>İzin / girdi bekleniyor</value>
+  </data>
   <data name="Background Job Processing" xml:space="preserve">
     <value>Arka Plan İşlem İşleme</value>
   </data>
+  <data name="Blue spinner:" xml:space="preserve">
+    <value>Mavi dönenci:</value>
+  </data>
   <data name="Built-in User Management" xml:space="preserve">
     <value>Dahili Kullanıcı Yönetimi</value>
+  </data>
+  <data name="Choose Antigravity, Codex, Claude Code, Gemini CLI, or OpenCode" xml:space="preserve">
+    <value>Antigravity, Codex, Claude Code, Gemini CLI veya OpenCode seçin</value>
+  </data>
+  <data name="Co-Located Loopback Bus" xml:space="preserve">
+    <value>Aynı Konumlu Döngü İçi Hat (Loopback) Veri Yolu</value>
+  </data>
+  <data name="Co-locate LightHappier next to your Happier server so ~30 MB E2EE agentState payloads stay on 10+ Gbps local loopback while mobile and FRP browsers transfer only ~2 KB per refresh." xml:space="preserve">
+    <value>LightHappier&apos;i Happier sunucunuzun yanına yerleştirin; böylece ~30 MB E2EE agentState yükleri 10+ Gbps yerel döngü üzerinden kalırken, mobil ve FRP tarayıcıları her yenilemede yalnızca ~2 KB aktarır.</value>
   </data>
   <data name="Comes with Docker support for simplified and consistent deployments." xml:space="preserve">
     <value>Docker desteğiyle gelir, basitleştirilmiş ve tutarlı dağıtımlar için.</value>
@@ -72,8 +114,32 @@
   <data name="Comprehensive Documentation" xml:space="preserve">
     <value>Kapsamlı Dokümantasyon</value>
   </data>
+  <data name="Configure Now" xml:space="preserve">
+    <value>Şimdi Yapılandır</value>
+  </data>
+  <data name="Configure via Global Settings UI (persisted in SQLite/MySQL) or environment variables with double underscores (__)." xml:space="preserve">
+    <value>Global Ayarlar arayüzü (SQLite/MySQL&apos;de kalıcı olarak saklanır) veya çift alt çizgi (__) içeren ortam değişkenleri ile yapılandırın.</value>
+  </data>
+  <data name="Configured" xml:space="preserve">
+    <value>Yapılandırıldı</value>
+  </data>
   <data name="Consistency Validation" xml:space="preserve">
     <value>Tutarlılık Doğrulaması</value>
+  </data>
+  <data name="Console Access &amp; Defaults" xml:space="preserve">
+    <value>Konsol Erişimi ve Varsayılanlar</value>
+  </data>
+  <data name="Console Frontend Shell" xml:space="preserve">
+    <value>Konsol Ön Yüz Kabuğu</value>
+  </data>
+  <data name="Daily Console Entry:" xml:space="preserve">
+    <value>Günlük Konsol Girişi:</value>
+  </data>
+  <data name="Decrypted titles/paths are cached by (sessionId, metadataVersion), and inactive tabs short-circuit via afterSeq delta checks." xml:space="preserve">
+    <value>Şifre çözülmüş başlıklar/yollar (sessionId, metadataVersion) ile önbelleğe alınır ve etkin olmayan sekmeler afterSeq delta denetimleri aracılığıyla kısa devre yapar.</value>
+  </data>
+  <data name="Designed specifically for checking and steering long-running AI agents from phones, tablets, high-speed rail, or FRP tunnels." xml:space="preserve">
+    <value>Uzun süreli yapay zekâ ajanlarını telefonlardan, tabletlere, hızlı trenlerden veya FRP tünellerinden izlemek ve yönlendirmek için özel olarak tasarlandı.</value>
   </data>
   <data name="Develop exclusively in UTC while the system automatically converts and displays dates in the user&apos;s local time zone." xml:space="preserve">
     <value>UTC&apos;de yalnızca geliştirin, sistem tarihleri otomatik olarak kullanıcının yerel saat dilimine dönüştürür ve görüntüler.</value>
@@ -84,8 +150,17 @@
   <data name="Dockerized for Easy Deployment" xml:space="preserve">
     <value>Docker ile Kolay Dağıtım İçin Hazır</value>
   </data>
+  <data name="Down from ~30 MB on native clients (under 5 Kbps idle polling over 4G/5G or FRP)." xml:space="preserve">
+    <value>Yerel istemcilerdeki ~30 MB&apos;dan aşağıya (4G/5G veya FRP üzerinde beklemede 5 Kbps&apos;nin altında yoklama).</value>
+  </data>
   <data name="Dynamic Navigation Bar" xml:space="preserve">
     <value>Dinamik Gezinti Çubuğu</value>
+  </data>
+  <data name="E2EE access.key Material" xml:space="preserve">
+    <value>E2EE access.key Malzemesi</value>
+  </data>
+  <data name="E2EE ciphertext cannot be compressed by Caddy/Nginx:" xml:space="preserve">
+    <value>E2EE şifreli metni Caddy/Nginx tarafından sıkıştırılamaz:</value>
   </data>
   <data name="Easily switch between database providers, including SQLite, MySQL, SQL Server, and an in-memory database for testing." xml:space="preserve">
     <value>SQLite, MySQL, SQL Server ve test amaçlı bir bellek içi veritabanı dahil olmak üzere veritabanı sağlayıcıları arasında kolayca geçiş yapın.</value>
@@ -96,32 +171,95 @@
   <data name="Effortlessly write integration tests using in-memory databases, temporary file systems, built-in mocking, and real-world HTTP request simulation." xml:space="preserve">
     <value>Hafifçe entegrasyon testleri yazın, bellekte çalışan veritabanları, geçici dosya sistemleri, yerleşik mocklama ve gerçek dünya HTTP isteği simülasyonu kullanarak.</value>
   </data>
+  <data name="Encrypted at rest via ASP.NET Core DataProtection." xml:space="preserve">
+    <value>ASP.NET Core DataProtection ile dinlenme sırasında şifrelenir.</value>
+  </data>
+  <data name="External WAN URL" xml:space="preserve">
+    <value>Harici WAN URL</value>
+  </data>
   <data name="Features a built-in file management system with automatic avatar compression and privacy protection." xml:space="preserve">
     <value>Gömülü dosya yönetim sistemi, otomatik avatar sıkıştırma ve gizlilik koruması ile birlikte gelir.</value>
   </data>
   <data name="Features a built-in file management system with automatic avatar compression." xml:space="preserve">
     <value>Otomatik avatar sıkıştırmalı yerleşik bir dosya yönetim sistemi içerir.</value>
   </data>
+  <data name="Finished &amp; unread (auto-clears)" xml:space="preserve">
+    <value>Tamamlandı ve okunmadı (otomatik temizlenir)</value>
+  </data>
   <data name="Global Settings" xml:space="preserve">
     <value>Genel Ayarlar</value>
+  </data>
+  <data name="Go to / Console Now" xml:space="preserve">
+    <value>/ Konsoluna Git</value>
+  </data>
+  <data name="Golden Rule: Co-locate on Same Host" xml:space="preserve">
+    <value>Altın Kural: Aynı Ana Bilgisayarda Konumlandırın</value>
+  </data>
+  <data name="Grant Role &amp; Tune Defaults" xml:space="preserve">
+    <value>Rol Ata ve Varsayılanları Ayarla</value>
+  </data>
+  <data name="Grant TalkWithHappier to your role in Administration → Roles to unlock the / console." xml:space="preserve">
+    <value>/ konsolunu kilidini açmak için Yönetim → Roller bölümünde rolünüze TalkWithHappier yetkisini verin.</value>
+  </data>
+  <data name="Green dot:" xml:space="preserve">
+    <value>Yeşil nokta:</value>
+  </data>
+  <data name="Handcrafted Vanilla HTML/CSS/JS with on-demand GFM Markdown &amp; dual-theme highlight.js." xml:space="preserve">
+    <value>İstenen üzerine GFM Markdown ve çift temalı highlight.js ile el yapımı Vanilla HTML/CSS/JS.</value>
   </data>
   <data name="Handle recurring jobs like cleanup and synchronization with a comprehensive GUI for monitoring execution history and logs." xml:space="preserve">
     <value>Temizlik ve senkronizasyon gibi tekrar eden görevleri, yürütme geçmişi ve günlükleri izlemek için kapsamlı bir GUI ile yönetin.</value>
   </data>
+  <data name="Happier&apos;s /v2/sessions endpoint returns high-entropy encrypted agentState (~29–37 MB) on every poll, bypassing Brotli/Gzip and saturating under 1 MB/s cellular or FRP links." xml:space="preserve">
+    <value>Happier&apos;ın /v2/sessions uç noktası, her sorgulamada yüksek entropili şifreli agentState&apos;i (~29–37 MB) döndürür; bu durum Brotli/Gzip&apos;i atlayarak 1 MB/s&apos;nin altındaki hücresel veya FRP bağlantılarını doyma noktasına getirir.</value>
+  </data>
   <data name="Hello World!" xml:space="preserve">
     <value>Merhaba Dünya!</value>
+  </data>
+  <data name="Idle &amp; already reviewed" xml:space="preserve">
+    <value>Boşta &amp; zaten incelenmiş</value>
+  </data>
+  <data name="Import access.key JSON" xml:space="preserve">
+    <value>access.key JSON&apos;ı içe aktar</value>
   </data>
   <data name="Includes extensive documentation and practical examples to get you started quickly." xml:space="preserve">
     <value>Kapsamlı belgeler ve hızlı bir şekilde başlamanızı sağlayacak pratik örnekler içerir.</value>
   </data>
+  <data name="Install / as Standalone PWA" xml:space="preserve">
+    <value>/ &apos;yi Bağımsız PWA Olarak Yükle</value>
+  </data>
   <data name="Integrated File Management" xml:space="preserve">
     <value>Entegre Dosya Yönetimi</value>
+  </data>
+  <data name="JsonTextReader discards multi-MB agentState ciphertext blobs in-stream without buffering." xml:space="preserve">
+    <value>JsonTextReader, çoklu MB&apos;lik agentState şifreli veri bloklarını tamponlama olmadan akış içinde atar.</value>
+  </data>
+  <data name="Keep the 30 MB pipe inside kernel memory:" xml:space="preserve">
+    <value>30 MB&apos;lik boruyu çekirdek bellek içinde tutun:</value>
+  </data>
+  <data name="Launch Console" xml:space="preserve">
+    <value>Konsolu Başlat</value>
   </data>
   <data name="LightHappier Administration" xml:space="preserve">
     <value>LightHappier Yönetimi</value>
   </data>
+  <data name="LightHappier deployment topology and link bandwidth diagram" xml:space="preserve">
+    <value>LightHappier dağıtım topolojisi ve bağlantı bant genişliği diyagramı</value>
+  </data>
+  <data name="Live Instance Readiness Check" xml:space="preserve">
+    <value>Canlı Örnek Hazırlık Kontrolü</value>
+  </data>
+  <data name="Local / Co-located" xml:space="preserve">
+    <value>Yerel / Aynı Konumda</value>
+  </data>
+  <data name="Manage Roles" xml:space="preserve">
+    <value>Rolleri Yönet</value>
+  </data>
   <data name="Manage users, roles, OIDC permissions, and upstream Happier connection settings." xml:space="preserve">
     <value>Kullanıcıları, rolleri, OIDC izinlerini ve üst akış Happier bağlantı ayarlarını yönetin.</value>
+  </data>
+  <data name="Metadata &amp; delta caching:" xml:space="preserve">
+    <value>Üstveri ve delta önbellekleme:</value>
   </data>
   <data name="Models are validated on both client and server sides based on data annotations." xml:space="preserve">
     <value>Modeller, veri eklemelerine dayalı olarak hem istemci hem de sunucu tarafında doğrulanır.</value>
@@ -132,11 +270,59 @@
   <data name="Multiple Database Support" xml:space="preserve">
     <value>Çoklu Veritabanı Desteği</value>
   </data>
+  <data name="No dot:" xml:space="preserve">
+    <value>Nokta yok:</value>
+  </data>
+  <data name="Not Configured" xml:space="preserve">
+    <value>Yapılandırılmadı</value>
+  </data>
+  <data name="On any machine already logged into Happier CLI, print your credential file and paste the entire JSON into Happier_AccessKeyJson:" xml:space="preserve">
+    <value>Happier CLI&apos;ye zaten oturum açılmış herhangi bir makinede kimlik bilgisi dosyanızı yazdırın ve JSON&apos;un tamamını Happier_AccessKeyJson alanına yapıştırın:</value>
+  </data>
+  <data name="One-Tap Reply Chips &amp; Windowing" xml:space="preserve">
+    <value>Tek Dokunuşla Yanıt Çipleri ve Pencereleme</value>
+  </data>
+  <data name="Open Global Settings" xml:space="preserve">
+    <value>Küresel Ayarları Aç</value>
+  </data>
   <data name="Open LightHappier Console" xml:space="preserve">
     <value>LightHappier Konsolunu Aç</value>
   </data>
+  <data name="Open the root console (/) in iOS Safari or Android Chrome and tap Add to Home Screen for full-screen standalone mode, live unread badges, and adaptive wake-up sync:" xml:space="preserve">
+    <value>iOS Safari veya Android Chrome&apos;da kök konsolu (/) açın ve tam ekran bağımsız mod, canlı okunmamış rozetleri ve uyumlu uyandırma senkronizasyonu için Ana Ekrana Ekle&apos;ye dokunun:</value>
+  </data>
   <data name="OpenID Connect Integration" xml:space="preserve">
     <value>OpenID Connect Entegrasyonu</value>
+  </data>
+  <data name="Optimal" xml:space="preserve">
+    <value>Optimal</value>
+  </data>
+  <data name="Optimal: multi-megabyte agentState streams stay on internal loopback/LAN with zero WAN bandwidth overhead." xml:space="preserve">
+    <value>Optimal: çok megabaytlık agentState akışları dahili loopback/LAN üzerinde kalır ve sıfır WAN bant genişliği yükü oluşturur.</value>
+  </data>
+  <data name="Paste the JSON content of ~/.happier/access.key into Happier_AccessKeyJson to connect your Happier session pool." xml:space="preserve">
+    <value>Happier oturum havuzunu bağlamak için ~/.happier/access.key dosyasının JSON içeriğini Happier_AccessKeyJson alanına yapıştırın.</value>
+  </data>
+  <data name="Pending" xml:space="preserve">
+    <value>Beklemede</value>
+  </data>
+  <data name="Permission Missing" xml:space="preserve">
+    <value>İzin Eksik</value>
+  </data>
+  <data name="Pick target workstation/container &amp; auto-completed workspace path" xml:space="preserve">
+    <value>Hedef istasyon/konteyneri seçin ve otomatik tamamlanan çalışma alanı yolunu kullanın</value>
+  </data>
+  <data name="Pin/unpin or E2EE-rename sessions from the ··· menu" xml:space="preserve">
+    <value>··· menüsünden oturumları sabitle/sabitlemeyi kaldır veya uçtan uca şifreli yeniden adlandır</value>
+  </data>
+  <data name="Pinned, Active, and Inactive groups stay synchronized with full Happier clients:" xml:space="preserve">
+    <value>Sabitlenmiş, Aktif ve Pasif gruplar, tam Happier istemcileriyle senkronize kalır:</value>
+  </data>
+  <data name="Point to Local Relay" xml:space="preserve">
+    <value>Yerel Röle&apos;ye Göster</value>
+  </data>
+  <data name="Public / Cellular Link" xml:space="preserve">
+    <value>Halka Açık / Hücresel Bağlantı</value>
   </data>
   <data name="Quick Actions" xml:space="preserve">
     <value>Hızlı İşlemler</value>
@@ -147,17 +333,35 @@
   <data name="Read the document" xml:space="preserve">
     <value>Belgeyi okuyun</value>
   </data>
+  <data name="Ready" xml:space="preserve">
+    <value>Hazır</value>
+  </data>
+  <data name="Ready to unwrap session metadata &amp; recent messages server-side and encrypt outgoing replies (stored encrypted via DataProtection)." xml:space="preserve">
+    <value>Oturum meta verilerini ve son mesajları sunucu tarafında açmaya ve giden yanıtları şifrelemeye (DataProtection ile şifreli olarak saklanır) hazır.</value>
+  </data>
+  <data name="Recommended Docker Co-Location Example (docker-compose.yml)" xml:space="preserve">
+    <value>Önerilen Docker Birlikte Konumlandırma Örneği (docker-compose.yml)</value>
+  </data>
   <data name="Responsive Design" xml:space="preserve">
     <value>Duyarlı Tasarım</value>
   </data>
   <data name="Robust Integration Testing" xml:space="preserve">
     <value>Güçlü Entegrasyon Testleri</value>
   </data>
+  <data name="Run tests first" xml:space="preserve">
+    <value>Önce testleri çalıştır</value>
+  </data>
   <data name="Scheduled Task Management" xml:space="preserve">
     <value>Zamanlanmış Görev Yönetimi</value>
   </data>
   <data name="Seamlessly integrate with any OpenID Connect provider, with automatic role synchronization." xml:space="preserve">
     <value>Herhangi bir OpenID Connect sağlayıcısıyla sorunsuz entegre olun, otomatik rol senkronizasyonu ile.</value>
+  </data>
+  <data name="Set Happier__ServerUrl via environment variable (or Happier_ServerUrl in Global Settings) to your internal relay address:" xml:space="preserve">
+    <value>Happier__ServerUrl değerini ortam değişkeni (veya Global Ayarlar&apos;daki Happier_ServerUrl) aracılığıyla dahili aktarım adresinize ayarlayın:</value>
+  </data>
+  <data name="Sign in" xml:space="preserve">
+    <value>Giriş yap</value>
   </data>
   <data name="Smart Configuration Overrides" xml:space="preserve">
     <value>Akıllı Yapılandırma Geçersiz Kılma</value>
@@ -168,11 +372,29 @@
   <data name="Smart dark mode that automatically adapts to the user&apos;s system settings." xml:space="preserve">
     <value>Kullanıcının sistem ayarlarına otomatik olarak uyum sağlayan akıllı karanlık mod.</value>
   </data>
+  <data name="Spawn &amp; Manage Remotely" xml:space="preserve">
+    <value>Uzaktan Oluştur ve Yönet</value>
+  </data>
+  <data name="Spawn defaults:" xml:space="preserve">
+    <value>Oluşturma varsayılanları:</value>
+  </data>
   <data name="Start a new project" xml:space="preserve">
     <value>Yeni bir proje başlat</value>
   </data>
+  <data name="Streaming Deserializer" xml:space="preserve">
+    <value>Akış Deserielleştirici</value>
+  </data>
   <data name="Supports both environment variables and database-backed settings, with automatic priority given to environment variables for seamless overrides." xml:space="preserve">
     <value>Ortam değişkenleri ve veritabanı destekli ayarlar destekler, sorunsuz geçişler için otomatik olarak ortam değişkenlerine öncelik verilir.</value>
+  </data>
+  <data name="Switch between the last 8 / 12 / 25 / 40 messages on demand and track cumulative session bytes in the topbar KB badge." xml:space="preserve">
+    <value>İsteğe bağlı olarak son 8 / 12 / 25 / 40 mesaj arasında geçiş yapın ve üst çubuktaki KB rozetiyle kümülatif oturum baytlarını izleyin.</value>
+  </data>
+  <data name="TalkWithHappier permission required:" xml:space="preserve">
+    <value>TalkWithHappier izni gerekli:</value>
+  </data>
+  <data name="Tap + New in the / console to wake any online Happier daemon machine over encrypted Socket.IO machine RPC:" xml:space="preserve">
+    <value>/ konsolunda + Yeni&apos;ye dokunarak, şifreli Socket.IO makine RPC üzerinden çevrimiçi herhangi bir Happier daemon makinesini uyandırın:</value>
   </data>
   <data name="The navigation bar automatically adjusts based on user roles and permissions." xml:space="preserve">
     <value>Gezinme çubuğu, kullanıcı rollerine ve izinlerine göre otomatik olarak ayarlanır.</value>
@@ -180,11 +402,62 @@
   <data name="This is a template project, where we start the voyager..." xml:space="preserve">
     <value>Bu bir şablon projedir, yolculuğa buradan başlıyoruz...</value>
   </data>
+  <data name="Tip: if LightHappier runs on the same host as happier-server, point Happier_ServerUrl to http://happier:3005 or http://127.0.0.1:3005 to avoid external traffic." xml:space="preserve">
+    <value>İpucu: LightHappier, happier-server ile aynı ana makinede çalışıyorsa, dış trafiği önlemek için Happier_ServerUrl değerini http://happier:3005 veya http://127.0.0.1:3005 olarak ayarlayın.</value>
+  </data>
+  <data name="Trailing option blocks render as touch-friendly pills so you can approve plans or pick options on mobile with one tap:" xml:space="preserve">
+    <value>Sonda yer alan seçenek blokları, mobilde planları onaylamanız veya seçenekleri seçmeniz için tek dokunuşla kullanabileceğiniz dokunma dostu haplar olarak görüntülenir:</value>
+  </data>
+  <data name="Two-Way Attention Dots" xml:space="preserve">
+    <value>Çift Yönlü Dikkat Noktaları</value>
+  </data>
+  <data name="Ultra-Light E2EE Console · ~2 KB / refresh" xml:space="preserve">
+    <value>Süper Hafif E2EE Konsolu · ~2 KB / yenileme</value>
+  </data>
+  <data name="Upstream Relay Link" xml:space="preserve">
+    <value>Yukarı Akış Röle Bağlantısı</value>
+  </data>
+  <data name="Visible only to signed-in authorized users" xml:space="preserve">
+    <value>Yalnızca oturum açmış yetkili kullanıcılara görünür</value>
+  </data>
+  <data name="WAN URL" xml:space="preserve">
+    <value>WAN URL</value>
+  </data>
   <data name="Welcome" xml:space="preserve">
     <value>Hoş Geldiniz</value>
   </data>
+  <data name="When LightHappier connects to http://happier:3005 on the same Docker bridge, the 30 MB stream completes in ~30 ms locally and never touches your public NIC." xml:space="preserve">
+    <value>LightHappier, aynı Docker köprüsünde http://happier:3005 adresine bağlandığında, 30 MB&apos;lık akış yerel olarak ~30 ms içinde tamamlanır ve asla genel ağ arayüzünüze (NIC) ulaşmaz.</value>
+  </data>
+  <data name="Why Co-Location Makes It Blazingly Fast" xml:space="preserve">
+    <value>Neden Birlikte Konumlandırma Bunu Çok Hızlı Kılar</value>
+  </data>
+  <data name="Why LightHappier should always sit right next to happier-server (:3005) on the same host or Docker network" xml:space="preserve">
+    <value>LightHappier&apos;in aynı ana bilgisayar veya Docker ağı üzerinde happier-server&apos;in (:3005) hemen yanında neden her zaman bulunması gerektiği</value>
+  </data>
   <data name="Why use the Aiursoft Template?" xml:space="preserve">
     <value>Neden Aiursoft Template Kullanmalısınız?</value>
+  </data>
+  <data name="Your account can view, reply to, rename, pin, and spawn sessions at /." xml:space="preserve">
+    <value>Hesabınız / konumunda oturumları görüntüleyebilir, yanıtlayabilir, yeniden adlandırabilir, sabitleyebilir ve oluşturabilir.</value>
+  </data>
+  <data name="Your account is signed in, but needs an administrator to grant the TalkWithHappier permission to your role before opening the / console." xml:space="preserve">
+    <value>Hesabınız oturum açıldı, ancak / konsolunu açmadan önce bir yöneticinin rolünüze TalkWithHappier iznini vermesi gerekiyor.</value>
+  </data>
+  <data name="initial UI" xml:space="preserve">
+    <value>başlangıç UI</value>
+  </data>
+  <data name="local" xml:space="preserve">
+    <value>yerel</value>
+  </data>
+  <data name="refresh" xml:space="preserve">
+    <value>yenileme</value>
+  </data>
+  <data name="skipped" xml:space="preserve">
+    <value>atlandı</value>
+  </data>
+  <data name="~30 MB internal relay fetch finishes in ~30 ms on Docker bridge with 0 WAN cost." xml:space="preserve">
+    <value>~30 MB&apos;lik dahili röle alımı, Docker köprüsünde ~30 ms içinde, 0 WAN maliyetiyle tamamlanır.</value>
   </data>
 
 </root>

@@ -21,17 +21,68 @@
       <data name="Active" xml:space="preserve">
     <value>Aktiv</value>
   </data>
+  <data name="Allow for session" xml:space="preserve">
+    <value>Tillåt för sessionen</value>
+  </data>
+  <data name="Apply" xml:space="preserve">
+    <value>Tillämpa</value>
+  </data>
+  <data name="Applying on runner" xml:space="preserve">
+    <value>Tillämpas på runner</value>
+  </data>
+  <data name="Approval required" xml:space="preserve">
+    <value>Godkännande krävs</value>
+  </data>
+  <data name="Approve" xml:space="preserve">
+    <value>Godkänn</value>
+  </data>
+  <data name="Archive session" xml:space="preserve">
+    <value>Arkivera session</value>
+  </data>
+  <data name="Archived" xml:space="preserve">
+    <value>Arkiverad</value>
+  </data>
+  <data name="Attach images (paste, drop, or pick)" xml:space="preserve">
+    <value>Bifoga bilder (klistra in, släpp eller välj)</value>
+  </data>
+  <data name="Copied" xml:space="preserve">
+    <value>Kopierad</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>Kopiera</value>
+  </data>
   <data name="Create Session" xml:space="preserve">
     <value>Skapa session</value>
   </data>
+  <data name="Custom model..." xml:space="preserve">
+    <value>Anpassad modell...</value>
+  </data>
+  <data name="Default" xml:space="preserve">
+    <value>Standard</value>
+  </data>
+  <data name="Deny" xml:space="preserve">
+    <value>Neka</value>
+  </data>
+  <data name="Dismiss" xml:space="preserve">
+    <value>Avvisa</value>
+  </data>
+  <data name="Each image must be 10 MB or smaller." xml:space="preserve">
+    <value>Varje bild måste vara 10 MB eller mindre.</value>
+  </data>
   <data name="Failed" xml:space="preserve">
     <value>Misslyckad</value>
+  </data>
+  <data name="Hide archived sessions" xml:space="preserve">
+    <value>Dölj arkiverade sessioner</value>
   </data>
   <data name="Idle" xml:space="preserve">
     <value>Inaktiv</value>
   </data>
   <data name="Inactive" xml:space="preserve">
     <value>Inaktiv</value>
+  </data>
+  <data name="Loading preview..." xml:space="preserve">
+    <value>Läser in förhandsvisning...</value>
   </data>
   <data name="Mark as read" xml:space="preserve">
     <value>Markera som läst</value>
@@ -51,17 +102,32 @@
   <data name="No sessions found." xml:space="preserve">
     <value>Inga sessioner hittades.</value>
   </data>
+  <data name="Offline — waiting for connection" xml:space="preserve">
+    <value>Offline — väntar på anslutning</value>
+  </data>
+  <data name="Only PNG, JPEG, WebP, and GIF images are supported." xml:space="preserve">
+    <value>Endast PNG-, JPEG-, WebP- och GIF-bilder stöds.</value>
+  </data>
+  <data name="Permission required" xml:space="preserve">
+    <value>Behörighet krävs</value>
+  </data>
   <data name="Pin session" xml:space="preserve">
     <value>Fästa session</value>
   </data>
   <data name="Pinned" xml:space="preserve">
     <value>Fäst</value>
   </data>
+  <data name="Question from agent" xml:space="preserve">
+    <value>Fråga från agent</value>
+  </data>
   <data name="Queued" xml:space="preserve">
     <value>I kö</value>
   </data>
   <data name="Ready for review" xml:space="preserve">
     <value>Klar för granskning</value>
+  </data>
+  <data name="Remove image" xml:space="preserve">
+    <value>Ta bort bild</value>
   </data>
   <data name="Rename session" xml:space="preserve">
     <value>Byt namn på session</value>
@@ -72,14 +138,41 @@
   <data name="Saving..." xml:space="preserve">
     <value>Sparar...</value>
   </data>
+  <data name="Select or enter an answer first." xml:space="preserve">
+    <value>Välj eller ange ett svar först.</value>
+  </data>
   <data name="Sending..." xml:space="preserve">
     <value>Skickar...</value>
   </data>
   <data name="Session actions" xml:space="preserve">
     <value>Sessionåtgärder</value>
   </data>
+  <data name="Show archived sessions" xml:space="preserve">
+    <value>Visa arkiverade sessioner</value>
+  </data>
   <data name="Spawning..." xml:space="preserve">
     <value>Skapar...</value>
+  </data>
+  <data name="Stop" xml:space="preserve">
+    <value>Stoppa</value>
+  </data>
+  <data name="Stopping..." xml:space="preserve">
+    <value>Stoppas...</value>
+  </data>
+  <data name="Submit answer" xml:space="preserve">
+    <value>Skicka svar</value>
+  </data>
+  <data name="Submitting..." xml:space="preserve">
+    <value>Skickar...</value>
+  </data>
+  <data name="Switch runtime model" xml:space="preserve">
+    <value>Byt körmodel</value>
+  </data>
+  <data name="Switching..." xml:space="preserve">
+    <value>Byter...</value>
+  </data>
+  <data name="Tap to preview" xml:space="preserve">
+    <value>Tryck för att förhandsvisa</value>
   </data>
   <data name="Tools" xml:space="preserve">
     <value>Verktyg</value>
@@ -87,11 +180,26 @@
   <data name="Total API payload transferred in this tab" xml:space="preserve">
     <value>Total överförd API-payload i denna flik</value>
   </data>
+  <data name="Type a custom answer..." xml:space="preserve">
+    <value>Skriv ett eget svar...</value>
+  </data>
+  <data name="Unarchive session" xml:space="preserve">
+    <value>Återställ arkiverad session</value>
+  </data>
   <data name="Unpin session" xml:space="preserve">
     <value>Fäst upp session</value>
   </data>
+  <data name="Uploading images..." xml:space="preserve">
+    <value>Laddar upp bilder...</value>
+  </data>
+  <data name="Use backend default model" xml:space="preserve">
+    <value>Använd standardmodell på backend</value>
+  </data>
   <data name="Working" xml:space="preserve">
     <value>Arbetar</value>
+  </data>
+  <data name="You can attach up to 6 images per message." xml:space="preserve">
+    <value>Du kan bifoga högst 6 bilder per meddelande.</value>
   </data>
 
 </root>

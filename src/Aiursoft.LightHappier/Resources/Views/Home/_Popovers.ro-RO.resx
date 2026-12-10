@@ -18,8 +18,26 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-  <data name="Admin Console" xml:space="preserve">
+      <data name="Admin Console" xml:space="preserve">
     <value>Consolă de administrare</value>
+  </data>
+  <data name="Archive session" xml:space="preserve">
+    <value>Arhivează sesiunea</value>
+  </data>
+  <data name="Backend" xml:space="preserve">
+    <value>Backend</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>Copiere</value>
+  </data>
+  <data name="Directory" xml:space="preserve">
+    <value>Director</value>
+  </data>
+  <data name="Font size" xml:space="preserve">
+    <value>Dimensiunea fontului</value>
+  </data>
+  <data name="Large" xml:space="preserve">
+    <value>Mare</value>
   </data>
   <data name="Machine" xml:space="preserve">
     <value>Mașină</value>
@@ -27,11 +45,20 @@
   <data name="Mark as unread" xml:space="preserve">
     <value>Marchează ca necitit</value>
   </data>
+  <data name="Medium" xml:space="preserve">
+    <value>Mediu</value>
+  </data>
+  <data name="Model" xml:space="preserve">
+    <value>Model</value>
+  </data>
   <data name="Number of recent messages" xml:space="preserve">
     <value>Numărul de mesaje recente</value>
   </data>
   <data name="Pin session" xml:space="preserve">
     <value>Fixează sesiunea</value>
+  </data>
+  <data name="Recent messages" xml:space="preserve">
+    <value>Mesaje recente</value>
   </data>
   <data name="Refresh messages" xml:space="preserve">
     <value>Reîmprospătează mesajele</value>
@@ -39,14 +66,35 @@
   <data name="Rename session" xml:space="preserve">
     <value>Redenumește sesiunea</value>
   </data>
+  <data name="Session ID" xml:space="preserve">
+    <value>ID sesiune</value>
+  </data>
+  <data name="Session details" xml:space="preserve">
+    <value>Detalii sesiune</value>
+  </data>
   <data name="Sign out" xml:space="preserve">
     <value>Deconectare</value>
+  </data>
+  <data name="Small" xml:space="preserve">
+    <value>Mic</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>Stare</value>
+  </data>
+  <data name="Tab Traffic" xml:space="preserve">
+    <value>Trafic tab</value>
   </data>
   <data name="Toggle theme" xml:space="preserve">
     <value>Comută tema</value>
   </data>
   <data name="Total API payload transferred in this tab" xml:space="preserve">
     <value>Total API payload transferred in this tab</value>
+  </data>
+  <data name="Very large" xml:space="preserve">
+    <value>Foarte mare</value>
+  </data>
+  <data name="Very small" xml:space="preserve">
+    <value>Foarte mic</value>
   </data>
 
 </root>

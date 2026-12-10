@@ -18,8 +18,11 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-  <data name="Agent Backend" xml:space="preserve">
+      <data name="Agent Backend" xml:space="preserve">
     <value>Agentbackend</value>
+  </data>
+  <data name="Apply" xml:space="preserve">
+    <value>Tillämpa</value>
   </data>
   <data name="Cancel" xml:space="preserve">
     <value>Avbryt</value>
@@ -30,14 +33,29 @@
   <data name="Create Session" xml:space="preserve">
     <value>Skapa session</value>
   </data>
+  <data name="Default (or pick / type e.g. neon, carbon)" xml:space="preserve">
+    <value>Standard (eller välj/skriv t.ex. neon, carbon)</value>
+  </data>
+  <data name="Download" xml:space="preserve">
+    <value>Ladda ner</value>
+  </data>
   <data name="Enter session title..." xml:space="preserve">
     <value>Ange sessionstitel...</value>
   </data>
   <data name="First Message (Optional)" xml:space="preserve">
     <value>Första meddelandet (valfritt)</value>
   </data>
+  <data name="Image Preview" xml:space="preserve">
+    <value>Bildförhandsvisning</value>
+  </data>
   <data name="Machine" xml:space="preserve">
     <value>Maskin</value>
+  </data>
+  <data name="Model (Optional)" xml:space="preserve">
+    <value>Modell (valfritt)</value>
+  </data>
+  <data name="Model ID" xml:space="preserve">
+    <value>Modell-ID</value>
   </data>
   <data name="New Happier Session" xml:space="preserve">
     <value>Ny lyckligare session</value>
@@ -48,14 +66,23 @@
   <data name="Permission Mode" xml:space="preserve">
     <value>Behörighetsläge</value>
   </data>
+  <data name="Rename Session" xml:space="preserve">
+    <value>Byt namn på session</value>
+  </data>
   <data name="Save" xml:space="preserve">
     <value>Spara</value>
   </data>
   <data name="Session Title" xml:space="preserve">
     <value>Sessionstitel</value>
   </data>
+  <data name="Switch Runtime Model" xml:space="preserve">
+    <value>Byt körningsmodell</value>
+  </data>
   <data name="Workspace Directory" xml:space="preserve">
     <value>Arbetsmilskatalog</value>
+  </data>
+  <data name="e.g. carbon, neon, claude-sonnet-4-6 (blank for Default)" xml:space="preserve">
+    <value>t.ex. carbon, neon, claude-sonnet-4-6 (tomt för Standard)</value>
   </data>
 
 </root>

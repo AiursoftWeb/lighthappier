@@ -18,8 +18,26 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-  <data name="Admin Console" xml:space="preserve">
+      <data name="Admin Console" xml:space="preserve">
     <value>Yönetici Konsolu</value>
+  </data>
+  <data name="Archive session" xml:space="preserve">
+    <value>Oturumu arşivle</value>
+  </data>
+  <data name="Backend" xml:space="preserve">
+    <value>Arka Uç</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>Kopyala</value>
+  </data>
+  <data name="Directory" xml:space="preserve">
+    <value>Dizin</value>
+  </data>
+  <data name="Font size" xml:space="preserve">
+    <value>Yazı tipi boyutu</value>
+  </data>
+  <data name="Large" xml:space="preserve">
+    <value>Büyük</value>
   </data>
   <data name="Machine" xml:space="preserve">
     <value>Makine</value>
@@ -27,11 +45,20 @@
   <data name="Mark as unread" xml:space="preserve">
     <value>Okunmamış olarak işaretle</value>
   </data>
+  <data name="Medium" xml:space="preserve">
+    <value>Orta</value>
+  </data>
+  <data name="Model" xml:space="preserve">
+    <value>Model</value>
+  </data>
   <data name="Number of recent messages" xml:space="preserve">
     <value>Son mesaj sayısı</value>
   </data>
   <data name="Pin session" xml:space="preserve">
     <value>Oturumu Sabitle</value>
+  </data>
+  <data name="Recent messages" xml:space="preserve">
+    <value>Son mesajlar</value>
   </data>
   <data name="Refresh messages" xml:space="preserve">
     <value>Mesajları yenile</value>
@@ -39,14 +66,35 @@
   <data name="Rename session" xml:space="preserve">
     <value>Oturumu Yeniden Adlandır</value>
   </data>
+  <data name="Session ID" xml:space="preserve">
+    <value>Oturum Kimliği</value>
+  </data>
+  <data name="Session details" xml:space="preserve">
+    <value>Oturum ayrıntıları</value>
+  </data>
   <data name="Sign out" xml:space="preserve">
     <value>Oturumu kapat</value>
+  </data>
+  <data name="Small" xml:space="preserve">
+    <value>Küçük</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>Durum</value>
+  </data>
+  <data name="Tab Traffic" xml:space="preserve">
+    <value>Sekme Trafiği</value>
   </data>
   <data name="Toggle theme" xml:space="preserve">
     <value>Temayı değiştir</value>
   </data>
   <data name="Total API payload transferred in this tab" xml:space="preserve">
     <value>Bu sekmede aktarılan toplam API yükü</value>
+  </data>
+  <data name="Very large" xml:space="preserve">
+    <value>Çok büyük</value>
+  </data>
+  <data name="Very small" xml:space="preserve">
+    <value>Çok küçük</value>
   </data>
 
 </root>

@@ -21,6 +21,15 @@
       <data name="&quot;Fire-and-forget&quot; support for long-running tasks (like emails or AI), featuring a GUI for queue management, parallel processing, and cancellation." xml:space="preserve">
     <value>Suport „fire-and-forget” pentru sarcini de lungă durată (cum ar fi emailurile sau AI), cu o interfață grafică pentru gestionarea cozii, procesare paralelă și anulare.</value>
   </data>
+  <data name="1. Optimal Deployment Topology &amp; Link Bandwidth" xml:space="preserve">
+    <value>1. Topologia optimă de implementare și lățimea de bandă a legăturii</value>
+  </data>
+  <data name="2. Three-Step Configuration Checklist" xml:space="preserve">
+    <value>2. Listă de verificare pentru configurare în trei pași</value>
+  </data>
+  <data name="3. How to Get the Best Daily Experience" xml:space="preserve">
+    <value>3. Cum să obțineți cea mai bună experiență zilnică</value>
+  </data>
   <data name="A built-in Role-Based Access Control (RBAC) system for fine-grained permission management." xml:space="preserve">
     <value>Un sistem integrat de Control al Accesului Bazat pe Roluri (RBAC) pentru gestionarea granulară a permisiunilor.</value>
   </data>
@@ -39,8 +48,26 @@
   <data name="AI-Powered Translations" xml:space="preserve">
     <value>Traduceri alimentate de Inteligență Artificială</value>
   </data>
+  <data name="Agent is actively thinking" xml:space="preserve">
+    <value>Agentul este în curs de gândire activă</value>
+  </data>
   <data name="All dependencies are automatically registered and always available via constructor injection." xml:space="preserve">
     <value>Toate dependențele sunt înregistrate automat și sunt întotdeauna disponibile prin injectare în constructor.</value>
+  </data>
+  <data name="All users granted TalkWithHappier share the configured Happier session pool equally. Assign it to your trusted OIDC or local role, and set spawn defaults:" xml:space="preserve">
+    <value>Toți utilizatorii cărora li se acordă TalkWithHappier împart în mod egal piscina de sesiuni Happier configurată. Atribuiți-o rolului dvs. OIDC sau local de încredere și configurați valorile implicite de generare:</value>
+  </data>
+  <data name="Amber dot:" xml:space="preserve">
+    <value>Punct chihlim:</value>
+  </data>
+  <data name="Approve &amp; submit MR" xml:space="preserve">
+    <value>Aproba &amp; trimite MR</value>
+  </data>
+  <data name="Assign Role" xml:space="preserve">
+    <value>Atribuie rol</value>
+  </data>
+  <data name="Authorized" xml:space="preserve">
+    <value>Autorizat</value>
   </data>
   <data name="Automatic Dark Mode" xml:space="preserve">
     <value>Mod Întunecat Automat</value>
@@ -57,11 +84,26 @@
   <data name="Automatic, AI-driven translation into 28 languages." xml:space="preserve">
     <value>Traducere automată, alimentată de inteligență artificială, în 28 de limbi.</value>
   </data>
+  <data name="Awaiting permission / input" xml:space="preserve">
+    <value>În așteptarea permisiunii / intrării</value>
+  </data>
   <data name="Background Job Processing" xml:space="preserve">
     <value>Procesare sarcini în fundal</value>
   </data>
+  <data name="Blue spinner:" xml:space="preserve">
+    <value>Indicator albastru:</value>
+  </data>
   <data name="Built-in User Management" xml:space="preserve">
     <value>Gestionare Utilizatori Integrată</value>
+  </data>
+  <data name="Choose Antigravity, Codex, Claude Code, Gemini CLI, or OpenCode" xml:space="preserve">
+    <value>Alegeți Antigravity, Codex, Claude Code, Gemini CLI sau OpenCode</value>
+  </data>
+  <data name="Co-Located Loopback Bus" xml:space="preserve">
+    <value>Bus de loopback co-localizat</value>
+  </data>
+  <data name="Co-locate LightHappier next to your Happier server so ~30 MB E2EE agentState payloads stay on 10+ Gbps local loopback while mobile and FRP browsers transfer only ~2 KB per refresh." xml:space="preserve">
+    <value>Co-locați LightHappier lângă serverul dvs. Happier, astfel încât sarcinile E2EE agentState de ~30 MB să rămână pe bucla locală de 10+ Gbps, în timp ce browserele mobile și FRP transferă doar ~2 KB per reîmprospătare.</value>
   </data>
   <data name="Comes with Docker support for simplified and consistent deployments." xml:space="preserve">
     <value>Include suport pentru Docker pentru implementări simplificate și consistente.</value>
@@ -72,8 +114,32 @@
   <data name="Comprehensive Documentation" xml:space="preserve">
     <value>Documentație Cuprinzătoare</value>
   </data>
+  <data name="Configure Now" xml:space="preserve">
+    <value>Configurează acum</value>
+  </data>
+  <data name="Configure via Global Settings UI (persisted in SQLite/MySQL) or environment variables with double underscores (__)." xml:space="preserve">
+    <value>Configurați prin interfața Global Settings (persistență în SQLite/MySQL) sau variabile de mediu cu dublu subliniat (__).</value>
+  </data>
+  <data name="Configured" xml:space="preserve">
+    <value>Configurat</value>
+  </data>
   <data name="Consistency Validation" xml:space="preserve">
     <value>Validare de consistență</value>
+  </data>
+  <data name="Console Access &amp; Defaults" xml:space="preserve">
+    <value>Acces la consolă și valori implicite</value>
+  </data>
+  <data name="Console Frontend Shell" xml:space="preserve">
+    <value>Interfața frontală a consolei</value>
+  </data>
+  <data name="Daily Console Entry:" xml:space="preserve">
+    <value>Intrare zilnică în consolă:</value>
+  </data>
+  <data name="Decrypted titles/paths are cached by (sessionId, metadataVersion), and inactive tabs short-circuit via afterSeq delta checks." xml:space="preserve">
+    <value>Titlurile/calele de acces decriptate sunt stocate în memoria cache în funcție de (sessionId, metadataVersion), iar filele inactive sunt ocolite prin verificări de deltă afterSeq.</value>
+  </data>
+  <data name="Designed specifically for checking and steering long-running AI agents from phones, tablets, high-speed rail, or FRP tunnels." xml:space="preserve">
+    <value>Proiectat special pentru verificarea și dirijarea agenților AI cu execuție prelungită de pe telefoane, tablete, trenuri de mare viteză sau prin tuneluri FRP.</value>
   </data>
   <data name="Develop exclusively in UTC while the system automatically converts and displays dates in the user&apos;s local time zone." xml:space="preserve">
     <value>Dezvoltați exclusiv în UTC, în timp ce sistemul convertește și afișează automat datele în fusul orar local al utilizatorului.</value>
@@ -84,8 +150,17 @@
   <data name="Dockerized for Easy Deployment" xml:space="preserve">
     <value>Dockerizat pentru implementare ușoară</value>
   </data>
+  <data name="Down from ~30 MB on native clients (under 5 Kbps idle polling over 4G/5G or FRP)." xml:space="preserve">
+    <value>Redus de la ~30 MB pe clienții nativi (sub 5 Kbps de sonde în repaus pe 4G/5G sau FRP).</value>
+  </data>
   <data name="Dynamic Navigation Bar" xml:space="preserve">
     <value>Bara de Navigare Dinamică</value>
+  </data>
+  <data name="E2EE access.key Material" xml:space="preserve">
+    <value>Materialul E2EE access.key</value>
+  </data>
+  <data name="E2EE ciphertext cannot be compressed by Caddy/Nginx:" xml:space="preserve">
+    <value>Cifrul E2EE nu poate fi comprimat de Caddy/Nginx:</value>
   </data>
   <data name="Easily switch between database providers, including SQLite, MySQL, SQL Server, and an in-memory database for testing." xml:space="preserve">
     <value>Schimbați ușor între furnizorii de baze de date, inclusiv SQLite, MySQL, SQL Server și o bază de date în memorie pentru testare.</value>
@@ -96,32 +171,95 @@
   <data name="Effortlessly write integration tests using in-memory databases, temporary file systems, built-in mocking, and real-world HTTP request simulation." xml:space="preserve">
     <value>Scrieți ușor teste de integrare folosind baze de date în memorie, sisteme de fișiere temporare, mocking integrat și simulare a cererilor HTTP din lumea reală.</value>
   </data>
+  <data name="Encrypted at rest via ASP.NET Core DataProtection." xml:space="preserve">
+    <value>Criptat la repaus prin ASP.NET Core DataProtection.</value>
+  </data>
+  <data name="External WAN URL" xml:space="preserve">
+    <value>URL WAN externă</value>
+  </data>
   <data name="Features a built-in file management system with automatic avatar compression and privacy protection." xml:space="preserve">
     <value>Oferește un sistem integrat de gestionare a fișierelor cu comprimare automată a avatarelor și protecție a confidențialității.</value>
   </data>
   <data name="Features a built-in file management system with automatic avatar compression." xml:space="preserve">
     <value>Dispune de un sistem integrat de gestionare a fișierelor cu compresie automată a avatarurilor.</value>
   </data>
+  <data name="Finished &amp; unread (auto-clears)" xml:space="preserve">
+    <value>Finalizat &amp; necitit (se șterge automat)</value>
+  </data>
   <data name="Global Settings" xml:space="preserve">
     <value>Setări globale</value>
+  </data>
+  <data name="Go to / Console Now" xml:space="preserve">
+    <value>Mergi la Consola / Acum</value>
+  </data>
+  <data name="Golden Rule: Co-locate on Same Host" xml:space="preserve">
+    <value>Regula de aur: Co-locați pe același gazdă</value>
+  </data>
+  <data name="Grant Role &amp; Tune Defaults" xml:space="preserve">
+    <value>Atribuție rol și ajustare valori implicite</value>
+  </data>
+  <data name="Grant TalkWithHappier to your role in Administration → Roles to unlock the / console." xml:space="preserve">
+    <value>Acorda TalkWithHappier rolului tău în Administration → Roles pentru a debloca consola /.</value>
+  </data>
+  <data name="Green dot:" xml:space="preserve">
+    <value>Punct verde:</value>
+  </data>
+  <data name="Handcrafted Vanilla HTML/CSS/JS with on-demand GFM Markdown &amp; dual-theme highlight.js." xml:space="preserve">
+    <value>HTML/CSS/JS Vanilla realizat manual, cu Markdown GFM la cerere și highlight.js cu temă duală.</value>
   </data>
   <data name="Handle recurring jobs like cleanup and synchronization with a comprehensive GUI for monitoring execution history and logs." xml:space="preserve">
     <value>Gestionează sarcinile periodice, cum ar fi curățarea și sincronizarea, cu o interfață grafică completă pentru monitorizarea istoricului de execuție și a jurnalelor.</value>
   </data>
+  <data name="Happier&apos;s /v2/sessions endpoint returns high-entropy encrypted agentState (~29–37 MB) on every poll, bypassing Brotli/Gzip and saturating under 1 MB/s cellular or FRP links." xml:space="preserve">
+    <value>Endpoint-ul /v2/sessions al Happier returnează agentState criptat cu entropie mare (~29–37 MB) la fiecare poll, ocolind Brotli/Gzip și saturând legăturile celulare sau FRP sub 1 MB/s.</value>
+  </data>
   <data name="Hello World!" xml:space="preserve">
     <value>Salut Lume!</value>
+  </data>
+  <data name="Idle &amp; already reviewed" xml:space="preserve">
+    <value>Inactiv &amp; deja verificat</value>
+  </data>
+  <data name="Import access.key JSON" xml:space="preserve">
+    <value>Importa JSON-ul access.key</value>
   </data>
   <data name="Includes extensive documentation and practical examples to get you started quickly." xml:space="preserve">
     <value>Include documentație extinsă și exemple practice pentru a te pune rapid pe drum.</value>
   </data>
+  <data name="Install / as Standalone PWA" xml:space="preserve">
+    <value>Instalează / ca PWA independent</value>
+  </data>
   <data name="Integrated File Management" xml:space="preserve">
     <value>Gestionare Integrată a Fișierelor</value>
+  </data>
+  <data name="JsonTextReader discards multi-MB agentState ciphertext blobs in-stream without buffering." xml:space="preserve">
+    <value>JsonTextReader elimină blocurile de cifr text agentState de mai mulți MB în flux, fără tamponare.</value>
+  </data>
+  <data name="Keep the 30 MB pipe inside kernel memory:" xml:space="preserve">
+    <value>Păstrați conductul de 30 MB în memoria nucleului:</value>
+  </data>
+  <data name="Launch Console" xml:space="preserve">
+    <value>Pornește consola</value>
   </data>
   <data name="LightHappier Administration" xml:space="preserve">
     <value>Administrare LightHappier</value>
   </data>
+  <data name="LightHappier deployment topology and link bandwidth diagram" xml:space="preserve">
+    <value>Diagramul topologiei de implementare și al lățimii de bandă a legăturilor LightHappier</value>
+  </data>
+  <data name="Live Instance Readiness Check" xml:space="preserve">
+    <value>Verificare gata de utilizare a instanței live</value>
+  </data>
+  <data name="Local / Co-located" xml:space="preserve">
+    <value>Local / Co-localizat</value>
+  </data>
+  <data name="Manage Roles" xml:space="preserve">
+    <value>Gestionează roluri</value>
+  </data>
   <data name="Manage users, roles, OIDC permissions, and upstream Happier connection settings." xml:space="preserve">
     <value>Gestionați utilizatorii, rolurile, permisiunile OIDC și setările conexiunii upstream Happier.</value>
+  </data>
+  <data name="Metadata &amp; delta caching:" xml:space="preserve">
+    <value>Metadate și cache de delte:</value>
   </data>
   <data name="Models are validated on both client and server sides based on data annotations." xml:space="preserve">
     <value>Modelele sunt validate pe ambele părți, client și server, pe baza anotărilor de date.</value>
@@ -132,11 +270,59 @@
   <data name="Multiple Database Support" xml:space="preserve">
     <value>Suport pentru Multiple Baze de Date</value>
   </data>
+  <data name="No dot:" xml:space="preserve">
+    <value>Fără punct:</value>
+  </data>
+  <data name="Not Configured" xml:space="preserve">
+    <value>Nesetate</value>
+  </data>
+  <data name="On any machine already logged into Happier CLI, print your credential file and paste the entire JSON into Happier_AccessKeyJson:" xml:space="preserve">
+    <value>Pe orice mașină deja autentificată în Happier CLI, afișați fișierul de credențiale și lipiți întregul JSON în Happier_AccessKeyJson:</value>
+  </data>
+  <data name="One-Tap Reply Chips &amp; Windowing" xml:space="preserve">
+    <value>Răspuns cu o singură atingere și afișare pe ecran</value>
+  </data>
+  <data name="Open Global Settings" xml:space="preserve">
+    <value>Deschide Setările globale</value>
+  </data>
   <data name="Open LightHappier Console" xml:space="preserve">
     <value>Deschide consola LightHappier</value>
   </data>
+  <data name="Open the root console (/) in iOS Safari or Android Chrome and tap Add to Home Screen for full-screen standalone mode, live unread badges, and adaptive wake-up sync:" xml:space="preserve">
+    <value>Deschideți consola rădăcină (/) în Safari pe iOS sau Chrome pe Android și apăsați pe „Adăugați pe ecranul principal” pentru modul standalone pe ecran complet, insigne live pentru mesaje necitite și sincronizare adaptivă de pornire:</value>
+  </data>
   <data name="OpenID Connect Integration" xml:space="preserve">
     <value>Integrare OpenID Connect</value>
+  </data>
+  <data name="Optimal" xml:space="preserve">
+    <value>Optimal</value>
+  </data>
+  <data name="Optimal: multi-megabyte agentState streams stay on internal loopback/LAN with zero WAN bandwidth overhead." xml:space="preserve">
+    <value>Optimal: fluxurile agentState de mai mulți megaoctet rămân pe loopback/LAN intern, cu zero suprasarcină pe banda WAN.</value>
+  </data>
+  <data name="Paste the JSON content of ~/.happier/access.key into Happier_AccessKeyJson to connect your Happier session pool." xml:space="preserve">
+    <value>Lipiște conținutul JSON din ~/.happier/access.key în Happier_AccessKeyJson pentru a-ți conecta piscina de sesiuni Happier.</value>
+  </data>
+  <data name="Pending" xml:space="preserve">
+    <value>În așteptare</value>
+  </data>
+  <data name="Permission Missing" xml:space="preserve">
+    <value>Permisiune lipsă</value>
+  </data>
+  <data name="Pick target workstation/container &amp; auto-completed workspace path" xml:space="preserve">
+    <value>Alegeți stația de lucru/container țintă și calea de lucru completată automat</value>
+  </data>
+  <data name="Pin/unpin or E2EE-rename sessions from the ··· menu" xml:space="preserve">
+    <value>Fixează/detasează sau redenumeste sesiunile E2EE din meniul ···</value>
+  </data>
+  <data name="Pinned, Active, and Inactive groups stay synchronized with full Happier clients:" xml:space="preserve">
+    <value>Grupurile fixate, active și inactive rămân sincronizate cu clienții complet Happier:</value>
+  </data>
+  <data name="Point to Local Relay" xml:space="preserve">
+    <value>Indreaptă către relay-ul local</value>
+  </data>
+  <data name="Public / Cellular Link" xml:space="preserve">
+    <value>Link public / celular</value>
   </data>
   <data name="Quick Actions" xml:space="preserve">
     <value>Acțiuni rapide</value>
@@ -147,17 +333,35 @@
   <data name="Read the document" xml:space="preserve">
     <value>Citește documentația</value>
   </data>
+  <data name="Ready" xml:space="preserve">
+    <value>Pregătit</value>
+  </data>
+  <data name="Ready to unwrap session metadata &amp; recent messages server-side and encrypt outgoing replies (stored encrypted via DataProtection)." xml:space="preserve">
+    <value>Gata de a dezvălui metadatele sesiunii și mesajele recente pe server și de a cripta răspunsurile în curs de trimitere (stocate criptate prin DataProtection).</value>
+  </data>
+  <data name="Recommended Docker Co-Location Example (docker-compose.yml)" xml:space="preserve">
+    <value>Exemplu recomandat de co-locare Docker (docker-compose.yml)</value>
+  </data>
   <data name="Responsive Design" xml:space="preserve">
     <value>Design Responsiv</value>
   </data>
   <data name="Robust Integration Testing" xml:space="preserve">
     <value>Testare de integrare robustă</value>
   </data>
+  <data name="Run tests first" xml:space="preserve">
+    <value>Rulează testele mai întâi</value>
+  </data>
   <data name="Scheduled Task Management" xml:space="preserve">
     <value>Gestionarea sarcinilor programate</value>
   </data>
   <data name="Seamlessly integrate with any OpenID Connect provider, with automatic role synchronization." xml:space="preserve">
     <value>Integrați-vă fără probleme cu orice furnizor OpenID Connect, cu sincronizare automată a rolurilor.</value>
+  </data>
+  <data name="Set Happier__ServerUrl via environment variable (or Happier_ServerUrl in Global Settings) to your internal relay address:" xml:space="preserve">
+    <value>Setați Happier__ServerUrl prin variabilă de mediu (sau Happier_ServerUrl în Setări globale) pe adresa internă a relay-ului:</value>
+  </data>
+  <data name="Sign in" xml:space="preserve">
+    <value>Autentificare</value>
   </data>
   <data name="Smart Configuration Overrides" xml:space="preserve">
     <value>Supravățuiri inteligente de configurare</value>
@@ -168,11 +372,29 @@
   <data name="Smart dark mode that automatically adapts to the user&apos;s system settings." xml:space="preserve">
     <value>Mod întunecat inteligent care se adaptează automat la setările de sistem ale utilizatorului.</value>
   </data>
+  <data name="Spawn &amp; Manage Remotely" xml:space="preserve">
+    <value>Generează și gestionează la distanță</value>
+  </data>
+  <data name="Spawn defaults:" xml:space="preserve">
+    <value>Valorile implicite de generare:</value>
+  </data>
   <data name="Start a new project" xml:space="preserve">
     <value>Începeți un proiect nou</value>
   </data>
+  <data name="Streaming Deserializer" xml:space="preserve">
+    <value>Dezserializator de flux</value>
+  </data>
   <data name="Supports both environment variables and database-backed settings, with automatic priority given to environment variables for seamless overrides." xml:space="preserve">
     <value>Suportă atât variabilele de mediu, cât și setările stocate în baza de date, cu prioritate automată acordată variabilelor de mediu pentru suprascrieri fără efort.</value>
+  </data>
+  <data name="Switch between the last 8 / 12 / 25 / 40 messages on demand and track cumulative session bytes in the topbar KB badge." xml:space="preserve">
+    <value>Comutați între ultimele 8 / 12 / 25 / 40 mesaje la cerere și urmăriți octeții cumulativi ai sesiunii în insigna KB din bara superioară.</value>
+  </data>
+  <data name="TalkWithHappier permission required:" xml:space="preserve">
+    <value>Permisiunea TalkWithHappier necesară:</value>
+  </data>
+  <data name="Tap + New in the / console to wake any online Happier daemon machine over encrypted Socket.IO machine RPC:" xml:space="preserve">
+    <value>Atingeți + Nou în consola / pentru a activa orice mașină online cu demonul Happier prin RPC mașină Socket.IO criptat:</value>
   </data>
   <data name="The navigation bar automatically adjusts based on user roles and permissions." xml:space="preserve">
     <value>Bara de navigare se ajustează automat în funcție de rolurile și permisiunile utilizatorului.</value>
@@ -180,11 +402,62 @@
   <data name="This is a template project, where we start the voyager..." xml:space="preserve">
     <value>Acesta este un proiect tip, de unde începem călătoria...</value>
   </data>
+  <data name="Tip: if LightHappier runs on the same host as happier-server, point Happier_ServerUrl to http://happier:3005 or http://127.0.0.1:3005 to avoid external traffic." xml:space="preserve">
+    <value>Sfat: dacă LightHappier rulează pe același gazdă ca happier-server, indicați Happier_ServerUrl către http://happier:3005 sau http://127.0.0.1:3005 pentru a evita traficul extern.</value>
+  </data>
+  <data name="Trailing option blocks render as touch-friendly pills so you can approve plans or pick options on mobile with one tap:" xml:space="preserve">
+    <value>Blocurile de opțiuni de final se afișează ca pastile compatibile cu atingerea, astfel încât să puteți aproba planuri sau alege opțiuni pe mobil cu o singură atingere:</value>
+  </data>
+  <data name="Two-Way Attention Dots" xml:space="preserve">
+    <value>Puncte de atenție bidirecționale</value>
+  </data>
+  <data name="Ultra-Light E2EE Console · ~2 KB / refresh" xml:space="preserve">
+    <value>Consolă E2EE ultraligră · ~2 KB / reîmprospătare</value>
+  </data>
+  <data name="Upstream Relay Link" xml:space="preserve">
+    <value>Legătură Relay în amonte</value>
+  </data>
+  <data name="Visible only to signed-in authorized users" xml:space="preserve">
+    <value>Vizibil doar pentru utilizatorii autorizați autentificați</value>
+  </data>
+  <data name="WAN URL" xml:space="preserve">
+    <value>URL WAN</value>
+  </data>
   <data name="Welcome" xml:space="preserve">
     <value>Bun venit</value>
   </data>
+  <data name="When LightHappier connects to http://happier:3005 on the same Docker bridge, the 30 MB stream completes in ~30 ms locally and never touches your public NIC." xml:space="preserve">
+    <value>Când LightHappier se conectează la http://happier:3005 pe același pod Docker, fluxul de 30 MB se completează local în ~30 ms și nu atinge niciodată placa de rețea publică.</value>
+  </data>
+  <data name="Why Co-Location Makes It Blazingly Fast" xml:space="preserve">
+    <value>De ce colocarea îl face extrem de rapid</value>
+  </data>
+  <data name="Why LightHappier should always sit right next to happier-server (:3005) on the same host or Docker network" xml:space="preserve">
+    <value>De ce LightHappier ar trebui să fie întotdeauna plasat chiar lângă happier-server (:3005) pe același gazdă sau rețea Docker</value>
+  </data>
   <data name="Why use the Aiursoft Template?" xml:space="preserve">
     <value>De ce să folosești Șablonul Aiursoft?</value>
+  </data>
+  <data name="Your account can view, reply to, rename, pin, and spawn sessions at /." xml:space="preserve">
+    <value>Contul dvs. poate vizualiza, răspunde la, redenumi, fixa și crea sesiuni la /.</value>
+  </data>
+  <data name="Your account is signed in, but needs an administrator to grant the TalkWithHappier permission to your role before opening the / console." xml:space="preserve">
+    <value>Contul dvs. este autentificat, dar este nevoie ca un administrator să acorde permisiunea TalkWithHappier rolului dvs. înainte de a deschide consola /.</value>
+  </data>
+  <data name="initial UI" xml:space="preserve">
+    <value>UI inițial</value>
+  </data>
+  <data name="local" xml:space="preserve">
+    <value>local</value>
+  </data>
+  <data name="refresh" xml:space="preserve">
+    <value>reîmprospătare</value>
+  </data>
+  <data name="skipped" xml:space="preserve">
+    <value>omise</value>
+  </data>
+  <data name="~30 MB internal relay fetch finishes in ~30 ms on Docker bridge with 0 WAN cost." xml:space="preserve">
+    <value>Prelevarea internă de ~30 MB prin retransmisie se finalizează în ~30 ms pe puntea Docker, cu un cost WAN de 0.</value>
   </data>
 
 </root>

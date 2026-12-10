@@ -18,11 +18,17 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-  <data name="Admin Console" xml:space="preserve">
+      <data name="Admin Console" xml:space="preserve">
     <value>Konsola administratora</value>
   </data>
   <data name="Agent is thinking..." xml:space="preserve">
     <value>Agent myśli...</value>
+  </data>
+  <data name="Applying on runner" xml:space="preserve">
+    <value>Aplikowanie na runnerze</value>
+  </data>
+  <data name="Attach images (paste, drop, or pick)" xml:space="preserve">
+    <value>Dołącz obrazy (wklej, upuść lub wybierz)</value>
   </data>
   <data name="Back to sessions" xml:space="preserve">
     <value>Wróć do sesji</value>
@@ -36,6 +42,9 @@
   <data name="Connect to your Happier sessions over mobile or low-bandwidth links in kilobytes instead of megabytes." xml:space="preserve">
     <value>Łącz się ze swoimi sesjami Happier przez mobilne lub nisko przepustowości łącza w kilobajtach, a nie w megabajtach.</value>
   </data>
+  <data name="Default" xml:space="preserve">
+    <value>Domyślny</value>
+  </data>
   <data name="Filter sessions..." xml:space="preserve">
     <value>Filtruj sesje...</value>
   </data>
@@ -48,11 +57,17 @@
   <data name="Loading sessions..." xml:space="preserve">
     <value>Ładowanie sesji...</value>
   </data>
+  <data name="More options" xml:space="preserve">
+    <value>Więcej opcji</value>
+  </data>
   <data name="New" xml:space="preserve">
     <value>Nowy</value>
   </data>
   <data name="New Session" xml:space="preserve">
     <value>Nowa sesja</value>
+  </data>
+  <data name="Offline — background polling paused. Changes will sync automatically as soon as your connection returns." xml:space="preserve">
+    <value>Offline — wstrzymano tłoowe odpytywanie. Zmiany zostaną zsynchronizowane automatycznie, gdy tylko Twoje połączenie wróci.</value>
   </data>
   <data name="Only the last few messages are fetched on demand — zero agentState bloat." xml:space="preserve">
     <value>Pobierane są tylko ostatnie wiadomości na żądanie — zero bloatu agentState.</value>
@@ -75,6 +90,12 @@
   <data name="Send" xml:space="preserve">
     <value>Wyślij</value>
   </data>
+  <data name="Send (Ctrl+Enter)" xml:space="preserve">
+    <value>Wyślij (Ctrl+Enter)</value>
+  </data>
+  <data name="Send a message or paste screenshot... (Enter for newline, Ctrl+Enter to send)" xml:space="preserve">
+    <value>Wyślij wiadomość lub wklej zrzut ekranu... (Enter dla nowej linii, Ctrl+Enter do wysłania)</value>
+  </data>
   <data name="Send a message... (Enter to send, Shift+Enter for newline)" xml:space="preserve">
     <value>Wyślij wiadomość... (Enter aby wysłać, Shift+Enter dla nowej linii)</value>
   </data>
@@ -84,8 +105,14 @@
   <data name="Session actions" xml:space="preserve">
     <value>Akcje sesji</value>
   </data>
+  <data name="Session details" xml:space="preserve">
+    <value>Szczegóły sesji</value>
+  </data>
   <data name="Sessions" xml:space="preserve">
     <value>Sesje</value>
+  </data>
+  <data name="Show archived sessions" xml:space="preserve">
+    <value>Pokaż zarchiwizowane sesje</value>
   </data>
   <data name="Sign in" xml:space="preserve">
     <value>Zaloguj się</value>
@@ -96,8 +123,20 @@
   <data name="Signed in as" xml:space="preserve">
     <value>Zalogowano jako</value>
   </data>
+  <data name="Staged image attachments" xml:space="preserve">
+    <value>Dobrane załączniki obrazów</value>
+  </data>
   <data name="Start New Session" xml:space="preserve">
     <value>Rozpocznij nową sesję</value>
+  </data>
+  <data name="Stop" xml:space="preserve">
+    <value>Stop</value>
+  </data>
+  <data name="Stop current response" xml:space="preserve">
+    <value>Zatrzymaj bieżącą odpowiedź</value>
+  </data>
+  <data name="Switch runtime model" xml:space="preserve">
+    <value>Zmień model czasu wykonania</value>
   </data>
   <data name="Ultra-Light Web Console" xml:space="preserve">
     <value>Ultra-lekkie konsola WWW</value>
