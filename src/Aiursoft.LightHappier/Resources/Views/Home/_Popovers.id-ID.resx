@@ -18,8 +18,26 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-  <data name="Admin Console" xml:space="preserve">
+      <data name="Admin Console" xml:space="preserve">
     <value>Konsol Admin</value>
+  </data>
+  <data name="Archive session" xml:space="preserve">
+    <value>Arsipkan sesi</value>
+  </data>
+  <data name="Backend" xml:space="preserve">
+    <value>Backend</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>Salin</value>
+  </data>
+  <data name="Directory" xml:space="preserve">
+    <value>Direktori</value>
+  </data>
+  <data name="Font size" xml:space="preserve">
+    <value>Ukuran font</value>
+  </data>
+  <data name="Large" xml:space="preserve">
+    <value>Besar</value>
   </data>
   <data name="Machine" xml:space="preserve">
     <value>Mesin</value>
@@ -27,11 +45,20 @@
   <data name="Mark as unread" xml:space="preserve">
     <value>Tandai sebagai tidak dibaca</value>
   </data>
+  <data name="Medium" xml:space="preserve">
+    <value>Sedang</value>
+  </data>
+  <data name="Model" xml:space="preserve">
+    <value>Model</value>
+  </data>
   <data name="Number of recent messages" xml:space="preserve">
     <value>Jumlah pesan terbaru</value>
   </data>
   <data name="Pin session" xml:space="preserve">
     <value>Sematkan sesi</value>
+  </data>
+  <data name="Recent messages" xml:space="preserve">
+    <value>Pesan terbaru</value>
   </data>
   <data name="Refresh messages" xml:space="preserve">
     <value>Segarkan pesan</value>
@@ -39,14 +66,35 @@
   <data name="Rename session" xml:space="preserve">
     <value>Ubah Nama Sesi</value>
   </data>
+  <data name="Session ID" xml:space="preserve">
+    <value>ID Sesi</value>
+  </data>
+  <data name="Session details" xml:space="preserve">
+    <value>Detail sesi</value>
+  </data>
   <data name="Sign out" xml:space="preserve">
     <value>Keluar</value>
+  </data>
+  <data name="Small" xml:space="preserve">
+    <value>Kecil</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Tab Traffic" xml:space="preserve">
+    <value>Lalu Lintas Tab</value>
   </data>
   <data name="Toggle theme" xml:space="preserve">
     <value>Ganti tema</value>
   </data>
   <data name="Total API payload transferred in this tab" xml:space="preserve">
     <value>Total payload API yang ditransfer di tab ini</value>
+  </data>
+  <data name="Very large" xml:space="preserve">
+    <value>Sangat besar</value>
+  </data>
+  <data name="Very small" xml:space="preserve">
+    <value>Sangat kecil</value>
   </data>
 
 </root>

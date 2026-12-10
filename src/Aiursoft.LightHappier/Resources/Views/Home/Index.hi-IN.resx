@@ -18,11 +18,17 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-  <data name="Admin Console" xml:space="preserve">
+      <data name="Admin Console" xml:space="preserve">
     <value>एडमिन कंसोल</value>
   </data>
   <data name="Agent is thinking..." xml:space="preserve">
     <value>एजेंट सोच रहा है...</value>
+  </data>
+  <data name="Applying on runner" xml:space="preserve">
+    <value>रनर पर लागू हो रहा है</value>
+  </data>
+  <data name="Attach images (paste, drop, or pick)" xml:space="preserve">
+    <value>छवियाँ जोड़ें (पेस्ट करें, ड्रॉप करें, या चुनें)</value>
   </data>
   <data name="Back to sessions" xml:space="preserve">
     <value>सत्रों पर वापस जाएँ</value>
@@ -36,6 +42,9 @@
   <data name="Connect to your Happier sessions over mobile or low-bandwidth links in kilobytes instead of megabytes." xml:space="preserve">
     <value>मेगाबाइट की जगह किलोबाइट में, मोबाइल या कम बैंडविड्थ लिंक के माध्यम से अपने Happier सत्रों से कनेक्ट करें।</value>
   </data>
+  <data name="Default" xml:space="preserve">
+    <value>डिफ़ॉल्ट</value>
+  </data>
   <data name="Filter sessions..." xml:space="preserve">
     <value>सत्र फ़िल्टर करें...</value>
   </data>
@@ -48,11 +57,17 @@
   <data name="Loading sessions..." xml:space="preserve">
     <value>सत्र लोड हो रहे हैं...</value>
   </data>
+  <data name="More options" xml:space="preserve">
+    <value>अधिक विकल्प</value>
+  </data>
   <data name="New" xml:space="preserve">
     <value>नया</value>
   </data>
   <data name="New Session" xml:space="preserve">
     <value>नई सत्र</value>
+  </data>
+  <data name="Offline — background polling paused. Changes will sync automatically as soon as your connection returns." xml:space="preserve">
+    <value>ऑफ़लाइन — बैकग्राउंड पोलिंग रोक दी गई है। आपके कनेक्शन वापस आते ही परिवर्तन स्वतः सिंक हो जाएँगे।</value>
   </data>
   <data name="Only the last few messages are fetched on demand — zero agentState bloat." xml:space="preserve">
     <value>केवल अंतिम कुछ संदेश ही आवश्यकतानुसार प्राप्त किए जाते हैं — agentState में कोई भी वृद्धि नहीं।</value>
@@ -75,6 +90,12 @@
   <data name="Send" xml:space="preserve">
     <value>भेजें</value>
   </data>
+  <data name="Send (Ctrl+Enter)" xml:space="preserve">
+    <value>भेजें (Ctrl+Enter)</value>
+  </data>
+  <data name="Send a message or paste screenshot... (Enter for newline, Ctrl+Enter to send)" xml:space="preserve">
+    <value>संदेश भेजें या स्क्रीनशॉट पेस्ट करें... (नई पंक्ति के लिए Enter, भेजने के लिए Ctrl+Enter)</value>
+  </data>
   <data name="Send a message... (Enter to send, Shift+Enter for newline)" xml:space="preserve">
     <value>संदेश भेजें... (भेजने के लिए Enter दबाएं, नई पंक्ति के लिए Shift+Enter)</value>
   </data>
@@ -84,8 +105,14 @@
   <data name="Session actions" xml:space="preserve">
     <value>सत्र क्रियाएँ</value>
   </data>
+  <data name="Session details" xml:space="preserve">
+    <value>सत्र विवरण</value>
+  </data>
   <data name="Sessions" xml:space="preserve">
     <value>सत्र</value>
+  </data>
+  <data name="Show archived sessions" xml:space="preserve">
+    <value>संग्रहीत सत्र दिखाएँ</value>
   </data>
   <data name="Sign in" xml:space="preserve">
     <value>साइन इन करें</value>
@@ -96,8 +123,20 @@
   <data name="Signed in as" xml:space="preserve">
     <value>के रूप में साइन इन किया गया</value>
   </data>
+  <data name="Staged image attachments" xml:space="preserve">
+    <value>स्टेज किए गए इमेज अटैचमेंट</value>
+  </data>
   <data name="Start New Session" xml:space="preserve">
     <value>नया सत्र शुरू करें</value>
+  </data>
+  <data name="Stop" xml:space="preserve">
+    <value>रोकें</value>
+  </data>
+  <data name="Stop current response" xml:space="preserve">
+    <value>वर्तमान प्रतिक्रिया रोकें</value>
+  </data>
+  <data name="Switch runtime model" xml:space="preserve">
+    <value>रनटाइम मॉडल बदलें</value>
   </data>
   <data name="Ultra-Light Web Console" xml:space="preserve">
     <value>अल्ट्रा-लाइट वेब कंसोल</value>

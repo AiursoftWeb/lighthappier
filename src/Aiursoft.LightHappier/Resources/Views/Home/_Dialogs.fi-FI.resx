@@ -18,8 +18,11 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-  <data name="Agent Backend" xml:space="preserve">
+      <data name="Agent Backend" xml:space="preserve">
     <value>Agent Backend</value>
+  </data>
+  <data name="Apply" xml:space="preserve">
+    <value>Käytä</value>
   </data>
   <data name="Cancel" xml:space="preserve">
     <value>Peruuta</value>
@@ -30,14 +33,29 @@
   <data name="Create Session" xml:space="preserve">
     <value>Luo istunto</value>
   </data>
+  <data name="Default (or pick / type e.g. neon, carbon)" xml:space="preserve">
+    <value>Oletus (tai valitse / kirjoita esim. neon, carbon)</value>
+  </data>
+  <data name="Download" xml:space="preserve">
+    <value>Lataa</value>
+  </data>
   <data name="Enter session title..." xml:space="preserve">
     <value>Syötä istunnon otsikko...</value>
   </data>
   <data name="First Message (Optional)" xml:space="preserve">
     <value>Ensimmäinen viesti (valinnainen)</value>
   </data>
+  <data name="Image Preview" xml:space="preserve">
+    <value>Kuvan esikatselu</value>
+  </data>
   <data name="Machine" xml:space="preserve">
     <value>Kone</value>
+  </data>
+  <data name="Model (Optional)" xml:space="preserve">
+    <value>Malli (valinnainen)</value>
+  </data>
+  <data name="Model ID" xml:space="preserve">
+    <value>Mallin ID</value>
   </data>
   <data name="New Happier Session" xml:space="preserve">
     <value>Uusi onnellisempi istunto</value>
@@ -48,14 +66,23 @@
   <data name="Permission Mode" xml:space="preserve">
     <value>Luvan tila</value>
   </data>
+  <data name="Rename Session" xml:space="preserve">
+    <value>Nimeä istunto uudelleen</value>
+  </data>
   <data name="Save" xml:space="preserve">
     <value>Tallenna</value>
   </data>
   <data name="Session Title" xml:space="preserve">
     <value>Istunnon otsikko</value>
   </data>
+  <data name="Switch Runtime Model" xml:space="preserve">
+    <value>Vaihda suoritusajomalli</value>
+  </data>
   <data name="Workspace Directory" xml:space="preserve">
     <value>Työtilakansio</value>
+  </data>
+  <data name="e.g. carbon, neon, claude-sonnet-4-6 (blank for Default)" xml:space="preserve">
+    <value>esim. carbon, neon, claude-sonnet-4-6 (tyhjä = Oletus)</value>
   </data>
 
 </root>

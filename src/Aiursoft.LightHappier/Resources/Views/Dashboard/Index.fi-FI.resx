@@ -21,6 +21,15 @@
       <data name="&quot;Fire-and-forget&quot; support for long-running tasks (like emails or AI), featuring a GUI for queue management, parallel processing, and cancellation." xml:space="preserve">
     <value>&quot;Tule ja unohda&quot; -tuki pitkäkestoisille tehtäville (kuten sähköposteille tai AI:lle), jossa on käyttöliittymä jonon hallintaan, rinnakkaisprosessointiin ja peruutukseen.</value>
   </data>
+  <data name="1. Optimal Deployment Topology &amp; Link Bandwidth" xml:space="preserve">
+    <value>1. Optimaalinen deployointitopologia ja linkin kaista</value>
+  </data>
+  <data name="2. Three-Step Configuration Checklist" xml:space="preserve">
+    <value>2. Kolmivaiheinen määrittelytarkistuslista</value>
+  </data>
+  <data name="3. How to Get the Best Daily Experience" xml:space="preserve">
+    <value>3. Näin saat parhaan päivittäisen käyttökokemuksen</value>
+  </data>
   <data name="A built-in Role-Based Access Control (RBAC) system for fine-grained permission management." xml:space="preserve">
     <value>Sisäänrakennettu roolipohjainen käyttöoikeudenhallinta (RBAC) -järjestelmä hienojakoista käyttöoikeuksien hallintaa varten.</value>
   </data>
@@ -39,8 +48,26 @@
   <data name="AI-Powered Translations" xml:space="preserve">
     <value>Tekoälyn voimaan perustuvat käännökset</value>
   </data>
+  <data name="Agent is actively thinking" xml:space="preserve">
+    <value>Agentti ajattelee aktiivisesti</value>
+  </data>
   <data name="All dependencies are automatically registered and always available via constructor injection." xml:space="preserve">
     <value>Kaikki riippuvuudet rekisteröidään automaattisesti ja ne ovat aina saatavilla konstruktorin kautta tapahtuvan injektoinnin avulla.</value>
+  </data>
+  <data name="All users granted TalkWithHappier share the configured Happier session pool equally. Assign it to your trusted OIDC or local role, and set spawn defaults:" xml:space="preserve">
+    <value>Kaikki käyttäjät, joille on myönnetty TalkWithHappier-oikeus, jakavat määritetyn Happier-istuntopuolen yhtäläisesti. Määritä se luotettavalle OIDC- tai paikalliselle roolillesi ja aseta luontioletusarvot:</value>
+  </data>
+  <data name="Amber dot:" xml:space="preserve">
+    <value>Keltainen piste:</value>
+  </data>
+  <data name="Approve &amp; submit MR" xml:space="preserve">
+    <value>Hyväksy &amp; lähetä MR</value>
+  </data>
+  <data name="Assign Role" xml:space="preserve">
+    <value>Määritä rooli</value>
+  </data>
+  <data name="Authorized" xml:space="preserve">
+    <value>Valtuutettu</value>
   </data>
   <data name="Automatic Dark Mode" xml:space="preserve">
     <value>Automaattinen tumma tila</value>
@@ -57,11 +84,26 @@
   <data name="Automatic, AI-driven translation into 28 languages." xml:space="preserve">
     <value>Automaattinen, AI-pohjainen käännös 28 kielelle.</value>
   </data>
+  <data name="Awaiting permission / input" xml:space="preserve">
+    <value>Odottaa lupaa / syötettä</value>
+  </data>
   <data name="Background Job Processing" xml:space="preserve">
     <value>Taustatehtävien käsittely</value>
   </data>
+  <data name="Blue spinner:" xml:space="preserve">
+    <value>Sininen pyörö:</value>
+  </data>
   <data name="Built-in User Management" xml:space="preserve">
     <value>Sisäänrakennettu käyttäjienhallinta</value>
+  </data>
+  <data name="Choose Antigravity, Codex, Claude Code, Gemini CLI, or OpenCode" xml:space="preserve">
+    <value>Valitse Antigravity, Codex, Claude Code, Gemini CLI tai OpenCode</value>
+  </data>
+  <data name="Co-Located Loopback Bus" xml:space="preserve">
+    <value>Yhdessä sijaitseva Loopback-bus</value>
+  </data>
+  <data name="Co-locate LightHappier next to your Happier server so ~30 MB E2EE agentState payloads stay on 10+ Gbps local loopback while mobile and FRP browsers transfer only ~2 KB per refresh." xml:space="preserve">
+    <value>Sijoita LightHappier Happier-palvelimen viereen, jotta n. 30 Mt E2EE-agentState-pakettit pysyvät 10+ Gbps paikallisella loopback-liittymällä, kun taas mobiili- ja FRP-selaimet siirtävät vain n. 2 kt per päivitys.</value>
   </data>
   <data name="Comes with Docker support for simplified and consistent deployments." xml:space="preserve">
     <value>Sisältää Docker-tukea yksinkertaistettuja ja johdonmukaisia käyttöönottoja varten.</value>
@@ -72,8 +114,32 @@
   <data name="Comprehensive Documentation" xml:space="preserve">
     <value>Laaja dokumentaatio</value>
   </data>
+  <data name="Configure Now" xml:space="preserve">
+    <value>Määritä nyt</value>
+  </data>
+  <data name="Configure via Global Settings UI (persisted in SQLite/MySQL) or environment variables with double underscores (__)." xml:space="preserve">
+    <value>Määrittele globaalin asetusten käyttöliittymän kautta (tallennetaan SQLite/MySQL-tietokantaan) tai ympäristömuuttujien avulla, joissa käytetään kaksoisaloitusviivoja (__).</value>
+  </data>
+  <data name="Configured" xml:space="preserve">
+    <value>Määritetty</value>
+  </data>
   <data name="Consistency Validation" xml:space="preserve">
     <value>Konsistenssitarkistus</value>
+  </data>
+  <data name="Console Access &amp; Defaults" xml:space="preserve">
+    <value>Konsolipääsy ja oletukset</value>
+  </data>
+  <data name="Console Frontend Shell" xml:space="preserve">
+    <value>Konsolin etuosan runko</value>
+  </data>
+  <data name="Daily Console Entry:" xml:space="preserve">
+    <value>Päivittäinen konsolisyöte:</value>
+  </data>
+  <data name="Decrypted titles/paths are cached by (sessionId, metadataVersion), and inactive tabs short-circuit via afterSeq delta checks." xml:space="preserve">
+    <value>Salatut otsikot/polut on välimuistissa (sessionId, metadataVersion) -avaimella, ja passiiviset välilehdet ohittavat käsittelyn afterSeq-erottelutarkistusten kautta.</value>
+  </data>
+  <data name="Designed specifically for checking and steering long-running AI agents from phones, tablets, high-speed rail, or FRP tunnels." xml:space="preserve">
+    <value>Suunniteltu erityisesti pitkään ajettavien tekoälyagenttien tarkkaamiseksi ja ohjaamiseksi puhelimista, tableteista, nopeajunista tai FRP-tunneleista.</value>
   </data>
   <data name="Develop exclusively in UTC while the system automatically converts and displays dates in the user&apos;s local time zone." xml:space="preserve">
     <value>Kehitä vain UTC:ssä, kunnes järjestelmä muuntaa ja näyttää päivämäärät käyttäjän paikalliseen aikavyöhön automaattisesti.</value>
@@ -84,8 +150,17 @@
   <data name="Dockerized for Easy Deployment" xml:space="preserve">
     <value>Docker-kehytys helpottaa käyttöönottoa</value>
   </data>
+  <data name="Down from ~30 MB on native clients (under 5 Kbps idle polling over 4G/5G or FRP)." xml:space="preserve">
+    <value>Laskenut ~30 MB:sta natiivisissa asiakkaissa (alle 5 Kbps tyhjäkuormapollaus 4G/5G- tai FRP-yhteyden yli).</value>
+  </data>
   <data name="Dynamic Navigation Bar" xml:space="preserve">
     <value>Dynaaminen navigointipalkki</value>
+  </data>
+  <data name="E2EE access.key Material" xml:space="preserve">
+    <value>E2EE access.key -materiaali</value>
+  </data>
+  <data name="E2EE ciphertext cannot be compressed by Caddy/Nginx:" xml:space="preserve">
+    <value>E2EE-salattua tekstiä ei voi puristaa Caddylla/Nginxillä:</value>
   </data>
   <data name="Easily switch between database providers, including SQLite, MySQL, SQL Server, and an in-memory database for testing." xml:space="preserve">
     <value>Vaihda helposti tietokantapalvelimia, mukaan lukien SQLite, MySQL, SQL Server ja muistissa oleva tietokanta testaukseen.</value>
@@ -96,32 +171,95 @@
   <data name="Effortlessly write integration tests using in-memory databases, temporary file systems, built-in mocking, and real-world HTTP request simulation." xml:space="preserve">
     <value>Kirjoita integraatiotestejä helposti käyttämällä muistissa olevia tietokantoja, väliaikaisia tiedostojärjestelmiä, sisäänrakennettua mockausta ja todellisia HTTP-pyyntösimulaatioita.</value>
   </data>
+  <data name="Encrypted at rest via ASP.NET Core DataProtection." xml:space="preserve">
+    <value>Salattu levossa ASP.NET Core DataProtection -toiminnallisuudella.</value>
+  </data>
+  <data name="External WAN URL" xml:space="preserve">
+    <value>Ulkoinen WAN-osoite</value>
+  </data>
   <data name="Features a built-in file management system with automatic avatar compression and privacy protection." xml:space="preserve">
     <value>Sisältää upotetun tiedostohallintajärjestelmän automaattisen avatarien kompressoinnin ja yksityisyyssuojauksen kanssa.</value>
   </data>
   <data name="Features a built-in file management system with automatic avatar compression." xml:space="preserve">
     <value>Sisältää sisäänrakennetun tiedostonhallintajärjestelmän automaattisella avatar-pakkauksella.</value>
   </data>
+  <data name="Finished &amp; unread (auto-clears)" xml:space="preserve">
+    <value>Valmis &amp; lukematon (tyhjennetään automaattisesti)</value>
+  </data>
   <data name="Global Settings" xml:space="preserve">
     <value>Yleiset asetukset</value>
+  </data>
+  <data name="Go to / Console Now" xml:space="preserve">
+    <value>Mene /-konsoliin nyt</value>
+  </data>
+  <data name="Golden Rule: Co-locate on Same Host" xml:space="preserve">
+    <value>Kultainen sääntö: Sijoita samaan isäntäkonteeriin</value>
+  </data>
+  <data name="Grant Role &amp; Tune Defaults" xml:space="preserve">
+    <value>Myönnä rooli ja säädä oletukset</value>
+  </data>
+  <data name="Grant TalkWithHappier to your role in Administration → Roles to unlock the / console." xml:space="preserve">
+    <value>Myönnä TalkWithHappier-roolisi hallinnassa → Roolit -osiossa avataksesi /-konsolin.</value>
+  </data>
+  <data name="Green dot:" xml:space="preserve">
+    <value>Vihreä piste:</value>
+  </data>
+  <data name="Handcrafted Vanilla HTML/CSS/JS with on-demand GFM Markdown &amp; dual-theme highlight.js." xml:space="preserve">
+    <value>Käsin tehdyt Vanilla HTML/CSS/JS, tarpeen mukaan GFM Markdown ja kaksiteemainen highlight.js.</value>
   </data>
   <data name="Handle recurring jobs like cleanup and synchronization with a comprehensive GUI for monitoring execution history and logs." xml:space="preserve">
     <value>Käsittele toistuvia tehtäviä, kuten tyhjennyksen ja synkronoinnin, laajalla GUI:lla suoritushistorian ja lokien seuraamiseksi.</value>
   </data>
+  <data name="Happier&apos;s /v2/sessions endpoint returns high-entropy encrypted agentState (~29–37 MB) on every poll, bypassing Brotli/Gzip and saturating under 1 MB/s cellular or FRP links." xml:space="preserve">
+    <value>Happierin /v2/sessions-päätepiste palauttaa korkean entropian kryptatun agentState-tiedon (n. 29–37 Mt) jokaisella kyselyllä, ohittaen Brotli/Gzip-pakkaamisen ja kyllästämällä alle 1 Mt/s:n mobiili- tai FRP-yhteydet.</value>
+  </data>
   <data name="Hello World!" xml:space="preserve">
     <value>Hei maailma!</value>
+  </data>
+  <data name="Idle &amp; already reviewed" xml:space="preserve">
+    <value>Tyhjä &amp; jo katsottu</value>
+  </data>
+  <data name="Import access.key JSON" xml:space="preserve">
+    <value>Tuo access.key JSON</value>
   </data>
   <data name="Includes extensive documentation and practical examples to get you started quickly." xml:space="preserve">
     <value>Sisältää laajan dokumentaation ja käytännön esimerkkejä, joiden avulla pääset nopeasti alkuun.</value>
   </data>
+  <data name="Install / as Standalone PWA" xml:space="preserve">
+    <value>Asenna / itsenäisenä PWA:na</value>
+  </data>
   <data name="Integrated File Management" xml:space="preserve">
     <value>Integroitu tiedostonhallinta</value>
+  </data>
+  <data name="JsonTextReader discards multi-MB agentState ciphertext blobs in-stream without buffering." xml:space="preserve">
+    <value>JsonTextReader hylkää useita megatavuja agentState-salattuja blokkeja suoraan virtauksessa ilman puskurointia.</value>
+  </data>
+  <data name="Keep the 30 MB pipe inside kernel memory:" xml:space="preserve">
+    <value>Pitää 30 Mt putki ydinkäyttömuistissa:</value>
+  </data>
+  <data name="Launch Console" xml:space="preserve">
+    <value>Käynnistä konsoli</value>
   </data>
   <data name="LightHappier Administration" xml:space="preserve">
     <value>LightHappier Administration</value>
   </data>
+  <data name="LightHappier deployment topology and link bandwidth diagram" xml:space="preserve">
+    <value>LightHappierin käyttöönottotopologia ja linkin kaistanleveyskaavio</value>
+  </data>
+  <data name="Live Instance Readiness Check" xml:space="preserve">
+    <value>Suoraan instanssin valmiustarkistus</value>
+  </data>
+  <data name="Local / Co-located" xml:space="preserve">
+    <value>Paikallinen / Samassa ympäristössä</value>
+  </data>
+  <data name="Manage Roles" xml:space="preserve">
+    <value>Hallinnoi rooleja</value>
+  </data>
   <data name="Manage users, roles, OIDC permissions, and upstream Happier connection settings." xml:space="preserve">
     <value>Hallinnoi käyttäjiä, rooleja, OIDC-oikeuksia ja ylävirtaisen Happier-yhteyden asetuksia.</value>
+  </data>
+  <data name="Metadata &amp; delta caching:" xml:space="preserve">
+    <value>Metadata- ja delta-välimuisti:</value>
   </data>
   <data name="Models are validated on both client and server sides based on data annotations." xml:space="preserve">
     <value>Mallit tarkistetaan molemmilla puolilla, asiakas- ja palvelinpuolella, tietojen annotaatioiden perusteella.</value>
@@ -132,11 +270,59 @@
   <data name="Multiple Database Support" xml:space="preserve">
     <value>Usean tietokannan tuki</value>
   </data>
+  <data name="No dot:" xml:space="preserve">
+    <value>Ei pistettä:</value>
+  </data>
+  <data name="Not Configured" xml:space="preserve">
+    <value>Ei konfiguroitu</value>
+  </data>
+  <data name="On any machine already logged into Happier CLI, print your credential file and paste the entire JSON into Happier_AccessKeyJson:" xml:space="preserve">
+    <value>Mikään kone, joka on jo kirjautunut Happier CLI:hin, tulosta todennustietosi ja liitä koko JSON Happier_AccessKeyJson-kenttään:</value>
+  </data>
+  <data name="One-Tap Reply Chips &amp; Windowing" xml:space="preserve">
+    <value>Yhdellä napautuksella lähetettävät vastauspainikkeet ja ikkunointi</value>
+  </data>
+  <data name="Open Global Settings" xml:space="preserve">
+    <value>Avaa globaalit asetukset</value>
+  </data>
   <data name="Open LightHappier Console" xml:space="preserve">
     <value>Avaa LightHappier-konsoli</value>
   </data>
+  <data name="Open the root console (/) in iOS Safari or Android Chrome and tap Add to Home Screen for full-screen standalone mode, live unread badges, and adaptive wake-up sync:" xml:space="preserve">
+    <value>Avaa juurikonsoli (/) iOS Safarissa tai Android Chromessa ja napauta Lisää etusivulle -toimintoa täysnäytön itsenäistä tilaa, reaaliaikaisia lukemattomia merkkejä ja sopeutuvaa herätysynkronointia varten:</value>
+  </data>
   <data name="OpenID Connect Integration" xml:space="preserve">
     <value>OpenID Connect -integraatio</value>
+  </data>
+  <data name="Optimal" xml:space="preserve">
+    <value>Optimaalinen</value>
+  </data>
+  <data name="Optimal: multi-megabyte agentState streams stay on internal loopback/LAN with zero WAN bandwidth overhead." xml:space="preserve">
+    <value>Optimaalinen: useita megatavuja vaativat agentState-virrat pysyvät sisäisellä loopback/LAN-verkossa ilman WAN-paikallisen kaistan leveyden kuormitusta.</value>
+  </data>
+  <data name="Paste the JSON content of ~/.happier/access.key into Happier_AccessKeyJson to connect your Happier session pool." xml:space="preserve">
+    <value>Liitä Happier-istuntopooli liimaamalla ~/.happier/access.key-tiedoston JSON-sisältö Happier_AccessKeyJson-muuttujaan.</value>
+  </data>
+  <data name="Pending" xml:space="preserve">
+    <value>Odottaa</value>
+  </data>
+  <data name="Permission Missing" xml:space="preserve">
+    <value>Oikeudet puuttuvat</value>
+  </data>
+  <data name="Pick target workstation/container &amp; auto-completed workspace path" xml:space="preserve">
+    <value>Valitse kohdeasema/kontti ja automaattisesti täytetty työhakemiston polku</value>
+  </data>
+  <data name="Pin/unpin or E2EE-rename sessions from the ··· menu" xml:space="preserve">
+    <value>Kiinnitä/irrota istuntoja tai muuta niiden nimeä E2EE-tyypillä ···-valikosta</value>
+  </data>
+  <data name="Pinned, Active, and Inactive groups stay synchronized with full Happier clients:" xml:space="preserve">
+    <value>Kiinnitetyt, aktiiviset ja passiiviset ryhmät pysyvät synkronoituna täyden Happier-asiakkaiden kanssa:</value>
+  </data>
+  <data name="Point to Local Relay" xml:space="preserve">
+    <value>Osoita paikalliseen välityspalvelimeen</value>
+  </data>
+  <data name="Public / Cellular Link" xml:space="preserve">
+    <value>Julkinen / soluväylä</value>
   </data>
   <data name="Quick Actions" xml:space="preserve">
     <value>Pikatoiminnot</value>
@@ -147,17 +333,35 @@
   <data name="Read the document" xml:space="preserve">
     <value>Lue dokumentti</value>
   </data>
+  <data name="Ready" xml:space="preserve">
+    <value>Valmis</value>
+  </data>
+  <data name="Ready to unwrap session metadata &amp; recent messages server-side and encrypt outgoing replies (stored encrypted via DataProtection)." xml:space="preserve">
+    <value>Valmis purkamaan istunnon metatiedot ja viimeaikaiset viestit palvelinpäällä sekä salaa lähtevät vastaukset (tallennettu salattuina DataProtectionin kautta).</value>
+  </data>
+  <data name="Recommended Docker Co-Location Example (docker-compose.yml)" xml:space="preserve">
+    <value>Suositeltu Docker Co-Location -esimerkki (docker-compose.yml)</value>
+  </data>
   <data name="Responsive Design" xml:space="preserve">
     <value>Responsiivinen suunnittelu</value>
   </data>
   <data name="Robust Integration Testing" xml:space="preserve">
     <value>Vahva integraatiotestaus</value>
   </data>
+  <data name="Run tests first" xml:space="preserve">
+    <value>Suorita testit ensin</value>
+  </data>
   <data name="Scheduled Task Management" xml:space="preserve">
     <value>Suunnitellun tehtävän hallinta</value>
   </data>
   <data name="Seamlessly integrate with any OpenID Connect provider, with automatic role synchronization." xml:space="preserve">
     <value>Saatonta integrointi minkä tahansa OpenID Connect -palveluntarjoajan kanssa, automaattisella roolisynkronoinnilla.</value>
+  </data>
+  <data name="Set Happier__ServerUrl via environment variable (or Happier_ServerUrl in Global Settings) to your internal relay address:" xml:space="preserve">
+    <value>Aseta Happier__ServerUrl ympäristömuuttujana (tai Happier_ServerUrl Yleisissä asetuksissa) sisäiseen välitysosoitteesi:</value>
+  </data>
+  <data name="Sign in" xml:space="preserve">
+    <value>Kirjaudu sisään</value>
   </data>
   <data name="Smart Configuration Overrides" xml:space="preserve">
     <value>Älykäs asetusten ohittaminen</value>
@@ -168,11 +372,29 @@
   <data name="Smart dark mode that automatically adapts to the user&apos;s system settings." xml:space="preserve">
     <value>Älykäs tumma tila, joka mukautuu automaattisesti käyttäjän järjestelmäasetuksiin.</value>
   </data>
+  <data name="Spawn &amp; Manage Remotely" xml:space="preserve">
+    <value>Luo ja hallinnoi etänä</value>
+  </data>
+  <data name="Spawn defaults:" xml:space="preserve">
+    <value>Laukaisun oletukset:</value>
+  </data>
   <data name="Start a new project" xml:space="preserve">
     <value>Aloita uusi projekti</value>
   </data>
+  <data name="Streaming Deserializer" xml:space="preserve">
+    <value>Virtausrakennetta</value>
+  </data>
   <data name="Supports both environment variables and database-backed settings, with automatic priority given to environment variables for seamless overrides." xml:space="preserve">
     <value>Tukee sekä ympäristömuuttujia että tietokantaperustaisia asetuksia, ja annetaan ympäristömuuttujille automaattisesti etusija, jotta ylikirjoitukset sujuvat ilman hankaluuksia.</value>
+  </data>
+  <data name="Switch between the last 8 / 12 / 25 / 40 messages on demand and track cumulative session bytes in the topbar KB badge." xml:space="preserve">
+    <value>Vaihda viimeisimpien 8 / 12 / 25 / 40 viestin välillä tarvittaessa ja seuraa kertyneet istunnon tavut yläpalkin KB-merkinnässä.</value>
+  </data>
+  <data name="TalkWithHappier permission required:" xml:space="preserve">
+    <value>TalkWithHappier-lupa vaaditaan:</value>
+  </data>
+  <data name="Tap + New in the / console to wake any online Happier daemon machine over encrypted Socket.IO machine RPC:" xml:space="preserve">
+    <value>Napauta + New -painiketta /-konsolissa herätääksesi minkä tahansa online-olevan Happier-daemonin suojatun Socket.IO-RPC-yhteyden kautta:</value>
   </data>
   <data name="The navigation bar automatically adjusts based on user roles and permissions." xml:space="preserve">
     <value>Navigointipalkki sopeutuu automaattisesti käyttäjän roolien ja käyttöoikeuksien perusteella.</value>
@@ -180,11 +402,62 @@
   <data name="This is a template project, where we start the voyager..." xml:space="preserve">
     <value>Tämä on malliprojekti, josta aloitamme matkamme...</value>
   </data>
+  <data name="Tip: if LightHappier runs on the same host as happier-server, point Happier_ServerUrl to http://happier:3005 or http://127.0.0.1:3005 to avoid external traffic." xml:space="preserve">
+    <value>Vinkki: jos LightHappier ajetaan samalla isäntä koneella kuin happier-server, osoita Happier_ServerUrl osoitteeseen http://happier:3005 tai http://127.0.0.1:3005 välttääksesi ulkoisen liikenteen.</value>
+  </data>
+  <data name="Trailing option blocks render as touch-friendly pills so you can approve plans or pick options on mobile with one tap:" xml:space="preserve">
+    <value>Peräkkäiset vaihtoehtolohkot näkyvät kosketusystävällisinä pillereinä, joiden avulla voit hyväksyä suunnitelmia tai valita vaihtoehtoja mobiilissa yhdellä napautuksella:</value>
+  </data>
+  <data name="Two-Way Attention Dots" xml:space="preserve">
+    <value>Kaksisuuntainen huomioten pisteet</value>
+  </data>
+  <data name="Ultra-Light E2EE Console · ~2 KB / refresh" xml:space="preserve">
+    <value>Ultra-kevyt E2EE-konsoli · ~2 KB/virkistys</value>
+  </data>
+  <data name="Upstream Relay Link" xml:space="preserve">
+    <value>Ylöstevon reititysyhteys</value>
+  </data>
+  <data name="Visible only to signed-in authorized users" xml:space="preserve">
+    <value>Näkyvissä vain kirjautuneille valtuutetuille käyttäjille</value>
+  </data>
+  <data name="WAN URL" xml:space="preserve">
+    <value>WAN-URL</value>
+  </data>
   <data name="Welcome" xml:space="preserve">
     <value>Tervetuloa</value>
   </data>
+  <data name="When LightHappier connects to http://happier:3005 on the same Docker bridge, the 30 MB stream completes in ~30 ms locally and never touches your public NIC." xml:space="preserve">
+    <value>Kun LightHappier yhdistyy osoitteeseen http://happier:3005 samalla Docker-siltaa pitkin, 30 Mt:n virtausten siirto suoritetaan paikallisesti noin 30 ms:ssa, eikä se koskaan kosketa julkista verkkoliitännäistäsi.</value>
+  </data>
+  <data name="Why Co-Location Makes It Blazingly Fast" xml:space="preserve">
+    <value>Miksi samassa ympäristössä sijainti tekee siitä valtavasti nopeamman</value>
+  </data>
+  <data name="Why LightHappier should always sit right next to happier-server (:3005) on the same host or Docker network" xml:space="preserve">
+    <value>Miksi LightHappier tulisi aina sijaita heti happier-serverin (:3005) vieressä samalla isännällä tai Docker-verkossa</value>
+  </data>
   <data name="Why use the Aiursoft Template?" xml:space="preserve">
     <value>Miksi käyttää Aiursoft Templatea?</value>
+  </data>
+  <data name="Your account can view, reply to, rename, pin, and spawn sessions at /." xml:space="preserve">
+    <value>Tililläsi on oikeus näyttää, vastata, nimetä uudelleen, kiinnittää ja luoda istuntoja polussa /.</value>
+  </data>
+  <data name="Your account is signed in, but needs an administrator to grant the TalkWithHappier permission to your role before opening the / console." xml:space="preserve">
+    <value>Tilisi on kirjautuneena, mutta hallitsijan on myönnettävä TalkWithHappier-lupa roolillesi ennen /-konsolin avaamista.</value>
+  </data>
+  <data name="initial UI" xml:space="preserve">
+    <value>alkuperäinen UI</value>
+  </data>
+  <data name="local" xml:space="preserve">
+    <value>paikallinen</value>
+  </data>
+  <data name="refresh" xml:space="preserve">
+    <value>päivitystä</value>
+  </data>
+  <data name="skipped" xml:space="preserve">
+    <value>ohitettu</value>
+  </data>
+  <data name="~30 MB internal relay fetch finishes in ~30 ms on Docker bridge with 0 WAN cost." xml:space="preserve">
+    <value>Noin 30 Mt:n sisäinen välityshaku valmis noin 30 ms:ssa Docker-sillassa ilman WAN-kustannuksia.</value>
   </data>
 
 </root>

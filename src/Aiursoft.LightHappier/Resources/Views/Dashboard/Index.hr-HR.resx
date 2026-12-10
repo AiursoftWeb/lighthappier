@@ -21,6 +21,15 @@
       <data name="&quot;Fire-and-forget&quot; support for long-running tasks (like emails or AI), featuring a GUI for queue management, parallel processing, and cancellation." xml:space="preserve">
     <value>Podrška tipa &quot;pošalji i zaboravi&quot; za dugotrajne zadatke (poput e-pošte ili AI), s grafičkim sučeljem za upravljanje redom, paralelnu obradu i otkazivanje.</value>
   </data>
+  <data name="1. Optimal Deployment Topology &amp; Link Bandwidth" xml:space="preserve">
+    <value>1. Optimalna topologija razvoja i propusnost veze</value>
+  </data>
+  <data name="2. Three-Step Configuration Checklist" xml:space="preserve">
+    <value>2. Provjeravač konfiguracije u tri koraka</value>
+  </data>
+  <data name="3. How to Get the Best Daily Experience" xml:space="preserve">
+    <value>3. Kako dobiti najbolje dnevno iskustvo</value>
+  </data>
   <data name="A built-in Role-Based Access Control (RBAC) system for fine-grained permission management." xml:space="preserve">
     <value>Ugrađeni sustav za upravljanje pristupom na temelju uloga (RBAC) za fino grančano upravljanje dopuštenjima.</value>
   </data>
@@ -36,8 +45,26 @@
   <data name="AI-Powered Translations" xml:space="preserve">
     <value>Prijevodi pogonjeni umjetnom inteligencijom</value>
   </data>
+  <data name="Agent is actively thinking" xml:space="preserve">
+    <value>Agent aktivno razmišlja</value>
+  </data>
   <data name="All dependencies are automatically registered and always available via constructor injection." xml:space="preserve">
     <value>Sve ovisnosti se automatski registriraju i uvijek su dostupne putem injekcije konstruktora.</value>
+  </data>
+  <data name="All users granted TalkWithHappier share the configured Happier session pool equally. Assign it to your trusted OIDC or local role, and set spawn defaults:" xml:space="preserve">
+    <value>Svi korisnici s dodijeljenim TalkWithHappier podjelom podijele konfigurirani Happier session pool jednako. Dodijelite ga pouzdanoj OIDC ili lokalnoj ulozi i postavite zadane vrijednosti za pokretanje:</value>
+  </data>
+  <data name="Amber dot:" xml:space="preserve">
+    <value>Jantarno točkica:</value>
+  </data>
+  <data name="Approve &amp; submit MR" xml:space="preserve">
+    <value>Odobri i pošalji MR</value>
+  </data>
+  <data name="Assign Role" xml:space="preserve">
+    <value>Dodijeli ulogu</value>
+  </data>
+  <data name="Authorized" xml:space="preserve">
+    <value>Ovlašten</value>
   </data>
   <data name="Automatic Dark Mode" xml:space="preserve">
     <value>Automatski tamni način</value>
@@ -51,11 +78,26 @@
   <data name="Automatic, AI-driven translation into 28 languages." xml:space="preserve">
     <value>Automatska, AI-pogonjena prijevoda na 28 jezika.</value>
   </data>
+  <data name="Awaiting permission / input" xml:space="preserve">
+    <value>Čeka odobrenje / unos</value>
+  </data>
   <data name="Background Job Processing" xml:space="preserve">
     <value>Obrada pozadinskih zadataka</value>
   </data>
+  <data name="Blue spinner:" xml:space="preserve">
+    <value>Plavi spinner:</value>
+  </data>
   <data name="Built-in User Management" xml:space="preserve">
     <value>Ugrađeno upravljanje korisnicima</value>
+  </data>
+  <data name="Choose Antigravity, Codex, Claude Code, Gemini CLI, or OpenCode" xml:space="preserve">
+    <value>Odaberite Antigravity, Codex, Claude Code, Gemini CLI ili OpenCode</value>
+  </data>
+  <data name="Co-Located Loopback Bus" xml:space="preserve">
+    <value>Ko-lokacija petlje povratne veze</value>
+  </data>
+  <data name="Co-locate LightHappier next to your Happier server so ~30 MB E2EE agentState payloads stay on 10+ Gbps local loopback while mobile and FRP browsers transfer only ~2 KB per refresh." xml:space="preserve">
+    <value>Postavite LightHappier u blizini vašeg Happier poslužitelja kako bi se opterećenja E2EE agentState od ~30 MB zadržala na lokalnom petljnom krugu od 10+ Gbps, dok mobilni i FRP preglednici prenose samo ~2 KB po osvježavanju.</value>
   </data>
   <data name="Comes with Docker support for simplified and consistent deployments." xml:space="preserve">
     <value>Dolazi s podrškom za Docker za pojednostavljeno i dosljedno razmještavanje.</value>
@@ -63,8 +105,32 @@
   <data name="Comprehensive Documentation" xml:space="preserve">
     <value>Sveobuhvatna dokumentacija</value>
   </data>
+  <data name="Configure Now" xml:space="preserve">
+    <value>Podesite odmah</value>
+  </data>
+  <data name="Configure via Global Settings UI (persisted in SQLite/MySQL) or environment variables with double underscores (__)." xml:space="preserve">
+    <value>Podesite putem sučelja za globalna postavke (spremljeno u SQLite/MySQL) ili varijabli okruženja s dvostrukim donjim crtama (__).</value>
+  </data>
+  <data name="Configured" xml:space="preserve">
+    <value>Podešeno</value>
+  </data>
   <data name="Consistency Validation" xml:space="preserve">
     <value>Validacija konzistentnosti</value>
+  </data>
+  <data name="Console Access &amp; Defaults" xml:space="preserve">
+    <value>Pristup konzoli i zadane vrijednosti</value>
+  </data>
+  <data name="Console Frontend Shell" xml:space="preserve">
+    <value>Konzolna prednja ljuska</value>
+  </data>
+  <data name="Daily Console Entry:" xml:space="preserve">
+    <value>Dnevni ulaz u konzolu:</value>
+  </data>
+  <data name="Decrypted titles/paths are cached by (sessionId, metadataVersion), and inactive tabs short-circuit via afterSeq delta checks." xml:space="preserve">
+    <value>Otkrivani naslovi/putanje se keširaju po (sessionId, metadataVersion), a neaktivni tabovi se preskaču putem afterSeq provjera razlika.</value>
+  </data>
+  <data name="Designed specifically for checking and steering long-running AI agents from phones, tablets, high-speed rail, or FRP tunnels." xml:space="preserve">
+    <value>Dizajnirano posebno za praćenje i upravljanje AI agentima koji rade dulje vrijeme, putem mobitela, tableta, brze željeznice ili FRP tunela.</value>
   </data>
   <data name="Develop exclusively in UTC while the system automatically converts and displays dates in the user&apos;s local time zone." xml:space="preserve">
     <value>Razvijte isključivo u UTC formatu, dok sustav automatski pretvara i prikazuje datume u lokalnom vremenskom pojasu korisnika.</value>
@@ -72,8 +138,17 @@
   <data name="Dockerized for Easy Deployment" xml:space="preserve">
     <value>Dockerizirano za jednostavno razvrstavanje</value>
   </data>
+  <data name="Down from ~30 MB on native clients (under 5 Kbps idle polling over 4G/5G or FRP)." xml:space="preserve">
+    <value>Smanjeno s ~30 MB na nativnim klijentima (ispod 5 Kbps u praznom stanju preko 4G/5G ili FRP).</value>
+  </data>
   <data name="Dynamic Navigation Bar" xml:space="preserve">
     <value>Dinamička navigacijska traka</value>
+  </data>
+  <data name="E2EE access.key Material" xml:space="preserve">
+    <value>E2EE access.key materijal</value>
+  </data>
+  <data name="E2EE ciphertext cannot be compressed by Caddy/Nginx:" xml:space="preserve">
+    <value>E2EE šifrotext ne može se komprimirati putem Caddyja/Nginxa:</value>
   </data>
   <data name="Easily switch between database providers, including SQLite, MySQL, SQL Server, and an in-memory database for testing." xml:space="preserve">
     <value>Lako prebacujte između pružatelja baza podataka, uključujući SQLite, MySQL, SQL Server i bazu podataka u memoriji za testiranje.</value>
@@ -81,29 +156,92 @@
   <data name="Effortlessly write integration tests using in-memory databases, temporary file systems, built-in mocking, and real-world HTTP request simulation." xml:space="preserve">
     <value>Lako pišite integracijske testove koristeći baze podataka u memoriji, privremene datotečke sustave, ugrađeno mockiranje i simulaciju stvarnih HTTP zahtjeva.</value>
   </data>
+  <data name="Encrypted at rest via ASP.NET Core DataProtection." xml:space="preserve">
+    <value>Šifrirano u mirovanju putem ASP.NET Core DataProtectiona.</value>
+  </data>
+  <data name="External WAN URL" xml:space="preserve">
+    <value>Vanjska WAN URL</value>
+  </data>
   <data name="Features a built-in file management system with automatic avatar compression and privacy protection." xml:space="preserve">
     <value>Uključuje ugrađeni sustav za upravljanje datotekama s automatskom kompresijom avatarâ i zaštitom privatnosti.</value>
+  </data>
+  <data name="Finished &amp; unread (auto-clears)" xml:space="preserve">
+    <value>Završeno i nepročitano (automatski se briše)</value>
   </data>
   <data name="Global Settings" xml:space="preserve">
     <value>Globalna postavka</value>
   </data>
+  <data name="Go to / Console Now" xml:space="preserve">
+    <value>Idi na / Konzolu odmah</value>
+  </data>
+  <data name="Golden Rule: Co-locate on Same Host" xml:space="preserve">
+    <value>Zlatno pravilo: Smjestite na isti domaćin</value>
+  </data>
+  <data name="Grant Role &amp; Tune Defaults" xml:space="preserve">
+    <value>Dodela uloge i podešavanje zadanih vrijednosti</value>
+  </data>
+  <data name="Grant TalkWithHappier to your role in Administration → Roles to unlock the / console." xml:space="preserve">
+    <value>Dodijelite TalkWithHappier svojoj ulozi u Administracija → Uloge kako biste otključali / konzolu.</value>
+  </data>
+  <data name="Green dot:" xml:space="preserve">
+    <value>Zeleni točk:</value>
+  </data>
+  <data name="Handcrafted Vanilla HTML/CSS/JS with on-demand GFM Markdown &amp; dual-theme highlight.js." xml:space="preserve">
+    <value>Ručno izrađeni Vanilla HTML/CSS/JS s GFM Markdownom po zahtjevu i highlight.js s dvostrukom temom.</value>
+  </data>
   <data name="Handle recurring jobs like cleanup and synchronization with a comprehensive GUI for monitoring execution history and logs." xml:space="preserve">
     <value>Obradujte redovite zadatke poput čišćenja i sinkronizacije pomoću sveobuhvatnog grafičkog sučelja za praćenje povijesti izvršavanja i zapisa.</value>
+  </data>
+  <data name="Happier&apos;s /v2/sessions endpoint returns high-entropy encrypted agentState (~29–37 MB) on every poll, bypassing Brotli/Gzip and saturating under 1 MB/s cellular or FRP links." xml:space="preserve">
+    <value>Happierov /v2/sessions endpoint vraća šifrirani agentState visoke entropije (~29–37 MB) pri svakom upitu, zaobilazeći Brotli/Gzip i zasićujući mobilne ili FRP veze s propusnošću ispod 1 MB/s.</value>
   </data>
   <data name="Hello World!" xml:space="preserve">
     <value>Hello World!</value>
   </data>
+  <data name="Idle &amp; already reviewed" xml:space="preserve">
+    <value>Neaktivan i već pregledano</value>
+  </data>
+  <data name="Import access.key JSON" xml:space="preserve">
+    <value>Uvozite access.key JSON</value>
+  </data>
   <data name="Includes extensive documentation and practical examples to get you started quickly." xml:space="preserve">
     <value>Uključuje opsežnu dokumentaciju i praktične primjere kako biste brzo započeli.</value>
+  </data>
+  <data name="Install / as Standalone PWA" xml:space="preserve">
+    <value>Instaliraj / kao samostalni PWA</value>
   </data>
   <data name="Integrated File Management" xml:space="preserve">
     <value>Integrirano upravljanje datotekama</value>
   </data>
+  <data name="JsonTextReader discards multi-MB agentState ciphertext blobs in-stream without buffering." xml:space="preserve">
+    <value>JsonTextReader odbacuje višemebibajtne agentState šifrirane blokove u toku bez međuspremnika.</value>
+  </data>
+  <data name="Keep the 30 MB pipe inside kernel memory:" xml:space="preserve">
+    <value>Zadržite 30 MB cijev unutar kernelove memorije:</value>
+  </data>
+  <data name="Launch Console" xml:space="preserve">
+    <value>Pokreni konzolu</value>
+  </data>
   <data name="LightHappier Administration" xml:space="preserve">
     <value>LightHappier administracija</value>
   </data>
+  <data name="LightHappier deployment topology and link bandwidth diagram" xml:space="preserve">
+    <value>Shema topologije razmještanja i propusnosti veza LightHappier</value>
+  </data>
+  <data name="Live Instance Readiness Check" xml:space="preserve">
+    <value>Provjera spremnosti aktivne instance</value>
+  </data>
+  <data name="Local / Co-located" xml:space="preserve">
+    <value>Lokalno / Koloцирано</value>
+  </data>
+  <data name="Manage Roles" xml:space="preserve">
+    <value>Upravljanje ulogama</value>
+  </data>
   <data name="Manage users, roles, OIDC permissions, and upstream Happier connection settings." xml:space="preserve">
     <value>Upravljajte korisnicima, ulogama, OIDC dopustima i postavkama veze s upstream Happierom.</value>
+  </data>
+  <data name="Metadata &amp; delta caching:" xml:space="preserve">
+    <value>Metapodaci i delta predmemorij:</value>
   </data>
   <data name="Models are validated on both client and server sides based on data annotations." xml:space="preserve">
     <value>Modeli se validiraju na obje strane, klijentskoj i poslužiteljskoj, na temelju anotacija podataka.</value>
@@ -111,11 +249,59 @@
   <data name="Multiple Database Provider Support" xml:space="preserve">
     <value>Podrška za više pružatelja baza podataka</value>
   </data>
+  <data name="No dot:" xml:space="preserve">
+    <value>Bez točke:</value>
+  </data>
+  <data name="Not Configured" xml:space="preserve">
+    <value>Nije konfigurirano</value>
+  </data>
+  <data name="On any machine already logged into Happier CLI, print your credential file and paste the entire JSON into Happier_AccessKeyJson:" xml:space="preserve">
+    <value>Na bilo kojem računalu već prijavljenom u Happier CLI, ispišite svoju datoteku vjerodajnice i zalijepite cijeli JSON u Happier_AccessKeyJson:</value>
+  </data>
+  <data name="One-Tap Reply Chips &amp; Windowing" xml:space="preserve">
+    <value>Jednoklik odgovori i prozorsko prikazivanje</value>
+  </data>
+  <data name="Open Global Settings" xml:space="preserve">
+    <value>Otvori globalna postavke</value>
+  </data>
   <data name="Open LightHappier Console" xml:space="preserve">
     <value>Otvori LightHappier konzolu</value>
   </data>
+  <data name="Open the root console (/) in iOS Safari or Android Chrome and tap Add to Home Screen for full-screen standalone mode, live unread badges, and adaptive wake-up sync:" xml:space="preserve">
+    <value>Otvorite korijensku konzolu (/) u iOS Safariju ili Android Chromu i dodirnite Dodaj na početni zaslon za punozaslonski neovisni način, žive značke nepročitanih poruka i adaptivno sinkroniziranje buđenja:</value>
+  </data>
   <data name="OpenID Connect Integration" xml:space="preserve">
     <value>Integracija OpenID Connecta</value>
+  </data>
+  <data name="Optimal" xml:space="preserve">
+    <value>Optimalno</value>
+  </data>
+  <data name="Optimal: multi-megabyte agentState streams stay on internal loopback/LAN with zero WAN bandwidth overhead." xml:space="preserve">
+    <value>Optimalno: višemegabajtni agentState tokovi ostaju na unutarnjoj petlji/LAN-u s nultim troškom WAN propusnog opsega.</value>
+  </data>
+  <data name="Paste the JSON content of ~/.happier/access.key into Happier_AccessKeyJson to connect your Happier session pool." xml:space="preserve">
+    <value>Zalijepite JSON sadržaj iz ~/.happier/access.key u Happier_AccessKeyJson kako biste spojili svoju Happier sesijsku skupinu.</value>
+  </data>
+  <data name="Pending" xml:space="preserve">
+    <value>U tijeku</value>
+  </data>
+  <data name="Permission Missing" xml:space="preserve">
+    <value>Nedostaje dopuštenje</value>
+  </data>
+  <data name="Pick target workstation/container &amp; auto-completed workspace path" xml:space="preserve">
+    <value>Odaberite ciljanu radnu stanicu/kontejner i automatski dovršenu putanju radnog prostora</value>
+  </data>
+  <data name="Pin/unpin or E2EE-rename sessions from the ··· menu" xml:space="preserve">
+    <value>Prikvači/otkvači ili E2EE-preimenuj sesije iz ··· izbornika</value>
+  </data>
+  <data name="Pinned, Active, and Inactive groups stay synchronized with full Happier clients:" xml:space="preserve">
+    <value>Prikvačene, aktivne i neaktivne grupe ostaju sinkronizirane s potpunim Happier klijentima:</value>
+  </data>
+  <data name="Point to Local Relay" xml:space="preserve">
+    <value>Ukaži na lokalni relay</value>
+  </data>
+  <data name="Public / Cellular Link" xml:space="preserve">
+    <value>Javna / mobilna veza</value>
   </data>
   <data name="Quick Actions" xml:space="preserve">
     <value>Brzi postupci</value>
@@ -126,11 +312,23 @@
   <data name="Read the document" xml:space="preserve">
     <value>Pročitaj dokumentaciju</value>
   </data>
+  <data name="Ready" xml:space="preserve">
+    <value>Spreman</value>
+  </data>
+  <data name="Ready to unwrap session metadata &amp; recent messages server-side and encrypt outgoing replies (stored encrypted via DataProtection)." xml:space="preserve">
+    <value>Spremno za otklanjanje metapodataka sesije i nedavnih poruka na poslužitelju te šifriranje izlaznih odgovora ( pohranjeno šifrirano putem DataProtectiona ).</value>
+  </data>
+  <data name="Recommended Docker Co-Location Example (docker-compose.yml)" xml:space="preserve">
+    <value>Preporučeni primjer Docker ko-lokacije (docker-compose.yml)</value>
+  </data>
   <data name="Responsive Design" xml:space="preserve">
     <value>Odgovorni dizajn</value>
   </data>
   <data name="Robust Integration Testing" xml:space="preserve">
     <value>Robusno integracijsko testiranje</value>
+  </data>
+  <data name="Run tests first" xml:space="preserve">
+    <value>Prvo pokreni testove</value>
   </data>
   <data name="Scheduled Task Management" xml:space="preserve">
     <value>Upravljanje zakazanim zadacima</value>
@@ -138,17 +336,41 @@
   <data name="Seamlessly integrate with any OpenID Connect provider, with automatic role synchronization." xml:space="preserve">
     <value>Besprijekorno se integrirajte s bilo kojim OpenID Connect pružateljem, s automatskom sinkronizacijom uloga.</value>
   </data>
+  <data name="Set Happier__ServerUrl via environment variable (or Happier_ServerUrl in Global Settings) to your internal relay address:" xml:space="preserve">
+    <value>Postavite Happier__ServerUrl putem varijable okruženja (ili Happier_ServerUrl u Globalnim postavkama) na vašu internu adresu relaya:</value>
+  </data>
+  <data name="Sign in" xml:space="preserve">
+    <value>Prijava</value>
+  </data>
   <data name="Smart Configuration Overrides" xml:space="preserve">
     <value>Pametna nadgradnja postavki</value>
   </data>
   <data name="Smart dark mode that adapts to the user&apos;s system settings." xml:space="preserve">
     <value>Pametni tamni način rada koji se prilagođava postavkama sustava korisnika.</value>
   </data>
+  <data name="Spawn &amp; Manage Remotely" xml:space="preserve">
+    <value>Pokretanje i upravljanje na daljinu</value>
+  </data>
+  <data name="Spawn defaults:" xml:space="preserve">
+    <value>Zadane postavke za pokretanje:</value>
+  </data>
   <data name="Start a new project" xml:space="preserve">
     <value>Pokreni novi projekt</value>
   </data>
+  <data name="Streaming Deserializer" xml:space="preserve">
+    <value>Strimajući de-serializator</value>
+  </data>
   <data name="Supports both environment variables and database-backed settings, with automatic priority given to environment variables for seamless overrides." xml:space="preserve">
     <value>Podržava i varijable okruženja i postavke temeljene na bazi podataka, s automatskom prednošću za varijable okruženja radi besprijekornog preuzimanja.</value>
+  </data>
+  <data name="Switch between the last 8 / 12 / 25 / 40 messages on demand and track cumulative session bytes in the topbar KB badge." xml:space="preserve">
+    <value>Prelazite između zadnjih 8 / 12 / 25 / 40 poruka po potrebi i pratite kumulativne bajtove sesije u oznaci KB na gornjoj traci.</value>
+  </data>
+  <data name="TalkWithHappier permission required:" xml:space="preserve">
+    <value>Potrebna je dopuštenja TalkWithHappier:</value>
+  </data>
+  <data name="Tap + New in the / console to wake any online Happier daemon machine over encrypted Socket.IO machine RPC:" xml:space="preserve">
+    <value>Pritisnite + Novo u / konzoli da biste probudili bilo koji online Happier daemon uređaj putem šifriranog Socket.IO uređaja RPC:</value>
   </data>
   <data name="The navigation bar automatically adjusts based on user roles and permissions." xml:space="preserve">
     <value>Traka za navigaciju se automatski prilagođava na temelju korisničkih uloga i dopuštenja.</value>
@@ -156,11 +378,62 @@
   <data name="This is a template project, where we start the voyager..." xml:space="preserve">
     <value>Ovo je predložak projekta, gdje počinjemo putovanje...</value>
   </data>
+  <data name="Tip: if LightHappier runs on the same host as happier-server, point Happier_ServerUrl to http://happier:3005 or http://127.0.0.1:3005 to avoid external traffic." xml:space="preserve">
+    <value>Savjet: ako LightHappier radi na istom domaćinu kao happier-server, usmjerite Happier_ServerUrl na http://happier:3005 ili http://127.0.0.1:3005 kako biste izbjegli vanjski promet.</value>
+  </data>
+  <data name="Trailing option blocks render as touch-friendly pills so you can approve plans or pick options on mobile with one tap:" xml:space="preserve">
+    <value>Zadnji bloкови opcija prikazuju se kao dodirne pilule kako biste na mobitelu jednim dodirom odobrili planove ili odabrali opcije:</value>
+  </data>
+  <data name="Two-Way Attention Dots" xml:space="preserve">
+    <value>Dvosmjerni indikatori pažnje</value>
+  </data>
+  <data name="Ultra-Light E2EE Console · ~2 KB / refresh" xml:space="preserve">
+    <value>Ultralagana E2EE konzola · ~2 KB / osvježenje</value>
+  </data>
+  <data name="Upstream Relay Link" xml:space="preserve">
+    <value>Gornja relayska veza</value>
+  </data>
+  <data name="Visible only to signed-in authorized users" xml:space="preserve">
+    <value>Vidljivo samo prijavljenim ovlaštenim korisnicima</value>
+  </data>
+  <data name="WAN URL" xml:space="preserve">
+    <value>WAN URL</value>
+  </data>
   <data name="Welcome" xml:space="preserve">
     <value>Dobrodošli</value>
   </data>
+  <data name="When LightHappier connects to http://happier:3005 on the same Docker bridge, the 30 MB stream completes in ~30 ms locally and never touches your public NIC." xml:space="preserve">
+    <value>Kada se LightHappier poveže na http://happier:3005 na istom Docker mostu, stream od 30 MB završi u ~30 ms lokalno i nikada ne dodirne vašu javnu mrežnu karticu (NIC).</value>
+  </data>
+  <data name="Why Co-Location Makes It Blazingly Fast" xml:space="preserve">
+    <value>Zašto koloacija čini brzinu munjevitom</value>
+  </data>
+  <data name="Why LightHappier should always sit right next to happier-server (:3005) on the same host or Docker network" xml:space="preserve">
+    <value>Zašto LightHappier uvijek treba biti smješten odmah pored happier-servera (:3005) na istom domaćinu ili Docker mreži</value>
+  </data>
   <data name="Why use the Aiursoft Template?" xml:space="preserve">
     <value>Zašto koristiti Aiursoft predložak?</value>
+  </data>
+  <data name="Your account can view, reply to, rename, pin, and spawn sessions at /." xml:space="preserve">
+    <value>Vaš račun može pregledavati, odgovarati na, preimenovati, fiksirati i pokretati sesije na /.</value>
+  </data>
+  <data name="Your account is signed in, but needs an administrator to grant the TalkWithHappier permission to your role before opening the / console." xml:space="preserve">
+    <value>Vaš račun je prijavljen, ali je potrebno da administrator dodijeli dozvolu TalkWithHappier vašoj ulozi prije otvaranja / konzole.</value>
+  </data>
+  <data name="initial UI" xml:space="preserve">
+    <value>početno sučelje</value>
+  </data>
+  <data name="local" xml:space="preserve">
+    <value>lokalni</value>
+  </data>
+  <data name="refresh" xml:space="preserve">
+    <value>osvježavanje</value>
+  </data>
+  <data name="skipped" xml:space="preserve">
+    <value>preskočeno</value>
+  </data>
+  <data name="~30 MB internal relay fetch finishes in ~30 ms on Docker bridge with 0 WAN cost." xml:space="preserve">
+    <value>Preuzimanje od ~30 MB preko unutarnjeg relaya završava za ~30 ms na Docker mostu bez troška širokopojasnog pristupa.</value>
   </data>
 
 </root>

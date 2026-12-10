@@ -18,11 +18,17 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-  <data name="Admin Console" xml:space="preserve">
+      <data name="Admin Console" xml:space="preserve">
     <value>Administracijska konzola</value>
   </data>
   <data name="Agent is thinking..." xml:space="preserve">
     <value>Agent razmišlja...</value>
+  </data>
+  <data name="Applying on runner" xml:space="preserve">
+    <value>Primjenjuje se na pokretaču</value>
+  </data>
+  <data name="Attach images (paste, drop, or pick)" xml:space="preserve">
+    <value>Pripojedni slike (zalijepi, ispusti ili odaberi)</value>
   </data>
   <data name="Back to sessions" xml:space="preserve">
     <value>Natrag na sesije</value>
@@ -36,6 +42,9 @@
   <data name="Connect to your Happier sessions over mobile or low-bandwidth links in kilobytes instead of megabytes." xml:space="preserve">
     <value>Povežite se sa svojim Happier sesijama putem mobilnih ili veza s niskom propusnošću, u kilobajtima umjesto u megabajtima.</value>
   </data>
+  <data name="Default" xml:space="preserve">
+    <value>Zadano</value>
+  </data>
   <data name="Filter sessions..." xml:space="preserve">
     <value>Filtriraj sesije...</value>
   </data>
@@ -48,11 +57,17 @@
   <data name="Loading sessions..." xml:space="preserve">
     <value>Učitavanje sesija...</value>
   </data>
+  <data name="More options" xml:space="preserve">
+    <value>Više opcija</value>
+  </data>
   <data name="New" xml:space="preserve">
     <value>Novo</value>
   </data>
   <data name="New Session" xml:space="preserve">
     <value>Nova sesija</value>
+  </data>
+  <data name="Offline — background polling paused. Changes will sync automatically as soon as your connection returns." xml:space="preserve">
+    <value>Offline — pozadinsko opitivanje je pauzirano. Promjene će se automatski uskladiti čim se vaša veza vrati.</value>
   </data>
   <data name="Only the last few messages are fetched on demand — zero agentState bloat." xml:space="preserve">
     <value>Preuzimaju se samo zadnje poruke na zahtjev — nula nagomilavanja agentState stanja.</value>
@@ -75,6 +90,12 @@
   <data name="Send" xml:space="preserve">
     <value>Pošalji</value>
   </data>
+  <data name="Send (Ctrl+Enter)" xml:space="preserve">
+    <value>Pošalji (Ctrl+Enter)</value>
+  </data>
+  <data name="Send a message or paste screenshot... (Enter for newline, Ctrl+Enter to send)" xml:space="preserve">
+    <value>Pošaljite poruku ili zalijepite screenshot... (Enter za novi redak, Ctrl+Enter za slanje)</value>
+  </data>
   <data name="Send a message... (Enter to send, Shift+Enter for newline)" xml:space="preserve">
     <value>Pošaljite poruku... (Enter za slanje, Shift+Enter za novi red)</value>
   </data>
@@ -84,8 +105,14 @@
   <data name="Session actions" xml:space="preserve">
     <value>Akcije sesije</value>
   </data>
+  <data name="Session details" xml:space="preserve">
+    <value>Detalji sesije</value>
+  </data>
   <data name="Sessions" xml:space="preserve">
     <value>Sesije</value>
+  </data>
+  <data name="Show archived sessions" xml:space="preserve">
+    <value>Prikaži arhivirane sesije</value>
   </data>
   <data name="Sign in" xml:space="preserve">
     <value>Prijava</value>
@@ -96,8 +123,20 @@
   <data name="Signed in as" xml:space="preserve">
     <value>Prijavljeni ste kao</value>
   </data>
+  <data name="Staged image attachments" xml:space="preserve">
+    <value>Privremeno spremljeni prilošci slika</value>
+  </data>
   <data name="Start New Session" xml:space="preserve">
     <value>Započni novu sesiju</value>
+  </data>
+  <data name="Stop" xml:space="preserve">
+    <value>Zaustavi</value>
+  </data>
+  <data name="Stop current response" xml:space="preserve">
+    <value>Zaustavi trenutni odgovor</value>
+  </data>
+  <data name="Switch runtime model" xml:space="preserve">
+    <value>Promijeni model za izvođenje</value>
   </data>
   <data name="Ultra-Light Web Console" xml:space="preserve">
     <value>Ultralagana web konzola</value>

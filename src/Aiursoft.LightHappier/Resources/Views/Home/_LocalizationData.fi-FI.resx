@@ -21,17 +21,68 @@
       <data name="Active" xml:space="preserve">
     <value>Aktiivinen</value>
   </data>
+  <data name="Allow for session" xml:space="preserve">
+    <value>Salli istunnon ajaksi</value>
+  </data>
+  <data name="Apply" xml:space="preserve">
+    <value>Käytä</value>
+  </data>
+  <data name="Applying on runner" xml:space="preserve">
+    <value>Käytössä suorittimessa</value>
+  </data>
+  <data name="Approval required" xml:space="preserve">
+    <value>Hyväksyntä vaaditaan</value>
+  </data>
+  <data name="Approve" xml:space="preserve">
+    <value>Hyväksy</value>
+  </data>
+  <data name="Archive session" xml:space="preserve">
+    <value>Arvioi istunto</value>
+  </data>
+  <data name="Archived" xml:space="preserve">
+    <value>Arkistoitu</value>
+  </data>
+  <data name="Attach images (paste, drop, or pick)" xml:space="preserve">
+    <value>Liitä kuvia (liitä, pudota tai valitse)</value>
+  </data>
+  <data name="Copied" xml:space="preserve">
+    <value>Kopioitu</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>Kopioi</value>
+  </data>
   <data name="Create Session" xml:space="preserve">
     <value>Luo istunto</value>
   </data>
+  <data name="Custom model..." xml:space="preserve">
+    <value>Mukautettu malli...</value>
+  </data>
+  <data name="Default" xml:space="preserve">
+    <value>Oletus</value>
+  </data>
+  <data name="Deny" xml:space="preserve">
+    <value>Hylkää</value>
+  </data>
+  <data name="Dismiss" xml:space="preserve">
+    <value>Hylkää</value>
+  </data>
+  <data name="Each image must be 10 MB or smaller." xml:space="preserve">
+    <value>Jokaisen kuvan on oltava enintään 10 Mt.</value>
+  </data>
   <data name="Failed" xml:space="preserve">
     <value>Epäonnistui</value>
+  </data>
+  <data name="Hide archived sessions" xml:space="preserve">
+    <value>Piilota arkistoitu istunto</value>
   </data>
   <data name="Idle" xml:space="preserve">
     <value>Vapaa</value>
   </data>
   <data name="Inactive" xml:space="preserve">
     <value>Ei aktiivinen</value>
+  </data>
+  <data name="Loading preview..." xml:space="preserve">
+    <value>Ladataan esikatselua...</value>
   </data>
   <data name="Mark as read" xml:space="preserve">
     <value>Merkitse luetuksi</value>
@@ -51,17 +102,32 @@
   <data name="No sessions found." xml:space="preserve">
     <value>Istuntoja ei löytynyt.</value>
   </data>
+  <data name="Offline — waiting for connection" xml:space="preserve">
+    <value>Poissa verkosta — odottaa yhteyttä</value>
+  </data>
+  <data name="Only PNG, JPEG, WebP, and GIF images are supported." xml:space="preserve">
+    <value>Vain PNG-, JPEG-, WebP- ja GIF-kuvaformaatit ovat tuettuja.</value>
+  </data>
+  <data name="Permission required" xml:space="preserve">
+    <value>Lupa vaaditaan</value>
+  </data>
   <data name="Pin session" xml:space="preserve">
     <value>Kiinnitä istunto</value>
   </data>
   <data name="Pinned" xml:space="preserve">
     <value>Kiinnitetty</value>
   </data>
+  <data name="Question from agent" xml:space="preserve">
+    <value>Kysymys agentilta</value>
+  </data>
   <data name="Queued" xml:space="preserve">
     <value>Jono</value>
   </data>
   <data name="Ready for review" xml:space="preserve">
     <value>Valmis tarkistukseen</value>
+  </data>
+  <data name="Remove image" xml:space="preserve">
+    <value>Poista kuva</value>
   </data>
   <data name="Rename session" xml:space="preserve">
     <value>Nimeä istunto uudelleen</value>
@@ -72,14 +138,41 @@
   <data name="Saving..." xml:space="preserve">
     <value>Tallennetaan...</value>
   </data>
+  <data name="Select or enter an answer first." xml:space="preserve">
+    <value>Valitse tai syötä vastaus ensin.</value>
+  </data>
   <data name="Sending..." xml:space="preserve">
     <value>Lähetetään...</value>
   </data>
   <data name="Session actions" xml:space="preserve">
     <value>Istunnon toiminnot</value>
   </data>
+  <data name="Show archived sessions" xml:space="preserve">
+    <value>Näytä arkistoitu istunto</value>
+  </data>
   <data name="Spawning..." xml:space="preserve">
     <value>Luodaan...</value>
+  </data>
+  <data name="Stop" xml:space="preserve">
+    <value>Pysäytä</value>
+  </data>
+  <data name="Stopping..." xml:space="preserve">
+    <value>Pysäytetään...</value>
+  </data>
+  <data name="Submit answer" xml:space="preserve">
+    <value>Lähetä vastaus</value>
+  </data>
+  <data name="Submitting..." xml:space="preserve">
+    <value>Lähetetään...</value>
+  </data>
+  <data name="Switch runtime model" xml:space="preserve">
+    <value>Vaihda ajonaikamalli</value>
+  </data>
+  <data name="Switching..." xml:space="preserve">
+    <value>Vaihdetaan...</value>
+  </data>
+  <data name="Tap to preview" xml:space="preserve">
+    <value>Napauta esikatseluun</value>
   </data>
   <data name="Tools" xml:space="preserve">
     <value>Työkalut</value>
@@ -87,11 +180,26 @@
   <data name="Total API payload transferred in this tab" xml:space="preserve">
     <value>Yhteensä tässä välilehdessä siirretty API-paketti</value>
   </data>
+  <data name="Type a custom answer..." xml:space="preserve">
+    <value>Kirjaa oma vastaus...</value>
+  </data>
+  <data name="Unarchive session" xml:space="preserve">
+    <value>Palauta istunto arkistosta</value>
+  </data>
   <data name="Unpin session" xml:space="preserve">
     <value>Poista istunnon kiinnitys</value>
   </data>
+  <data name="Uploading images..." xml:space="preserve">
+    <value>Kuvien lataus...</value>
+  </data>
+  <data name="Use backend default model" xml:space="preserve">
+    <value>Käytä backendin oletusmallia</value>
+  </data>
   <data name="Working" xml:space="preserve">
     <value>Työskentelee</value>
+  </data>
+  <data name="You can attach up to 6 images per message." xml:space="preserve">
+    <value>Voit liittää viestiin enintään 6 kuvaa.</value>
   </data>
 
 </root>

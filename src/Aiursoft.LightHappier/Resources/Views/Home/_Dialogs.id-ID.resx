@@ -18,8 +18,11 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-  <data name="Agent Backend" xml:space="preserve">
+      <data name="Agent Backend" xml:space="preserve">
     <value>Backend Agen</value>
+  </data>
+  <data name="Apply" xml:space="preserve">
+    <value>Terapkan</value>
   </data>
   <data name="Cancel" xml:space="preserve">
     <value>Batal</value>
@@ -30,14 +33,29 @@
   <data name="Create Session" xml:space="preserve">
     <value>Buat Sesi</value>
   </data>
+  <data name="Default (or pick / type e.g. neon, carbon)" xml:space="preserve">
+    <value>Default (atau pilih / ketik, mis. neon, carbon)</value>
+  </data>
+  <data name="Download" xml:space="preserve">
+    <value>Unduh</value>
+  </data>
   <data name="Enter session title..." xml:space="preserve">
     <value>Masukkan judul sesi...</value>
   </data>
   <data name="First Message (Optional)" xml:space="preserve">
     <value>Pesan Pertama (Opsional)</value>
   </data>
+  <data name="Image Preview" xml:space="preserve">
+    <value>Pratinjau Gambar</value>
+  </data>
   <data name="Machine" xml:space="preserve">
     <value>Mesin</value>
+  </data>
+  <data name="Model (Optional)" xml:space="preserve">
+    <value>Model (Opsional)</value>
+  </data>
+  <data name="Model ID" xml:space="preserve">
+    <value>ID Model</value>
   </data>
   <data name="New Happier Session" xml:space="preserve">
     <value>Sesi Baru yang Lebih Bahagia</value>
@@ -48,14 +66,23 @@
   <data name="Permission Mode" xml:space="preserve">
     <value>Mode Izin</value>
   </data>
+  <data name="Rename Session" xml:space="preserve">
+    <value>Ubah Nama Sesi</value>
+  </data>
   <data name="Save" xml:space="preserve">
     <value>Simpan</value>
   </data>
   <data name="Session Title" xml:space="preserve">
     <value>Judul Sesi</value>
   </data>
+  <data name="Switch Runtime Model" xml:space="preserve">
+    <value>Ganti Model Runtime</value>
+  </data>
   <data name="Workspace Directory" xml:space="preserve">
     <value>Direktori Workspace</value>
+  </data>
+  <data name="e.g. carbon, neon, claude-sonnet-4-6 (blank for Default)" xml:space="preserve">
+    <value>mis. carbon, neon, claude-sonnet-4-6 (kosong untuk Default)</value>
   </data>
 
 </root>

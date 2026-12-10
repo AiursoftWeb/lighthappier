@@ -21,17 +21,68 @@
       <data name="Active" xml:space="preserve">
     <value>Aktif</value>
   </data>
+  <data name="Allow for session" xml:space="preserve">
+    <value>Izinkan untuk sesi</value>
+  </data>
+  <data name="Apply" xml:space="preserve">
+    <value>Terapkan</value>
+  </data>
+  <data name="Applying on runner" xml:space="preserve">
+    <value>Menerapkan di runner</value>
+  </data>
+  <data name="Approval required" xml:space="preserve">
+    <value>Persetujuan diperlukan</value>
+  </data>
+  <data name="Approve" xml:space="preserve">
+    <value>Setujui</value>
+  </data>
+  <data name="Archive session" xml:space="preserve">
+    <value>Arsipkan sesi</value>
+  </data>
+  <data name="Archived" xml:space="preserve">
+    <value>Diarsipkan</value>
+  </data>
+  <data name="Attach images (paste, drop, or pick)" xml:space="preserve">
+    <value>Lampirkan gambar (tempel, seret, atau pilih)</value>
+  </data>
+  <data name="Copied" xml:space="preserve">
+    <value>Disalin</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>Salin</value>
+  </data>
   <data name="Create Session" xml:space="preserve">
     <value>Buat Sesi</value>
   </data>
+  <data name="Custom model..." xml:space="preserve">
+    <value>Model kustom...</value>
+  </data>
+  <data name="Default" xml:space="preserve">
+    <value>Bawaan</value>
+  </data>
+  <data name="Deny" xml:space="preserve">
+    <value>Tolak</value>
+  </data>
+  <data name="Dismiss" xml:space="preserve">
+    <value>Tutup</value>
+  </data>
+  <data name="Each image must be 10 MB or smaller." xml:space="preserve">
+    <value>Setiap gambar harus berukuran 10 MB atau lebih kecil.</value>
+  </data>
   <data name="Failed" xml:space="preserve">
     <value>Gagal</value>
+  </data>
+  <data name="Hide archived sessions" xml:space="preserve">
+    <value>Sembunyikan sesi yang diarsipkan</value>
   </data>
   <data name="Idle" xml:space="preserve">
     <value>Tidak Aktif</value>
   </data>
   <data name="Inactive" xml:space="preserve">
     <value>Tidak Aktif</value>
+  </data>
+  <data name="Loading preview..." xml:space="preserve">
+    <value>Memuat pratinjau...</value>
   </data>
   <data name="Mark as read" xml:space="preserve">
     <value>Tandai sebagai dibaca</value>
@@ -51,17 +102,32 @@
   <data name="No sessions found." xml:space="preserve">
     <value>Tidak ada sesi yang ditemukan.</value>
   </data>
+  <data name="Offline — waiting for connection" xml:space="preserve">
+    <value>Luring — menunggu koneksi</value>
+  </data>
+  <data name="Only PNG, JPEG, WebP, and GIF images are supported." xml:space="preserve">
+    <value>Hanya gambar PNG, JPEG, WebP, dan GIF yang didukung.</value>
+  </data>
+  <data name="Permission required" xml:space="preserve">
+    <value>Izin diperlukan</value>
+  </data>
   <data name="Pin session" xml:space="preserve">
     <value>Sematkan sesi</value>
   </data>
   <data name="Pinned" xml:space="preserve">
     <value>Dipasang</value>
   </data>
+  <data name="Question from agent" xml:space="preserve">
+    <value>Pertanyaan dari agen</value>
+  </data>
   <data name="Queued" xml:space="preserve">
     <value>Dalam Antrean</value>
   </data>
   <data name="Ready for review" xml:space="preserve">
     <value>Siap untuk ditinjau</value>
+  </data>
+  <data name="Remove image" xml:space="preserve">
+    <value>Hapus gambar</value>
   </data>
   <data name="Rename session" xml:space="preserve">
     <value>Ubah Nama Sesi</value>
@@ -72,14 +138,41 @@
   <data name="Saving..." xml:space="preserve">
     <value>Menyimpan...</value>
   </data>
+  <data name="Select or enter an answer first." xml:space="preserve">
+    <value>Pilih atau masukkan jawaban terlebih dahulu.</value>
+  </data>
   <data name="Sending..." xml:space="preserve">
     <value>Mengirim...</value>
   </data>
   <data name="Session actions" xml:space="preserve">
     <value>Aksi sesi</value>
   </data>
+  <data name="Show archived sessions" xml:space="preserve">
+    <value>Tampilkan sesi yang diarsipkan</value>
+  </data>
   <data name="Spawning..." xml:space="preserve">
     <value>Menciptakan...</value>
+  </data>
+  <data name="Stop" xml:space="preserve">
+    <value>Hentikan</value>
+  </data>
+  <data name="Stopping..." xml:space="preserve">
+    <value>Menghentikan...</value>
+  </data>
+  <data name="Submit answer" xml:space="preserve">
+    <value>Kirim jawaban</value>
+  </data>
+  <data name="Submitting..." xml:space="preserve">
+    <value>Mengirim...</value>
+  </data>
+  <data name="Switch runtime model" xml:space="preserve">
+    <value>Ganti model runtime</value>
+  </data>
+  <data name="Switching..." xml:space="preserve">
+    <value>Mengganti...</value>
+  </data>
+  <data name="Tap to preview" xml:space="preserve">
+    <value>Ketuk untuk pratinjau</value>
   </data>
   <data name="Tools" xml:space="preserve">
     <value>Alat</value>
@@ -87,11 +180,26 @@
   <data name="Total API payload transferred in this tab" xml:space="preserve">
     <value>Total payload API yang ditransfer di tab ini</value>
   </data>
+  <data name="Type a custom answer..." xml:space="preserve">
+    <value>Ketik jawaban khusus...</value>
+  </data>
+  <data name="Unarchive session" xml:space="preserve">
+    <value>Hapus arsip sesi</value>
+  </data>
   <data name="Unpin session" xml:space="preserve">
     <value>Lepas pin sesi</value>
   </data>
+  <data name="Uploading images..." xml:space="preserve">
+    <value>Mengunggah gambar...</value>
+  </data>
+  <data name="Use backend default model" xml:space="preserve">
+    <value>Gunakan model default backend</value>
+  </data>
   <data name="Working" xml:space="preserve">
     <value>Sedang Bekerja</value>
+  </data>
+  <data name="You can attach up to 6 images per message." xml:space="preserve">
+    <value>Anda dapat melampirkan hingga 6 gambar per pesan.</value>
   </data>
 
 </root>
