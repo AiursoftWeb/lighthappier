@@ -24,14 +24,41 @@
   <data name="Allow for session" xml:space="preserve">
     <value>Allow for session</value>
   </data>
+  <data name="Apply" xml:space="preserve">
+    <value>Apply</value>
+  </data>
+  <data name="Applying on runner" xml:space="preserve">
+    <value>Applying on runner</value>
+  </data>
   <data name="Approval required" xml:space="preserve">
     <value>Approval required</value>
   </data>
   <data name="Approve" xml:space="preserve">
     <value>Approve</value>
   </data>
+  <data name="Archive session" xml:space="preserve">
+    <value>Archive session</value>
+  </data>
+  <data name="Archived" xml:space="preserve">
+    <value>Archived</value>
+  </data>
+  <data name="Attach images (paste, drop, or pick)" xml:space="preserve">
+    <value>Attach images (paste, drop, or pick)</value>
+  </data>
+  <data name="Copied" xml:space="preserve">
+    <value>Copied</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>Copy</value>
+  </data>
   <data name="Create Session" xml:space="preserve">
     <value>Create Session</value>
+  </data>
+  <data name="Custom model..." xml:space="preserve">
+    <value>Custom model...</value>
+  </data>
+  <data name="Default" xml:space="preserve">
+    <value>Default</value>
   </data>
   <data name="Deny" xml:space="preserve">
     <value>Deny</value>
@@ -39,14 +66,23 @@
   <data name="Dismiss" xml:space="preserve">
     <value>Dismiss</value>
   </data>
+  <data name="Each image must be 10 MB or smaller." xml:space="preserve">
+    <value>Each image must be 10 MB or smaller.</value>
+  </data>
   <data name="Failed" xml:space="preserve">
     <value>Failed</value>
+  </data>
+  <data name="Hide archived sessions" xml:space="preserve">
+    <value>Hide archived sessions</value>
   </data>
   <data name="Idle" xml:space="preserve">
     <value>Idle</value>
   </data>
   <data name="Inactive" xml:space="preserve">
     <value>Inactive</value>
+  </data>
+  <data name="Loading preview..." xml:space="preserve">
+    <value>Loading preview...</value>
   </data>
   <data name="Mark as read" xml:space="preserve">
     <value>Mark as read</value>
@@ -66,6 +102,12 @@
   <data name="No sessions found." xml:space="preserve">
     <value>No sessions found.</value>
   </data>
+  <data name="Offline — waiting for connection" xml:space="preserve">
+    <value>Offline — waiting for connection</value>
+  </data>
+  <data name="Only PNG, JPEG, WebP, and GIF images are supported." xml:space="preserve">
+    <value>Only PNG, JPEG, WebP, and GIF images are supported.</value>
+  </data>
   <data name="Permission required" xml:space="preserve">
     <value>Permission required</value>
   </data>
@@ -83,6 +125,9 @@
   </data>
   <data name="Ready for review" xml:space="preserve">
     <value>Ready for review</value>
+  </data>
+  <data name="Remove image" xml:space="preserve">
+    <value>Remove image</value>
   </data>
   <data name="Rename session" xml:space="preserve">
     <value>Rename Session</value>
@@ -102,14 +147,32 @@
   <data name="Session actions" xml:space="preserve">
     <value>Session actions</value>
   </data>
+  <data name="Show archived sessions" xml:space="preserve">
+    <value>Show archived sessions</value>
+  </data>
   <data name="Spawning..." xml:space="preserve">
     <value>Spawning...</value>
+  </data>
+  <data name="Stop" xml:space="preserve">
+    <value>Stop</value>
+  </data>
+  <data name="Stopping..." xml:space="preserve">
+    <value>Stopping...</value>
   </data>
   <data name="Submit answer" xml:space="preserve">
     <value>Submit answer</value>
   </data>
   <data name="Submitting..." xml:space="preserve">
     <value>Submitting...</value>
+  </data>
+  <data name="Switch runtime model" xml:space="preserve">
+    <value>Switch runtime model</value>
+  </data>
+  <data name="Switching..." xml:space="preserve">
+    <value>Switching...</value>
+  </data>
+  <data name="Tap to preview" xml:space="preserve">
+    <value>Tap to preview</value>
   </data>
   <data name="Tools" xml:space="preserve">
     <value>Tools</value>
@@ -120,36 +183,23 @@
   <data name="Type a custom answer..." xml:space="preserve">
     <value>Type a custom answer...</value>
   </data>
+  <data name="Unarchive session" xml:space="preserve">
+    <value>Unarchive session</value>
+  </data>
   <data name="Unpin session" xml:space="preserve">
     <value>Unpin session</value>
-  </data>
-  <data name="Working" xml:space="preserve">
-    <value>Working</value>
-  </data>
-
-  <data name="Attach images (paste, drop, or pick)" xml:space="preserve">
-    <value>Attach images (paste, drop, or pick)</value>
-  </data>
-  <data name="Remove image" xml:space="preserve">
-    <value>Remove image</value>
   </data>
   <data name="Uploading images..." xml:space="preserve">
     <value>Uploading images...</value>
   </data>
-  <data name="Tap to preview" xml:space="preserve">
-    <value>Tap to preview</value>
+  <data name="Use backend default model" xml:space="preserve">
+    <value>Use the backend default model</value>
   </data>
-  <data name="Loading preview..." xml:space="preserve">
-    <value>Loading preview...</value>
-  </data>
-  <data name="Each image must be 10 MB or smaller." xml:space="preserve">
-    <value>Each image must be 10 MB or smaller.</value>
+  <data name="Working" xml:space="preserve">
+    <value>Working</value>
   </data>
   <data name="You can attach up to 6 images per message." xml:space="preserve">
     <value>You can attach up to 6 images per message.</value>
-  </data>
-  <data name="Only PNG, JPEG, WebP, and GIF images are supported." xml:space="preserve">
-    <value>Only PNG, JPEG, WebP, and GIF images are supported.</value>
   </data>
 
 </root>

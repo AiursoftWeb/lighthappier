@@ -18,11 +18,17 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-  <data name="Admin Console" xml:space="preserve">
+      <data name="Admin Console" xml:space="preserve">
     <value>Consola de administración</value>
   </data>
   <data name="Agent is thinking..." xml:space="preserve">
     <value>El agente está pensando...</value>
+  </data>
+  <data name="Applying on runner" xml:space="preserve">
+    <value>Aplicando en el runner</value>
+  </data>
+  <data name="Attach images (paste, drop, or pick)" xml:space="preserve">
+    <value>Adjuntar imágenes (pegar, soltar o seleccionar)</value>
   </data>
   <data name="Back to sessions" xml:space="preserve">
     <value>Volver a las sesiones</value>
@@ -36,6 +42,9 @@
   <data name="Connect to your Happier sessions over mobile or low-bandwidth links in kilobytes instead of megabytes." xml:space="preserve">
     <value>Conéctate a tus sesiones de Happier a través de conexiones móviles o de ancho de banda bajo, en kilobytes en lugar de megabytes.</value>
   </data>
+  <data name="Default" xml:space="preserve">
+    <value>Predeterminado</value>
+  </data>
   <data name="Filter sessions..." xml:space="preserve">
     <value>Filtrar sesiones...</value>
   </data>
@@ -48,11 +57,17 @@
   <data name="Loading sessions..." xml:space="preserve">
     <value>Cargando sesiones...</value>
   </data>
+  <data name="More options" xml:space="preserve">
+    <value>Más opciones</value>
+  </data>
   <data name="New" xml:space="preserve">
     <value>Nuevo</value>
   </data>
   <data name="New Session" xml:space="preserve">
     <value>Nueva sesión</value>
+  </data>
+  <data name="Offline — background polling paused. Changes will sync automatically as soon as your connection returns." xml:space="preserve">
+    <value>Sin conexión: la consulta en segundo plano está en pausa. Los cambios se sincronizarán automáticamente en cuanto se restablezca su conexión.</value>
   </data>
   <data name="Only the last few messages are fetched on demand — zero agentState bloat." xml:space="preserve">
     <value>Solo se obtienen los últimos mensajes bajo demanda: cero hinchazón de agentState.</value>
@@ -75,6 +90,12 @@
   <data name="Send" xml:space="preserve">
     <value>Enviar</value>
   </data>
+  <data name="Send (Ctrl+Enter)" xml:space="preserve">
+    <value>Enviar (Ctrl+Enter)</value>
+  </data>
+  <data name="Send a message or paste screenshot... (Enter for newline, Ctrl+Enter to send)" xml:space="preserve">
+    <value>Envía un mensaje o pega una captura de pantalla... (Enter para salto de línea, Ctrl+Enter para enviar)</value>
+  </data>
   <data name="Send a message... (Enter to send, Shift+Enter for newline)" xml:space="preserve">
     <value>Enviar un mensaje... (Enter para enviar, Shift+Enter para salto de línea)</value>
   </data>
@@ -84,8 +105,14 @@
   <data name="Session actions" xml:space="preserve">
     <value>Acciones de la sesión</value>
   </data>
+  <data name="Session details" xml:space="preserve">
+    <value>Detalles de la sesión</value>
+  </data>
   <data name="Sessions" xml:space="preserve">
     <value>Sesiones</value>
+  </data>
+  <data name="Show archived sessions" xml:space="preserve">
+    <value>Mostrar sesiones archivadas</value>
   </data>
   <data name="Sign in" xml:space="preserve">
     <value>Iniciar sesión</value>
@@ -96,8 +123,20 @@
   <data name="Signed in as" xml:space="preserve">
     <value>Sesión iniciada como</value>
   </data>
+  <data name="Staged image attachments" xml:space="preserve">
+    <value>Adjuntos de imagen en espera</value>
+  </data>
   <data name="Start New Session" xml:space="preserve">
     <value>Iniciar nueva sesión</value>
+  </data>
+  <data name="Stop" xml:space="preserve">
+    <value>Detener</value>
+  </data>
+  <data name="Stop current response" xml:space="preserve">
+    <value>Detener la respuesta actual</value>
+  </data>
+  <data name="Switch runtime model" xml:space="preserve">
+    <value>Cambiar modelo de tiempo de ejecución</value>
   </data>
   <data name="Ultra-Light Web Console" xml:space="preserve">
     <value>Consola web ultraligera</value>

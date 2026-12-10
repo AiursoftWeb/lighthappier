@@ -18,8 +18,26 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-  <data name="Admin Console" xml:space="preserve">
+      <data name="Admin Console" xml:space="preserve">
     <value>คอนโซลผู้ดูแลระบบ</value>
+  </data>
+  <data name="Archive session" xml:space="preserve">
+    <value>เก็บเซสชันในคลัง</value>
+  </data>
+  <data name="Backend" xml:space="preserve">
+    <value>Backend</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>คัดลอก</value>
+  </data>
+  <data name="Directory" xml:space="preserve">
+    <value>ไดเรกทอรี</value>
+  </data>
+  <data name="Font size" xml:space="preserve">
+    <value>ขนาดฟอนต์</value>
+  </data>
+  <data name="Large" xml:space="preserve">
+    <value>ใหญ่</value>
   </data>
   <data name="Machine" xml:space="preserve">
     <value>เครื่อง</value>
@@ -27,11 +45,20 @@
   <data name="Mark as unread" xml:space="preserve">
     <value>ทำเครื่องหมายว่ายังไม่ได้อ่าน</value>
   </data>
+  <data name="Medium" xml:space="preserve">
+    <value>ขนาดกลาง</value>
+  </data>
+  <data name="Model" xml:space="preserve">
+    <value>Model</value>
+  </data>
   <data name="Number of recent messages" xml:space="preserve">
     <value>จำนวนข้อความล่าสุด</value>
   </data>
   <data name="Pin session" xml:space="preserve">
     <value>ปักหมุดเซสชัน</value>
+  </data>
+  <data name="Recent messages" xml:space="preserve">
+    <value>ข้อความล่าสุด</value>
   </data>
   <data name="Refresh messages" xml:space="preserve">
     <value>รีเฟรชข้อความ</value>
@@ -39,14 +66,35 @@
   <data name="Rename session" xml:space="preserve">
     <value>เปลี่ยนชื่อเซสชัน</value>
   </data>
+  <data name="Session ID" xml:space="preserve">
+    <value>รหัสเซสชัน</value>
+  </data>
+  <data name="Session details" xml:space="preserve">
+    <value>รายละเอียดเซสชัน</value>
+  </data>
   <data name="Sign out" xml:space="preserve">
     <value>ออกจากระบบ</value>
+  </data>
+  <data name="Small" xml:space="preserve">
+    <value>เล็ก</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>สถานะ</value>
+  </data>
+  <data name="Tab Traffic" xml:space="preserve">
+    <value>ปริมาณการรับส่งข้อมูลของแท็บ</value>
   </data>
   <data name="Toggle theme" xml:space="preserve">
     <value>สลับธีม</value>
   </data>
   <data name="Total API payload transferred in this tab" xml:space="preserve">
     <value>ปริมาณ API payload ทั้งหมดที่ส่งในแท็บนี้</value>
+  </data>
+  <data name="Very large" xml:space="preserve">
+    <value>ใหญ่ جداً</value>
+  </data>
+  <data name="Very small" xml:space="preserve">
+    <value>เล็กมาก</value>
   </data>
 
 </root>

@@ -18,8 +18,11 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-  <data name="Agent Backend" xml:space="preserve">
+      <data name="Agent Backend" xml:space="preserve">
     <value>Agent Backend</value>
+  </data>
+  <data name="Apply" xml:space="preserve">
+    <value>Apply</value>
   </data>
   <data name="Cancel" xml:space="preserve">
     <value>Cancel</value>
@@ -30,14 +33,29 @@
   <data name="Create Session" xml:space="preserve">
     <value>Create Session</value>
   </data>
+  <data name="Default (or pick / type e.g. neon, carbon)" xml:space="preserve">
+    <value>Default (or pick / type e.g. neon, carbon)</value>
+  </data>
+  <data name="Download" xml:space="preserve">
+    <value>Download</value>
+  </data>
   <data name="Enter session title..." xml:space="preserve">
     <value>Enter session title...</value>
   </data>
   <data name="First Message (Optional)" xml:space="preserve">
     <value>First Message (Optional)</value>
   </data>
+  <data name="Image Preview" xml:space="preserve">
+    <value>Image Preview</value>
+  </data>
   <data name="Machine" xml:space="preserve">
     <value>Machine</value>
+  </data>
+  <data name="Model (Optional)" xml:space="preserve">
+    <value>Model (Optional)</value>
+  </data>
+  <data name="Model ID" xml:space="preserve">
+    <value>Model ID</value>
   </data>
   <data name="New Happier Session" xml:space="preserve">
     <value>New Happier Session</value>
@@ -48,21 +66,23 @@
   <data name="Permission Mode" xml:space="preserve">
     <value>Permission Mode</value>
   </data>
+  <data name="Rename Session" xml:space="preserve">
+    <value>Rename Session</value>
+  </data>
   <data name="Save" xml:space="preserve">
     <value>Save</value>
   </data>
   <data name="Session Title" xml:space="preserve">
     <value>Session Title</value>
   </data>
+  <data name="Switch Runtime Model" xml:space="preserve">
+    <value>Switch Runtime Model</value>
+  </data>
   <data name="Workspace Directory" xml:space="preserve">
     <value>Workspace Directory</value>
   </data>
-
-  <data name="Image Preview" xml:space="preserve">
-    <value>Image Preview</value>
-  </data>
-  <data name="Download" xml:space="preserve">
-    <value>Download</value>
+  <data name="e.g. carbon, neon, claude-sonnet-4-6 (blank for Default)" xml:space="preserve">
+    <value>e.g. carbon, neon, claude-sonnet-4-6 (leave blank for Default)</value>
   </data>
 
 </root>

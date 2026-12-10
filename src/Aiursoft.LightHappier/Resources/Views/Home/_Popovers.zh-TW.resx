@@ -18,8 +18,20 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-  <data name="Admin Console" xml:space="preserve">
+      <data name="Admin Console" xml:space="preserve">
     <value>管理主控台</value>
+  </data>
+  <data name="Archive session" xml:space="preserve">
+    <value>封存對話</value>
+  </data>
+  <data name="Backend" xml:space="preserve">
+    <value>後端</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>複製</value>
+  </data>
+  <data name="Directory" xml:space="preserve">
+    <value>目錄</value>
   </data>
   <data name="Font size" xml:space="preserve">
     <value>字體大小</value>
@@ -36,11 +48,17 @@
   <data name="Medium" xml:space="preserve">
     <value>中等</value>
   </data>
+  <data name="Model" xml:space="preserve">
+    <value>Model</value>
+  </data>
   <data name="Number of recent messages" xml:space="preserve">
     <value>近期訊息數量</value>
   </data>
   <data name="Pin session" xml:space="preserve">
     <value>釘選對話</value>
+  </data>
+  <data name="Recent messages" xml:space="preserve">
+    <value>最近訊息</value>
   </data>
   <data name="Refresh messages" xml:space="preserve">
     <value>重新載入訊息</value>
@@ -48,11 +66,23 @@
   <data name="Rename session" xml:space="preserve">
     <value>重新命名工作階段</value>
   </data>
+  <data name="Session ID" xml:space="preserve">
+    <value>工作階段 ID</value>
+  </data>
+  <data name="Session details" xml:space="preserve">
+    <value>工作階段詳細資訊</value>
+  </data>
   <data name="Sign out" xml:space="preserve">
     <value>登出</value>
   </data>
   <data name="Small" xml:space="preserve">
     <value>小</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>狀態</value>
+  </data>
+  <data name="Tab Traffic" xml:space="preserve">
+    <value>分頁流量</value>
   </data>
   <data name="Toggle theme" xml:space="preserve">
     <value>切換主題</value>

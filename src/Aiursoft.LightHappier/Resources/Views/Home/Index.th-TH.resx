@@ -18,11 +18,17 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-  <data name="Admin Console" xml:space="preserve">
+      <data name="Admin Console" xml:space="preserve">
     <value>คอนโซลผู้ดูแลระบบ</value>
   </data>
   <data name="Agent is thinking..." xml:space="preserve">
     <value>เอเจนต์กำลังคิด...</value>
+  </data>
+  <data name="Applying on runner" xml:space="preserve">
+    <value>กำลังใช้กับรันเนอร์</value>
+  </data>
+  <data name="Attach images (paste, drop, or pick)" xml:space="preserve">
+    <value>แนบรูปภาพ (วาง, ลากวาง หรือเลือก)</value>
   </data>
   <data name="Back to sessions" xml:space="preserve">
     <value>กลับไปยังเซสชัน</value>
@@ -36,6 +42,9 @@
   <data name="Connect to your Happier sessions over mobile or low-bandwidth links in kilobytes instead of megabytes." xml:space="preserve">
     <value>เชื่อมต่อเซสชัน Happier ของคุณผ่านมือถือหรือเครือข่ายความเร็วต่ำ ด้วยขนาดข้อมูลเพียงกิโลไบต์แทนเมกะไบต์</value>
   </data>
+  <data name="Default" xml:space="preserve">
+    <value>ค่าเริ่มต้น</value>
+  </data>
   <data name="Filter sessions..." xml:space="preserve">
     <value>กรองเซสชัน...</value>
   </data>
@@ -48,11 +57,17 @@
   <data name="Loading sessions..." xml:space="preserve">
     <value>กำลังโหลดเซสชัน...</value>
   </data>
+  <data name="More options" xml:space="preserve">
+    <value>ตัวเลือกเพิ่มเติม</value>
+  </data>
   <data name="New" xml:space="preserve">
     <value>ใหม่</value>
   </data>
   <data name="New Session" xml:space="preserve">
     <value>เซสชันใหม่</value>
+  </data>
+  <data name="Offline — background polling paused. Changes will sync automatically as soon as your connection returns." xml:space="preserve">
+    <value>ออฟไลน์ — การดึงข้อมูลเบื้องหลังถูกระงับ การเปลี่ยนแปลงจะซิงค์โดยอัตโนมัติทันทีที่คุณเชื่อมต่อกลับมา</value>
   </data>
   <data name="Only the last few messages are fetched on demand — zero agentState bloat." xml:space="preserve">
     <value>ดึงเฉพาะข้อความล่าสุดไม่กี่ข้อความตามความต้องการ — ไม่มีการบวมของ agentState เลย</value>
@@ -75,6 +90,12 @@
   <data name="Send" xml:space="preserve">
     <value>ส่ง</value>
   </data>
+  <data name="Send (Ctrl+Enter)" xml:space="preserve">
+    <value>ส่ง (Ctrl+Enter)</value>
+  </data>
+  <data name="Send a message or paste screenshot... (Enter for newline, Ctrl+Enter to send)" xml:space="preserve">
+    <value>ส่งข้อความหรือวางภาพหน้าจอ... (Enter เพื่อขึ้นบรรทัดใหม่, Ctrl+Enter เพื่อส่ง)</value>
+  </data>
   <data name="Send a message... (Enter to send, Shift+Enter for newline)" xml:space="preserve">
     <value>ส่งข้อความ... (กด Enter เพื่อส่ง, Shift+Enter เพื่อขึ้นบรรทัดใหม่)</value>
   </data>
@@ -84,8 +105,14 @@
   <data name="Session actions" xml:space="preserve">
     <value>การดำเนินการเซสชัน</value>
   </data>
+  <data name="Session details" xml:space="preserve">
+    <value>รายละเอียดเซสชัน</value>
+  </data>
   <data name="Sessions" xml:space="preserve">
     <value>เซสชัน</value>
+  </data>
+  <data name="Show archived sessions" xml:space="preserve">
+    <value>แสดงเซสชันที่เก็บถาวร</value>
   </data>
   <data name="Sign in" xml:space="preserve">
     <value>เข้าสู่ระบบ</value>
@@ -96,8 +123,20 @@
   <data name="Signed in as" xml:space="preserve">
     <value>เข้าสู่ระบบเป็น</value>
   </data>
+  <data name="Staged image attachments" xml:space="preserve">
+    <value>ไฟล์แนบรูปภาพที่เตรียมไว้</value>
+  </data>
   <data name="Start New Session" xml:space="preserve">
     <value>เริ่มเซสชันใหม่</value>
+  </data>
+  <data name="Stop" xml:space="preserve">
+    <value>หยุด</value>
+  </data>
+  <data name="Stop current response" xml:space="preserve">
+    <value>หยุดการตอบกลับปัจจุบัน</value>
+  </data>
+  <data name="Switch runtime model" xml:space="preserve">
+    <value>เปลี่ยนโมเดลรันไทม์</value>
   </data>
   <data name="Ultra-Light Web Console" xml:space="preserve">
     <value>คอนโซลเว็บน้ำหนักเบาพิเศษ</value>

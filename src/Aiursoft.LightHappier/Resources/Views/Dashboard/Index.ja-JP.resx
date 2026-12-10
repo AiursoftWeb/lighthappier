@@ -21,6 +21,15 @@
       <data name="&quot;Fire-and-forget&quot; support for long-running tasks (like emails or AI), featuring a GUI for queue management, parallel processing, and cancellation." xml:space="preserve">
     <value>長期実行タスク（メールやAIなど）に対する「ファイア・アンド・フォーゲット」サポート。キュー管理、並列処理、キャンセルに対応するGUIを備えています。</value>
   </data>
+  <data name="1. Optimal Deployment Topology &amp; Link Bandwidth" xml:space="preserve">
+    <value>1. 最適なデプロイメントトポロジーとリンク帯域幅</value>
+  </data>
+  <data name="2. Three-Step Configuration Checklist" xml:space="preserve">
+    <value>2. 3ステップ設定チェックリスト</value>
+  </data>
+  <data name="3. How to Get the Best Daily Experience" xml:space="preserve">
+    <value>3. 最高の日常体験を得る方法</value>
+  </data>
   <data name="A built-in Role-Based Access Control (RBAC) system for fine-grained permission management." xml:space="preserve">
     <value>きめ細かい権限管理のための組み込みロールベースアクセス制御(RBAC)システム。</value>
   </data>
@@ -39,8 +48,26 @@
   <data name="AI-Powered Translations" xml:space="preserve">
     <value>AIによる翻訳</value>
   </data>
+  <data name="Agent is actively thinking" xml:space="preserve">
+    <value>エージェントが思考中です</value>
+  </data>
   <data name="All dependencies are automatically registered and always available via constructor injection." xml:space="preserve">
     <value>すべての依存関係は自動的に登録され、コンストラクタインジェクションを通じて常に利用可能です。</value>
+  </data>
+  <data name="All users granted TalkWithHappier share the configured Happier session pool equally. Assign it to your trusted OIDC or local role, and set spawn defaults:" xml:space="preserve">
+    <value>TalkWithHappierが許可されたすべてのユーザーは、設定されたHappierセッションプールを平等に共有します。信頼できるOIDCまたはローカルロールに割り当て、スポーンデフォルトを設定してください：</value>
+  </data>
+  <data name="Amber dot:" xml:space="preserve">
+    <value>アンバーのドット：</value>
+  </data>
+  <data name="Approve &amp; submit MR" xml:space="preserve">
+    <value>承認して MR を送信</value>
+  </data>
+  <data name="Assign Role" xml:space="preserve">
+    <value>ロールの割り当て</value>
+  </data>
+  <data name="Authorized" xml:space="preserve">
+    <value>承認済み</value>
   </data>
   <data name="Automatic Dark Mode" xml:space="preserve">
     <value>自動ダークモード</value>
@@ -57,11 +84,26 @@
   <data name="Automatic, AI-driven translation into 28 languages." xml:space="preserve">
     <value>自動、AI駆動の28言語への翻訳</value>
   </data>
+  <data name="Awaiting permission / input" xml:space="preserve">
+    <value>権限/入力の待機中</value>
+  </data>
   <data name="Background Job Processing" xml:space="preserve">
     <value>バックグラウンドジョブ処理</value>
   </data>
+  <data name="Blue spinner:" xml:space="preserve">
+    <value>青いスピンナー：</value>
+  </data>
   <data name="Built-in User Management" xml:space="preserve">
     <value>組み込みユーザー管理</value>
+  </data>
+  <data name="Choose Antigravity, Codex, Claude Code, Gemini CLI, or OpenCode" xml:space="preserve">
+    <value>Antigravity、Codex、Claude Code、Gemini CLI、OpenCode から選択</value>
+  </data>
+  <data name="Co-Located Loopback Bus" xml:space="preserve">
+    <value>同一ホスト配置ループバックバス</value>
+  </data>
+  <data name="Co-locate LightHappier next to your Happier server so ~30 MB E2EE agentState payloads stay on 10+ Gbps local loopback while mobile and FRP browsers transfer only ~2 KB per refresh." xml:space="preserve">
+    <value>LightHappier を Happier サーバーの隣に配置し、約30 MB の E2EE agentState ペイロードが 10 Gbps 以上のローカルループバック上で処理されるようにしてください。これにより、モバイル端末や FRP ブラウザからのリフレッシュごとの転送量は約2 KB に抑えられます。</value>
   </data>
   <data name="Comes with Docker support for simplified and consistent deployments." xml:space="preserve">
     <value>Docker対応を備えており、シンプルで一貫性のあるデプロイを実現します。</value>
@@ -72,8 +114,32 @@
   <data name="Comprehensive Documentation" xml:space="preserve">
     <value>包括的なドキュメント</value>
   </data>
+  <data name="Configure Now" xml:space="preserve">
+    <value>今すぐ設定</value>
+  </data>
+  <data name="Configure via Global Settings UI (persisted in SQLite/MySQL) or environment variables with double underscores (__)." xml:space="preserve">
+    <value>グローバル設定UI（SQLite/MySQLに永続化）またはダブルアンダースコア（__）付きの環境変数で設定します。</value>
+  </data>
+  <data name="Configured" xml:space="preserve">
+    <value>設定済み</value>
+  </data>
   <data name="Consistency Validation" xml:space="preserve">
     <value>整合性検証</value>
+  </data>
+  <data name="Console Access &amp; Defaults" xml:space="preserve">
+    <value>コンソールアクセスとデフォルト</value>
+  </data>
+  <data name="Console Frontend Shell" xml:space="preserve">
+    <value>コンソールフロントエンドシェル</value>
+  </data>
+  <data name="Daily Console Entry:" xml:space="preserve">
+    <value>日常コンソール入口:</value>
+  </data>
+  <data name="Decrypted titles/paths are cached by (sessionId, metadataVersion), and inactive tabs short-circuit via afterSeq delta checks." xml:space="preserve">
+    <value>復号されたタイトル/パスは (sessionId, metadataVersion) でキャッシュされ、非アクティブなタブは afterSeq のデルタチェックによりショートカットされます。</value>
+  </data>
+  <data name="Designed specifically for checking and steering long-running AI agents from phones, tablets, high-speed rail, or FRP tunnels." xml:space="preserve">
+    <value>スマートフォン、タブレット、新幹線、またはFRPトンネルから長時間実行されるAIエージェントの監視と操作を目的として設計されています。</value>
   </data>
   <data name="Develop exclusively in UTC while the system automatically converts and displays dates in the user&apos;s local time zone." xml:space="preserve">
     <value>UTCで専用に開発し、システムが自動的に日付をユーザーのローカルタイムゾーンに変換して表示します。</value>
@@ -84,8 +150,17 @@
   <data name="Dockerized for Easy Deployment" xml:space="preserve">
     <value>Docker対応でデプロイが簡単</value>
   </data>
+  <data name="Down from ~30 MB on native clients (under 5 Kbps idle polling over 4G/5G or FRP)." xml:space="preserve">
+    <value>ネイティブクライアントの約30 MBから削減（4G/5GまたはFRP経由のアイドル時ポーリングで5 Kbps未満）。</value>
+  </data>
   <data name="Dynamic Navigation Bar" xml:space="preserve">
     <value>動的ナビゲーションバー</value>
+  </data>
+  <data name="E2EE access.key Material" xml:space="preserve">
+    <value>E2EE access.key 素材</value>
+  </data>
+  <data name="E2EE ciphertext cannot be compressed by Caddy/Nginx:" xml:space="preserve">
+    <value>E2EE暗号化テキストはCaddy/Nginxで圧縮できません：</value>
   </data>
   <data name="Easily switch between database providers, including SQLite, MySQL, SQL Server, and an in-memory database for testing." xml:space="preserve">
     <value>SQLite、MySQL、SQL Server、およびテスト用のインメモリデータベースを含む、データベースプロバイダ間を簡単に切り替えられます。</value>
@@ -96,32 +171,95 @@
   <data name="Effortlessly write integration tests using in-memory databases, temporary file systems, built-in mocking, and real-world HTTP request simulation." xml:space="preserve">
     <value>メモリ内データベース、一時ファイルシステム、組み込みモック、そして現実世界のHTTPリクエストシミュレーションを使用して、ストレスフリーで統合テストを記述できます。</value>
   </data>
+  <data name="Encrypted at rest via ASP.NET Core DataProtection." xml:space="preserve">
+    <value>ASP.NET Core DataProtection により保存時に暗号化。</value>
+  </data>
+  <data name="External WAN URL" xml:space="preserve">
+    <value>外部WAN URL</value>
+  </data>
   <data name="Features a built-in file management system with automatic avatar compression and privacy protection." xml:space="preserve">
     <value>自動アバターの圧縮とプライバシー保護機能を備えた内蔵ファイル管理システムを搭載しています。</value>
   </data>
   <data name="Features a built-in file management system with automatic avatar compression." xml:space="preserve">
     <value>アバターの自動圧縮機能を備えた組み込みファイル管理システムを搭載しています。</value>
   </data>
+  <data name="Finished &amp; unread (auto-clears)" xml:space="preserve">
+    <value>完了済み・未読（自動クリア）</value>
+  </data>
   <data name="Global Settings" xml:space="preserve">
     <value>グローバル設定</value>
+  </data>
+  <data name="Go to / Console Now" xml:space="preserve">
+    <value>/ コンソールへ移動</value>
+  </data>
+  <data name="Golden Rule: Co-locate on Same Host" xml:space="preserve">
+    <value>基本原則: 同一ホストに配置</value>
+  </data>
+  <data name="Grant Role &amp; Tune Defaults" xml:space="preserve">
+    <value>ロールの付与とデフォルトの調整</value>
+  </data>
+  <data name="Grant TalkWithHappier to your role in Administration → Roles to unlock the / console." xml:space="preserve">
+    <value>管理 → ロールで、ロールに TalkWithHappier を付与して / コンソールを有効化してください。</value>
+  </data>
+  <data name="Green dot:" xml:space="preserve">
+    <value>緑のドット：</value>
+  </data>
+  <data name="Handcrafted Vanilla HTML/CSS/JS with on-demand GFM Markdown &amp; dual-theme highlight.js." xml:space="preserve">
+    <value>手書きのVanilla HTML/CSS/JS、オンデマンドGFM Markdown、デュアルテーマ対応のhighlight.js。</value>
   </data>
   <data name="Handle recurring jobs like cleanup and synchronization with a comprehensive GUI for monitoring execution history and logs." xml:space="preserve">
     <value>定期実行されるジョブ（クリーンアップや同期など）を、実行履歴およびログの監視が可能な包括的なGUIで管理します。</value>
   </data>
+  <data name="Happier&apos;s /v2/sessions endpoint returns high-entropy encrypted agentState (~29–37 MB) on every poll, bypassing Brotli/Gzip and saturating under 1 MB/s cellular or FRP links." xml:space="preserve">
+    <value>Happierの/v2/sessionsエンドポイントは、すべてのポーリング時に高エントロピーの暗号化されたagentState（約29〜37 MB）を返却し、Brotli/Gzipをバイパスして、1 MB/s未満のセルラー通信やFRPリンクを飽和させます。</value>
+  </data>
   <data name="Hello World!" xml:space="preserve">
     <value>こんにちは、世界！</value>
+  </data>
+  <data name="Idle &amp; already reviewed" xml:space="preserve">
+    <value>アイドル状態・確認済み</value>
+  </data>
+  <data name="Import access.key JSON" xml:space="preserve">
+    <value>access.key JSON をインポート</value>
   </data>
   <data name="Includes extensive documentation and practical examples to get you started quickly." xml:space="preserve">
     <value>豊富なドキュメントと実用的なサンプルが含まれており、素早く使い始めることができます。</value>
   </data>
+  <data name="Install / as Standalone PWA" xml:space="preserve">
+    <value>/ をスタンドアロンPWAとしてインストール</value>
+  </data>
   <data name="Integrated File Management" xml:space="preserve">
     <value>統合ファイル管理</value>
+  </data>
+  <data name="JsonTextReader discards multi-MB agentState ciphertext blobs in-stream without buffering." xml:space="preserve">
+    <value>JsonTextReader は、バッファリングなしにストリーム内で MB 単位の agentState 暗号文ブロブを破棄します。</value>
+  </data>
+  <data name="Keep the 30 MB pipe inside kernel memory:" xml:space="preserve">
+    <value>30 MBのパイプをカーネルメモリ内に保持する：</value>
+  </data>
+  <data name="Launch Console" xml:space="preserve">
+    <value>コンソールを開く</value>
   </data>
   <data name="LightHappier Administration" xml:space="preserve">
     <value>LightHappier 管理</value>
   </data>
+  <data name="LightHappier deployment topology and link bandwidth diagram" xml:space="preserve">
+    <value>LightHappierのデプロイトポロジーとリンク帯域幅の図</value>
+  </data>
+  <data name="Live Instance Readiness Check" xml:space="preserve">
+    <value>ライブインスタンスの準備状況チェック</value>
+  </data>
+  <data name="Local / Co-located" xml:space="preserve">
+    <value>ローカル / 同一配置</value>
+  </data>
+  <data name="Manage Roles" xml:space="preserve">
+    <value>ロール管理</value>
+  </data>
   <data name="Manage users, roles, OIDC permissions, and upstream Happier connection settings." xml:space="preserve">
     <value>ユーザー、ロール、OIDC 権限、およびアップストリームの Happier 接続設定を管理します。</value>
+  </data>
+  <data name="Metadata &amp; delta caching:" xml:space="preserve">
+    <value>メタデータとデルタキャッシュ：</value>
   </data>
   <data name="Models are validated on both client and server sides based on data annotations." xml:space="preserve">
     <value>モデルはデータ注釈に基づいて、クライアントおよびサーバーの両方で検証されます。</value>
@@ -132,11 +270,59 @@
   <data name="Multiple Database Support" xml:space="preserve">
     <value>複数データベースサポート</value>
   </data>
+  <data name="No dot:" xml:space="preserve">
+    <value>ドットなし：</value>
+  </data>
+  <data name="Not Configured" xml:space="preserve">
+    <value>未設定</value>
+  </data>
+  <data name="On any machine already logged into Happier CLI, print your credential file and paste the entire JSON into Happier_AccessKeyJson:" xml:space="preserve">
+    <value>Happier CLI にログイン済みのマシンで、認証情報ファイルを出力し、JSON 全体を Happier_AccessKeyJson に貼り付けてください：</value>
+  </data>
+  <data name="One-Tap Reply Chips &amp; Windowing" xml:space="preserve">
+    <value>ワンタップ返信チップとウィンドウリング</value>
+  </data>
+  <data name="Open Global Settings" xml:space="preserve">
+    <value>グローバル設定を開く</value>
+  </data>
   <data name="Open LightHappier Console" xml:space="preserve">
     <value>LightHappier コンソールを開く</value>
   </data>
+  <data name="Open the root console (/) in iOS Safari or Android Chrome and tap Add to Home Screen for full-screen standalone mode, live unread badges, and adaptive wake-up sync:" xml:space="preserve">
+    <value>iOS SafariまたはAndroid Chromeでルートコンソール（/）を開き、「ホーム画面に追加」をタップすると、全画面のスタンドアロンモード、リアルタイムの未読バッジ、適応型ウェイクアップ同期が利用可能になります：</value>
+  </data>
   <data name="OpenID Connect Integration" xml:space="preserve">
     <value>OpenID Connect連携</value>
+  </data>
+  <data name="Optimal" xml:space="preserve">
+    <value>最適</value>
+  </data>
+  <data name="Optimal: multi-megabyte agentState streams stay on internal loopback/LAN with zero WAN bandwidth overhead." xml:space="preserve">
+    <value>最適: 数メガバイト規模の agentState ストリームは内部ループバック/LAN に留まり、WAN 帯域幅のオーバーヘッドはゼロです。</value>
+  </data>
+  <data name="Paste the JSON content of ~/.happier/access.key into Happier_AccessKeyJson to connect your Happier session pool." xml:space="preserve">
+    <value>~/.happier/access.key の JSON 内容を Happier_AccessKeyJson に貼り付け、Happier セッションプールを接続してください。</value>
+  </data>
+  <data name="Pending" xml:space="preserve">
+    <value>保留中</value>
+  </data>
+  <data name="Permission Missing" xml:space="preserve">
+    <value>権限がありません</value>
+  </data>
+  <data name="Pick target workstation/container &amp; auto-completed workspace path" xml:space="preserve">
+    <value>対象のワークステーション/コンテナを選択し、ワークスペースパスを自動補完</value>
+  </data>
+  <data name="Pin/unpin or E2EE-rename sessions from the ··· menu" xml:space="preserve">
+    <value>···メニューからセッションをピン留め/ピン解除またはE2EEで名前を変更</value>
+  </data>
+  <data name="Pinned, Active, and Inactive groups stay synchronized with full Happier clients:" xml:space="preserve">
+    <value>ピン留め、アクティブ、非アクティブのグループは、フル機能のHappierクライアントと同期を保ちます：</value>
+  </data>
+  <data name="Point to Local Relay" xml:space="preserve">
+    <value>ローカルリレーを指定</value>
+  </data>
+  <data name="Public / Cellular Link" xml:space="preserve">
+    <value>パブリック / 携帯電話回線</value>
   </data>
   <data name="Quick Actions" xml:space="preserve">
     <value>クイックアクション</value>
@@ -147,17 +333,35 @@
   <data name="Read the document" xml:space="preserve">
     <value>ドキュメントを読む</value>
   </data>
+  <data name="Ready" xml:space="preserve">
+    <value>準備完了</value>
+  </data>
+  <data name="Ready to unwrap session metadata &amp; recent messages server-side and encrypt outgoing replies (stored encrypted via DataProtection)." xml:space="preserve">
+    <value>セッションメタデータと最近のメッセージをサーバー側で復号し、送信する返信を暗号化（DataProtectionにより暗号化して保存）する準備が完了しました。</value>
+  </data>
+  <data name="Recommended Docker Co-Location Example (docker-compose.yml)" xml:space="preserve">
+    <value>Docker コロケーション推奨例 (docker-compose.yml)</value>
+  </data>
   <data name="Responsive Design" xml:space="preserve">
     <value>レスポンシブデザイン</value>
   </data>
   <data name="Robust Integration Testing" xml:space="preserve">
     <value>堅牢な統合テスト</value>
   </data>
+  <data name="Run tests first" xml:space="preserve">
+    <value>テストを先に実行</value>
+  </data>
   <data name="Scheduled Task Management" xml:space="preserve">
     <value>スケジュールタスク管理</value>
   </data>
   <data name="Seamlessly integrate with any OpenID Connect provider, with automatic role synchronization." xml:space="preserve">
     <value>あらゆるOpenID Connectプロバイダーとシームレスに統合し、ロールの自動同期を実現します。</value>
+  </data>
+  <data name="Set Happier__ServerUrl via environment variable (or Happier_ServerUrl in Global Settings) to your internal relay address:" xml:space="preserve">
+    <value>環境変数（またはグローバル設定内の Happier_ServerUrl）で Happier__ServerUrl を内部リレーアドレスに設定します：</value>
+  </data>
+  <data name="Sign in" xml:space="preserve">
+    <value>サインイン</value>
   </data>
   <data name="Smart Configuration Overrides" xml:space="preserve">
     <value>スマート設定オーバーライド</value>
@@ -168,11 +372,29 @@
   <data name="Smart dark mode that automatically adapts to the user&apos;s system settings." xml:space="preserve">
     <value>ユーザーのシステム設定に自動的に適応するスマートダークモード。</value>
   </data>
+  <data name="Spawn &amp; Manage Remotely" xml:space="preserve">
+    <value>リモートでの生成と管理</value>
+  </data>
+  <data name="Spawn defaults:" xml:space="preserve">
+    <value>スポンのデフォルト:</value>
+  </data>
   <data name="Start a new project" xml:space="preserve">
     <value>新規プロジェクトを開始</value>
   </data>
+  <data name="Streaming Deserializer" xml:space="preserve">
+    <value>ストリーミングデシリアライザー</value>
+  </data>
   <data name="Supports both environment variables and database-backed settings, with automatic priority given to environment variables for seamless overrides." xml:space="preserve">
     <value>環境変数とデータベースバックエンド設定の両方をサポートしており、環境変数に自動的に優先順位が与えられ、スムーズな上書きが可能になります。</value>
+  </data>
+  <data name="Switch between the last 8 / 12 / 25 / 40 messages on demand and track cumulative session bytes in the topbar KB badge." xml:space="preserve">
+    <value>必要に応じて直近の8 / 12 / 25 / 40件のメッセージを切り替え、トップバーのKBバッジでセッションの累計バイト数を追跡できます。</value>
+  </data>
+  <data name="TalkWithHappier permission required:" xml:space="preserve">
+    <value>TalkWithHappier 権限が必要です：</value>
+  </data>
+  <data name="Tap + New in the / console to wake any online Happier daemon machine over encrypted Socket.IO machine RPC:" xml:space="preserve">
+    <value>/ コンソールの + New をタップすると、オンラインの Happier デーモンのマシンに暗号化された Socket.IO マシン RPC 経由でウェイクアップします：</value>
   </data>
   <data name="The navigation bar automatically adjusts based on user roles and permissions." xml:space="preserve">
     <value>ナビゲーションバーはユーザーの役割と権限に基づいて自動的に調整されます。</value>
@@ -180,11 +402,62 @@
   <data name="This is a template project, where we start the voyager..." xml:space="preserve">
     <value>これはテンプレートプロジェクトです。ここから航海が始まります...</value>
   </data>
+  <data name="Tip: if LightHappier runs on the same host as happier-server, point Happier_ServerUrl to http://happier:3005 or http://127.0.0.1:3005 to avoid external traffic." xml:space="preserve">
+    <value>ヒント: LightHappier が happier-server と同じホストで実行されている場合、外部トラフィックを避けるために Happier_ServerUrl を http://happier:3005 または http://127.0.0.1:3005 に設定してください。</value>
+  </data>
+  <data name="Trailing option blocks render as touch-friendly pills so you can approve plans or pick options on mobile with one tap:" xml:space="preserve">
+    <value>末尾のオプションブロックはタッチフレンドリーなピルとして表示され、モバイルでワンタップでプランを承認したりオプションを選択したりできます：</value>
+  </data>
+  <data name="Two-Way Attention Dots" xml:space="preserve">
+    <value>双方向アテンションドット</value>
+  </data>
+  <data name="Ultra-Light E2EE Console · ~2 KB / refresh" xml:space="preserve">
+    <value>超軽量E2EEコンソール · 1リフレッシュあたり約2 KB</value>
+  </data>
+  <data name="Upstream Relay Link" xml:space="preserve">
+    <value>アップストリームリレーリンク</value>
+  </data>
+  <data name="Visible only to signed-in authorized users" xml:space="preserve">
+    <value>ログイン済みの承認済みユーザーのみ表示</value>
+  </data>
+  <data name="WAN URL" xml:space="preserve">
+    <value>WAN URL</value>
+  </data>
   <data name="Welcome" xml:space="preserve">
     <value>ようこそ</value>
   </data>
+  <data name="When LightHappier connects to http://happier:3005 on the same Docker bridge, the 30 MB stream completes in ~30 ms locally and never touches your public NIC." xml:space="preserve">
+    <value>LightHappier が同じ Docker ブリッジ上の http://happier:3005 に接続する場合、30 MB のストリームはローカルで約 30 ms で完了し、パブリック NIC を介しません。</value>
+  </data>
+  <data name="Why Co-Location Makes It Blazingly Fast" xml:space="preserve">
+    <value>なぜコロケーションが超高速を実現するのか</value>
+  </data>
+  <data name="Why LightHappier should always sit right next to happier-server (:3005) on the same host or Docker network" xml:space="preserve">
+    <value>LightHappierは、同じホストまたはDockerネットワーク上でhappier-server（:3005）のすぐ隣に配置されるべきである理由</value>
+  </data>
   <data name="Why use the Aiursoft Template?" xml:space="preserve">
     <value>Aiursoftテンプレートを使用する理由</value>
+  </data>
+  <data name="Your account can view, reply to, rename, pin, and spawn sessions at /." xml:space="preserve">
+    <value>あなたのアカウントでは、/ でセッションの表示、返信、名前の変更、ピン留め、および作成を行うことができます。</value>
+  </data>
+  <data name="Your account is signed in, but needs an administrator to grant the TalkWithHappier permission to your role before opening the / console." xml:space="preserve">
+    <value>アカウントはサインイン済みですが、/ コンソールを開くには、管理者がロールに TalkWithHappier 権限を付与する必要があります。</value>
+  </data>
+  <data name="initial UI" xml:space="preserve">
+    <value>初期UI</value>
+  </data>
+  <data name="local" xml:space="preserve">
+    <value>ローカル</value>
+  </data>
+  <data name="refresh" xml:space="preserve">
+    <value>リフレッシュ</value>
+  </data>
+  <data name="skipped" xml:space="preserve">
+    <value>スキップ</value>
+  </data>
+  <data name="~30 MB internal relay fetch finishes in ~30 ms on Docker bridge with 0 WAN cost." xml:space="preserve">
+    <value>Dockerブリッジ上でWANコスト0で、約30MBの内部リレーフェッチが約30msで完了します。</value>
   </data>
 
 </root>

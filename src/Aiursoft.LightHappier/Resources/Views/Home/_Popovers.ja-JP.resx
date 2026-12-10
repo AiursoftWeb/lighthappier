@@ -18,8 +18,26 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-  <data name="Admin Console" xml:space="preserve">
+      <data name="Admin Console" xml:space="preserve">
     <value>管理コンソール</value>
+  </data>
+  <data name="Archive session" xml:space="preserve">
+    <value>セッションをアーカイブ</value>
+  </data>
+  <data name="Backend" xml:space="preserve">
+    <value>バックエンド</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>コピー</value>
+  </data>
+  <data name="Directory" xml:space="preserve">
+    <value>ディレクトリ</value>
+  </data>
+  <data name="Font size" xml:space="preserve">
+    <value>フォントサイズ</value>
+  </data>
+  <data name="Large" xml:space="preserve">
+    <value>大</value>
   </data>
   <data name="Machine" xml:space="preserve">
     <value>マシン</value>
@@ -27,11 +45,20 @@
   <data name="Mark as unread" xml:space="preserve">
     <value>未読にする</value>
   </data>
+  <data name="Medium" xml:space="preserve">
+    <value>中</value>
+  </data>
+  <data name="Model" xml:space="preserve">
+    <value>Model</value>
+  </data>
   <data name="Number of recent messages" xml:space="preserve">
     <value>最近のメッセージ数</value>
   </data>
   <data name="Pin session" xml:space="preserve">
     <value>セッションをピン留め</value>
+  </data>
+  <data name="Recent messages" xml:space="preserve">
+    <value>最近のメッセージ</value>
   </data>
   <data name="Refresh messages" xml:space="preserve">
     <value>メッセージを更新</value>
@@ -39,14 +66,35 @@
   <data name="Rename session" xml:space="preserve">
     <value>セッションの名前を変更</value>
   </data>
+  <data name="Session ID" xml:space="preserve">
+    <value>セッションID</value>
+  </data>
+  <data name="Session details" xml:space="preserve">
+    <value>セッションの詳細</value>
+  </data>
   <data name="Sign out" xml:space="preserve">
     <value>ログアウト</value>
+  </data>
+  <data name="Small" xml:space="preserve">
+    <value>小</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>ステータス</value>
+  </data>
+  <data name="Tab Traffic" xml:space="preserve">
+    <value>タブトラフィック</value>
   </data>
   <data name="Toggle theme" xml:space="preserve">
     <value>テーマの切り替え</value>
   </data>
   <data name="Total API payload transferred in this tab" xml:space="preserve">
     <value>このタブで転送されたAPIペイロードの合計</value>
+  </data>
+  <data name="Very large" xml:space="preserve">
+    <value>非常に大きい</value>
+  </data>
+  <data name="Very small" xml:space="preserve">
+    <value>非常に小さい</value>
   </data>
 
 </root>

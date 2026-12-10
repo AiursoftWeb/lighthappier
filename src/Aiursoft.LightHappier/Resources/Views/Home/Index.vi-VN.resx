@@ -18,11 +18,17 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-  <data name="Admin Console" xml:space="preserve">
+      <data name="Admin Console" xml:space="preserve">
     <value>Bảng điều khiển quản trị</value>
   </data>
   <data name="Agent is thinking..." xml:space="preserve">
     <value>Trợ lý đang suy nghĩ...</value>
+  </data>
+  <data name="Applying on runner" xml:space="preserve">
+    <value>Đang áp dụng lên runner</value>
+  </data>
+  <data name="Attach images (paste, drop, or pick)" xml:space="preserve">
+    <value>Đính kèm hình ảnh (dán, kéo thả, hoặc chọn)</value>
   </data>
   <data name="Back to sessions" xml:space="preserve">
     <value>Quay lại các phiên</value>
@@ -36,6 +42,9 @@
   <data name="Connect to your Happier sessions over mobile or low-bandwidth links in kilobytes instead of megabytes." xml:space="preserve">
     <value>Kết nối các phiên Happier của bạn qua mạng di động hoặc kết nối băng thông thấp chỉ với kilobyte thay vì megabyte.</value>
   </data>
+  <data name="Default" xml:space="preserve">
+    <value>Mặc định</value>
+  </data>
   <data name="Filter sessions..." xml:space="preserve">
     <value>Lọc phiên...</value>
   </data>
@@ -48,11 +57,17 @@
   <data name="Loading sessions..." xml:space="preserve">
     <value>Đang tải các phiên...</value>
   </data>
+  <data name="More options" xml:space="preserve">
+    <value>Thêm tùy chọn</value>
+  </data>
   <data name="New" xml:space="preserve">
     <value>Mới</value>
   </data>
   <data name="New Session" xml:space="preserve">
     <value>Phiên mới</value>
+  </data>
+  <data name="Offline — background polling paused. Changes will sync automatically as soon as your connection returns." xml:space="preserve">
+    <value>Ngoại tuyến — đã tạm dừng kiểm tra nền. Các thay đổi sẽ đồng bộ tự động ngay khi kết nối của bạn được khôi phục.</value>
   </data>
   <data name="Only the last few messages are fetched on demand — zero agentState bloat." xml:space="preserve">
     <value>Chỉ một vài tin nhắn gần nhất được tải theo yêu cầu — không có sự phình to của agentState.</value>
@@ -75,6 +90,12 @@
   <data name="Send" xml:space="preserve">
     <value>Gửi</value>
   </data>
+  <data name="Send (Ctrl+Enter)" xml:space="preserve">
+    <value>Gửi (Ctrl+Enter)</value>
+  </data>
+  <data name="Send a message or paste screenshot... (Enter for newline, Ctrl+Enter to send)" xml:space="preserve">
+    <value>Gửi tin nhắn hoặc dán ảnh chụp màn hình... (Enter để xuống dòng, Ctrl+Enter để gửi)</value>
+  </data>
   <data name="Send a message... (Enter to send, Shift+Enter for newline)" xml:space="preserve">
     <value>Gửi một tin nhắn... (Enter để gửi, Shift+Enter để xuống dòng)</value>
   </data>
@@ -84,8 +105,14 @@
   <data name="Session actions" xml:space="preserve">
     <value>Thao tác phiên</value>
   </data>
+  <data name="Session details" xml:space="preserve">
+    <value>Chi tiết phiên</value>
+  </data>
   <data name="Sessions" xml:space="preserve">
     <value>Phiên làm việc</value>
+  </data>
+  <data name="Show archived sessions" xml:space="preserve">
+    <value>Hiển thị các phiên đã lưu trữ</value>
   </data>
   <data name="Sign in" xml:space="preserve">
     <value>Đăng nhập</value>
@@ -96,8 +123,20 @@
   <data name="Signed in as" xml:space="preserve">
     <value>Đã đăng nhập với tư cách</value>
   </data>
+  <data name="Staged image attachments" xml:space="preserve">
+    <value>Đính kèm hình ảnh đã chọn</value>
+  </data>
   <data name="Start New Session" xml:space="preserve">
     <value>Bắt đầu phiên mới</value>
+  </data>
+  <data name="Stop" xml:space="preserve">
+    <value>Dừng</value>
+  </data>
+  <data name="Stop current response" xml:space="preserve">
+    <value>Dừng phản hồi hiện tại</value>
+  </data>
+  <data name="Switch runtime model" xml:space="preserve">
+    <value>Chuyển đổi mô hình thời gian chạy</value>
   </data>
   <data name="Ultra-Light Web Console" xml:space="preserve">
     <value>Bảng điều khiển Web siêu nhẹ</value>
