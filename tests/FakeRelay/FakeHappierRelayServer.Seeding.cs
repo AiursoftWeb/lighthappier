@@ -5,6 +5,43 @@ namespace Aiursoft.LightHappier.Tests.FakeRelay;
 
 public sealed partial class FakeHappierRelayServer
 {
+    public void AppendUserMessage(string sessionId, string text, string? localId = null)
+    {
+        var session = GetSession(sessionId);
+        AppendEncryptedMessage(
+            session,
+            new JObject
+            {
+                ["role"] = "user",
+                ["content"] = new JObject
+                {
+                    ["type"] = "text",
+                    ["text"] = text
+                }
+            },
+            localId);
+    }
+
+    public void AppendAgentMessage(string sessionId, string markdownMessage)
+    {
+        var session = GetSession(sessionId);
+        AppendEncryptedMessage(
+            session,
+            new JObject
+            {
+                ["role"] = "agent",
+                ["content"] = new JObject
+                {
+                    ["type"] = "acp",
+                    ["data"] = new JObject
+                    {
+                        ["type"] = "message",
+                        ["message"] = markdownMessage
+                    }
+                }
+            });
+    }
+
     private void SeedDefaultSessions()
     {
         var active = CreateSessionRecord(
