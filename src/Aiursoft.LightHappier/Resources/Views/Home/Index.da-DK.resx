@@ -18,11 +18,17 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-  <data name="Admin Console" xml:space="preserve">
+      <data name="Admin Console" xml:space="preserve">
     <value>Adminkonsol</value>
   </data>
   <data name="Agent is thinking..." xml:space="preserve">
     <value>Agenten tænker...</value>
+  </data>
+  <data name="Applying on runner" xml:space="preserve">
+    <value>Anvendes på køreprocessen</value>
+  </data>
+  <data name="Attach images (paste, drop, or pick)" xml:space="preserve">
+    <value>Vedhæft billeder (indsæt, træk eller vælg)</value>
   </data>
   <data name="Back to sessions" xml:space="preserve">
     <value>Tilbage til sessioner</value>
@@ -36,6 +42,9 @@
   <data name="Connect to your Happier sessions over mobile or low-bandwidth links in kilobytes instead of megabytes." xml:space="preserve">
     <value>Forbind til dine Happier-sessioner via mobil eller lavbåndslinjer i kilobyte i stedet for megabyte.</value>
   </data>
+  <data name="Default" xml:space="preserve">
+    <value>Standard</value>
+  </data>
   <data name="Filter sessions..." xml:space="preserve">
     <value>Filtrér sessioner...</value>
   </data>
@@ -48,11 +57,17 @@
   <data name="Loading sessions..." xml:space="preserve">
     <value>Indlæser sessioner...</value>
   </data>
+  <data name="More options" xml:space="preserve">
+    <value>Flere muligheder</value>
+  </data>
   <data name="New" xml:space="preserve">
     <value>Ny</value>
   </data>
   <data name="New Session" xml:space="preserve">
     <value>Ny session</value>
+  </data>
+  <data name="Offline — background polling paused. Changes will sync automatically as soon as your connection returns." xml:space="preserve">
+    <value>Offline — baggrundspolling er sat på pause. Ændringer synkroniseres automatisk, så snart din forbindelse er tilbage.</value>
   </data>
   <data name="Only the last few messages are fetched on demand — zero agentState bloat." xml:space="preserve">
     <value>Kun de seneste beskeder hentes efter behov — nul agentState-opsvulmning.</value>
@@ -75,6 +90,12 @@
   <data name="Send" xml:space="preserve">
     <value>Send</value>
   </data>
+  <data name="Send (Ctrl+Enter)" xml:space="preserve">
+    <value>Send (Ctrl+Enter)</value>
+  </data>
+  <data name="Send a message or paste screenshot... (Enter for newline, Ctrl+Enter to send)" xml:space="preserve">
+    <value>Send en besked eller indsæt skærmbillede... (Enter til linjeskift, Ctrl+Enter til at sende)</value>
+  </data>
   <data name="Send a message... (Enter to send, Shift+Enter for newline)" xml:space="preserve">
     <value>Send en besked... (Enter for at sende, Shift+Enter for linjeskift)</value>
   </data>
@@ -84,8 +105,14 @@
   <data name="Session actions" xml:space="preserve">
     <value>Sessionhandlinger</value>
   </data>
+  <data name="Session details" xml:space="preserve">
+    <value>Sessionsdetaljer</value>
+  </data>
   <data name="Sessions" xml:space="preserve">
     <value>Sessions</value>
+  </data>
+  <data name="Show archived sessions" xml:space="preserve">
+    <value>Vis arkiverede sessioner</value>
   </data>
   <data name="Sign in" xml:space="preserve">
     <value>Log ind</value>
@@ -96,8 +123,20 @@
   <data name="Signed in as" xml:space="preserve">
     <value>Logget ind som</value>
   </data>
+  <data name="Staged image attachments" xml:space="preserve">
+    <value>Billedevedhæftninger i kø</value>
+  </data>
   <data name="Start New Session" xml:space="preserve">
     <value>Start ny session</value>
+  </data>
+  <data name="Stop" xml:space="preserve">
+    <value>Stop</value>
+  </data>
+  <data name="Stop current response" xml:space="preserve">
+    <value>Stop nuværende svar</value>
+  </data>
+  <data name="Switch runtime model" xml:space="preserve">
+    <value>Skift kørselsmodel</value>
   </data>
   <data name="Ultra-Light Web Console" xml:space="preserve">
     <value>Ultra-Light Web Console</value>

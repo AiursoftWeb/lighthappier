@@ -21,6 +21,15 @@
       <data name="&quot;Fire-and-forget&quot; support for long-running tasks (like emails or AI), featuring a GUI for queue management, parallel processing, and cancellation." xml:space="preserve">
     <value>Ondersteuning voor &quot;fire-and-forget&quot; bij langlopende taken (zoals e-mails of AI), met een GUI voor wachtrijbeheer, parallelle verwerking en annulering.</value>
   </data>
+  <data name="1. Optimal Deployment Topology &amp; Link Bandwidth" xml:space="preserve">
+    <value>1. Optimale implementatietopologie &amp; linkbandbreedte</value>
+  </data>
+  <data name="2. Three-Step Configuration Checklist" xml:space="preserve">
+    <value>2. Driestaps-configuratielijst</value>
+  </data>
+  <data name="3. How to Get the Best Daily Experience" xml:space="preserve">
+    <value>3. Hoe u de beste dagelijkse ervaring krijgt</value>
+  </data>
   <data name="A built-in Role-Based Access Control (RBAC) system for fine-grained permission management." xml:space="preserve">
     <value>Een ingebouwd Role-Based Access Control (RBAC)-systeem voor gedetailleerd rechtenbeheer.</value>
   </data>
@@ -39,8 +48,26 @@
   <data name="AI-Powered Translations" xml:space="preserve">
     <value>AI-gestuurde vertalingen</value>
   </data>
+  <data name="Agent is actively thinking" xml:space="preserve">
+    <value>Agent denkt actief</value>
+  </data>
   <data name="All dependencies are automatically registered and always available via constructor injection." xml:space="preserve">
     <value>Alle afhankelijkheden worden automatisch geregistreerd en zijn altijd beschikbaar via constructorinjectie.</value>
+  </data>
+  <data name="All users granted TalkWithHappier share the configured Happier session pool equally. Assign it to your trusted OIDC or local role, and set spawn defaults:" xml:space="preserve">
+    <value>Alle gebruikers met TalkWithHappier delen de geconfigureerde Happier-sessiepool gelijkmatig. Wijs het toe aan uw vertrouwde OIDC- of lokale rol en stel de spawn-standaardwaarden in:</value>
+  </data>
+  <data name="Amber dot:" xml:space="preserve">
+    <value>Amberkleurige stip:</value>
+  </data>
+  <data name="Approve &amp; submit MR" xml:space="preserve">
+    <value>Goedkeuren &amp; MR indienen</value>
+  </data>
+  <data name="Assign Role" xml:space="preserve">
+    <value>Rol toewijzen</value>
+  </data>
+  <data name="Authorized" xml:space="preserve">
+    <value>Geautoriseerd</value>
   </data>
   <data name="Automatic Dark Mode" xml:space="preserve">
     <value>Automatische Donkere Modus</value>
@@ -57,11 +84,26 @@
   <data name="Automatic, AI-driven translation into 28 languages." xml:space="preserve">
     <value>Automatische, AI-gebaseerde vertaling in 28 talen.</value>
   </data>
+  <data name="Awaiting permission / input" xml:space="preserve">
+    <value>Wacht op toestemming / invoer</value>
+  </data>
   <data name="Background Job Processing" xml:space="preserve">
     <value>Achtergrondtaakverwerking</value>
   </data>
+  <data name="Blue spinner:" xml:space="preserve">
+    <value>Blauwe spinner:</value>
+  </data>
   <data name="Built-in User Management" xml:space="preserve">
     <value>Ingebouwd gebruikersbeheer</value>
+  </data>
+  <data name="Choose Antigravity, Codex, Claude Code, Gemini CLI, or OpenCode" xml:space="preserve">
+    <value>Kies Antigravity, Codex, Claude Code, Gemini CLI of OpenCode</value>
+  </data>
+  <data name="Co-Located Loopback Bus" xml:space="preserve">
+    <value>Co-locatie Loopback Bus</value>
+  </data>
+  <data name="Co-locate LightHappier next to your Happier server so ~30 MB E2EE agentState payloads stay on 10+ Gbps local loopback while mobile and FRP browsers transfer only ~2 KB per refresh." xml:space="preserve">
+    <value>Plaats LightHappier naast uw Happier-server, zodat de E2EE-agentState-payloads van ~30 MB op de lokale loopback van 10+ Gbps blijven, terwijl mobiele en FRP-browsers slechts ~2 KB per vernieuwing overdragen.</value>
   </data>
   <data name="Comes with Docker support for simplified and consistent deployments." xml:space="preserve">
     <value>Kom met Docker-ondersteuning voor vereenvoudigde en consistente implementaties.</value>
@@ -72,8 +114,32 @@
   <data name="Comprehensive Documentation" xml:space="preserve">
     <value>Uitgebreide documentatie</value>
   </data>
+  <data name="Configure Now" xml:space="preserve">
+    <value>Nu configureren</value>
+  </data>
+  <data name="Configure via Global Settings UI (persisted in SQLite/MySQL) or environment variables with double underscores (__)." xml:space="preserve">
+    <value>Configureer via de globale instellingen-UI (opgeslagen in SQLite/MySQL) of omgevingsvariabelen met dubbele underscores (__).</value>
+  </data>
+  <data name="Configured" xml:space="preserve">
+    <value>Geconfigureerd</value>
+  </data>
   <data name="Consistency Validation" xml:space="preserve">
     <value>Consistentievalidatie</value>
+  </data>
+  <data name="Console Access &amp; Defaults" xml:space="preserve">
+    <value>Console-toegang &amp; Standaardwaarden</value>
+  </data>
+  <data name="Console Frontend Shell" xml:space="preserve">
+    <value>Console Frontend Shell</value>
+  </data>
+  <data name="Daily Console Entry:" xml:space="preserve">
+    <value>Dagelijkse console-invoer:</value>
+  </data>
+  <data name="Decrypted titles/paths are cached by (sessionId, metadataVersion), and inactive tabs short-circuit via afterSeq delta checks." xml:space="preserve">
+    <value>Ontcijferde titels/paths worden gecached op basis van (sessionId, metadataVersion), en inactieve tabs short-circuiten via afterSeq delta checks.</value>
+  </data>
+  <data name="Designed specifically for checking and steering long-running AI agents from phones, tablets, high-speed rail, or FRP tunnels." xml:space="preserve">
+    <value>Specifiek ontworpen om langlopende AI-agents te controleren en te sturen vanaf telefoons, tablets, hogesnelheidstreinen of FRP-tunnels.</value>
   </data>
   <data name="Develop exclusively in UTC while the system automatically converts and displays dates in the user&apos;s local time zone." xml:space="preserve">
     <value>Ontwikkel uitsluitend in UTC terwijl het systeem data automatisch converteert en weergeeft in de lokale tijdzone van de gebruiker.</value>
@@ -84,8 +150,17 @@
   <data name="Dockerized for Easy Deployment" xml:space="preserve">
     <value>Dockerized voor eenvoudige implementatie</value>
   </data>
+  <data name="Down from ~30 MB on native clients (under 5 Kbps idle polling over 4G/5G or FRP)." xml:space="preserve">
+    <value>Omlaag van ~30 MB op native clients (onder 5 Kbps idle polling over 4G/5G of FRP).</value>
+  </data>
   <data name="Dynamic Navigation Bar" xml:space="preserve">
     <value>Dynamische navigatiebalk</value>
+  </data>
+  <data name="E2EE access.key Material" xml:space="preserve">
+    <value>E2EE access.key-materiaal</value>
+  </data>
+  <data name="E2EE ciphertext cannot be compressed by Caddy/Nginx:" xml:space="preserve">
+    <value>E2EE-cijfertekst kan niet worden gecomprimeerd door Caddy/Nginx:</value>
   </data>
   <data name="Easily switch between database providers, including SQLite, MySQL, SQL Server, and an in-memory database for testing." xml:space="preserve">
     <value>Eenvoudig wisselen tussen databaseproviders, inclusief SQLite, MySQL, SQL Server en een in-memory database voor testen.</value>
@@ -96,32 +171,95 @@
   <data name="Effortlessly write integration tests using in-memory databases, temporary file systems, built-in mocking, and real-world HTTP request simulation." xml:space="preserve">
     <value>Schrijf eenvoudig integratietests met behulp van in-memory databases, tijdelijke bestandssystemen, ingebouwde mocking en realistische HTTP-aanvraag-simulatie.</value>
   </data>
+  <data name="Encrypted at rest via ASP.NET Core DataProtection." xml:space="preserve">
+    <value>Versleuteld op schijf via ASP.NET Core DataProtection.</value>
+  </data>
+  <data name="External WAN URL" xml:space="preserve">
+    <value>Externe WAN-URL</value>
+  </data>
   <data name="Features a built-in file management system with automatic avatar compression and privacy protection." xml:space="preserve">
     <value>Heeft een ingebouwd bestandsbeheersysteem met automatische avatarcompressie en privacybescherming.</value>
   </data>
   <data name="Features a built-in file management system with automatic avatar compression." xml:space="preserve">
     <value>Beschikt over een ingebouwd bestandsbeheersysteem met automatische avatarcompressie.</value>
   </data>
+  <data name="Finished &amp; unread (auto-clears)" xml:space="preserve">
+    <value>Voltooid &amp; ongelezen (wordt automatisch gewist)</value>
+  </data>
   <data name="Global Settings" xml:space="preserve">
     <value>Globale instellingen</value>
+  </data>
+  <data name="Go to / Console Now" xml:space="preserve">
+    <value>Ga nu naar de / Console</value>
+  </data>
+  <data name="Golden Rule: Co-locate on Same Host" xml:space="preserve">
+    <value>Gouden regel: op dezelfde host coloceren</value>
+  </data>
+  <data name="Grant Role &amp; Tune Defaults" xml:space="preserve">
+    <value>Rol toekennen &amp; standaardinstellingen aanpassen</value>
+  </data>
+  <data name="Grant TalkWithHappier to your role in Administration → Roles to unlock the / console." xml:space="preserve">
+    <value>Verleen TalkWithHappier aan uw rol in Administratie → Rollen om de / console te ontgrendelen.</value>
+  </data>
+  <data name="Green dot:" xml:space="preserve">
+    <value>Groene stip:</value>
+  </data>
+  <data name="Handcrafted Vanilla HTML/CSS/JS with on-demand GFM Markdown &amp; dual-theme highlight.js." xml:space="preserve">
+    <value>Handgemaakt Vanilla HTML/CSS/JS met GFM Markdown op aanvraag en dual-theme highlight.js.</value>
   </data>
   <data name="Handle recurring jobs like cleanup and synchronization with a comprehensive GUI for monitoring execution history and logs." xml:space="preserve">
     <value>Verwerk herhalende taken zoals opschonen en synchronisatie met een uitgebreide GUI voor het bewaken van uitvoeringsgeschiedenis en logbestanden.</value>
   </data>
+  <data name="Happier&apos;s /v2/sessions endpoint returns high-entropy encrypted agentState (~29–37 MB) on every poll, bypassing Brotli/Gzip and saturating under 1 MB/s cellular or FRP links." xml:space="preserve">
+    <value>Het /v2/sessions-endpoint van Happier retourneert op elke poll een hoog-entropie versleutelde agentState (~29–37 MB), waardoor Brotli/Gzip wordt omzeild en verbindingen via cellulair of FRP met een snelheid van minder dan 1 MB/s verzadigen.</value>
+  </data>
   <data name="Hello World!" xml:space="preserve">
     <value>Hallo Wereld!</value>
+  </data>
+  <data name="Idle &amp; already reviewed" xml:space="preserve">
+    <value>Inactief &amp; al beoordeeld</value>
+  </data>
+  <data name="Import access.key JSON" xml:space="preserve">
+    <value>Importeer access.key JSON</value>
   </data>
   <data name="Includes extensive documentation and practical examples to get you started quickly." xml:space="preserve">
     <value>Bevat uitgebreide documentatie en praktische voorbeelden om je snel op weg te helpen.</value>
   </data>
+  <data name="Install / as Standalone PWA" xml:space="preserve">
+    <value>Installeer / als standalone PWA</value>
+  </data>
   <data name="Integrated File Management" xml:space="preserve">
     <value>Geïntegreerd Bestandsbeheer</value>
+  </data>
+  <data name="JsonTextReader discards multi-MB agentState ciphertext blobs in-stream without buffering." xml:space="preserve">
+    <value>JsonTextReader verwerpt multi-MB agentState-cijferblokken in-stream zonder buffering.</value>
+  </data>
+  <data name="Keep the 30 MB pipe inside kernel memory:" xml:space="preserve">
+    <value>Houd de 30 MB-pijp binnen het kernelgeheugen:</value>
+  </data>
+  <data name="Launch Console" xml:space="preserve">
+    <value>Console starten</value>
   </data>
   <data name="LightHappier Administration" xml:space="preserve">
     <value>LightHappier Beheer</value>
   </data>
+  <data name="LightHappier deployment topology and link bandwidth diagram" xml:space="preserve">
+    <value>LightHappier deploymentstoppologie en linkbandbreedtediagram</value>
+  </data>
+  <data name="Live Instance Readiness Check" xml:space="preserve">
+    <value>Live Instance Readiness Check</value>
+  </data>
+  <data name="Local / Co-located" xml:space="preserve">
+    <value>Lokaal / Gecolokaliseerd</value>
+  </data>
+  <data name="Manage Roles" xml:space="preserve">
+    <value>Beheer rollen</value>
+  </data>
   <data name="Manage users, roles, OIDC permissions, and upstream Happier connection settings." xml:space="preserve">
     <value>Beheer gebruikers, rollen, OIDC-rechten en upstream Happier-verbindinginstellingen.</value>
+  </data>
+  <data name="Metadata &amp; delta caching:" xml:space="preserve">
+    <value>Metadata- en deltacaching:</value>
   </data>
   <data name="Models are validated on both client and server sides based on data annotations." xml:space="preserve">
     <value>Modellen worden gevalideerd aan zowel de client- als de serverside op basis van dataannotaties.</value>
@@ -132,11 +270,59 @@
   <data name="Multiple Database Support" xml:space="preserve">
     <value>Ondersteuning voor meerdere databases</value>
   </data>
+  <data name="No dot:" xml:space="preserve">
+    <value>Geen stip:</value>
+  </data>
+  <data name="Not Configured" xml:space="preserve">
+    <value>Niet geconfigureerd</value>
+  </data>
+  <data name="On any machine already logged into Happier CLI, print your credential file and paste the entire JSON into Happier_AccessKeyJson:" xml:space="preserve">
+    <value>Op elke machine die al is ingelogd bij Happier CLI, print je het bewijsbestand en plak je de volledige JSON in Happier_AccessKeyJson:</value>
+  </data>
+  <data name="One-Tap Reply Chips &amp; Windowing" xml:space="preserve">
+    <value>Eén-tap antwoordchips &amp; venstering</value>
+  </data>
+  <data name="Open Global Settings" xml:space="preserve">
+    <value>Open globale instellingen</value>
+  </data>
   <data name="Open LightHappier Console" xml:space="preserve">
     <value>Open LightHappier Console</value>
   </data>
+  <data name="Open the root console (/) in iOS Safari or Android Chrome and tap Add to Home Screen for full-screen standalone mode, live unread badges, and adaptive wake-up sync:" xml:space="preserve">
+    <value>Open de rootconsole (/) in iOS Safari of Android Chrome en tik op &apos;Voeg toe aan startscherm&apos; voor volledige standalone-modus, live ongelezen badges en adaptieve wake-up-synchronisatie:</value>
+  </data>
   <data name="OpenID Connect Integration" xml:space="preserve">
     <value>OpenID Connect-integratie</value>
+  </data>
+  <data name="Optimal" xml:space="preserve">
+    <value>Optimaal</value>
+  </data>
+  <data name="Optimal: multi-megabyte agentState streams stay on internal loopback/LAN with zero WAN bandwidth overhead." xml:space="preserve">
+    <value>Optimaal: multi-MB agentState-streams blijven op interne loopback/LAN met nul WAN-bandbreedte-overhead.</value>
+  </data>
+  <data name="Paste the JSON content of ~/.happier/access.key into Happier_AccessKeyJson to connect your Happier session pool." xml:space="preserve">
+    <value>Plak de JSON-inhoud van ~/.happier/access.key in Happier_AccessKeyJson om uw Happier-sessiepool te verbinden.</value>
+  </data>
+  <data name="Pending" xml:space="preserve">
+    <value>In afwachting</value>
+  </data>
+  <data name="Permission Missing" xml:space="preserve">
+    <value>Mislukte machtiging</value>
+  </data>
+  <data name="Pick target workstation/container &amp; auto-completed workspace path" xml:space="preserve">
+    <value>Kies doelwerkstation/container en automatisch ingevulde werkruimtepad</value>
+  </data>
+  <data name="Pin/unpin or E2EE-rename sessions from the ··· menu" xml:space="preserve">
+    <value>Sessies vastzetten/losmaken of E2EE-hernoemen via het ···-menu</value>
+  </data>
+  <data name="Pinned, Active, and Inactive groups stay synchronized with full Happier clients:" xml:space="preserve">
+    <value>Vastgezette, actieve en inactieve groepen blijven gesynchroniseerd met volledige Happier-clients:</value>
+  </data>
+  <data name="Point to Local Relay" xml:space="preserve">
+    <value>Wijs naar lokale relay</value>
+  </data>
+  <data name="Public / Cellular Link" xml:space="preserve">
+    <value>Openbare / mobiele verbinding</value>
   </data>
   <data name="Quick Actions" xml:space="preserve">
     <value>Snelle acties</value>
@@ -147,17 +333,35 @@
   <data name="Read the document" xml:space="preserve">
     <value>Lees het document</value>
   </data>
+  <data name="Ready" xml:space="preserve">
+    <value>Klaar</value>
+  </data>
+  <data name="Ready to unwrap session metadata &amp; recent messages server-side and encrypt outgoing replies (stored encrypted via DataProtection)." xml:space="preserve">
+    <value>Klaar om sessiemetadata en recente berichten serverzijde te ontleden en uitgaande antwoorden te versleutelen (versleuteld opgeslagen via DataProtection).</value>
+  </data>
+  <data name="Recommended Docker Co-Location Example (docker-compose.yml)" xml:space="preserve">
+    <value>Aanbevolen voorbeeld van Docker Co-Location (docker-compose.yml)</value>
+  </data>
   <data name="Responsive Design" xml:space="preserve">
     <value>Responsief Ontwerp</value>
   </data>
   <data name="Robust Integration Testing" xml:space="preserve">
     <value>Robuuste integratietests</value>
   </data>
+  <data name="Run tests first" xml:space="preserve">
+    <value>Voer eerst tests uit</value>
+  </data>
   <data name="Scheduled Task Management" xml:space="preserve">
     <value>Geplande taakbeheer</value>
   </data>
   <data name="Seamlessly integrate with any OpenID Connect provider, with automatic role synchronization." xml:space="preserve">
     <value>Integreer naadloos met elke OpenID Connect-provider, met automatische rol-synchronisatie.</value>
+  </data>
+  <data name="Set Happier__ServerUrl via environment variable (or Happier_ServerUrl in Global Settings) to your internal relay address:" xml:space="preserve">
+    <value>Stel Happier__ServerUrl in via een omgevingsvariabele (of Happier_ServerUrl in de globale instellingen) op uw interne relaisadres:</value>
+  </data>
+  <data name="Sign in" xml:space="preserve">
+    <value>Inloggen</value>
   </data>
   <data name="Smart Configuration Overrides" xml:space="preserve">
     <value>Slimme configuratie-overschrijvingen</value>
@@ -168,11 +372,29 @@
   <data name="Smart dark mode that automatically adapts to the user&apos;s system settings." xml:space="preserve">
     <value>Slimme donkere modus die automatisch aanpast aan de systeeminstellingen van de gebruiker.</value>
   </data>
+  <data name="Spawn &amp; Manage Remotely" xml:space="preserve">
+    <value>Remote starten en beheren</value>
+  </data>
+  <data name="Spawn defaults:" xml:space="preserve">
+    <value>Standaardinstellingen voor spawn:</value>
+  </data>
   <data name="Start a new project" xml:space="preserve">
     <value>Start een nieuw project</value>
   </data>
+  <data name="Streaming Deserializer" xml:space="preserve">
+    <value>Streaming Deserializer</value>
+  </data>
   <data name="Supports both environment variables and database-backed settings, with automatic priority given to environment variables for seamless overrides." xml:space="preserve">
     <value>Ondersteunt zowel omgevingsvariabelen als database-gebaseerde instellingen, met automatische prioriteit voor omgevingsvariabelen voor naadloze overschrijvingen.</value>
+  </data>
+  <data name="Switch between the last 8 / 12 / 25 / 40 messages on demand and track cumulative session bytes in the topbar KB badge." xml:space="preserve">
+    <value>Wissel op verzoek tussen de laatste 8 / 12 / 25 / 40 berichten en volg de cumulatieve sessiebytes in het KB-badge in de bovenbalk.</value>
+  </data>
+  <data name="TalkWithHappier permission required:" xml:space="preserve">
+    <value>TalkWithHappier-vergunning vereist:</value>
+  </data>
+  <data name="Tap + New in the / console to wake any online Happier daemon machine over encrypted Socket.IO machine RPC:" xml:space="preserve">
+    <value>Tik op + Nieuw in de / console om een willekeurige online Happier daemonmachine te activeren via versleutelde Socket.IO machine RPC:</value>
   </data>
   <data name="The navigation bar automatically adjusts based on user roles and permissions." xml:space="preserve">
     <value>De navigatiebalk past zich automatisch aan op basis van gebruikersrollen en machtigingen.</value>
@@ -180,11 +402,62 @@
   <data name="This is a template project, where we start the voyager..." xml:space="preserve">
     <value>Dit is een sjabloonproject, waar we de verkenner starten...</value>
   </data>
+  <data name="Tip: if LightHappier runs on the same host as happier-server, point Happier_ServerUrl to http://happier:3005 or http://127.0.0.1:3005 to avoid external traffic." xml:space="preserve">
+    <value>Tip: als LightHappier op dezelfde host draait als happier-server, wijs Happier_ServerUrl dan naar http://happier:3005 of http://127.0.0.1:3005 om extern verkeer te vermijden.</value>
+  </data>
+  <data name="Trailing option blocks render as touch-friendly pills so you can approve plans or pick options on mobile with one tap:" xml:space="preserve">
+    <value>Achterliggende optieblokken worden weergegeven als touchvriendelijke knoppen, zodat je op mobiel met één tik plannen kunt goedkeuren of opties kunt kiezen:</value>
+  </data>
+  <data name="Two-Way Attention Dots" xml:space="preserve">
+    <value>Tweewegse aandachtspunten</value>
+  </data>
+  <data name="Ultra-Light E2EE Console · ~2 KB / refresh" xml:space="preserve">
+    <value>Ultra-Licht E2EE-console · ~2 KB / refresh</value>
+  </data>
+  <data name="Upstream Relay Link" xml:space="preserve">
+    <value>Upstream-relaiskoppeling</value>
+  </data>
+  <data name="Visible only to signed-in authorized users" xml:space="preserve">
+    <value>Alleen zichtbaar voor ingelogde geautoriseerde gebruikers</value>
+  </data>
+  <data name="WAN URL" xml:space="preserve">
+    <value>WAN URL</value>
+  </data>
   <data name="Welcome" xml:space="preserve">
     <value>Welkom</value>
   </data>
+  <data name="When LightHappier connects to http://happier:3005 on the same Docker bridge, the 30 MB stream completes in ~30 ms locally and never touches your public NIC." xml:space="preserve">
+    <value>Wanneer LightHappier verbinding maakt met http://happier:3005 op dezelfde Docker bridge, is de stream van 30 MB lokaal in ~30 ms voltooid en raakt deze uw openbare NIC nooit aan.</value>
+  </data>
+  <data name="Why Co-Location Makes It Blazingly Fast" xml:space="preserve">
+    <value>Waarom co-locatie het razendsnel maakt</value>
+  </data>
+  <data name="Why LightHappier should always sit right next to happier-server (:3005) on the same host or Docker network" xml:space="preserve">
+    <value>Waarom LightHappier altijd direct naast happier-server (:3005) op dezelfde host of Docker-netwerk moet staan</value>
+  </data>
   <data name="Why use the Aiursoft Template?" xml:space="preserve">
     <value>Waarom de Aiursoft Template gebruiken?</value>
+  </data>
+  <data name="Your account can view, reply to, rename, pin, and spawn sessions at /." xml:space="preserve">
+    <value>Uw account kan sessies op / bekijken, beantwoorden, hernoemen, vastmaken en starten.</value>
+  </data>
+  <data name="Your account is signed in, but needs an administrator to grant the TalkWithHappier permission to your role before opening the / console." xml:space="preserve">
+    <value>Uw account is aangemeld, maar heeft een beheerder nodig die de TalkWithHappier-machtiging aan uw rol toekent voordat de / console wordt geopend.</value>
+  </data>
+  <data name="initial UI" xml:space="preserve">
+    <value>initieel UI</value>
+  </data>
+  <data name="local" xml:space="preserve">
+    <value>local</value>
+  </data>
+  <data name="refresh" xml:space="preserve">
+    <value>verversen</value>
+  </data>
+  <data name="skipped" xml:space="preserve">
+    <value>overgeslagen</value>
+  </data>
+  <data name="~30 MB internal relay fetch finishes in ~30 ms on Docker bridge with 0 WAN cost." xml:space="preserve">
+    <value>~30 MB interne relay-ophaal is in ~30 ms afgerond op de Docker-bridge met 0 WAN-kosten.</value>
   </data>
 
 </root>

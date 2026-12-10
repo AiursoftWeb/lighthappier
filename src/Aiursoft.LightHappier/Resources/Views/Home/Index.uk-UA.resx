@@ -18,11 +18,17 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-  <data name="Admin Console" xml:space="preserve">
+      <data name="Admin Console" xml:space="preserve">
     <value>Адміністративна консоль</value>
   </data>
   <data name="Agent is thinking..." xml:space="preserve">
     <value>Агент думає...</value>
+  </data>
+  <data name="Applying on runner" xml:space="preserve">
+    <value>Застосування на ранері</value>
+  </data>
+  <data name="Attach images (paste, drop, or pick)" xml:space="preserve">
+    <value>Додати зображення (вставити, перетягнути або обрати)</value>
   </data>
   <data name="Back to sessions" xml:space="preserve">
     <value>Повернутися до сесій</value>
@@ -36,6 +42,9 @@
   <data name="Connect to your Happier sessions over mobile or low-bandwidth links in kilobytes instead of megabytes." xml:space="preserve">
     <value>Підключайтеся до своїх сесій Happier через мобільні або канали з низькою пропускною здатністю в кілобайтах, а не в мегабайтах.</value>
   </data>
+  <data name="Default" xml:space="preserve">
+    <value>За замовчуванням</value>
+  </data>
   <data name="Filter sessions..." xml:space="preserve">
     <value>Фільтрувати сесії...</value>
   </data>
@@ -48,11 +57,17 @@
   <data name="Loading sessions..." xml:space="preserve">
     <value>Завантаження сесій...</value>
   </data>
+  <data name="More options" xml:space="preserve">
+    <value>Більше опцій</value>
+  </data>
   <data name="New" xml:space="preserve">
     <value>Нове</value>
   </data>
   <data name="New Session" xml:space="preserve">
     <value>Нова сесія</value>
+  </data>
+  <data name="Offline — background polling paused. Changes will sync automatically as soon as your connection returns." xml:space="preserve">
+    <value>Офлайн — фоновий опит призупинено. Зміни синхронізуються автоматично, щойно ваше з&apos;єднання буде відновлено.</value>
   </data>
   <data name="Only the last few messages are fetched on demand — zero agentState bloat." xml:space="preserve">
     <value>Завантажуються лише останні кілька повідомлень за запитом — нульове роздування agentState.</value>
@@ -75,6 +90,12 @@
   <data name="Send" xml:space="preserve">
     <value>Надіслати</value>
   </data>
+  <data name="Send (Ctrl+Enter)" xml:space="preserve">
+    <value>Надіслати (Ctrl+Enter)</value>
+  </data>
+  <data name="Send a message or paste screenshot... (Enter for newline, Ctrl+Enter to send)" xml:space="preserve">
+    <value>Надішліть повідомлення або вставте знімок екрана... (Enter для нового рядка, Ctrl+Enter для відправки)</value>
+  </data>
   <data name="Send a message... (Enter to send, Shift+Enter for newline)" xml:space="preserve">
     <value>Надіслати повідомлення... (Enter для відправлення, Shift+Enter для нового рядка)</value>
   </data>
@@ -84,8 +105,14 @@
   <data name="Session actions" xml:space="preserve">
     <value>Дії сесії</value>
   </data>
+  <data name="Session details" xml:space="preserve">
+    <value>Деталі сесії</value>
+  </data>
   <data name="Sessions" xml:space="preserve">
     <value>Сесії</value>
+  </data>
+  <data name="Show archived sessions" xml:space="preserve">
+    <value>Показати архівовані сесії</value>
   </data>
   <data name="Sign in" xml:space="preserve">
     <value>Увійти</value>
@@ -96,8 +123,20 @@
   <data name="Signed in as" xml:space="preserve">
     <value>Увійдено як</value>
   </data>
+  <data name="Staged image attachments" xml:space="preserve">
+    <value>Збережені зображення</value>
+  </data>
   <data name="Start New Session" xml:space="preserve">
     <value>Розпочати нову сесію</value>
+  </data>
+  <data name="Stop" xml:space="preserve">
+    <value>Зупинити</value>
+  </data>
+  <data name="Stop current response" xml:space="preserve">
+    <value>Зупинити поточну відповідь</value>
+  </data>
+  <data name="Switch runtime model" xml:space="preserve">
+    <value>Змінити модель виконання</value>
   </data>
   <data name="Ultra-Light Web Console" xml:space="preserve">
     <value>Надлегка веб-консоль</value>

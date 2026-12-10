@@ -18,8 +18,11 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-  <data name="Agent Backend" xml:space="preserve">
+      <data name="Agent Backend" xml:space="preserve">
     <value>Agent Backend</value>
+  </data>
+  <data name="Apply" xml:space="preserve">
+    <value>Toepassen</value>
   </data>
   <data name="Cancel" xml:space="preserve">
     <value>Annuleren</value>
@@ -30,14 +33,29 @@
   <data name="Create Session" xml:space="preserve">
     <value>Sessie maken</value>
   </data>
+  <data name="Default (or pick / type e.g. neon, carbon)" xml:space="preserve">
+    <value>Standaard (of kies / typ bijv. neon, carbon)</value>
+  </data>
+  <data name="Download" xml:space="preserve">
+    <value>Downloaden</value>
+  </data>
   <data name="Enter session title..." xml:space="preserve">
     <value>Sessietitel invoeren...</value>
   </data>
   <data name="First Message (Optional)" xml:space="preserve">
     <value>Eerste bericht (optioneel)</value>
   </data>
+  <data name="Image Preview" xml:space="preserve">
+    <value>Afbeeldingsvoorschouw</value>
+  </data>
   <data name="Machine" xml:space="preserve">
     <value>Machine</value>
+  </data>
+  <data name="Model (Optional)" xml:space="preserve">
+    <value>Model (Optioneel)</value>
+  </data>
+  <data name="Model ID" xml:space="preserve">
+    <value>Model-ID</value>
   </data>
   <data name="New Happier Session" xml:space="preserve">
     <value>Nieuw Happier-sessie</value>
@@ -48,14 +66,23 @@
   <data name="Permission Mode" xml:space="preserve">
     <value>Permissiemodus</value>
   </data>
+  <data name="Rename Session" xml:space="preserve">
+    <value>Sessie hernoemen</value>
+  </data>
   <data name="Save" xml:space="preserve">
     <value>Opslaan</value>
   </data>
   <data name="Session Title" xml:space="preserve">
     <value>Sessietitel</value>
   </data>
+  <data name="Switch Runtime Model" xml:space="preserve">
+    <value>Runtime-model wisselen</value>
+  </data>
   <data name="Workspace Directory" xml:space="preserve">
     <value>Werkruimtedirectory</value>
+  </data>
+  <data name="e.g. carbon, neon, claude-sonnet-4-6 (blank for Default)" xml:space="preserve">
+    <value>b.v. carbon, neon, claude-sonnet-4-6 (leeg voor Standaard)</value>
   </data>
 
 </root>

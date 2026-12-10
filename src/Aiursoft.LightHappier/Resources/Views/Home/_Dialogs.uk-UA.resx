@@ -18,8 +18,11 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-  <data name="Agent Backend" xml:space="preserve">
+      <data name="Agent Backend" xml:space="preserve">
     <value>Бекенд агента</value>
+  </data>
+  <data name="Apply" xml:space="preserve">
+    <value>Застосувати</value>
   </data>
   <data name="Cancel" xml:space="preserve">
     <value>Скасувати</value>
@@ -30,14 +33,29 @@
   <data name="Create Session" xml:space="preserve">
     <value>Створити сесію</value>
   </data>
+  <data name="Default (or pick / type e.g. neon, carbon)" xml:space="preserve">
+    <value>За замовчуванням (або виберіть / введіть, напр., neon, carbon)</value>
+  </data>
+  <data name="Download" xml:space="preserve">
+    <value>Завантажити</value>
+  </data>
   <data name="Enter session title..." xml:space="preserve">
     <value>Введіть назву сесії...</value>
   </data>
   <data name="First Message (Optional)" xml:space="preserve">
     <value>Перше повідомлення (необов&apos;язково)</value>
   </data>
+  <data name="Image Preview" xml:space="preserve">
+    <value>Попередній перегляд зображення</value>
+  </data>
   <data name="Machine" xml:space="preserve">
     <value>Машина</value>
+  </data>
+  <data name="Model (Optional)" xml:space="preserve">
+    <value>Модель (необов&apos;язково)</value>
+  </data>
+  <data name="Model ID" xml:space="preserve">
+    <value>Ідентифікатор моделі</value>
   </data>
   <data name="New Happier Session" xml:space="preserve">
     <value>Нова щасливіша сесія</value>
@@ -48,14 +66,23 @@
   <data name="Permission Mode" xml:space="preserve">
     <value>Режим дозволів</value>
   </data>
+  <data name="Rename Session" xml:space="preserve">
+    <value>Перейменувати сесію</value>
+  </data>
   <data name="Save" xml:space="preserve">
     <value>Зберегти</value>
   </data>
   <data name="Session Title" xml:space="preserve">
     <value>Назва сесії</value>
   </data>
+  <data name="Switch Runtime Model" xml:space="preserve">
+    <value>Перемкнути модель виконання</value>
+  </data>
   <data name="Workspace Directory" xml:space="preserve">
     <value>Каталог робочої області</value>
+  </data>
+  <data name="e.g. carbon, neon, claude-sonnet-4-6 (blank for Default)" xml:space="preserve">
+    <value>напр. carbon, neon, claude-sonnet-4-6 (порожньо для значення за замовчуванням)</value>
   </data>
 
 </root>

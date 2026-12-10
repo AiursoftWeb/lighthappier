@@ -21,6 +21,15 @@
       <data name="&quot;Fire-and-forget&quot; support for long-running tasks (like emails or AI), featuring a GUI for queue management, parallel processing, and cancellation." xml:space="preserve">
     <value>دعم &quot;إطلاق ونسي&quot; للمهام الطويلة (مثل البريد الإلكتروني أو الذكاء الاصطناعي)، يشمل واجهة رسومية لإدارة الطابور، والمعالجة المتوازية، والإلغاء.</value>
   </data>
+  <data name="1. Optimal Deployment Topology &amp; Link Bandwidth" xml:space="preserve">
+    <value>1. بنية النشر المثالية وعرض النطاق الترددي للروابط</value>
+  </data>
+  <data name="2. Three-Step Configuration Checklist" xml:space="preserve">
+    <value>2. قائمة تحقق الإعداد المكونة من ثلاث خطوات</value>
+  </data>
+  <data name="3. How to Get the Best Daily Experience" xml:space="preserve">
+    <value>3. كيف تحصل على أفضل تجربة يومية</value>
+  </data>
   <data name="A built-in Role-Based Access Control (RBAC) system for fine-grained permission management." xml:space="preserve">
     <value>نظام مضمن للتحكم في الوصول القائم على الأدوار (RBAC) لإدارة دقيقة للصلاحيات.</value>
   </data>
@@ -39,8 +48,26 @@
   <data name="AI-Powered Translations" xml:space="preserve">
     <value>الترجمات المدعومة بالذكاء الاصطناعي</value>
   </data>
+  <data name="Agent is actively thinking" xml:space="preserve">
+    <value>الوكيل يفكر بنشاط</value>
+  </data>
   <data name="All dependencies are automatically registered and always available via constructor injection." xml:space="preserve">
     <value>يتم تسجيل جميع التبعيات تلقائيًا وهي متاحة دائمًا عبر حقن المُنشئ.</value>
+  </data>
+  <data name="All users granted TalkWithHappier share the configured Happier session pool equally. Assign it to your trusted OIDC or local role, and set spawn defaults:" xml:space="preserve">
+    <value>تشارك جميع المستخدمين الذين مُنحوا صلاحية TalkWithHappier في مجمّع جلسات Happier المُهيّأ بالتساوي. اسند هذه الصلاحية إلى دور OIDC أو الدور المحلي الموثوق به لديك، وقم بإعداد القيم الافتراضية للتوليد:</value>
+  </data>
+  <data name="Amber dot:" xml:space="preserve">
+    <value>نقطة كهرمانية:</value>
+  </data>
+  <data name="Approve &amp; submit MR" xml:space="preserve">
+    <value>اعتماد وإرسال MR</value>
+  </data>
+  <data name="Assign Role" xml:space="preserve">
+    <value>تعيين الدور</value>
+  </data>
+  <data name="Authorized" xml:space="preserve">
+    <value>مصرح به</value>
   </data>
   <data name="Automatic Dark Mode" xml:space="preserve">
     <value>الوضع الداكن التلقائي</value>
@@ -57,11 +84,26 @@
   <data name="Automatic, AI-driven translation into 28 languages." xml:space="preserve">
     <value>ترجمة تلقائية، مدعومة بالذكاء الاصطناعي، إلى 28 لغة.</value>
   </data>
+  <data name="Awaiting permission / input" xml:space="preserve">
+    <value>بانتظار الإذن / الإدخال</value>
+  </data>
   <data name="Background Job Processing" xml:space="preserve">
     <value>معالجة المهام الخلفية</value>
   </data>
+  <data name="Blue spinner:" xml:space="preserve">
+    <value>المُعالِج الأزرق:</value>
+  </data>
   <data name="Built-in User Management" xml:space="preserve">
     <value>إدارة المستخدمين المدمجة</value>
+  </data>
+  <data name="Choose Antigravity, Codex, Claude Code, Gemini CLI, or OpenCode" xml:space="preserve">
+    <value>اختر Antigravity أو Codex أو Claude Code أو Gemini CLI أو OpenCode</value>
+  </data>
+  <data name="Co-Located Loopback Bus" xml:space="preserve">
+    <value>مِجْمَعُ حلقة الإرجاع المشترك الموقع</value>
+  </data>
+  <data name="Co-locate LightHappier next to your Happier server so ~30 MB E2EE agentState payloads stay on 10+ Gbps local loopback while mobile and FRP browsers transfer only ~2 KB per refresh." xml:space="preserve">
+    <value>ضع LightHappier بجوار خادم Happier الخاص بك حتى تبقى حمولات agentState المشفرة من الطرف إلى الطرف بحجم ~30 ميغابايت على حلقة الـ loopback المحلية بسرعة 10+ جيجابت في الثانية، بينما تنتقل عبر متصفحات الجوال وFRP فقط ~2 كيلوبايت مع كل تحديث.</value>
   </data>
   <data name="Comes with Docker support for simplified and consistent deployments." xml:space="preserve">
     <value>يأتي مع دعم دوكير لDeployment مبسطة وموحدة.</value>
@@ -72,8 +114,32 @@
   <data name="Comprehensive Documentation" xml:space="preserve">
     <value>توثيق شامل</value>
   </data>
+  <data name="Configure Now" xml:space="preserve">
+    <value>قم بالتكوين الآن</value>
+  </data>
+  <data name="Configure via Global Settings UI (persisted in SQLite/MySQL) or environment variables with double underscores (__)." xml:space="preserve">
+    <value>قم بالتكوين عبر واجهة إعدادات النظام (تُحفظ في SQLite/MySQL) أو متغيرات البيئة باستخدام خطين سفليين مزدوجين (__).</value>
+  </data>
+  <data name="Configured" xml:space="preserve">
+    <value>مُهيّأ</value>
+  </data>
   <data name="Consistency Validation" xml:space="preserve">
     <value>التحقق من الاتساق</value>
+  </data>
+  <data name="Console Access &amp; Defaults" xml:space="preserve">
+    <value>الوصول إلى وحدة التحكم والإعدادات الافتراضية</value>
+  </data>
+  <data name="Console Frontend Shell" xml:space="preserve">
+    <value>واجهة وحدة التحكم الأمامية</value>
+  </data>
+  <data name="Daily Console Entry:" xml:space="preserve">
+    <value>دخول وحدة التحكم اليومي:</value>
+  </data>
+  <data name="Decrypted titles/paths are cached by (sessionId, metadataVersion), and inactive tabs short-circuit via afterSeq delta checks." xml:space="preserve">
+    <value>تُخزَّن العناوين/المسارات المفكوكة في ذاكرة مؤقتة باستخدام (sessionId, metadataVersion)، وتتجاوز التبويبات غير النشطة عن طريق فحوصات دلتا afterSeq.</value>
+  </data>
+  <data name="Designed specifically for checking and steering long-running AI agents from phones, tablets, high-speed rail, or FRP tunnels." xml:space="preserve">
+    <value>صُمِّم خصيصًا لمراقبة وتوجيه وكلاء الذكاء الاصطناعي طويلي التشغيل من الهواتف والأجهزة اللوحية والقطارات فائقة السرعة أو أنفاق FRP.</value>
   </data>
   <data name="Develop exclusively in UTC while the system automatically converts and displays dates in the user&apos;s local time zone." xml:space="preserve">
     <value>طور بشكل حصري باستخدام التوقيت العالمي الموحد (UTC) بينما يقوم النظام تلقائيًا بتحويل وتظهر التواريخ بالتوقيت المحلي للمستخدم.</value>
@@ -84,8 +150,17 @@
   <data name="Dockerized for Easy Deployment" xml:space="preserve">
     <value>مُضمن بـ Docker لDeployment سهل</value>
   </data>
+  <data name="Down from ~30 MB on native clients (under 5 Kbps idle polling over 4G/5G or FRP)." xml:space="preserve">
+    <value>انخفض من ~30 ميجابايت على العملاء الأصليين (أقل من 5 كيلوبت/ثانية للاستطلاع في وضع الخمول عبر شبكات 4G/5G أو FRP).</value>
+  </data>
   <data name="Dynamic Navigation Bar" xml:space="preserve">
     <value>شريط التنقل الديناميكي</value>
+  </data>
+  <data name="E2EE access.key Material" xml:space="preserve">
+    <value>مادة مفتاح الوصول E2EE</value>
+  </data>
+  <data name="E2EE ciphertext cannot be compressed by Caddy/Nginx:" xml:space="preserve">
+    <value>لا يمكن ضغط نص E2EE المشفَّر بواسطة Caddy/Nginx:</value>
   </data>
   <data name="Easily switch between database providers, including SQLite, MySQL, SQL Server, and an in-memory database for testing." xml:space="preserve">
     <value>يمكنك بسهولة التبديل بين مزودي قواعد البيانات، بما في ذلك SQLite وMySQL وSQL Server وقاعدة بيانات داخل الذاكرة لاختبار البرامج.</value>
@@ -96,32 +171,95 @@
   <data name="Effortlessly write integration tests using in-memory databases, temporary file systems, built-in mocking, and real-world HTTP request simulation." xml:space="preserve">
     <value>اكتب اختبارات التكامل بسهولة باستخدام قواعد بيانات الذاكرة المؤقتة، وأنظمة ملفات مؤقتة، ومحاكاة مدمجة، ومحاكاة طلبات HTTP الواقعية.</value>
   </data>
+  <data name="Encrypted at rest via ASP.NET Core DataProtection." xml:space="preserve">
+    <value>مشفّر أثناء التخزين عبر ASP.NET Core DataProtection.</value>
+  </data>
+  <data name="External WAN URL" xml:space="preserve">
+    <value>عنوان WAN خارجي</value>
+  </data>
   <data name="Features a built-in file management system with automatic avatar compression and privacy protection." xml:space="preserve">
     <value>يتميز بنظام إدارة ملفات مدمج مع ضغط تلقائي للصورة الرمزية وحماية الخصوصية.</value>
   </data>
   <data name="Features a built-in file management system with automatic avatar compression." xml:space="preserve">
     <value>يتميز بنظام مدمج لإدارة الملفات مع ضغط تلقائي للصور الشخصية.</value>
   </data>
+  <data name="Finished &amp; unread (auto-clears)" xml:space="preserve">
+    <value>منتهٍ وغير مقروء (يُمحى تلقائيًا)</value>
+  </data>
   <data name="Global Settings" xml:space="preserve">
     <value>الإعدادات العامة</value>
+  </data>
+  <data name="Go to / Console Now" xml:space="preserve">
+    <value>اذهب إلى وحدة التحكم / الآن</value>
+  </data>
+  <data name="Golden Rule: Co-locate on Same Host" xml:space="preserve">
+    <value>القاعدة الذهبية: التثبيت على نفس المضيف</value>
+  </data>
+  <data name="Grant Role &amp; Tune Defaults" xml:space="preserve">
+    <value>منح الدور وضبط الإعدادات الافتراضية</value>
+  </data>
+  <data name="Grant TalkWithHappier to your role in Administration → Roles to unlock the / console." xml:space="preserve">
+    <value>امنح TalkWithHappier لدورك في الإدارة → الأدوار لفتح وحدة التحكم في /.</value>
+  </data>
+  <data name="Green dot:" xml:space="preserve">
+    <value>نقطة خضراء:</value>
+  </data>
+  <data name="Handcrafted Vanilla HTML/CSS/JS with on-demand GFM Markdown &amp; dual-theme highlight.js." xml:space="preserve">
+    <value>HTML/CSS/JS أصلي مُصنوع يدويًا مع دعم Markdown بصيغة GFM عند الطلب ومكتبة highlight.js ذات السمتين المزدوجتين.</value>
   </data>
   <data name="Handle recurring jobs like cleanup and synchronization with a comprehensive GUI for monitoring execution history and logs." xml:space="preserve">
     <value>قم بإدارة المهام المتكررة مثل التنظيف والمزامنة باستخدام واجهة رسومية شاملة لمراقبة سجلات تاريخ التنفيذ والسجلات.</value>
   </data>
+  <data name="Happier&apos;s /v2/sessions endpoint returns high-entropy encrypted agentState (~29–37 MB) on every poll, bypassing Brotli/Gzip and saturating under 1 MB/s cellular or FRP links." xml:space="preserve">
+    <value>يعيد نقطة نهاية /v2/sessions في Happier حالة وكيل مشفرة عالية الانتروبيا (agentState بحجم ~29–37 ميغابايت) مع كل استطلاع، متجاوزًا ضغط Brotli/Gzip ومشبّعًا روابط الشبكة الخلوية أو FRP التي تقل سرعتها عن 1 ميغابايت/ثانية.</value>
+  </data>
   <data name="Hello World!" xml:space="preserve">
     <value>مرحباً أيها العالم!</value>
+  </data>
+  <data name="Idle &amp; already reviewed" xml:space="preserve">
+    <value>خامل ومُراجَع مسبقًا</value>
+  </data>
+  <data name="Import access.key JSON" xml:space="preserve">
+    <value>استيراد JSON الخاص بـ access.key</value>
   </data>
   <data name="Includes extensive documentation and practical examples to get you started quickly." xml:space="preserve">
     <value>يحتوي على وثائق شاملة وأمثلة عملية لمساعدتك على البدء بسرعة.</value>
   </data>
+  <data name="Install / as Standalone PWA" xml:space="preserve">
+    <value>ثبّت / كتطبيق PWA مستقل</value>
+  </data>
   <data name="Integrated File Management" xml:space="preserve">
     <value>إدارة الملفات المتكاملة</value>
+  </data>
+  <data name="JsonTextReader discards multi-MB agentState ciphertext blobs in-stream without buffering." xml:space="preserve">
+    <value>تتخلص JsonTextReader من كتل تشفير agentState متعددة الميجابايت أثناء البث دون تخزين مؤقت.</value>
+  </data>
+  <data name="Keep the 30 MB pipe inside kernel memory:" xml:space="preserve">
+    <value>حافظ على أنبوب الـ 30 ميجابايت داخل ذاكرة النواة:</value>
+  </data>
+  <data name="Launch Console" xml:space="preserve">
+    <value>إطلاق وحدة التحكم</value>
   </data>
   <data name="LightHappier Administration" xml:space="preserve">
     <value>إدارة LightHappier</value>
   </data>
+  <data name="LightHappier deployment topology and link bandwidth diagram" xml:space="preserve">
+    <value>مخطط بنية النشر وعرض نطاق الربط لـ LightHappier</value>
+  </data>
+  <data name="Live Instance Readiness Check" xml:space="preserve">
+    <value>فحص جاهزية النسخة المباشرة</value>
+  </data>
+  <data name="Local / Co-located" xml:space="preserve">
+    <value>محلي / في نفس الموقع</value>
+  </data>
+  <data name="Manage Roles" xml:space="preserve">
+    <value>إدارة الأدوار</value>
+  </data>
   <data name="Manage users, roles, OIDC permissions, and upstream Happier connection settings." xml:space="preserve">
     <value>إدارة المستخدمين والأدوار وأذونات OIDC وإعدادات اتصال Happier العلوي.</value>
+  </data>
+  <data name="Metadata &amp; delta caching:" xml:space="preserve">
+    <value>البيانات الوصفية والتخزين المؤقت للتفاضلات:</value>
   </data>
   <data name="Models are validated on both client and server sides based on data annotations." xml:space="preserve">
     <value>تتم مصادقة النماذج على الطرفين العميل والخادم بناءً على ملاحظات البيانات.</value>
@@ -132,11 +270,59 @@
   <data name="Multiple Database Support" xml:space="preserve">
     <value>دعم قواعد بيانات متعددة</value>
   </data>
+  <data name="No dot:" xml:space="preserve">
+    <value>بدون نقطة:</value>
+  </data>
+  <data name="Not Configured" xml:space="preserve">
+    <value>غير مُهيّأ</value>
+  </data>
+  <data name="On any machine already logged into Happier CLI, print your credential file and paste the entire JSON into Happier_AccessKeyJson:" xml:space="preserve">
+    <value>على أي جهاز تم تسجيل الدخول إلى Happier CLI بالفعل، اطبع ملف بيانات الاعتماد الخاصة بك والصق JSON بالكامل في Happier_AccessKeyJson:</value>
+  </data>
+  <data name="One-Tap Reply Chips &amp; Windowing" xml:space="preserve">
+    <value>شرائح الرد بلمسة واحدة وتقسيم النوافذ</value>
+  </data>
+  <data name="Open Global Settings" xml:space="preserve">
+    <value>فتح الإعدادات العامة</value>
+  </data>
   <data name="Open LightHappier Console" xml:space="preserve">
     <value>افتح وحدة تحكم LightHappier</value>
   </data>
+  <data name="Open the root console (/) in iOS Safari or Android Chrome and tap Add to Home Screen for full-screen standalone mode, live unread badges, and adaptive wake-up sync:" xml:space="preserve">
+    <value>افتح وحدة التحكم الجذرية (/) في iOS Safari أو Android Chrome واضغط على &quot;إضافة إلى الشاشة الرئيسية&quot; للحصول على وضع مستقل ملء الشاشة، وشارات غير المقروءة المباشرة، ومزامنة الاستيقاظ التكيفية:</value>
+  </data>
   <data name="OpenID Connect Integration" xml:space="preserve">
     <value>دمج OpenID Connect</value>
+  </data>
+  <data name="Optimal" xml:space="preserve">
+    <value>مثالي</value>
+  </data>
+  <data name="Optimal: multi-megabyte agentState streams stay on internal loopback/LAN with zero WAN bandwidth overhead." xml:space="preserve">
+    <value>مثالي: تيارات agentState متعددة الميجابايت تبقى على حلقة الـ loopback الداخلية/شبكة LAN دون أي عبء على عرض نطاق WAN.</value>
+  </data>
+  <data name="Paste the JSON content of ~/.happier/access.key into Happier_AccessKeyJson to connect your Happier session pool." xml:space="preserve">
+    <value>الصق محتوى JSON الخاص بـ ~/.happier/access.key في Happier_AccessKeyJson لربط حزمة جلسات Happier الخاصة بك.</value>
+  </data>
+  <data name="Pending" xml:space="preserve">
+    <value>قيد الانتظار</value>
+  </data>
+  <data name="Permission Missing" xml:space="preserve">
+    <value>لا توجد الصلاحية</value>
+  </data>
+  <data name="Pick target workstation/container &amp; auto-completed workspace path" xml:space="preserve">
+    <value>اختر محطة العمل/الحاوية المستهدفة ومسار مساحة العمل المُكتمل تلقائيًا</value>
+  </data>
+  <data name="Pin/unpin or E2EE-rename sessions from the ··· menu" xml:space="preserve">
+    <value>ثبّت/ألغِ تثبيت الجلسات أو أعد تسميتها بتشفير طرف إلى طرف (E2EE) من قائمة ···</value>
+  </data>
+  <data name="Pinned, Active, and Inactive groups stay synchronized with full Happier clients:" xml:space="preserve">
+    <value>تبقى المجموعات المثبتة والنشطة وغير النشطة متزامنة مع عملاء Happier الكاملين:</value>
+  </data>
+  <data name="Point to Local Relay" xml:space="preserve">
+    <value>الاتصال بالمرسل المحلي</value>
+  </data>
+  <data name="Public / Cellular Link" xml:space="preserve">
+    <value>الرابط العام / الخلوي</value>
   </data>
   <data name="Quick Actions" xml:space="preserve">
     <value>إجراءات سريعة</value>
@@ -147,17 +333,35 @@
   <data name="Read the document" xml:space="preserve">
     <value>اقرأ المستند</value>
   </data>
+  <data name="Ready" xml:space="preserve">
+    <value>جاهز</value>
+  </data>
+  <data name="Ready to unwrap session metadata &amp; recent messages server-side and encrypt outgoing replies (stored encrypted via DataProtection)." xml:space="preserve">
+    <value>جاهز لفك ترميز بيانات الجلسة الأساسية والرسائل الأخيرة على جانب الخادم وتشفير الردود الصادرة (تُخزَّن مشفرة عبر DataProtection).</value>
+  </data>
+  <data name="Recommended Docker Co-Location Example (docker-compose.yml)" xml:space="preserve">
+    <value>مثال موصى به لوضع Docker في نفس الموقع (docker-compose.yml)</value>
+  </data>
   <data name="Responsive Design" xml:space="preserve">
     <value>تصميم متجاوب</value>
   </data>
   <data name="Robust Integration Testing" xml:space="preserve">
     <value>اختبارات دمج قوية</value>
   </data>
+  <data name="Run tests first" xml:space="preserve">
+    <value>شغّل الاختبارات أولاً</value>
+  </data>
   <data name="Scheduled Task Management" xml:space="preserve">
     <value>إدارة المهام المجدولة</value>
   </data>
   <data name="Seamlessly integrate with any OpenID Connect provider, with automatic role synchronization." xml:space="preserve">
     <value>التكامل السلس مع أي موفر OpenID Connect، مع مزامنة تلقائية للأدوار.</value>
+  </data>
+  <data name="Set Happier__ServerUrl via environment variable (or Happier_ServerUrl in Global Settings) to your internal relay address:" xml:space="preserve">
+    <value>اضبط Happier__ServerUrl عبر متغير البيئة (أو Happier_ServerUrl في الإعدادات العامة) إلى عنوان وسيطك الداخلي:</value>
+  </data>
+  <data name="Sign in" xml:space="preserve">
+    <value>تسجيل الدخول</value>
   </data>
   <data name="Smart Configuration Overrides" xml:space="preserve">
     <value>الإعادة تعيين الإعدادات الذكية</value>
@@ -168,11 +372,29 @@
   <data name="Smart dark mode that automatically adapts to the user&apos;s system settings." xml:space="preserve">
     <value>وضع الظلام الذكي الذي يتكيف تلقائيًا مع إعدادات نظام المستخدم.</value>
   </data>
+  <data name="Spawn &amp; Manage Remotely" xml:space="preserve">
+    <value>إنشاء وإدارة عن بُعد</value>
+  </data>
+  <data name="Spawn defaults:" xml:space="preserve">
+    <value>القيم الافتراضية للتوليد:</value>
+  </data>
   <data name="Start a new project" xml:space="preserve">
     <value>بدء مشروع جديد</value>
   </data>
+  <data name="Streaming Deserializer" xml:space="preserve">
+    <value>مفكك البث</value>
+  </data>
   <data name="Supports both environment variables and database-backed settings, with automatic priority given to environment variables for seamless overrides." xml:space="preserve">
     <value>يدعم متغيرات البيئة والإعدادات المخزنة في قاعدة البيانات، مع إعطاء الأولوية التلقائية لمتغيرات البيئة لتمكين التجاوزات السلسة.</value>
+  </data>
+  <data name="Switch between the last 8 / 12 / 25 / 40 messages on demand and track cumulative session bytes in the topbar KB badge." xml:space="preserve">
+    <value>بدّل بين آخر 8 / 12 / 25 / 40 رسائل عند الطلب وتتبّع إجمالي بايتات الجلسة في شارة KB في الشريط العلوي.</value>
+  </data>
+  <data name="TalkWithHappier permission required:" xml:space="preserve">
+    <value>مطلوب إذن TalkWithHappier:</value>
+  </data>
+  <data name="Tap + New in the / console to wake any online Happier daemon machine over encrypted Socket.IO machine RPC:" xml:space="preserve">
+    <value>اضغط على + جديد في وحدة التحكم / لإيقاظ أي جهاز خادم Happier متصل عبر RPC الآلي المشفّر عبر Socket.IO:</value>
   </data>
   <data name="The navigation bar automatically adjusts based on user roles and permissions." xml:space="preserve">
     <value>يتم تعديل شريط التنقل تلقائيًا بناءً على أدوار المستخدمين والأذونات.</value>
@@ -180,11 +402,62 @@
   <data name="This is a template project, where we start the voyager..." xml:space="preserve">
     <value>هذا مشروع قالب، حيث نبدأ رحلة المستكشف...</value>
   </data>
+  <data name="Tip: if LightHappier runs on the same host as happier-server, point Happier_ServerUrl to http://happier:3005 or http://127.0.0.1:3005 to avoid external traffic." xml:space="preserve">
+    <value>نصيحة: إذا كان LightHappier يعمل على المضيف نفسه الذي يعمل عليه happier-server، فوجّه Happier_ServerUrl إلى http://happier:3005 أو http://127.0.0.1:3005 لتجنب حركة المرور الخارجية.</value>
+  </data>
+  <data name="Trailing option blocks render as touch-friendly pills so you can approve plans or pick options on mobile with one tap:" xml:space="preserve">
+    <value>تظهر كتل الخيارات في النهاية كأزرار مستديرة سهلة اللمس، مما يتيح لك الموافقة على الخطط أو اختيار الخيارات على الجوال بلمسة واحدة:</value>
+  </data>
+  <data name="Two-Way Attention Dots" xml:space="preserve">
+    <value>نقاط الانتباه ثنائية الاتجاه</value>
+  </data>
+  <data name="Ultra-Light E2EE Console · ~2 KB / refresh" xml:space="preserve">
+    <value>وحدة تحكم E2EE فائقة الخفة · ~2 ك.ب / تحديث</value>
+  </data>
+  <data name="Upstream Relay Link" xml:space="preserve">
+    <value>وصلة المحوّل الصاعد</value>
+  </data>
+  <data name="Visible only to signed-in authorized users" xml:space="preserve">
+    <value>مرئي فقط للمستخدمين المصرح لهم المسجلين</value>
+  </data>
+  <data name="WAN URL" xml:space="preserve">
+    <value>عنوان URL للشبكة الواسعة</value>
+  </data>
   <data name="Welcome" xml:space="preserve">
     <value>مرحباً</value>
   </data>
+  <data name="When LightHappier connects to http://happier:3005 on the same Docker bridge, the 30 MB stream completes in ~30 ms locally and never touches your public NIC." xml:space="preserve">
+    <value>عندما يتصل LightHappier بـ http://happier:3005 عبر جسر Docker نفسه، يكتمل تدفق 30 ميغابايت محليًا في حوالي 30 مللي ثانية دون أن يمس بطاقتك الشبكية العامة أبدًا.</value>
+  </data>
+  <data name="Why Co-Location Makes It Blazingly Fast" xml:space="preserve">
+    <value>لماذا يجعل التواجد في الموقع نفسه الأداء سريعًا بشكل مذهل</value>
+  </data>
+  <data name="Why LightHappier should always sit right next to happier-server (:3005) on the same host or Docker network" xml:space="preserve">
+    <value>لماذا يجب أن يكون LightHappier دائمًا بجوار happier-server (:3005) على نفس المضيف أو شبكة Docker</value>
+  </data>
   <data name="Why use the Aiursoft Template?" xml:space="preserve">
     <value>لماذا نستخدم قالب Aiursoft؟</value>
+  </data>
+  <data name="Your account can view, reply to, rename, pin, and spawn sessions at /." xml:space="preserve">
+    <value>يمكن لحسابك عرض الجلسات والرد عليها وإعادة تسميتها وتثبيتها وإنشاؤها في /.</value>
+  </data>
+  <data name="Your account is signed in, but needs an administrator to grant the TalkWithHappier permission to your role before opening the / console." xml:space="preserve">
+    <value>تم تسجيل الدخول إلى حسابك، لكن يحتاج إلى مدير لمنح إذن TalkWithHappier لدورك قبل فتح وحدة تحكم /</value>
+  </data>
+  <data name="initial UI" xml:space="preserve">
+    <value>الواجهة الأولية</value>
+  </data>
+  <data name="local" xml:space="preserve">
+    <value>محلي</value>
+  </data>
+  <data name="refresh" xml:space="preserve">
+    <value>تحديث</value>
+  </data>
+  <data name="skipped" xml:space="preserve">
+    <value>تم تخطيها</value>
+  </data>
+  <data name="~30 MB internal relay fetch finishes in ~30 ms on Docker bridge with 0 WAN cost." xml:space="preserve">
+    <value>اكتمال جلب الموزّع الداخلي بحجم ~30 م.ب في ~30 مللي ثانية عبر جسر Docker بتكلفة WAN صفرية.</value>
   </data>
 
 </root>

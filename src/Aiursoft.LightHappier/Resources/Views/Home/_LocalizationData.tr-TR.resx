@@ -21,17 +21,68 @@
       <data name="Active" xml:space="preserve">
     <value>Aktif</value>
   </data>
+  <data name="Allow for session" xml:space="preserve">
+    <value>Oturum için izin ver</value>
+  </data>
+  <data name="Apply" xml:space="preserve">
+    <value>Uygula</value>
+  </data>
+  <data name="Applying on runner" xml:space="preserve">
+    <value>Çalıştırıcıya uygulanıyor</value>
+  </data>
+  <data name="Approval required" xml:space="preserve">
+    <value>Onay gerekli</value>
+  </data>
+  <data name="Approve" xml:space="preserve">
+    <value>Onayla</value>
+  </data>
+  <data name="Archive session" xml:space="preserve">
+    <value>Oturumu arşivle</value>
+  </data>
+  <data name="Archived" xml:space="preserve">
+    <value>Arşivlendi</value>
+  </data>
+  <data name="Attach images (paste, drop, or pick)" xml:space="preserve">
+    <value>Görsel ekle (yapıştır, sürükle veya seç)</value>
+  </data>
+  <data name="Copied" xml:space="preserve">
+    <value>Kopyalandı</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>Kopyala</value>
+  </data>
   <data name="Create Session" xml:space="preserve">
     <value>Oturum Oluştur</value>
   </data>
+  <data name="Custom model..." xml:space="preserve">
+    <value>Özel model...</value>
+  </data>
+  <data name="Default" xml:space="preserve">
+    <value>Varsayılan</value>
+  </data>
+  <data name="Deny" xml:space="preserve">
+    <value>Reddet</value>
+  </data>
+  <data name="Dismiss" xml:space="preserve">
+    <value>Kapat</value>
+  </data>
+  <data name="Each image must be 10 MB or smaller." xml:space="preserve">
+    <value>Her görsel 10 MB veya daha küçük olmalıdır.</value>
+  </data>
   <data name="Failed" xml:space="preserve">
     <value>Başarısız</value>
+  </data>
+  <data name="Hide archived sessions" xml:space="preserve">
+    <value>Arşivlenmiş oturumları gizle</value>
   </data>
   <data name="Idle" xml:space="preserve">
     <value>Boşta</value>
   </data>
   <data name="Inactive" xml:space="preserve">
     <value>Etkin değil</value>
+  </data>
+  <data name="Loading preview..." xml:space="preserve">
+    <value>Önizleme yükleniyor...</value>
   </data>
   <data name="Mark as read" xml:space="preserve">
     <value>Okundu olarak işaretle</value>
@@ -51,17 +102,32 @@
   <data name="No sessions found." xml:space="preserve">
     <value>Oturum bulunamadı.</value>
   </data>
+  <data name="Offline — waiting for connection" xml:space="preserve">
+    <value>Çevrimdışı — bağlantı bekleniyor</value>
+  </data>
+  <data name="Only PNG, JPEG, WebP, and GIF images are supported." xml:space="preserve">
+    <value>Yalnızca PNG, JPEG, WebP ve GIF görüntüleri desteklenir.</value>
+  </data>
+  <data name="Permission required" xml:space="preserve">
+    <value>İzin gerekli</value>
+  </data>
   <data name="Pin session" xml:space="preserve">
     <value>Oturumu Sabitle</value>
   </data>
   <data name="Pinned" xml:space="preserve">
     <value>Sabitlenmiş</value>
   </data>
+  <data name="Question from agent" xml:space="preserve">
+    <value>Ajanın sorusu</value>
+  </data>
   <data name="Queued" xml:space="preserve">
     <value>Sırada</value>
   </data>
   <data name="Ready for review" xml:space="preserve">
     <value>İncelemeye hazır</value>
+  </data>
+  <data name="Remove image" xml:space="preserve">
+    <value>Görseli kaldır</value>
   </data>
   <data name="Rename session" xml:space="preserve">
     <value>Oturumu Yeniden Adlandır</value>
@@ -72,14 +138,41 @@
   <data name="Saving..." xml:space="preserve">
     <value>Kaydediliyor...</value>
   </data>
+  <data name="Select or enter an answer first." xml:space="preserve">
+    <value>Önce bir cevap seçin veya girin.</value>
+  </data>
   <data name="Sending..." xml:space="preserve">
     <value>Gönderiliyor...</value>
   </data>
   <data name="Session actions" xml:space="preserve">
     <value>Oturum işlemleri</value>
   </data>
+  <data name="Show archived sessions" xml:space="preserve">
+    <value>Arşivlenmiş oturumları göster</value>
+  </data>
   <data name="Spawning..." xml:space="preserve">
     <value>Oluşturuluyor...</value>
+  </data>
+  <data name="Stop" xml:space="preserve">
+    <value>Durdur</value>
+  </data>
+  <data name="Stopping..." xml:space="preserve">
+    <value>Durduruluyor...</value>
+  </data>
+  <data name="Submit answer" xml:space="preserve">
+    <value>Cevabı Gönder</value>
+  </data>
+  <data name="Submitting..." xml:space="preserve">
+    <value>Gönderiliyor...</value>
+  </data>
+  <data name="Switch runtime model" xml:space="preserve">
+    <value>Çalışma zamanı modelini değiştir</value>
+  </data>
+  <data name="Switching..." xml:space="preserve">
+    <value>Değiştiriliyor...</value>
+  </data>
+  <data name="Tap to preview" xml:space="preserve">
+    <value>Önizleme için dokunun</value>
   </data>
   <data name="Tools" xml:space="preserve">
     <value>Araçlar</value>
@@ -87,11 +180,26 @@
   <data name="Total API payload transferred in this tab" xml:space="preserve">
     <value>Bu sekmede aktarılan toplam API yükü</value>
   </data>
+  <data name="Type a custom answer..." xml:space="preserve">
+    <value>Özel bir yanıt yazın...</value>
+  </data>
+  <data name="Unarchive session" xml:space="preserve">
+    <value>Oturumu arşivden çıkar</value>
+  </data>
   <data name="Unpin session" xml:space="preserve">
     <value>Oturumu sabitlemeyi kaldır</value>
   </data>
+  <data name="Uploading images..." xml:space="preserve">
+    <value>Görseller yükleniyor...</value>
+  </data>
+  <data name="Use backend default model" xml:space="preserve">
+    <value>Arka uç varsayılan modelini kullan</value>
+  </data>
   <data name="Working" xml:space="preserve">
     <value>Çalışıyor</value>
+  </data>
+  <data name="You can attach up to 6 images per message." xml:space="preserve">
+    <value>Her mesajda en fazla 6 görsel ekleyebilirsiniz.</value>
   </data>
 
 </root>

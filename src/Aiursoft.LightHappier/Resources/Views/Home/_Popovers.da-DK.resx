@@ -18,8 +18,26 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-  <data name="Admin Console" xml:space="preserve">
+      <data name="Admin Console" xml:space="preserve">
     <value>Adminkonsol</value>
+  </data>
+  <data name="Archive session" xml:space="preserve">
+    <value>Arkivér session</value>
+  </data>
+  <data name="Backend" xml:space="preserve">
+    <value>Backend</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>Kopiér</value>
+  </data>
+  <data name="Directory" xml:space="preserve">
+    <value>Mappe</value>
+  </data>
+  <data name="Font size" xml:space="preserve">
+    <value>Skriftstørrelse</value>
+  </data>
+  <data name="Large" xml:space="preserve">
+    <value>Stor</value>
   </data>
   <data name="Machine" xml:space="preserve">
     <value>Maskine</value>
@@ -27,11 +45,20 @@
   <data name="Mark as unread" xml:space="preserve">
     <value>Marker som ulæst</value>
   </data>
+  <data name="Medium" xml:space="preserve">
+    <value>Mellem</value>
+  </data>
+  <data name="Model" xml:space="preserve">
+    <value>Model</value>
+  </data>
   <data name="Number of recent messages" xml:space="preserve">
     <value>Antal seneste beskeder</value>
   </data>
   <data name="Pin session" xml:space="preserve">
     <value>Fastgør session</value>
+  </data>
+  <data name="Recent messages" xml:space="preserve">
+    <value>Seneste beskeder</value>
   </data>
   <data name="Refresh messages" xml:space="preserve">
     <value>Opdater meddelelser</value>
@@ -39,14 +66,35 @@
   <data name="Rename session" xml:space="preserve">
     <value>Omdøb session</value>
   </data>
+  <data name="Session ID" xml:space="preserve">
+    <value>Session-ID</value>
+  </data>
+  <data name="Session details" xml:space="preserve">
+    <value>Sessionsdetaljer</value>
+  </data>
   <data name="Sign out" xml:space="preserve">
     <value>Log ud</value>
+  </data>
+  <data name="Small" xml:space="preserve">
+    <value>Lille</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Tab Traffic" xml:space="preserve">
+    <value>Fane trafik</value>
   </data>
   <data name="Toggle theme" xml:space="preserve">
     <value>Skift tema</value>
   </data>
   <data name="Total API payload transferred in this tab" xml:space="preserve">
     <value>Total API-payload overført i denne fanen</value>
+  </data>
+  <data name="Very large" xml:space="preserve">
+    <value>Meget stor</value>
+  </data>
+  <data name="Very small" xml:space="preserve">
+    <value>Meget lille</value>
   </data>
 
 </root>

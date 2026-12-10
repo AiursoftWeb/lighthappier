@@ -21,17 +21,68 @@
       <data name="Active" xml:space="preserve">
     <value>Aktiv</value>
   </data>
+  <data name="Allow for session" xml:space="preserve">
+    <value>Tillad for session</value>
+  </data>
+  <data name="Apply" xml:space="preserve">
+    <value>Anvend</value>
+  </data>
+  <data name="Applying on runner" xml:space="preserve">
+    <value>Anvendes på køreproces</value>
+  </data>
+  <data name="Approval required" xml:space="preserve">
+    <value>Godkendelse påkrævet</value>
+  </data>
+  <data name="Approve" xml:space="preserve">
+    <value>Godkend</value>
+  </data>
+  <data name="Archive session" xml:space="preserve">
+    <value>Arkivér session</value>
+  </data>
+  <data name="Archived" xml:space="preserve">
+    <value>Arkiveret</value>
+  </data>
+  <data name="Attach images (paste, drop, or pick)" xml:space="preserve">
+    <value>Vedhæft billeder (indsæt, træk eller vælg)</value>
+  </data>
+  <data name="Copied" xml:space="preserve">
+    <value>Kopieret</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>Kopiér</value>
+  </data>
   <data name="Create Session" xml:space="preserve">
     <value>Opret session</value>
   </data>
+  <data name="Custom model..." xml:space="preserve">
+    <value>Brugerdefineret model...</value>
+  </data>
+  <data name="Default" xml:space="preserve">
+    <value>Standard</value>
+  </data>
+  <data name="Deny" xml:space="preserve">
+    <value>Nægt</value>
+  </data>
+  <data name="Dismiss" xml:space="preserve">
+    <value>Afvis</value>
+  </data>
+  <data name="Each image must be 10 MB or smaller." xml:space="preserve">
+    <value>Hvert billede skal være 10 MB eller mindre.</value>
+  </data>
   <data name="Failed" xml:space="preserve">
     <value>Fejlet</value>
+  </data>
+  <data name="Hide archived sessions" xml:space="preserve">
+    <value>Skjul arkiverede sessioner</value>
   </data>
   <data name="Idle" xml:space="preserve">
     <value>Inaktiv</value>
   </data>
   <data name="Inactive" xml:space="preserve">
     <value>Inaktiv</value>
+  </data>
+  <data name="Loading preview..." xml:space="preserve">
+    <value>Indlæser forhåndsvisning...</value>
   </data>
   <data name="Mark as read" xml:space="preserve">
     <value>Markér som læst</value>
@@ -51,17 +102,32 @@
   <data name="No sessions found." xml:space="preserve">
     <value>Ingen sessioner fundet.</value>
   </data>
+  <data name="Offline — waiting for connection" xml:space="preserve">
+    <value>Offline — venter på forbindelse</value>
+  </data>
+  <data name="Only PNG, JPEG, WebP, and GIF images are supported." xml:space="preserve">
+    <value>Kun PNG-, JPEG-, WebP- og GIF-billeder understøttes.</value>
+  </data>
+  <data name="Permission required" xml:space="preserve">
+    <value>Tilladelse påkrævet</value>
+  </data>
   <data name="Pin session" xml:space="preserve">
     <value>Fastgør session</value>
   </data>
   <data name="Pinned" xml:space="preserve">
     <value>Fastgjort</value>
   </data>
+  <data name="Question from agent" xml:space="preserve">
+    <value>Spørgsmål fra agent</value>
+  </data>
   <data name="Queued" xml:space="preserve">
     <value>Kø</value>
   </data>
   <data name="Ready for review" xml:space="preserve">
     <value>Klar til gennemgang</value>
+  </data>
+  <data name="Remove image" xml:space="preserve">
+    <value>Fjern billede</value>
   </data>
   <data name="Rename session" xml:space="preserve">
     <value>Omdøb session</value>
@@ -72,14 +138,41 @@
   <data name="Saving..." xml:space="preserve">
     <value>Gemmer...</value>
   </data>
+  <data name="Select or enter an answer first." xml:space="preserve">
+    <value>Vælg eller indtast et svar først.</value>
+  </data>
   <data name="Sending..." xml:space="preserve">
     <value>Sender...</value>
   </data>
   <data name="Session actions" xml:space="preserve">
     <value>Sessionhandlinger</value>
   </data>
+  <data name="Show archived sessions" xml:space="preserve">
+    <value>Vis arkiverede sessioner</value>
+  </data>
   <data name="Spawning..." xml:space="preserve">
     <value>Opretter...</value>
+  </data>
+  <data name="Stop" xml:space="preserve">
+    <value>Stop</value>
+  </data>
+  <data name="Stopping..." xml:space="preserve">
+    <value>Stopper...</value>
+  </data>
+  <data name="Submit answer" xml:space="preserve">
+    <value>Indsend svar</value>
+  </data>
+  <data name="Submitting..." xml:space="preserve">
+    <value>Indsendes...</value>
+  </data>
+  <data name="Switch runtime model" xml:space="preserve">
+    <value>Skift kørselsmodel</value>
+  </data>
+  <data name="Switching..." xml:space="preserve">
+    <value>Skifter...</value>
+  </data>
+  <data name="Tap to preview" xml:space="preserve">
+    <value>Tryk for at forudvis</value>
   </data>
   <data name="Tools" xml:space="preserve">
     <value>Værktøjer</value>
@@ -87,11 +180,26 @@
   <data name="Total API payload transferred in this tab" xml:space="preserve">
     <value>Total API-payload overført i denne fanen</value>
   </data>
+  <data name="Type a custom answer..." xml:space="preserve">
+    <value>Skriv et tilpasset svar...</value>
+  </data>
+  <data name="Unarchive session" xml:space="preserve">
+    <value>Fjern arkiv fra session</value>
+  </data>
   <data name="Unpin session" xml:space="preserve">
     <value>Løs fastgørelse af session</value>
   </data>
+  <data name="Uploading images..." xml:space="preserve">
+    <value>Uploader billeder...</value>
+  </data>
+  <data name="Use backend default model" xml:space="preserve">
+    <value>Brug backendens standardmodel</value>
+  </data>
   <data name="Working" xml:space="preserve">
     <value>Arbejder</value>
+  </data>
+  <data name="You can attach up to 6 images per message." xml:space="preserve">
+    <value>Du kan vedhæve op til 6 billeder pr. besked.</value>
   </data>
 
 </root>
