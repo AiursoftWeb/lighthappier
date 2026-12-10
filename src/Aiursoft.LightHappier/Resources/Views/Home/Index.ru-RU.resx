@@ -18,11 +18,17 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-  <data name="Admin Console" xml:space="preserve">
+      <data name="Admin Console" xml:space="preserve">
     <value>Панель администратора</value>
   </data>
   <data name="Agent is thinking..." xml:space="preserve">
     <value>Агент думает...</value>
+  </data>
+  <data name="Applying on runner" xml:space="preserve">
+    <value>Применение на раннере</value>
+  </data>
+  <data name="Attach images (paste, drop, or pick)" xml:space="preserve">
+    <value>Прикрепить изображения (вставить, перетащить или выбрать)</value>
   </data>
   <data name="Back to sessions" xml:space="preserve">
     <value>Назад к сессиям</value>
@@ -36,6 +42,9 @@
   <data name="Connect to your Happier sessions over mobile or low-bandwidth links in kilobytes instead of megabytes." xml:space="preserve">
     <value>Подключайтесь к сессиям Happier через мобильные или каналы с низкой пропускной способностью в килобайтах, а не в мегабайтах.</value>
   </data>
+  <data name="Default" xml:space="preserve">
+    <value>По умолчанию</value>
+  </data>
   <data name="Filter sessions..." xml:space="preserve">
     <value>Фильтровать сессии...</value>
   </data>
@@ -48,11 +57,17 @@
   <data name="Loading sessions..." xml:space="preserve">
     <value>Загрузка сессий...</value>
   </data>
+  <data name="More options" xml:space="preserve">
+    <value>Дополнительные параметры</value>
+  </data>
   <data name="New" xml:space="preserve">
     <value>Новый</value>
   </data>
   <data name="New Session" xml:space="preserve">
     <value>Новая сессия</value>
+  </data>
+  <data name="Offline — background polling paused. Changes will sync automatically as soon as your connection returns." xml:space="preserve">
+    <value>Офлайн — фоновая проверка приостановлена. Изменения будут синхронизированы автоматически, как только ваше соединение будет восстановлено.</value>
   </data>
   <data name="Only the last few messages are fetched on demand — zero agentState bloat." xml:space="preserve">
     <value>Загружаются только последние несколько сообщений по запросу — без разрастания agentState.</value>
@@ -75,6 +90,12 @@
   <data name="Send" xml:space="preserve">
     <value>Отправить</value>
   </data>
+  <data name="Send (Ctrl+Enter)" xml:space="preserve">
+    <value>Отправить (Ctrl+Enter)</value>
+  </data>
+  <data name="Send a message or paste screenshot... (Enter for newline, Ctrl+Enter to send)" xml:space="preserve">
+    <value>Отправьте сообщение или вставьте скриншот... (Enter — новая строка, Ctrl+Enter — отправить)</value>
+  </data>
   <data name="Send a message... (Enter to send, Shift+Enter for newline)" xml:space="preserve">
     <value>Отправить сообщение... (Enter — отправить, Shift+Enter — новая строка)</value>
   </data>
@@ -84,8 +105,14 @@
   <data name="Session actions" xml:space="preserve">
     <value>Действия с сессией</value>
   </data>
+  <data name="Session details" xml:space="preserve">
+    <value>Детали сессии</value>
+  </data>
   <data name="Sessions" xml:space="preserve">
     <value>Сессии</value>
+  </data>
+  <data name="Show archived sessions" xml:space="preserve">
+    <value>Показать архивные сессии</value>
   </data>
   <data name="Sign in" xml:space="preserve">
     <value>Войти</value>
@@ -96,8 +123,20 @@
   <data name="Signed in as" xml:space="preserve">
     <value>Вы вошли как</value>
   </data>
+  <data name="Staged image attachments" xml:space="preserve">
+    <value>Отложенные вложения изображений</value>
+  </data>
   <data name="Start New Session" xml:space="preserve">
     <value>Новая сессия</value>
+  </data>
+  <data name="Stop" xml:space="preserve">
+    <value>Остановить</value>
+  </data>
+  <data name="Stop current response" xml:space="preserve">
+    <value>Остановить текущий ответ</value>
+  </data>
+  <data name="Switch runtime model" xml:space="preserve">
+    <value>Переключить модель рантайма</value>
   </data>
   <data name="Ultra-Light Web Console" xml:space="preserve">
     <value>Ультра-лёгкая веб-консоль</value>

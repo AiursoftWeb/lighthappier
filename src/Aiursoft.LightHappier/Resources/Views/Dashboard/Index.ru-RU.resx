@@ -21,6 +21,15 @@
       <data name="&quot;Fire-and-forget&quot; support for long-running tasks (like emails or AI), featuring a GUI for queue management, parallel processing, and cancellation." xml:space="preserve">
     <value>Поддержка &quot;fire-and-forget&quot; для длительных задач (например, электронной почты или ИИ), с графическим интерфейсом для управления очередями, параллельной обработки и отмены.</value>
   </data>
+  <data name="1. Optimal Deployment Topology &amp; Link Bandwidth" xml:space="preserve">
+    <value>1. Оптимальная топология развёртывания и пропускная способность каналов</value>
+  </data>
+  <data name="2. Three-Step Configuration Checklist" xml:space="preserve">
+    <value>2. Чек-лист настройки из трёх шагов</value>
+  </data>
+  <data name="3. How to Get the Best Daily Experience" xml:space="preserve">
+    <value>3. Как получить лучший повседневный опыт</value>
+  </data>
   <data name="A built-in Role-Based Access Control (RBAC) system for fine-grained permission management." xml:space="preserve">
     <value>Встроенная система управления доступом на основе ролей (RBAC) для детального управления разрешениями.</value>
   </data>
@@ -39,8 +48,26 @@
   <data name="AI-Powered Translations" xml:space="preserve">
     <value>Переводы на основе ИИ</value>
   </data>
+  <data name="Agent is actively thinking" xml:space="preserve">
+    <value>Агент активно думает</value>
+  </data>
   <data name="All dependencies are automatically registered and always available via constructor injection." xml:space="preserve">
     <value>Все зависимости автоматически регистрируются и всегда доступны через внедрение в конструктор.</value>
+  </data>
+  <data name="All users granted TalkWithHappier share the configured Happier session pool equally. Assign it to your trusted OIDC or local role, and set spawn defaults:" xml:space="preserve">
+    <value>Все пользователи, которым предоставлен TalkWithHappier, равноправно используют настроенный пул сессий Happier. Назначьте его доверенной роли OIDC или локальной роли и установите значения по умолчанию для запуска:</value>
+  </data>
+  <data name="Amber dot:" xml:space="preserve">
+    <value>Янтарная точка:</value>
+  </data>
+  <data name="Approve &amp; submit MR" xml:space="preserve">
+    <value>Утвердить и отправить MR</value>
+  </data>
+  <data name="Assign Role" xml:space="preserve">
+    <value>Назначить роль</value>
+  </data>
+  <data name="Authorized" xml:space="preserve">
+    <value>Авторизован</value>
   </data>
   <data name="Automatic Dark Mode" xml:space="preserve">
     <value>Автоматическая тёмная тема</value>
@@ -57,11 +84,26 @@
   <data name="Automatic, AI-driven translation into 28 languages." xml:space="preserve">
     <value>Автоматический перевод с использованием ИИ на 28 языков.</value>
   </data>
+  <data name="Awaiting permission / input" xml:space="preserve">
+    <value>Ожидание разрешения / ввода</value>
+  </data>
   <data name="Background Job Processing" xml:space="preserve">
     <value>Обработка фоновых задач</value>
   </data>
+  <data name="Blue spinner:" xml:space="preserve">
+    <value>Синий индикатор:</value>
+  </data>
   <data name="Built-in User Management" xml:space="preserve">
     <value>Встроенное управление пользователями</value>
+  </data>
+  <data name="Choose Antigravity, Codex, Claude Code, Gemini CLI, or OpenCode" xml:space="preserve">
+    <value>Выберите Antigravity, Codex, Claude Code, Gemini CLI или OpenCode</value>
+  </data>
+  <data name="Co-Located Loopback Bus" xml:space="preserve">
+    <value>Совместно размещённая шина обратной связи</value>
+  </data>
+  <data name="Co-locate LightHappier next to your Happier server so ~30 MB E2EE agentState payloads stay on 10+ Gbps local loopback while mobile and FRP browsers transfer only ~2 KB per refresh." xml:space="preserve">
+    <value>Разместите LightHappier рядом с вашим сервером Happier, чтобы полезная нагрузка agentState объёмом ~30 МБ с E2EE передавалась по локальному loopback-каналу со скоростью 10+ Гбит/с, в то время как мобильные устройства и браузеры FRP передают лишь ~2 КБ за обновление.</value>
   </data>
   <data name="Comes with Docker support for simplified and consistent deployments." xml:space="preserve">
     <value>Имеет поддержку Docker для упрощённого и единообразного развертывания.</value>
@@ -72,8 +114,32 @@
   <data name="Comprehensive Documentation" xml:space="preserve">
     <value>Полная документация</value>
   </data>
+  <data name="Configure Now" xml:space="preserve">
+    <value>Настроить сейчас</value>
+  </data>
+  <data name="Configure via Global Settings UI (persisted in SQLite/MySQL) or environment variables with double underscores (__)." xml:space="preserve">
+    <value>Настройка через интерфейс глобальных настроек (хранится в SQLite/MySQL) или переменные окружения с двойным подчёркиванием (__).</value>
+  </data>
+  <data name="Configured" xml:space="preserve">
+    <value>Настроен</value>
+  </data>
   <data name="Consistency Validation" xml:space="preserve">
     <value>Проверка согласованности</value>
+  </data>
+  <data name="Console Access &amp; Defaults" xml:space="preserve">
+    <value>Доступ к консоли и параметры по умолчанию</value>
+  </data>
+  <data name="Console Frontend Shell" xml:space="preserve">
+    <value>Консольная оболочка фронтенда</value>
+  </data>
+  <data name="Daily Console Entry:" xml:space="preserve">
+    <value>Ежедневный вход в консоль:</value>
+  </data>
+  <data name="Decrypted titles/paths are cached by (sessionId, metadataVersion), and inactive tabs short-circuit via afterSeq delta checks." xml:space="preserve">
+    <value>Расшифрованные заголовки/пути кэшируются по ключу (sessionId, metadataVersion), а неактивные вкладки обходятся через проверки дельта-обновлений afterSeq.</value>
+  </data>
+  <data name="Designed specifically for checking and steering long-running AI agents from phones, tablets, high-speed rail, or FRP tunnels." xml:space="preserve">
+    <value>Специально разработан для мониторинга и управления длительными ИИ-агентами со смартфонов, планшетов, на высокоскоростных поездах или через FRP-туннели.</value>
   </data>
   <data name="Develop exclusively in UTC while the system automatically converts and displays dates in the user&apos;s local time zone." xml:space="preserve">
     <value>Разрабатывайте исключительно в UTC, а система автоматически преобразует и отображает даты в часовом поясе пользователя.</value>
@@ -84,8 +150,17 @@
   <data name="Dockerized for Easy Deployment" xml:space="preserve">
     <value>Dockerized для простого развертывания</value>
   </data>
+  <data name="Down from ~30 MB on native clients (under 5 Kbps idle polling over 4G/5G or FRP)." xml:space="preserve">
+    <value>В ~30 раз меньше, чем ~30 МБ на нативных клиентах (менее 5 Кбит/с при опросе в режиме ожидания по 4G/5G или FRP).</value>
+  </data>
   <data name="Dynamic Navigation Bar" xml:space="preserve">
     <value>Динамическая панель навигации</value>
+  </data>
+  <data name="E2EE access.key Material" xml:space="preserve">
+    <value>Материалы ключа access.key для E2EE</value>
+  </data>
+  <data name="E2EE ciphertext cannot be compressed by Caddy/Nginx:" xml:space="preserve">
+    <value>Шифротекст E2EE не может быть сжат Caddy/Nginx:</value>
   </data>
   <data name="Easily switch between database providers, including SQLite, MySQL, SQL Server, and an in-memory database for testing." xml:space="preserve">
     <value>Легко переключаться между поставщиками баз данных, включая SQLite, MySQL, SQL Server и тестовую базу данных в памяти.</value>
@@ -96,32 +171,95 @@
   <data name="Effortlessly write integration tests using in-memory databases, temporary file systems, built-in mocking, and real-world HTTP request simulation." xml:space="preserve">
     <value>Без усилий пишите интеграционные тесты с использованием баз данных в памяти, временных файловых систем, встроенных моков и симуляции реальных HTTP-запросов.</value>
   </data>
+  <data name="Encrypted at rest via ASP.NET Core DataProtection." xml:space="preserve">
+    <value>Шифрование при хранении с помощью ASP.NET Core DataProtection.</value>
+  </data>
+  <data name="External WAN URL" xml:space="preserve">
+    <value>Внешний WAN URL</value>
+  </data>
   <data name="Features a built-in file management system with automatic avatar compression and privacy protection." xml:space="preserve">
     <value>Обладает встроенной системой управления файлами с автоматическим сжатием аватаров и защитой конфиденциальности.</value>
   </data>
   <data name="Features a built-in file management system with automatic avatar compression." xml:space="preserve">
     <value>Оснащена встроенной системой управления файлами с автоматическим сжатием аватаров.</value>
   </data>
+  <data name="Finished &amp; unread (auto-clears)" xml:space="preserve">
+    <value>Завершено и не прочитано (автоочистка)</value>
+  </data>
   <data name="Global Settings" xml:space="preserve">
     <value>Глобальные настройки</value>
+  </data>
+  <data name="Go to / Console Now" xml:space="preserve">
+    <value>Перейти в консоль / сейчас</value>
+  </data>
+  <data name="Golden Rule: Co-locate on Same Host" xml:space="preserve">
+    <value>Золотое правило: Размещение на одном хосте</value>
+  </data>
+  <data name="Grant Role &amp; Tune Defaults" xml:space="preserve">
+    <value>Назначение роли и настройка значений по умолчанию</value>
+  </data>
+  <data name="Grant TalkWithHappier to your role in Administration → Roles to unlock the / console." xml:space="preserve">
+    <value>Предоставьте TalkWithHappier вашей роли в разделе Administration → Roles, чтобы открыть консоль /.</value>
+  </data>
+  <data name="Green dot:" xml:space="preserve">
+    <value>Зелёная точка:</value>
+  </data>
+  <data name="Handcrafted Vanilla HTML/CSS/JS with on-demand GFM Markdown &amp; dual-theme highlight.js." xml:space="preserve">
+    <value>Собственный Vanilla HTML/CSS/JS с поддержкой GFM Markdown по запросу и dual-theme highlight.js.</value>
   </data>
   <data name="Handle recurring jobs like cleanup and synchronization with a comprehensive GUI for monitoring execution history and logs." xml:space="preserve">
     <value>Управляйте повторяющимися задачами, такими как очистка и синхронизация, с помощью комплексного графического интерфейса для мониторинга истории выполнения и журналов.</value>
   </data>
+  <data name="Happier&apos;s /v2/sessions endpoint returns high-entropy encrypted agentState (~29–37 MB) on every poll, bypassing Brotli/Gzip and saturating under 1 MB/s cellular or FRP links." xml:space="preserve">
+    <value>Конечная точка /v2/sessions Happier возвращает зашифрованный agentState с высокой энтропией (~29–37 МБ) при каждом опросе, минуя сжатие Brotli/Gzip и исчерпывая каналы мобильной связи или FRP со скоростью менее 1 МБ/с.</value>
+  </data>
   <data name="Hello World!" xml:space="preserve">
     <value>Привет, мир!</value>
+  </data>
+  <data name="Idle &amp; already reviewed" xml:space="preserve">
+    <value>Неактивен и уже просмотрен</value>
+  </data>
+  <data name="Import access.key JSON" xml:space="preserve">
+    <value>Импорт JSON access.key</value>
   </data>
   <data name="Includes extensive documentation and practical examples to get you started quickly." xml:space="preserve">
     <value>Включает обширную документацию и практические примеры для быстрого начала работы.</value>
   </data>
+  <data name="Install / as Standalone PWA" xml:space="preserve">
+    <value>Установить / как автономное PWA</value>
+  </data>
   <data name="Integrated File Management" xml:space="preserve">
     <value>Встроенная система управления файлами</value>
+  </data>
+  <data name="JsonTextReader discards multi-MB agentState ciphertext blobs in-stream without buffering." xml:space="preserve">
+    <value>JsonTextReader отбрасывает многомегабайтные блоки шифртекста agentState в потоке без буферизации.</value>
+  </data>
+  <data name="Keep the 30 MB pipe inside kernel memory:" xml:space="preserve">
+    <value>Держите 30 МБ данных в памяти ядра:</value>
+  </data>
+  <data name="Launch Console" xml:space="preserve">
+    <value>Запустить консоль</value>
   </data>
   <data name="LightHappier Administration" xml:space="preserve">
     <value>Администрирование LightHappier</value>
   </data>
+  <data name="LightHappier deployment topology and link bandwidth diagram" xml:space="preserve">
+    <value>Диаграмма топологии развертывания LightHappier и пропускной способности каналов связи</value>
+  </data>
+  <data name="Live Instance Readiness Check" xml:space="preserve">
+    <value>Проверка готовности активного экземпляра</value>
+  </data>
+  <data name="Local / Co-located" xml:space="preserve">
+    <value>Локальный / На одном хосте</value>
+  </data>
+  <data name="Manage Roles" xml:space="preserve">
+    <value>Управление ролями</value>
+  </data>
   <data name="Manage users, roles, OIDC permissions, and upstream Happier connection settings." xml:space="preserve">
     <value>Управление пользователями, ролями, разрешениями OIDC и параметрами подключения к вышестоящему Happier.</value>
+  </data>
+  <data name="Metadata &amp; delta caching:" xml:space="preserve">
+    <value>Кэширование метаданных и дельт:</value>
   </data>
   <data name="Models are validated on both client and server sides based on data annotations." xml:space="preserve">
     <value>Модели проверяются на стороне клиента и сервера на основе аннотаций данных.</value>
@@ -132,11 +270,59 @@
   <data name="Multiple Database Support" xml:space="preserve">
     <value>Поддержка нескольких баз данных</value>
   </data>
+  <data name="No dot:" xml:space="preserve">
+    <value>Без точки:</value>
+  </data>
+  <data name="Not Configured" xml:space="preserve">
+    <value>Не настроено</value>
+  </data>
+  <data name="On any machine already logged into Happier CLI, print your credential file and paste the entire JSON into Happier_AccessKeyJson:" xml:space="preserve">
+    <value>На любом компьютере, где уже выполнен вход в Happier CLI, выведите файл учётных данных и вставьте весь JSON в Happier_AccessKeyJson:</value>
+  </data>
+  <data name="One-Tap Reply Chips &amp; Windowing" xml:space="preserve">
+    <value>Однонажатийные чипы ответа и оконное отображение</value>
+  </data>
+  <data name="Open Global Settings" xml:space="preserve">
+    <value>Открыть глобальные настройки</value>
+  </data>
   <data name="Open LightHappier Console" xml:space="preserve">
     <value>Открыть консоль LightHappier</value>
   </data>
+  <data name="Open the root console (/) in iOS Safari or Android Chrome and tap Add to Home Screen for full-screen standalone mode, live unread badges, and adaptive wake-up sync:" xml:space="preserve">
+    <value>Откройте корневую консоль (/) в iOS Safari или Android Chrome и нажмите «Добавить на главный экран» для полноэкранного автономного режима, живых значков непрочитанных и адаптивной синхронизации пробуждения:</value>
+  </data>
   <data name="OpenID Connect Integration" xml:space="preserve">
     <value>Интеграция OpenID Connect</value>
+  </data>
+  <data name="Optimal" xml:space="preserve">
+    <value>Оптимально</value>
+  </data>
+  <data name="Optimal: multi-megabyte agentState streams stay on internal loopback/LAN with zero WAN bandwidth overhead." xml:space="preserve">
+    <value>Оптимально: потоки agentState размером в несколько мегабайт остаются на внутреннем loopback/LAN с нулевой нагрузкой на канал WAN.</value>
+  </data>
+  <data name="Paste the JSON content of ~/.happier/access.key into Happier_AccessKeyJson to connect your Happier session pool." xml:space="preserve">
+    <value>Вставьте JSON-содержимое файла ~/.happier/access.key в Happier_AccessKeyJson, чтобы подключить пул сессий Happier.</value>
+  </data>
+  <data name="Pending" xml:space="preserve">
+    <value>В ожидании</value>
+  </data>
+  <data name="Permission Missing" xml:space="preserve">
+    <value>Недостаточно прав</value>
+  </data>
+  <data name="Pick target workstation/container &amp; auto-completed workspace path" xml:space="preserve">
+    <value>Выберите целевой рабочий станок/контейнер и автозаполненный путь рабочей области</value>
+  </data>
+  <data name="Pin/unpin or E2EE-rename sessions from the ··· menu" xml:space="preserve">
+    <value>Закрепить/открепить или переименовать сессии с E2EE-шифрованием из меню ···</value>
+  </data>
+  <data name="Pinned, Active, and Inactive groups stay synchronized with full Happier clients:" xml:space="preserve">
+    <value>Группы «Закреплённые», «Активные» и «Неактивные» остаются синхронизированными с полными клиентами Happier:</value>
+  </data>
+  <data name="Point to Local Relay" xml:space="preserve">
+    <value>Указать локальный ретранслятор</value>
+  </data>
+  <data name="Public / Cellular Link" xml:space="preserve">
+    <value>Публичное / мобильное соединение</value>
   </data>
   <data name="Quick Actions" xml:space="preserve">
     <value>Быстрые действия</value>
@@ -147,17 +333,35 @@
   <data name="Read the document" xml:space="preserve">
     <value>Прочитать документацию</value>
   </data>
+  <data name="Ready" xml:space="preserve">
+    <value>Готово</value>
+  </data>
+  <data name="Ready to unwrap session metadata &amp; recent messages server-side and encrypt outgoing replies (stored encrypted via DataProtection)." xml:space="preserve">
+    <value>Готово к расшифровке метаданных сессии и последних сообщений на стороне сервера и шифрованию исходящих ответов (хранятся в зашифрованном виде с помощью DataProtection).</value>
+  </data>
+  <data name="Recommended Docker Co-Location Example (docker-compose.yml)" xml:space="preserve">
+    <value>Рекомендуемый пример совместного размещения Docker (docker-compose.yml)</value>
+  </data>
   <data name="Responsive Design" xml:space="preserve">
     <value>Адаптивный дизайн</value>
   </data>
   <data name="Robust Integration Testing" xml:space="preserve">
     <value>Надежное интеграционное тестирование</value>
   </data>
+  <data name="Run tests first" xml:space="preserve">
+    <value>Сначала запустить тесты</value>
+  </data>
   <data name="Scheduled Task Management" xml:space="preserve">
     <value>Планирование задач</value>
   </data>
   <data name="Seamlessly integrate with any OpenID Connect provider, with automatic role synchronization." xml:space="preserve">
     <value>Беспрепятственная интеграция с любым провайдером OpenID Connect с автоматической синхронизацией ролей.</value>
+  </data>
+  <data name="Set Happier__ServerUrl via environment variable (or Happier_ServerUrl in Global Settings) to your internal relay address:" xml:space="preserve">
+    <value>Задайте Happier__ServerUrl через переменную окружения (или Happier_ServerUrl в глобальных настройках) как адрес вашего внутреннего ретранслятора:</value>
+  </data>
+  <data name="Sign in" xml:space="preserve">
+    <value>Войти</value>
   </data>
   <data name="Smart Configuration Overrides" xml:space="preserve">
     <value>Умные переопределения конфигурации</value>
@@ -168,11 +372,29 @@
   <data name="Smart dark mode that automatically adapts to the user&apos;s system settings." xml:space="preserve">
     <value>Умный тёмный режим, который автоматически подстраивается под системные настройки пользователя.</value>
   </data>
+  <data name="Spawn &amp; Manage Remotely" xml:space="preserve">
+    <value>Запуск и управление удалённо</value>
+  </data>
+  <data name="Spawn defaults:" xml:space="preserve">
+    <value>Параметры по умолчанию запуска:</value>
+  </data>
   <data name="Start a new project" xml:space="preserve">
     <value>Начать новый проект</value>
   </data>
+  <data name="Streaming Deserializer" xml:space="preserve">
+    <value>Потоковый десериализатор</value>
+  </data>
   <data name="Supports both environment variables and database-backed settings, with automatic priority given to environment variables for seamless overrides." xml:space="preserve">
     <value>Поддерживает как переменные среды, так и настройки, хранящиеся в базе данных, при этом переменные среды автоматически получают приоритет для бесшовного переопределения.</value>
+  </data>
+  <data name="Switch between the last 8 / 12 / 25 / 40 messages on demand and track cumulative session bytes in the topbar KB badge." xml:space="preserve">
+    <value>Переключайтесь между последними 8 / 12 / 25 / 40 сообщениями по запросу и отслеживайте накопленный объём данных сессии в значке КБ на верхней панели.</value>
+  </data>
+  <data name="TalkWithHappier permission required:" xml:space="preserve">
+    <value>Требуется разрешение TalkWithHappier:</value>
+  </data>
+  <data name="Tap + New in the / console to wake any online Happier daemon machine over encrypted Socket.IO machine RPC:" xml:space="preserve">
+    <value>Нажмите + New в консоли /, чтобы разбудить любой онлайн-демон-машина Happier через зашифрованный RPC по Socket.IO:</value>
   </data>
   <data name="The navigation bar automatically adjusts based on user roles and permissions." xml:space="preserve">
     <value>Панель навигации автоматически адаптируется в зависимости от ролей и разрешений пользователя.</value>
@@ -180,11 +402,62 @@
   <data name="This is a template project, where we start the voyager..." xml:space="preserve">
     <value>Это шаблонный проект, с которого мы начинаем наше путешествие...</value>
   </data>
+  <data name="Tip: if LightHappier runs on the same host as happier-server, point Happier_ServerUrl to http://happier:3005 or http://127.0.0.1:3005 to avoid external traffic." xml:space="preserve">
+    <value>Совет: если LightHappier запущен на том же хосте, что и happier-server, укажите для Happier_ServerUrl значение http://happier:3005 или http://127.0.0.1:3005, чтобы избежать внешнего трафика.</value>
+  </data>
+  <data name="Trailing option blocks render as touch-friendly pills so you can approve plans or pick options on mobile with one tap:" xml:space="preserve">
+    <value>Блоки опций в конце отображаются в виде удобных для нажатия кнопок, чтобы вы могли одобрить планы или выбрать опции на мобильном устройстве одним касанием:</value>
+  </data>
+  <data name="Two-Way Attention Dots" xml:space="preserve">
+    <value>Двусторонние индикаторы внимания</value>
+  </data>
+  <data name="Ultra-Light E2EE Console · ~2 KB / refresh" xml:space="preserve">
+    <value>Сверхлёгкая E2EE-консоль · ~2 КБ / обновление</value>
+  </data>
+  <data name="Upstream Relay Link" xml:space="preserve">
+    <value>Связь с вышестоящим ретранслятором</value>
+  </data>
+  <data name="Visible only to signed-in authorized users" xml:space="preserve">
+    <value>Видно только авторизованным пользователям</value>
+  </data>
+  <data name="WAN URL" xml:space="preserve">
+    <value>WAN URL</value>
+  </data>
   <data name="Welcome" xml:space="preserve">
     <value>Добро пожаловать</value>
   </data>
+  <data name="When LightHappier connects to http://happier:3005 on the same Docker bridge, the 30 MB stream completes in ~30 ms locally and never touches your public NIC." xml:space="preserve">
+    <value>Когда LightHappier подключается к http://happier:3005 на том же Docker-мосте, поток в 30 МБ завершается локально примерно за 30 мс и никогда не затрагивает вашу публичную сетевую карту.</value>
+  </data>
+  <data name="Why Co-Location Makes It Blazingly Fast" xml:space="preserve">
+    <value>Почему совместное размещение обеспечивает сверхбыструю работу</value>
+  </data>
+  <data name="Why LightHappier should always sit right next to happier-server (:3005) on the same host or Docker network" xml:space="preserve">
+    <value>Почему LightHappier должен всегда располагаться рядом с happier-server (:3005) на том же хосте или в той же сети Docker</value>
+  </data>
   <data name="Why use the Aiursoft Template?" xml:space="preserve">
     <value>Зачем использовать шаблон Aiursoft?</value>
+  </data>
+  <data name="Your account can view, reply to, rename, pin, and spawn sessions at /." xml:space="preserve">
+    <value>Ваша учётная запись может просматривать, отвечать, переименовывать, закреплять и создавать сессии в /.</value>
+  </data>
+  <data name="Your account is signed in, but needs an administrator to grant the TalkWithHappier permission to your role before opening the / console." xml:space="preserve">
+    <value>Ваша учетная запись авторизована, но для открытия консоли / администратор должен предоставить вашему ролю разрешение TalkWithHappier.</value>
+  </data>
+  <data name="initial UI" xml:space="preserve">
+    <value>первичный UI</value>
+  </data>
+  <data name="local" xml:space="preserve">
+    <value>локальный</value>
+  </data>
+  <data name="refresh" xml:space="preserve">
+    <value>обновление</value>
+  </data>
+  <data name="skipped" xml:space="preserve">
+    <value>пропущено</value>
+  </data>
+  <data name="~30 MB internal relay fetch finishes in ~30 ms on Docker bridge with 0 WAN cost." xml:space="preserve">
+    <value>~30 МБ внутренней передачи через ретранслятор завершается за ~30 мс на мосте Docker с нулевыми затратами на WAN.</value>
   </data>
 
 </root>
