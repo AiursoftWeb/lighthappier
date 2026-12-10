@@ -18,8 +18,26 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-  <data name="Admin Console" xml:space="preserve">
+      <data name="Admin Console" xml:space="preserve">
     <value>Administracijska konzola</value>
+  </data>
+  <data name="Archive session" xml:space="preserve">
+    <value>Arhiviraj sesiju</value>
+  </data>
+  <data name="Backend" xml:space="preserve">
+    <value>Backend</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>Kopiraj</value>
+  </data>
+  <data name="Directory" xml:space="preserve">
+    <value>Direktorij</value>
+  </data>
+  <data name="Font size" xml:space="preserve">
+    <value>Veličina fonta</value>
+  </data>
+  <data name="Large" xml:space="preserve">
+    <value>Veliko</value>
   </data>
   <data name="Machine" xml:space="preserve">
     <value>Računalo</value>
@@ -27,11 +45,20 @@
   <data name="Mark as unread" xml:space="preserve">
     <value>Označi kao nepročitano</value>
   </data>
+  <data name="Medium" xml:space="preserve">
+    <value>Srednje</value>
+  </data>
+  <data name="Model" xml:space="preserve">
+    <value>Model</value>
+  </data>
   <data name="Number of recent messages" xml:space="preserve">
     <value>Broj nedavnih poruka</value>
   </data>
   <data name="Pin session" xml:space="preserve">
     <value>Pripni sesiju</value>
+  </data>
+  <data name="Recent messages" xml:space="preserve">
+    <value>Nedavne poruke</value>
   </data>
   <data name="Refresh messages" xml:space="preserve">
     <value>Osvježi poruke</value>
@@ -39,14 +66,35 @@
   <data name="Rename session" xml:space="preserve">
     <value>Preimenuj sesiju</value>
   </data>
+  <data name="Session ID" xml:space="preserve">
+    <value>ID sesije</value>
+  </data>
+  <data name="Session details" xml:space="preserve">
+    <value>Detalji sesije</value>
+  </data>
   <data name="Sign out" xml:space="preserve">
     <value>Odjava</value>
+  </data>
+  <data name="Small" xml:space="preserve">
+    <value>Malo</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Tab Traffic" xml:space="preserve">
+    <value>Promet na kartici</value>
   </data>
   <data name="Toggle theme" xml:space="preserve">
     <value>Promijeni temu</value>
   </data>
   <data name="Total API payload transferred in this tab" xml:space="preserve">
     <value>Ukupni API opterećenje preneseno u ovom tabu</value>
+  </data>
+  <data name="Very large" xml:space="preserve">
+    <value>Velo veliko</value>
+  </data>
+  <data name="Very small" xml:space="preserve">
+    <value>Vrlo malo</value>
   </data>
 
 </root>

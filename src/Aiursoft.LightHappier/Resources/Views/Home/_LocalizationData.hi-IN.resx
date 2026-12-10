@@ -21,17 +21,68 @@
       <data name="Active" xml:space="preserve">
     <value>सक्रिय</value>
   </data>
+  <data name="Allow for session" xml:space="preserve">
+    <value>सत्र के लिए अनुमति दें</value>
+  </data>
+  <data name="Apply" xml:space="preserve">
+    <value>लागू करें</value>
+  </data>
+  <data name="Applying on runner" xml:space="preserve">
+    <value>रनर पर लागू हो रहा है...</value>
+  </data>
+  <data name="Approval required" xml:space="preserve">
+    <value>अनुमोदन आवश्यक है</value>
+  </data>
+  <data name="Approve" xml:space="preserve">
+    <value>स्वीकृत करें</value>
+  </data>
+  <data name="Archive session" xml:space="preserve">
+    <value>सत्र संग्रहीत करें</value>
+  </data>
+  <data name="Archived" xml:space="preserve">
+    <value>संग्रहीत</value>
+  </data>
+  <data name="Attach images (paste, drop, or pick)" xml:space="preserve">
+    <value>छवियाँ जोड़ें (पेस्ट करें, ड्रॉप करें, या चुनें)</value>
+  </data>
+  <data name="Copied" xml:space="preserve">
+    <value>कॉपी किया गया</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>कॉपी</value>
+  </data>
   <data name="Create Session" xml:space="preserve">
     <value>सत्र बनाएं</value>
   </data>
+  <data name="Custom model..." xml:space="preserve">
+    <value>कस्टम मॉडल...</value>
+  </data>
+  <data name="Default" xml:space="preserve">
+    <value>डिफ़ॉल्ट</value>
+  </data>
+  <data name="Deny" xml:space="preserve">
+    <value>अस्वीकार करें</value>
+  </data>
+  <data name="Dismiss" xml:space="preserve">
+    <value>खारिज करें</value>
+  </data>
+  <data name="Each image must be 10 MB or smaller." xml:space="preserve">
+    <value>प्रत्येक इमेज 10 MB या उससे छोटी होनी चाहिए।</value>
+  </data>
   <data name="Failed" xml:space="preserve">
     <value>विफल</value>
+  </data>
+  <data name="Hide archived sessions" xml:space="preserve">
+    <value>अर्काइव्ड सत्र छिपाएं</value>
   </data>
   <data name="Idle" xml:space="preserve">
     <value>निष्क्रिय</value>
   </data>
   <data name="Inactive" xml:space="preserve">
     <value>निष्क्रिय</value>
+  </data>
+  <data name="Loading preview..." xml:space="preserve">
+    <value>पूर्वावलोकन लोड हो रहा है...</value>
   </data>
   <data name="Mark as read" xml:space="preserve">
     <value>पढ़ा हुआ चिह्नित करें</value>
@@ -51,17 +102,32 @@
   <data name="No sessions found." xml:space="preserve">
     <value>कोई सत्र नहीं मिला।</value>
   </data>
+  <data name="Offline — waiting for connection" xml:space="preserve">
+    <value>ऑफ़लाइन — कनेक्शन के लिए प्रतीक्षा कर रहा है</value>
+  </data>
+  <data name="Only PNG, JPEG, WebP, and GIF images are supported." xml:space="preserve">
+    <value>केवल PNG, JPEG, WebP और GIF छवियाँ समर्थित हैं।</value>
+  </data>
+  <data name="Permission required" xml:space="preserve">
+    <value>अनुमति आवश्यक है</value>
+  </data>
   <data name="Pin session" xml:space="preserve">
     <value>सत्र पिन करें</value>
   </data>
   <data name="Pinned" xml:space="preserve">
     <value>पिन्ड</value>
   </data>
+  <data name="Question from agent" xml:space="preserve">
+    <value>एजेंट से प्रश्न</value>
+  </data>
   <data name="Queued" xml:space="preserve">
     <value>कतार में</value>
   </data>
   <data name="Ready for review" xml:space="preserve">
     <value>समीक्षा के लिए तैयार</value>
+  </data>
+  <data name="Remove image" xml:space="preserve">
+    <value>छवि हटाएँ</value>
   </data>
   <data name="Rename session" xml:space="preserve">
     <value>सत्र का नाम बदलें</value>
@@ -72,14 +138,41 @@
   <data name="Saving..." xml:space="preserve">
     <value>सहेजा जा रहा है...</value>
   </data>
+  <data name="Select or enter an answer first." xml:space="preserve">
+    <value>पहले कोई उत्तर चुनें या दर्ज करें।</value>
+  </data>
   <data name="Sending..." xml:space="preserve">
     <value>भेज रहे हैं...</value>
   </data>
   <data name="Session actions" xml:space="preserve">
     <value>सत्र क्रियाएँ</value>
   </data>
+  <data name="Show archived sessions" xml:space="preserve">
+    <value>अर्काइव्ड सत्र दिखाएँ</value>
+  </data>
   <data name="Spawning..." xml:space="preserve">
     <value>उत्पन्न हो रहा है...</value>
+  </data>
+  <data name="Stop" xml:space="preserve">
+    <value>रोकें</value>
+  </data>
+  <data name="Stopping..." xml:space="preserve">
+    <value>रोका जा रहा है...</value>
+  </data>
+  <data name="Submit answer" xml:space="preserve">
+    <value>उत्तर सबमिट करें</value>
+  </data>
+  <data name="Submitting..." xml:space="preserve">
+    <value>जमा हो रहा है...</value>
+  </data>
+  <data name="Switch runtime model" xml:space="preserve">
+    <value>रनटाइम मॉडल बदलें</value>
+  </data>
+  <data name="Switching..." xml:space="preserve">
+    <value>स्विचिंग...</value>
+  </data>
+  <data name="Tap to preview" xml:space="preserve">
+    <value>पूर्वावलोकन के लिए टैप करें</value>
   </data>
   <data name="Tools" xml:space="preserve">
     <value>उपकरण</value>
@@ -87,11 +180,26 @@
   <data name="Total API payload transferred in this tab" xml:space="preserve">
     <value>इस टैब में स्थानांतरित कुल API पेडलॉड</value>
   </data>
+  <data name="Type a custom answer..." xml:space="preserve">
+    <value>कस्टम उत्तर टाइप करें...</value>
+  </data>
+  <data name="Unarchive session" xml:space="preserve">
+    <value>सत्र को अनआर्काइव करें</value>
+  </data>
   <data name="Unpin session" xml:space="preserve">
     <value>सत्र अनपिन करें</value>
   </data>
+  <data name="Uploading images..." xml:space="preserve">
+    <value>छवियाँ अपलोड हो रही हैं...</value>
+  </data>
+  <data name="Use backend default model" xml:space="preserve">
+    <value>बैकएंड डिफ़ॉल्ट मॉडल का उपयोग करें</value>
+  </data>
   <data name="Working" xml:space="preserve">
     <value>कार्य कर रहा है</value>
+  </data>
+  <data name="You can attach up to 6 images per message." xml:space="preserve">
+    <value>आप प्रति संदेश अधिकतम 6 चित्र जोड़ सकते हैं।</value>
   </data>
 
 </root>

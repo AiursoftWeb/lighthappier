@@ -21,6 +21,15 @@
       <data name="&quot;Fire-and-forget&quot; support for long-running tasks (like emails or AI), featuring a GUI for queue management, parallel processing, and cancellation." xml:space="preserve">
     <value>Dukungan &quot;fire-and-forget&quot; untuk tugas berjalan lama (seperti email atau AI), dilengkapi antarmuka GUI untuk manajemen antrian, pemrosesan paralel, dan pembatalan.</value>
   </data>
+  <data name="1. Optimal Deployment Topology &amp; Link Bandwidth" xml:space="preserve">
+    <value>1. Topologi Penempatan Optimal &amp; Lebar Pita Tautan</value>
+  </data>
+  <data name="2. Three-Step Configuration Checklist" xml:space="preserve">
+    <value>2. Daftar Periksa Konfigurasi Tiga Langkah</value>
+  </data>
+  <data name="3. How to Get the Best Daily Experience" xml:space="preserve">
+    <value>3. Cara Mendapatkan Pengalaman Harian Terbaik</value>
+  </data>
   <data name="A built-in Role-Based Access Control (RBAC) system for fine-grained permission management." xml:space="preserve">
     <value>Sistem Role-Based Access Control (RBAC) bawaan untuk manajemen izin yang terperinci.</value>
   </data>
@@ -39,8 +48,26 @@
   <data name="AI-Powered Translations" xml:space="preserve">
     <value>Terjemahan Berbasis AI</value>
   </data>
+  <data name="Agent is actively thinking" xml:space="preserve">
+    <value>Agen sedang berpikir secara aktif</value>
+  </data>
   <data name="All dependencies are automatically registered and always available via constructor injection." xml:space="preserve">
     <value>Semua dependensi terdaftar secara otomatis dan selalu tersedia melalui constructor injection.</value>
+  </data>
+  <data name="All users granted TalkWithHappier share the configured Happier session pool equally. Assign it to your trusted OIDC or local role, and set spawn defaults:" xml:space="preserve">
+    <value>Semua pengguna yang diberikan TalkWithHappier berbagi pool sesi Happier yang dikonfigurasi secara merata. Tetapkan ke peran OIDC atau lokal Anda yang tepercaya, dan atur nilai bawaan spawn:</value>
+  </data>
+  <data name="Amber dot:" xml:space="preserve">
+    <value>Titik kuning:</value>
+  </data>
+  <data name="Approve &amp; submit MR" xml:space="preserve">
+    <value>Setujui &amp; kirim MR</value>
+  </data>
+  <data name="Assign Role" xml:space="preserve">
+    <value>Tugaskan Peran</value>
+  </data>
+  <data name="Authorized" xml:space="preserve">
+    <value>Terotorisasi</value>
   </data>
   <data name="Automatic Dark Mode" xml:space="preserve">
     <value>Mode Gelap Otomatis</value>
@@ -57,11 +84,26 @@
   <data name="Automatic, AI-driven translation into 28 languages." xml:space="preserve">
     <value>Terjemahan otomatis, didorong oleh AI ke dalam 28 bahasa.</value>
   </data>
+  <data name="Awaiting permission / input" xml:space="preserve">
+    <value>Menunggu izin / masukan</value>
+  </data>
   <data name="Background Job Processing" xml:space="preserve">
     <value>Pemrosesan Tugas Latar Belakang</value>
   </data>
+  <data name="Blue spinner:" xml:space="preserve">
+    <value>Spinner biru:</value>
+  </data>
   <data name="Built-in User Management" xml:space="preserve">
     <value>Manajemen Pengguna Bawaan</value>
+  </data>
+  <data name="Choose Antigravity, Codex, Claude Code, Gemini CLI, or OpenCode" xml:space="preserve">
+    <value>Pilih Antigravity, Codex, Claude Code, Gemini CLI, atau OpenCode</value>
+  </data>
+  <data name="Co-Located Loopback Bus" xml:space="preserve">
+    <value>Bus Loopback Ko-lokasi</value>
+  </data>
+  <data name="Co-locate LightHappier next to your Happier server so ~30 MB E2EE agentState payloads stay on 10+ Gbps local loopback while mobile and FRP browsers transfer only ~2 KB per refresh." xml:space="preserve">
+    <value>Tempatkan LightHappier di sebelah server Happier Anda agar payload agentState E2EE berukuran ~30 MB tetap berada di loopback lokal 10+ Gbps, sementara browser mobile dan FRP hanya mentransfer ~2 KB per penyegaran.</value>
   </data>
   <data name="Comes with Docker support for simplified and consistent deployments." xml:space="preserve">
     <value>Datang dengan dukungan Docker untuk penyebaran yang disederhanakan dan konsisten.</value>
@@ -72,8 +114,32 @@
   <data name="Comprehensive Documentation" xml:space="preserve">
     <value>Dokumentasi Komprehensif</value>
   </data>
+  <data name="Configure Now" xml:space="preserve">
+    <value>Konfigurasi Sekarang</value>
+  </data>
+  <data name="Configure via Global Settings UI (persisted in SQLite/MySQL) or environment variables with double underscores (__)." xml:space="preserve">
+    <value>Konfigurasi melalui UI Pengaturan Global (disimpan di SQLite/MySQL) atau variabel lingkungan dengan garis bawah ganda (__).</value>
+  </data>
+  <data name="Configured" xml:space="preserve">
+    <value>Terkonfigurasi</value>
+  </data>
   <data name="Consistency Validation" xml:space="preserve">
     <value>Validasi Konsistensi</value>
+  </data>
+  <data name="Console Access &amp; Defaults" xml:space="preserve">
+    <value>Akses Konsol &amp; Nilai Bawaan</value>
+  </data>
+  <data name="Console Frontend Shell" xml:space="preserve">
+    <value>Cangkang Frontend Konsol</value>
+  </data>
+  <data name="Daily Console Entry:" xml:space="preserve">
+    <value>Entri Konsol Harian:</value>
+  </data>
+  <data name="Decrypted titles/paths are cached by (sessionId, metadataVersion), and inactive tabs short-circuit via afterSeq delta checks." xml:space="preserve">
+    <value>Judul/jalur yang telah didekripsi di-cache berdasarkan (sessionId, metadataVersion), dan tab yang tidak aktif memotong jalur melalui pemeriksaan delta afterSeq.</value>
+  </data>
+  <data name="Designed specifically for checking and steering long-running AI agents from phones, tablets, high-speed rail, or FRP tunnels." xml:space="preserve">
+    <value>Dirancang khusus untuk memeriksa dan mengarahkan agen AI yang berjalan lama dari ponsel, tablet, kereta cepat, atau terowongan FRP.</value>
   </data>
   <data name="Develop exclusively in UTC while the system automatically converts and displays dates in the user&apos;s local time zone." xml:space="preserve">
     <value>Kembangkan secara eksklusif dalam UTC sementara sistem secara otomatis mengonversi dan menampilkan tanggal dalam zona waktu lokal pengguna.</value>
@@ -84,8 +150,17 @@
   <data name="Dockerized for Easy Deployment" xml:space="preserve">
     <value>Dockerized untuk Deploi yang Mudah</value>
   </data>
+  <data name="Down from ~30 MB on native clients (under 5 Kbps idle polling over 4G/5G or FRP)." xml:space="preserve">
+    <value>Turun dari ~30 MB pada klien native (di bawah 5 Kbps polling idle melalui 4G/5G atau FRP).</value>
+  </data>
   <data name="Dynamic Navigation Bar" xml:space="preserve">
     <value>Bilah Navigasi Dinamis</value>
+  </data>
+  <data name="E2EE access.key Material" xml:space="preserve">
+    <value>Materi access.key E2EE</value>
+  </data>
+  <data name="E2EE ciphertext cannot be compressed by Caddy/Nginx:" xml:space="preserve">
+    <value>Kteksandi E2EE tidak dapat dikompresi oleh Caddy/Nginx:</value>
   </data>
   <data name="Easily switch between database providers, including SQLite, MySQL, SQL Server, and an in-memory database for testing." xml:space="preserve">
     <value>Dengan mudah beralih antar penyedia basis data, termasuk SQLite, MySQL, SQL Server, dan basis data dalam memori untuk pengujian.</value>
@@ -96,32 +171,95 @@
   <data name="Effortlessly write integration tests using in-memory databases, temporary file systems, built-in mocking, and real-world HTTP request simulation." xml:space="preserve">
     <value>Tulis uji integrasi dengan mudah menggunakan basis data dalam memori, sistem file sementara, mocking bawaan, dan simulasi permintaan HTTP dunia nyata.</value>
   </data>
+  <data name="Encrypted at rest via ASP.NET Core DataProtection." xml:space="preserve">
+    <value>Terkunci saat diam melalui ASP.NET Core DataProtection.</value>
+  </data>
+  <data name="External WAN URL" xml:space="preserve">
+    <value>URL WAN Eksternal</value>
+  </data>
   <data name="Features a built-in file management system with automatic avatar compression and privacy protection." xml:space="preserve">
     <value>Memiliki sistem manajemen file bawaan dengan kompresi avatar otomatis dan perlindungan privasi.</value>
   </data>
   <data name="Features a built-in file management system with automatic avatar compression." xml:space="preserve">
     <value>Fitur sistem manajemen file bawaan dengan kompresi avatar otomatis.</value>
   </data>
+  <data name="Finished &amp; unread (auto-clears)" xml:space="preserve">
+    <value>Selesai &amp; belum dibaca (dihapus otomatis)</value>
+  </data>
   <data name="Global Settings" xml:space="preserve">
     <value>Pengaturan Global</value>
+  </data>
+  <data name="Go to / Console Now" xml:space="preserve">
+    <value>Buka / Konsol Sekarang</value>
+  </data>
+  <data name="Golden Rule: Co-locate on Same Host" xml:space="preserve">
+    <value>Aturan Emas: Tempatkan di Host yang Sama</value>
+  </data>
+  <data name="Grant Role &amp; Tune Defaults" xml:space="preserve">
+    <value>Beri Peran &amp; Sesuaikan Default</value>
+  </data>
+  <data name="Grant TalkWithHappier to your role in Administration → Roles to unlock the / console." xml:space="preserve">
+    <value>Beri izin TalkWithHappier ke peran Anda di Administration → Roles untuk membuka kunci konsol /.</value>
+  </data>
+  <data name="Green dot:" xml:space="preserve">
+    <value>Titik hijau:</value>
+  </data>
+  <data name="Handcrafted Vanilla HTML/CSS/JS with on-demand GFM Markdown &amp; dual-theme highlight.js." xml:space="preserve">
+    <value>HTML/CSS/JS Vanilla buatan tangan dengan GFM Markdown sesuai permintaan &amp; highlight.js bertema ganda.</value>
   </data>
   <data name="Handle recurring jobs like cleanup and synchronization with a comprehensive GUI for monitoring execution history and logs." xml:space="preserve">
     <value>Kelola pekerjaan berulang seperti pembersihan dan sinkronisasi dengan antarmuka grafis komprehensif untuk memantau riwayat eksekusi dan log.</value>
   </data>
+  <data name="Happier&apos;s /v2/sessions endpoint returns high-entropy encrypted agentState (~29–37 MB) on every poll, bypassing Brotli/Gzip and saturating under 1 MB/s cellular or FRP links." xml:space="preserve">
+    <value>Endpoint /v2/sessions dari Happier mengembalikan agentState terenkripsi dengan entropi tinggi (~29–37 MB) pada setiap poll, melewati Brotli/Gzip dan jenuh pada tautan seluler atau FRP di bawah 1 MB/dtk.</value>
+  </data>
   <data name="Hello World!" xml:space="preserve">
     <value>Halo Dunia!</value>
+  </data>
+  <data name="Idle &amp; already reviewed" xml:space="preserve">
+    <value>Nonaktif &amp; sudah ditinjau</value>
+  </data>
+  <data name="Import access.key JSON" xml:space="preserve">
+    <value>Impor JSON access.key</value>
   </data>
   <data name="Includes extensive documentation and practical examples to get you started quickly." xml:space="preserve">
     <value>Mencakup dokumentasi yang luas dan contoh-contoh praktis untuk memudahkan Anda memulai dengan cepat.</value>
   </data>
+  <data name="Install / as Standalone PWA" xml:space="preserve">
+    <value>Instal / sebagai PWA Standalone</value>
+  </data>
   <data name="Integrated File Management" xml:space="preserve">
     <value>Manajemen File Terintegrasi</value>
+  </data>
+  <data name="JsonTextReader discards multi-MB agentState ciphertext blobs in-stream without buffering." xml:space="preserve">
+    <value>JsonTextReader membuang blob ciphertext agentState ber-ukuran beberapa MB secara in-stream tanpa buffering.</value>
+  </data>
+  <data name="Keep the 30 MB pipe inside kernel memory:" xml:space="preserve">
+    <value>Jaga pipa 30 MB tetap di dalam memori kernel:</value>
+  </data>
+  <data name="Launch Console" xml:space="preserve">
+    <value>Luncurkan Konsol</value>
   </data>
   <data name="LightHappier Administration" xml:space="preserve">
     <value>Administrasi LightHappier</value>
   </data>
+  <data name="LightHappier deployment topology and link bandwidth diagram" xml:space="preserve">
+    <value>Diagram topologi deployment dan pita lebar tautan LightHappier</value>
+  </data>
+  <data name="Live Instance Readiness Check" xml:space="preserve">
+    <value>Pemeriksaan Kesiapan Instans Langsung</value>
+  </data>
+  <data name="Local / Co-located" xml:space="preserve">
+    <value>Lokal / Ko-lokasi</value>
+  </data>
+  <data name="Manage Roles" xml:space="preserve">
+    <value>Kelola Peran</value>
+  </data>
   <data name="Manage users, roles, OIDC permissions, and upstream Happier connection settings." xml:space="preserve">
     <value>Kelola pengguna, peran, izin OIDC, dan pengaturan koneksi upstream Happier.</value>
+  </data>
+  <data name="Metadata &amp; delta caching:" xml:space="preserve">
+    <value>Penyimpanan sementara metadata &amp; delta:</value>
   </data>
   <data name="Models are validated on both client and server sides based on data annotations." xml:space="preserve">
     <value>Model divalidasi di sisi klien dan server berdasarkan anotasi data.</value>
@@ -132,11 +270,59 @@
   <data name="Multiple Database Support" xml:space="preserve">
     <value>Dukungan Banyak Basis Data</value>
   </data>
+  <data name="No dot:" xml:space="preserve">
+    <value>Tanpa titik:</value>
+  </data>
+  <data name="Not Configured" xml:space="preserve">
+    <value>Belum dikonfigurasi</value>
+  </data>
+  <data name="On any machine already logged into Happier CLI, print your credential file and paste the entire JSON into Happier_AccessKeyJson:" xml:space="preserve">
+    <value>Pada mesin apa pun yang sudah masuk ke Happier CLI, tampilkan file kredensial Anda dan tempel seluruh JSON ke Happier_AccessKeyJson:</value>
+  </data>
+  <data name="One-Tap Reply Chips &amp; Windowing" xml:space="preserve">
+    <value>Chip Balasan Satu Ketuk &amp; Jendela</value>
+  </data>
+  <data name="Open Global Settings" xml:space="preserve">
+    <value>Buka Pengaturan Global</value>
+  </data>
   <data name="Open LightHappier Console" xml:space="preserve">
     <value>Buka Konsol LightHappier</value>
   </data>
+  <data name="Open the root console (/) in iOS Safari or Android Chrome and tap Add to Home Screen for full-screen standalone mode, live unread badges, and adaptive wake-up sync:" xml:space="preserve">
+    <value>Buka konsol root (/) di iOS Safari atau Android Chrome dan ketuk Tambahkan ke Layar Beranda untuk mode standalone layar penuh, lencana tidak terbaca langsung, dan sinkronisasi bangun adaptif:</value>
+  </data>
   <data name="OpenID Connect Integration" xml:space="preserve">
     <value>Integrasi OpenID Connect</value>
+  </data>
+  <data name="Optimal" xml:space="preserve">
+    <value>Optimal</value>
+  </data>
+  <data name="Optimal: multi-megabyte agentState streams stay on internal loopback/LAN with zero WAN bandwidth overhead." xml:space="preserve">
+    <value>Optimal: stream agentState bermulti-megabit tetap berada di loopback/LAN internal dengan overhead bandwidth WAN nol.</value>
+  </data>
+  <data name="Paste the JSON content of ~/.happier/access.key into Happier_AccessKeyJson to connect your Happier session pool." xml:space="preserve">
+    <value>Tempelkan konten JSON dari ~/.happier/access.key ke Happier_AccessKeyJson untuk menghubungkan pool sesi Happier Anda.</value>
+  </data>
+  <data name="Pending" xml:space="preserve">
+    <value>Menunggu</value>
+  </data>
+  <data name="Permission Missing" xml:space="preserve">
+    <value>Izin Hilang</value>
+  </data>
+  <data name="Pick target workstation/container &amp; auto-completed workspace path" xml:space="preserve">
+    <value>Pilih workstation/kontainer target &amp; jalur workspace yang selesai secara otomatis</value>
+  </data>
+  <data name="Pin/unpin or E2EE-rename sessions from the ··· menu" xml:space="preserve">
+    <value>Sematkan/lepas sematkan atau ubah nama sesi E2EE dari menu ···</value>
+  </data>
+  <data name="Pinned, Active, and Inactive groups stay synchronized with full Happier clients:" xml:space="preserve">
+    <value>Grup Pinned, Active, dan Inactive tetap tersinkronisasi dengan klien Happier penuh:</value>
+  </data>
+  <data name="Point to Local Relay" xml:space="preserve">
+    <value>Arahkan ke Relay Lokal</value>
+  </data>
+  <data name="Public / Cellular Link" xml:space="preserve">
+    <value>Tautan Publik / Seluler</value>
   </data>
   <data name="Quick Actions" xml:space="preserve">
     <value>Aksi Cepat</value>
@@ -147,17 +333,35 @@
   <data name="Read the document" xml:space="preserve">
     <value>Baca dokumen</value>
   </data>
+  <data name="Ready" xml:space="preserve">
+    <value>Siap</value>
+  </data>
+  <data name="Ready to unwrap session metadata &amp; recent messages server-side and encrypt outgoing replies (stored encrypted via DataProtection)." xml:space="preserve">
+    <value>Siap untuk membuka metadata sesi &amp; pesan terbaru di sisi server dan mengenkripsi balasan keluar (disimpan terenkripsi melalui DataProtection).</value>
+  </data>
+  <data name="Recommended Docker Co-Location Example (docker-compose.yml)" xml:space="preserve">
+    <value>Contoh Co-Location Docker yang Direkomendasikan (docker-compose.yml)</value>
+  </data>
   <data name="Responsive Design" xml:space="preserve">
     <value>Desain Responsif</value>
   </data>
   <data name="Robust Integration Testing" xml:space="preserve">
     <value>Pengujian Integrasi yang Kuat</value>
   </data>
+  <data name="Run tests first" xml:space="preserve">
+    <value>Jalankan tes terlebih dahulu</value>
+  </data>
   <data name="Scheduled Task Management" xml:space="preserve">
     <value>Manajemen Tugas yang Dijadwalkan</value>
   </data>
   <data name="Seamlessly integrate with any OpenID Connect provider, with automatic role synchronization." xml:space="preserve">
     <value>Terintegrasi dengan mulus bersama penyedia OpenID Connect apa pun, dengan sinkronisasi peran otomatis.</value>
+  </data>
+  <data name="Set Happier__ServerUrl via environment variable (or Happier_ServerUrl in Global Settings) to your internal relay address:" xml:space="preserve">
+    <value>Setel Happier__ServerUrl melalui variabel lingkungan (atau Happier_ServerUrl di Pengaturan Global) ke alamat relay internal Anda:</value>
+  </data>
+  <data name="Sign in" xml:space="preserve">
+    <value>Masuk</value>
   </data>
   <data name="Smart Configuration Overrides" xml:space="preserve">
     <value>Penggantian Konfigurasi Cerdas</value>
@@ -168,11 +372,29 @@
   <data name="Smart dark mode that automatically adapts to the user&apos;s system settings." xml:space="preserve">
     <value>Mode gelap yang cerdas yang secara otomatis menyesuaikan dengan pengaturan sistem pengguna.</value>
   </data>
+  <data name="Spawn &amp; Manage Remotely" xml:space="preserve">
+    <value>Buat &amp; Kelola Secara Jarak Jauh</value>
+  </data>
+  <data name="Spawn defaults:" xml:space="preserve">
+    <value>Nilai bawaan spawn:</value>
+  </data>
   <data name="Start a new project" xml:space="preserve">
     <value>Mulai proyek baru</value>
   </data>
+  <data name="Streaming Deserializer" xml:space="preserve">
+    <value>Deserializer Streaming</value>
+  </data>
   <data name="Supports both environment variables and database-backed settings, with automatic priority given to environment variables for seamless overrides." xml:space="preserve">
     <value>Mendukung variabel lingkungan dan pengaturan berbasis basis data, dengan prioritas otomatis diberikan kepada variabel lingkungan untuk override yang mulus.</value>
+  </data>
+  <data name="Switch between the last 8 / 12 / 25 / 40 messages on demand and track cumulative session bytes in the topbar KB badge." xml:space="preserve">
+    <value>Beralih antara 8 / 12 / 25 / 40 pesan terakhir sesuai permintaan dan lacak total byte sesi di lencana KB pada bilah atas.</value>
+  </data>
+  <data name="TalkWithHappier permission required:" xml:space="preserve">
+    <value>Izin TalkWithHappier diperlukan:</value>
+  </data>
+  <data name="Tap + New in the / console to wake any online Happier daemon machine over encrypted Socket.IO machine RPC:" xml:space="preserve">
+    <value>Ketuk + Baru di konsol / untuk membangunkan mesin daemon Happier online mana pun melalui RPC mesin Socket.IO terenkripsi:</value>
   </data>
   <data name="The navigation bar automatically adjusts based on user roles and permissions." xml:space="preserve">
     <value>Bilah navigasi secara otomatis menyesuaikan berdasarkan peran dan izin pengguna.</value>
@@ -180,11 +402,62 @@
   <data name="This is a template project, where we start the voyager..." xml:space="preserve">
     <value>Ini adalah proyek templat, di mana kita memulai perjalanan...</value>
   </data>
+  <data name="Tip: if LightHappier runs on the same host as happier-server, point Happier_ServerUrl to http://happier:3005 or http://127.0.0.1:3005 to avoid external traffic." xml:space="preserve">
+    <value>Tips: jika LightHappier berjalan di host yang sama dengan happier-server, arahkan Happier_ServerUrl ke http://happier:3005 atau http://127.0.0.1:3005 untuk menghindari lalu lintas eksternal.</value>
+  </data>
+  <data name="Trailing option blocks render as touch-friendly pills so you can approve plans or pick options on mobile with one tap:" xml:space="preserve">
+    <value>Blok opsi di akhir dirender sebagai pil yang ramah sentuhan sehingga Anda dapat menyetujui rencana atau memilih opsi di perangkat seluler dengan satu ketukan:</value>
+  </data>
+  <data name="Two-Way Attention Dots" xml:space="preserve">
+    <value>Titik Perhatian Dua Arah</value>
+  </data>
+  <data name="Ultra-Light E2EE Console · ~2 KB / refresh" xml:space="preserve">
+    <value>Konsol E2EE Ultra Ringan · ~2 KB / penyegaran</value>
+  </data>
+  <data name="Upstream Relay Link" xml:space="preserve">
+    <value>Tautan Relay Hulu</value>
+  </data>
+  <data name="Visible only to signed-in authorized users" xml:space="preserve">
+    <value>Hanya terlihat oleh pengguna berwenang yang telah masuk</value>
+  </data>
+  <data name="WAN URL" xml:space="preserve">
+    <value>URL WAN</value>
+  </data>
   <data name="Welcome" xml:space="preserve">
     <value>Selamat datang</value>
   </data>
+  <data name="When LightHappier connects to http://happier:3005 on the same Docker bridge, the 30 MB stream completes in ~30 ms locally and never touches your public NIC." xml:space="preserve">
+    <value>Saat LightHappier terhubung ke http://happier:3005 di bridge Docker yang sama, stream 30 MB selesai dalam ~30 ms secara lokal dan tidak pernah menyentuh NIC publik Anda.</value>
+  </data>
+  <data name="Why Co-Location Makes It Blazingly Fast" xml:space="preserve">
+    <value>Mengapa Kolokasi Membuatnya Sangat Cepat</value>
+  </data>
+  <data name="Why LightHappier should always sit right next to happier-server (:3005) on the same host or Docker network" xml:space="preserve">
+    <value>Mengapa LightHappier harus selalu berada tepat di sebelah happier-server (:3005) di host atau jaringan Docker yang sama</value>
+  </data>
   <data name="Why use the Aiursoft Template?" xml:space="preserve">
     <value>Menggunakan Template Aiursoft?</value>
+  </data>
+  <data name="Your account can view, reply to, rename, pin, and spawn sessions at /." xml:space="preserve">
+    <value>Akun Anda dapat melihat, membalas, mengganti nama, menyematkan, dan membuat sesi di /.</value>
+  </data>
+  <data name="Your account is signed in, but needs an administrator to grant the TalkWithHappier permission to your role before opening the / console." xml:space="preserve">
+    <value>Akun Anda telah masuk, tetapi memerlukan administrator untuk memberikan izin TalkWithHappier ke peran Anda sebelum membuka konsol /.</value>
+  </data>
+  <data name="initial UI" xml:space="preserve">
+    <value>UI awal</value>
+  </data>
+  <data name="local" xml:space="preserve">
+    <value>lokal</value>
+  </data>
+  <data name="refresh" xml:space="preserve">
+    <value>refresh</value>
+  </data>
+  <data name="skipped" xml:space="preserve">
+    <value>dilewati</value>
+  </data>
+  <data name="~30 MB internal relay fetch finishes in ~30 ms on Docker bridge with 0 WAN cost." xml:space="preserve">
+    <value>Fetch relay internal ~30 MB selesai dalam ~30 ms di Docker bridge dengan biaya WAN 0.</value>
   </data>
 
 </root>

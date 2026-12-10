@@ -18,8 +18,26 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-  <data name="Admin Console" xml:space="preserve">
+      <data name="Admin Console" xml:space="preserve">
     <value>Κονσόλα Διαχείρισης</value>
+  </data>
+  <data name="Archive session" xml:space="preserve">
+    <value>Αρχικοποίηση συνεδρίας</value>
+  </data>
+  <data name="Backend" xml:space="preserve">
+    <value>Backend</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>Αντιγραφή</value>
+  </data>
+  <data name="Directory" xml:space="preserve">
+    <value>Κατάλογος</value>
+  </data>
+  <data name="Font size" xml:space="preserve">
+    <value>Μέγεθος γραμματοσειράς</value>
+  </data>
+  <data name="Large" xml:space="preserve">
+    <value>Μεγάλο</value>
   </data>
   <data name="Machine" xml:space="preserve">
     <value>Μηχανή</value>
@@ -27,11 +45,20 @@
   <data name="Mark as unread" xml:space="preserve">
     <value>Σημείωση ως μη αναγνωσμένο</value>
   </data>
+  <data name="Medium" xml:space="preserve">
+    <value>Μεσαίο</value>
+  </data>
+  <data name="Model" xml:space="preserve">
+    <value>Model</value>
+  </data>
   <data name="Number of recent messages" xml:space="preserve">
     <value>Αριθμός πρόσφατων μηνυμάτων</value>
   </data>
   <data name="Pin session" xml:space="preserve">
     <value>Στερέωση συνεδρίας</value>
+  </data>
+  <data name="Recent messages" xml:space="preserve">
+    <value>Πρόσφατα μηνύματα</value>
   </data>
   <data name="Refresh messages" xml:space="preserve">
     <value>Ανανέωση μηνυμάτων</value>
@@ -39,14 +66,35 @@
   <data name="Rename session" xml:space="preserve">
     <value>Μετονομασία Συνεδρίας</value>
   </data>
+  <data name="Session ID" xml:space="preserve">
+    <value>Αναγνωριστικό συνεδρίας</value>
+  </data>
+  <data name="Session details" xml:space="preserve">
+    <value>Λεπτομέρειες συνεδρίας</value>
+  </data>
   <data name="Sign out" xml:space="preserve">
     <value>Αποσύνδεση</value>
+  </data>
+  <data name="Small" xml:space="preserve">
+    <value>Μικρό</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>Κατάσταση</value>
+  </data>
+  <data name="Tab Traffic" xml:space="preserve">
+    <value>Κίνηση καρτέλας</value>
   </data>
   <data name="Toggle theme" xml:space="preserve">
     <value>Εναλλαγή θέματος</value>
   </data>
   <data name="Total API payload transferred in this tab" xml:space="preserve">
     <value>Συνολικό φορτίο API που μεταφέρθηκε σε αυτήν την καρτέλα</value>
+  </data>
+  <data name="Very large" xml:space="preserve">
+    <value>Πολύ μεγάλη</value>
+  </data>
+  <data name="Very small" xml:space="preserve">
+    <value>Πολύ μικρό</value>
   </data>
 
 </root>

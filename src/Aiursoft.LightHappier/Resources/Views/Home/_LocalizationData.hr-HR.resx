@@ -21,17 +21,68 @@
       <data name="Active" xml:space="preserve">
     <value>Aktivno</value>
   </data>
+  <data name="Allow for session" xml:space="preserve">
+    <value>Dozvoli za sesiju</value>
+  </data>
+  <data name="Apply" xml:space="preserve">
+    <value>Primijeni</value>
+  </data>
+  <data name="Applying on runner" xml:space="preserve">
+    <value>Primjenjuje se na runner</value>
+  </data>
+  <data name="Approval required" xml:space="preserve">
+    <value>Potrebno odobrenje</value>
+  </data>
+  <data name="Approve" xml:space="preserve">
+    <value>Odobri</value>
+  </data>
+  <data name="Archive session" xml:space="preserve">
+    <value>Arhiviraj sesiju</value>
+  </data>
+  <data name="Archived" xml:space="preserve">
+    <value>Arhivirano</value>
+  </data>
+  <data name="Attach images (paste, drop, or pick)" xml:space="preserve">
+    <value>Poveži slike (zalijepi, ispusti ili odaberi)</value>
+  </data>
+  <data name="Copied" xml:space="preserve">
+    <value>Kopirano</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>Kopiraj</value>
+  </data>
   <data name="Create Session" xml:space="preserve">
     <value>Stvori sesiju</value>
   </data>
+  <data name="Custom model..." xml:space="preserve">
+    <value>Prilagođeni model...</value>
+  </data>
+  <data name="Default" xml:space="preserve">
+    <value>Zadano</value>
+  </data>
+  <data name="Deny" xml:space="preserve">
+    <value>Odbij</value>
+  </data>
+  <data name="Dismiss" xml:space="preserve">
+    <value>Odbaci</value>
+  </data>
+  <data name="Each image must be 10 MB or smaller." xml:space="preserve">
+    <value>Svaka slika mora biti veličine 10 MB ili manje.</value>
+  </data>
   <data name="Failed" xml:space="preserve">
     <value>Neuspjelo</value>
+  </data>
+  <data name="Hide archived sessions" xml:space="preserve">
+    <value>Sakrij arhivirane sesije</value>
   </data>
   <data name="Idle" xml:space="preserve">
     <value>Neaktivno</value>
   </data>
   <data name="Inactive" xml:space="preserve">
     <value>Neaktivno</value>
+  </data>
+  <data name="Loading preview..." xml:space="preserve">
+    <value>Učitavanje pregleda...</value>
   </data>
   <data name="Mark as read" xml:space="preserve">
     <value>Označi kao pročitano</value>
@@ -51,17 +102,32 @@
   <data name="No sessions found." xml:space="preserve">
     <value>Nema pronađenih sesija.</value>
   </data>
+  <data name="Offline — waiting for connection" xml:space="preserve">
+    <value>Offline — čekanje na povezivanje</value>
+  </data>
+  <data name="Only PNG, JPEG, WebP, and GIF images are supported." xml:space="preserve">
+    <value>Podržane su samo PNG, JPEG, WebP i GIF slike.</value>
+  </data>
+  <data name="Permission required" xml:space="preserve">
+    <value>Potrebna dozvola</value>
+  </data>
   <data name="Pin session" xml:space="preserve">
     <value>Pripni sesiju</value>
   </data>
   <data name="Pinned" xml:space="preserve">
     <value>Prikvačeno</value>
   </data>
+  <data name="Question from agent" xml:space="preserve">
+    <value>Pitanje od agenta</value>
+  </data>
   <data name="Queued" xml:space="preserve">
     <value>U redu</value>
   </data>
   <data name="Ready for review" xml:space="preserve">
     <value>Spremno za pregled</value>
+  </data>
+  <data name="Remove image" xml:space="preserve">
+    <value>Ukloni sliku</value>
   </data>
   <data name="Rename session" xml:space="preserve">
     <value>Preimenuj sesiju</value>
@@ -72,14 +138,41 @@
   <data name="Saving..." xml:space="preserve">
     <value>Spremanje...</value>
   </data>
+  <data name="Select or enter an answer first." xml:space="preserve">
+    <value>Prvo odaberite ili unesite odgovor.</value>
+  </data>
   <data name="Sending..." xml:space="preserve">
     <value>Slanje...</value>
   </data>
   <data name="Session actions" xml:space="preserve">
     <value>Akcije sesije</value>
   </data>
+  <data name="Show archived sessions" xml:space="preserve">
+    <value>Prikaži arhivirane sesije</value>
+  </data>
   <data name="Spawning..." xml:space="preserve">
     <value>Pokretanje...</value>
+  </data>
+  <data name="Stop" xml:space="preserve">
+    <value>Zaustavi</value>
+  </data>
+  <data name="Stopping..." xml:space="preserve">
+    <value>Zaustavljanje...</value>
+  </data>
+  <data name="Submit answer" xml:space="preserve">
+    <value>Pošalji odgovor</value>
+  </data>
+  <data name="Submitting..." xml:space="preserve">
+    <value>Slanje...</value>
+  </data>
+  <data name="Switch runtime model" xml:space="preserve">
+    <value>Promijeni model za izvršavanje</value>
+  </data>
+  <data name="Switching..." xml:space="preserve">
+    <value>Prebacivanje...</value>
+  </data>
+  <data name="Tap to preview" xml:space="preserve">
+    <value>Dodirnite za pregled</value>
   </data>
   <data name="Tools" xml:space="preserve">
     <value>Alati</value>
@@ -87,11 +180,26 @@
   <data name="Total API payload transferred in this tab" xml:space="preserve">
     <value>Ukupni API opterećenje preneseno u ovom tabu</value>
   </data>
+  <data name="Type a custom answer..." xml:space="preserve">
+    <value>Unesite vlastiti odgovor...</value>
+  </data>
+  <data name="Unarchive session" xml:space="preserve">
+    <value>Otkloni arhiviranje sesije</value>
+  </data>
   <data name="Unpin session" xml:space="preserve">
     <value>Otključaj sesiju</value>
   </data>
+  <data name="Uploading images..." xml:space="preserve">
+    <value>Prenos slika...</value>
+  </data>
+  <data name="Use backend default model" xml:space="preserve">
+    <value>Koristi zadani model pozadinskog sustava</value>
+  </data>
   <data name="Working" xml:space="preserve">
     <value>Radi</value>
+  </data>
+  <data name="You can attach up to 6 images per message." xml:space="preserve">
+    <value>Možete priložiti do 6 slika po poruci.</value>
   </data>
 
 </root>

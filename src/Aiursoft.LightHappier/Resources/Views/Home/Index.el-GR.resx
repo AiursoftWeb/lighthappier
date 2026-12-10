@@ -18,11 +18,17 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-  <data name="Admin Console" xml:space="preserve">
+      <data name="Admin Console" xml:space="preserve">
     <value>Κονσόλα Διαχείρισης</value>
   </data>
   <data name="Agent is thinking..." xml:space="preserve">
     <value>Ο Agent σκέφτεται...</value>
+  </data>
+  <data name="Applying on runner" xml:space="preserve">
+    <value>Εφαρμογή στον εκτελεστή</value>
+  </data>
+  <data name="Attach images (paste, drop, or pick)" xml:space="preserve">
+    <value>Συνηψίστε εικόνες (επικόλληση, σύρσιμο ή επιλογή)</value>
   </data>
   <data name="Back to sessions" xml:space="preserve">
     <value>Επιστροφή στις συνεδρίες</value>
@@ -36,6 +42,9 @@
   <data name="Connect to your Happier sessions over mobile or low-bandwidth links in kilobytes instead of megabytes." xml:space="preserve">
     <value>Συνδεθείτε στις συνεδρίες σας Happier μέσω κινητής συσκευής ή συνδέσεων χαμηλής ζώνης, σε χιλιόμπαιτα αντί για μεγαμπάιτα.</value>
   </data>
+  <data name="Default" xml:space="preserve">
+    <value>Προεπιλογή</value>
+  </data>
   <data name="Filter sessions..." xml:space="preserve">
     <value>Φιλτράρισμα συνεδριών...</value>
   </data>
@@ -48,11 +57,17 @@
   <data name="Loading sessions..." xml:space="preserve">
     <value>Φόρτωση συνεδριών...</value>
   </data>
+  <data name="More options" xml:space="preserve">
+    <value>Περισσότερες επιλογές</value>
+  </data>
   <data name="New" xml:space="preserve">
     <value>Νέο</value>
   </data>
   <data name="New Session" xml:space="preserve">
     <value>Νέα Σύνοψη</value>
+  </data>
+  <data name="Offline — background polling paused. Changes will sync automatically as soon as your connection returns." xml:space="preserve">
+    <value>Αποσυνδεδεμένο — η ενσωματωμένη παρακολούθηση έχει παύσει. Οι αλλαγές θα συγχρονιστούν αυτόματα μόλις επανέλθει η σύνδεσή σας.</value>
   </data>
   <data name="Only the last few messages are fetched on demand — zero agentState bloat." xml:space="preserve">
     <value>Ανακτώνται μόνο τα τελευταία μηνύματα κατά την απαίτηση — μηδενική διόγκωση agentState.</value>
@@ -75,6 +90,12 @@
   <data name="Send" xml:space="preserve">
     <value>Αποστολή</value>
   </data>
+  <data name="Send (Ctrl+Enter)" xml:space="preserve">
+    <value>Αποστολή (Ctrl+Enter)</value>
+  </data>
+  <data name="Send a message or paste screenshot... (Enter for newline, Ctrl+Enter to send)" xml:space="preserve">
+    <value>Στείλτε μήνυμα ή επικολλήστε στιγμιότυπο οθόνης... (Enter για νέα γραμμή, Ctrl+Enter για αποστολή)</value>
+  </data>
   <data name="Send a message... (Enter to send, Shift+Enter for newline)" xml:space="preserve">
     <value>Αποστολή μηνύματος... (Enter για αποστολή, Shift+Enter για νέα γραμμή)</value>
   </data>
@@ -84,8 +105,14 @@
   <data name="Session actions" xml:space="preserve">
     <value>Ενέργειες συνεδρίας</value>
   </data>
+  <data name="Session details" xml:space="preserve">
+    <value>Λεπτομέρειες συνεδρίας</value>
+  </data>
   <data name="Sessions" xml:space="preserve">
     <value>Συνεδρίες</value>
+  </data>
+  <data name="Show archived sessions" xml:space="preserve">
+    <value>Εμφάνιση αρχειοθετημένων συνεδριών</value>
   </data>
   <data name="Sign in" xml:space="preserve">
     <value>Σύνδεση</value>
@@ -96,8 +123,20 @@
   <data name="Signed in as" xml:space="preserve">
     <value>Συνδεδεμένος ως</value>
   </data>
+  <data name="Staged image attachments" xml:space="preserve">
+    <value>Συμπεριλημμένες εικόνες</value>
+  </data>
   <data name="Start New Session" xml:space="preserve">
     <value>Έναρξη νέας συνεδρίας</value>
+  </data>
+  <data name="Stop" xml:space="preserve">
+    <value>Διακοπή</value>
+  </data>
+  <data name="Stop current response" xml:space="preserve">
+    <value>Διακοπή τρέχουσας απάντησης</value>
+  </data>
+  <data name="Switch runtime model" xml:space="preserve">
+    <value>Εναλλαγή μοντέλου εκτέλεσης</value>
   </data>
   <data name="Ultra-Light Web Console" xml:space="preserve">
     <value>Υπερελαφρύ Web Console</value>
