@@ -312,7 +312,7 @@ public class ArchitectureRegressionBrowserTests : BrowserTestBase
         await Page.GoForwardAsync();
         await Expect(Page.Locator("#chat-title")).ToHaveTextAsync("Build Aiursoft.LightHappier");
 
-        // 5. Multiline composer Shift+Enter auto-grow vs Enter submit
+        // 5. Multiline composer Shift+Enter auto-grow vs Ctrl+Enter submit
         var composer = Page.Locator("#composer-input");
         await composer.ClickAsync();
         var singleRowHeight = await composer.EvaluateAsync<int>("el => el.offsetHeight");
@@ -323,7 +323,7 @@ public class ArchitectureRegressionBrowserTests : BrowserTestBase
         var multiRowHeight = await composer.EvaluateAsync<int>("el => el.offsetHeight");
         Assert.IsGreaterThan(singleRowHeight, multiRowHeight, "Composer textarea should auto-grow on Shift+Enter.");
 
-        await Page.Keyboard.PressAsync("Enter");
+        await Page.Keyboard.PressAsync("Control+Enter");
         await Expect(composer).ToHaveValueAsync(string.Empty);
         await Expect(Page.Locator(".msg-row-user .msg-bubble").Last).ToHaveTextAsync("First line\nSecond line");
 
