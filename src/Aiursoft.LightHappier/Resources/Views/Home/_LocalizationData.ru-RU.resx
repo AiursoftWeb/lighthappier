@@ -21,17 +21,68 @@
       <data name="Active" xml:space="preserve">
     <value>Активные</value>
   </data>
+  <data name="Allow for session" xml:space="preserve">
+    <value>Разрешить на сессию</value>
+  </data>
+  <data name="Apply" xml:space="preserve">
+    <value>Применить</value>
+  </data>
+  <data name="Applying on runner" xml:space="preserve">
+    <value>Применение на раннере</value>
+  </data>
+  <data name="Approval required" xml:space="preserve">
+    <value>Требуется одобрение</value>
+  </data>
+  <data name="Approve" xml:space="preserve">
+    <value>Одобрить</value>
+  </data>
+  <data name="Archive session" xml:space="preserve">
+    <value>Архивировать сессию</value>
+  </data>
+  <data name="Archived" xml:space="preserve">
+    <value>В архиве</value>
+  </data>
+  <data name="Attach images (paste, drop, or pick)" xml:space="preserve">
+    <value>Прикрепить изображения (вставить, перетащить или выбрать)</value>
+  </data>
+  <data name="Copied" xml:space="preserve">
+    <value>Скопировано</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>Копировать</value>
+  </data>
   <data name="Create Session" xml:space="preserve">
     <value>Создать сессию</value>
   </data>
+  <data name="Custom model..." xml:space="preserve">
+    <value>Пользовательская модель...</value>
+  </data>
+  <data name="Default" xml:space="preserve">
+    <value>По умолчанию</value>
+  </data>
+  <data name="Deny" xml:space="preserve">
+    <value>Отклонить</value>
+  </data>
+  <data name="Dismiss" xml:space="preserve">
+    <value>Закрыть</value>
+  </data>
+  <data name="Each image must be 10 MB or smaller." xml:space="preserve">
+    <value>Каждое изображение должно быть не более 10 МБ.</value>
+  </data>
   <data name="Failed" xml:space="preserve">
     <value>Ошибка</value>
+  </data>
+  <data name="Hide archived sessions" xml:space="preserve">
+    <value>Скрыть архивированные сессии</value>
   </data>
   <data name="Idle" xml:space="preserve">
     <value>Неактивен</value>
   </data>
   <data name="Inactive" xml:space="preserve">
     <value>Неактивные</value>
+  </data>
+  <data name="Loading preview..." xml:space="preserve">
+    <value>Загрузка предпросмотра...</value>
   </data>
   <data name="Mark as read" xml:space="preserve">
     <value>Отметить как прочитанное</value>
@@ -51,17 +102,32 @@
   <data name="No sessions found." xml:space="preserve">
     <value>Сессии не найдены.</value>
   </data>
+  <data name="Offline — waiting for connection" xml:space="preserve">
+    <value>Не в сети — ожидание подключения</value>
+  </data>
+  <data name="Only PNG, JPEG, WebP, and GIF images are supported." xml:space="preserve">
+    <value>Поддерживаются только изображения в форматах PNG, JPEG, WebP и GIF.</value>
+  </data>
+  <data name="Permission required" xml:space="preserve">
+    <value>Требуется разрешение</value>
+  </data>
   <data name="Pin session" xml:space="preserve">
     <value>Закрепить сессию</value>
   </data>
   <data name="Pinned" xml:space="preserve">
     <value>Закреплённые</value>
   </data>
+  <data name="Question from agent" xml:space="preserve">
+    <value>Вопрос от агента</value>
+  </data>
   <data name="Queued" xml:space="preserve">
     <value>В очереди</value>
   </data>
   <data name="Ready for review" xml:space="preserve">
     <value>Готово к проверке</value>
+  </data>
+  <data name="Remove image" xml:space="preserve">
+    <value>Удалить изображение</value>
   </data>
   <data name="Rename session" xml:space="preserve">
     <value>Переименовать сессию</value>
@@ -72,14 +138,41 @@
   <data name="Saving..." xml:space="preserve">
     <value>Сохранение...</value>
   </data>
+  <data name="Select or enter an answer first." xml:space="preserve">
+    <value>Сначала выберите или введите ответ.</value>
+  </data>
   <data name="Sending..." xml:space="preserve">
     <value>Отправка...</value>
   </data>
   <data name="Session actions" xml:space="preserve">
     <value>Действия с сессией</value>
   </data>
+  <data name="Show archived sessions" xml:space="preserve">
+    <value>Показать архивные сессии</value>
+  </data>
   <data name="Spawning..." xml:space="preserve">
     <value>Создание...</value>
+  </data>
+  <data name="Stop" xml:space="preserve">
+    <value>Остановить</value>
+  </data>
+  <data name="Stopping..." xml:space="preserve">
+    <value>Остановка...</value>
+  </data>
+  <data name="Submit answer" xml:space="preserve">
+    <value>Отправить ответ</value>
+  </data>
+  <data name="Submitting..." xml:space="preserve">
+    <value>Отправка...</value>
+  </data>
+  <data name="Switch runtime model" xml:space="preserve">
+    <value>Переключить модель выполнения</value>
+  </data>
+  <data name="Switching..." xml:space="preserve">
+    <value>Переключение...</value>
+  </data>
+  <data name="Tap to preview" xml:space="preserve">
+    <value>Нажмите для предпросмотра</value>
   </data>
   <data name="Tools" xml:space="preserve">
     <value>Инструменты</value>
@@ -87,11 +180,26 @@
   <data name="Total API payload transferred in this tab" xml:space="preserve">
     <value>Общий объём переданных данных API в этой вкладке</value>
   </data>
+  <data name="Type a custom answer..." xml:space="preserve">
+    <value>Введите свой ответ...</value>
+  </data>
+  <data name="Unarchive session" xml:space="preserve">
+    <value>Восстановить сессию</value>
+  </data>
   <data name="Unpin session" xml:space="preserve">
     <value>Открепить сессию</value>
   </data>
+  <data name="Uploading images..." xml:space="preserve">
+    <value>Загрузка изображений...</value>
+  </data>
+  <data name="Use backend default model" xml:space="preserve">
+    <value>Использовать модель по умолчанию на стороне сервера</value>
+  </data>
   <data name="Working" xml:space="preserve">
     <value>Работает</value>
+  </data>
+  <data name="You can attach up to 6 images per message." xml:space="preserve">
+    <value>Вы можете прикрепить не более 6 изображений на сообщение.</value>
   </data>
 
 </root>

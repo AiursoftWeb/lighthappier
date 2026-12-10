@@ -18,8 +18,11 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-  <data name="Agent Backend" xml:space="preserve">
+      <data name="Agent Backend" xml:space="preserve">
     <value>Backend do Agente</value>
+  </data>
+  <data name="Apply" xml:space="preserve">
+    <value>Aplicar</value>
   </data>
   <data name="Cancel" xml:space="preserve">
     <value>Cancelar</value>
@@ -30,14 +33,29 @@
   <data name="Create Session" xml:space="preserve">
     <value>Criar Sessão</value>
   </data>
+  <data name="Default (or pick / type e.g. neon, carbon)" xml:space="preserve">
+    <value>Padrão (ou escolha / digite, ex.: neon, carbon)</value>
+  </data>
+  <data name="Download" xml:space="preserve">
+    <value>Baixar</value>
+  </data>
   <data name="Enter session title..." xml:space="preserve">
     <value>Digite o título da sessão...</value>
   </data>
   <data name="First Message (Optional)" xml:space="preserve">
     <value>Primeira Mensagem (Opcional)</value>
   </data>
+  <data name="Image Preview" xml:space="preserve">
+    <value>Pré-visualização da Imagem</value>
+  </data>
   <data name="Machine" xml:space="preserve">
     <value>Máquina</value>
+  </data>
+  <data name="Model (Optional)" xml:space="preserve">
+    <value>Modelo (Opcional)</value>
+  </data>
+  <data name="Model ID" xml:space="preserve">
+    <value>ID do Modelo</value>
   </data>
   <data name="New Happier Session" xml:space="preserve">
     <value>Nova Sessão Mais Feliz</value>
@@ -48,14 +66,23 @@
   <data name="Permission Mode" xml:space="preserve">
     <value>Modo de Permissão</value>
   </data>
+  <data name="Rename Session" xml:space="preserve">
+    <value>Renomear Sessão</value>
+  </data>
   <data name="Save" xml:space="preserve">
     <value>Salvar</value>
   </data>
   <data name="Session Title" xml:space="preserve">
     <value>Título da Sessão</value>
   </data>
+  <data name="Switch Runtime Model" xml:space="preserve">
+    <value>Alterar Modelo de Execução</value>
+  </data>
   <data name="Workspace Directory" xml:space="preserve">
     <value>Diretório do Espaço de Trabalho</value>
+  </data>
+  <data name="e.g. carbon, neon, claude-sonnet-4-6 (blank for Default)" xml:space="preserve">
+    <value>ex.: carbon, neon, claude-sonnet-4-6 (vazio para Padrão)</value>
   </data>
 
 </root>

@@ -18,8 +18,26 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-  <data name="Admin Console" xml:space="preserve">
+      <data name="Admin Console" xml:space="preserve">
     <value>Console di amministrazione</value>
+  </data>
+  <data name="Archive session" xml:space="preserve">
+    <value>Archivia sessione</value>
+  </data>
+  <data name="Backend" xml:space="preserve">
+    <value>Backend</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>Copia</value>
+  </data>
+  <data name="Directory" xml:space="preserve">
+    <value>Directory</value>
+  </data>
+  <data name="Font size" xml:space="preserve">
+    <value>Dimensione del font</value>
+  </data>
+  <data name="Large" xml:space="preserve">
+    <value>Grande</value>
   </data>
   <data name="Machine" xml:space="preserve">
     <value>Macchina</value>
@@ -27,11 +45,20 @@
   <data name="Mark as unread" xml:space="preserve">
     <value>Segna come non letta</value>
   </data>
+  <data name="Medium" xml:space="preserve">
+    <value>Medio</value>
+  </data>
+  <data name="Model" xml:space="preserve">
+    <value>Model</value>
+  </data>
   <data name="Number of recent messages" xml:space="preserve">
     <value>Numero di messaggi recenti</value>
   </data>
   <data name="Pin session" xml:space="preserve">
     <value>Fissa sessione</value>
+  </data>
+  <data name="Recent messages" xml:space="preserve">
+    <value>Messaggi recenti</value>
   </data>
   <data name="Refresh messages" xml:space="preserve">
     <value>Aggiorna messaggi</value>
@@ -39,14 +66,35 @@
   <data name="Rename session" xml:space="preserve">
     <value>Rinomina sessione</value>
   </data>
+  <data name="Session ID" xml:space="preserve">
+    <value>ID sessione</value>
+  </data>
+  <data name="Session details" xml:space="preserve">
+    <value>Dettagli della sessione</value>
+  </data>
   <data name="Sign out" xml:space="preserve">
     <value>Esci</value>
+  </data>
+  <data name="Small" xml:space="preserve">
+    <value>Piccolo</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>Stato</value>
+  </data>
+  <data name="Tab Traffic" xml:space="preserve">
+    <value>Traffic della scheda</value>
   </data>
   <data name="Toggle theme" xml:space="preserve">
     <value>Cambia tema</value>
   </data>
   <data name="Total API payload transferred in this tab" xml:space="preserve">
     <value>Totale payload API trasferito in questa scheda</value>
+  </data>
+  <data name="Very large" xml:space="preserve">
+    <value>Molto grande</value>
+  </data>
+  <data name="Very small" xml:space="preserve">
+    <value>Molto piccolo</value>
   </data>
 
 </root>
