@@ -25,7 +25,13 @@ internal sealed record CachedSessionMetadata(
     string? OverrideState,
     string? OverrideModelId,
     long OverrideUpdatedAt,
-    IReadOnlyList<HappierModelOptionDto> AvailableModels);
+    IReadOnlyList<HappierModelOptionDto> AvailableModels,
+    string? VendorResumeId = null,
+    JObject? AgentRuntimeDescriptorV1 = null,
+    long PermissionModeUpdatedAt = 0,
+    string? AgentModeId = null,
+    long AgentModeUpdatedAt = 0,
+    string? TranscriptStorage = null);
 
 internal sealed record ParsedModelsState(
     string CurrentModelId,
@@ -35,7 +41,22 @@ internal sealed record ParsedModelsState(
 
 internal sealed record CachedPendingRequestsSnapshot(
     IReadOnlyList<HappierPendingRequestDto> Requests,
-    bool SupportsStructuredAnswersV1);
+    bool SupportsStructuredAnswersV1,
+    HappierSteerCapabilitiesDto? SteerCapabilities = null,
+    bool ParsedAgentState = false);
+
+internal sealed record RawPendingMessageRow(
+    string LocalId,
+    string? MessageRole,
+    JObject? Content,
+    string? RequestedActionKind,
+    string Status,
+    string? DeliveryState,
+    string? DeliveryBlockedReason,
+    string? DeliveryStatus,
+    int Position,
+    long CreatedAt,
+    long UpdatedAt);
 
 internal sealed record RawSessionRow(
     string Id,
@@ -130,6 +151,40 @@ internal static class HappierValueParsing
         }
 
         return clean;
+    }
+
+    public static string RequireLocalId(string? localId)
+    {
+        var clean = localId?.Trim();
+        if (string.IsNullOrWhiteSpace(clean) || clean.Length > 256)
+        {
+            throw new HappierApiException("Invalid pending message localId.", "invalid_local_id", 400);
+        }
+
+        return clean;
+    }
+
+    public static bool IsNonSteerablePromptPayload(string? text)
+    {
+        var trimmed = (text ?? string.Empty).Trim();
+        if (trimmed.Length == 0)
+        {
+            return false;
+        }
+
+        if (string.Equals(trimmed, "/clear", StringComparison.Ordinal))
+        {
+            return true;
+        }
+
+        if (string.Equals(trimmed, "/compact", StringComparison.Ordinal))
+        {
+            return true;
+        }
+
+        return trimmed.StartsWith("/compact", StringComparison.Ordinal) &&
+               trimmed.Length > "/compact".Length &&
+               char.IsWhiteSpace(trimmed["/compact".Length]);
     }
 
     public static bool IsMethodUnavailable(HappierRpcEnvelope ack)

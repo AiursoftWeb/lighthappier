@@ -34,8 +34,30 @@ public sealed partial class FakeHappierRelayServer : IAsyncDisposable
         public int AgentStateVersion { get; set; } = 99;
         public JObject? PlainAgentState { get; set; }
         public required string HugeAgentState { get; init; }
+        public bool RetainPendingMessages { get; set; }
+        public List<FakePendingMessageRecord> PendingQueue { get; } = [];
         public List<JObject> Messages { get; } = [];
     }
+
+    public sealed class FakePendingMessageRecord
+    {
+        public required string LocalId { get; init; }
+        public string MessageRole { get; set; } = "user";
+        public required string Ciphertext { get; set; }
+        public string RequestedActionKind { get; set; } = "enqueue";
+        public string Status { get; set; } = "queued";
+        public string? DeliveryState { get; set; }
+        public string? DeliveryBlockedReason { get; set; }
+        public int Position { get; set; }
+        public long CreatedAt { get; set; }
+        public long UpdatedAt { get; set; }
+    }
+
+    public sealed record RecordedPendingPost(
+        string SessionId,
+        string LocalId,
+        string RequestedActionKind,
+        JObject DecryptedRecord);
 
     public sealed record RecordedRpcCall(
         string Method,
@@ -74,8 +96,11 @@ public sealed partial class FakeHappierRelayServer : IAsyncDisposable
     public bool SimulateNextSocketMetadataVersionMismatch { get; set; }
     public bool SimulateSocketMetadataUnavailable { get; set; }
     public bool SimulateRunnerImmediateModelApply { get; set; } = true;
+    public bool SimulateInterruptAndRunUnsupported { get; set; }
+    public string? SimulateInterruptAndRunErrorStatus { get; set; }
     public List<string> ExplicitPinnedOrder { get; } = [];
     public ConcurrentQueue<JObject> ReceivedPendingRecords { get; } = new();
+    public ConcurrentQueue<RecordedPendingPost> ReceivedPendingPosts { get; } = new();
     public ConcurrentQueue<RecordedRpcCall> RpcCalls { get; } = new();
     public ConcurrentQueue<RecordedReadStateCall> ReadStateCalls { get; } = new();
     public ConcurrentQueue<RecordedPinCall> PinCalls { get; } = new();
@@ -262,6 +287,86 @@ public sealed partial class FakeHappierRelayServer : IAsyncDisposable
         s.AgentStateVersion++;
         s.UpdatedAt = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
         RecomputePendingRequestCounts(s);
+    }
+
+    public void SetSteerCapabilities(
+        string sessionId,
+        bool supported,
+        bool available,
+        string? unavailableReason = null,
+        bool controlledByUser = false,
+        bool inFlightConfigApplySupported = false)
+    {
+        var s = _sessions[sessionId];
+        var stateObj = EnsurePlainAgentState(s);
+        var caps = (JObject)stateObj["capabilities"]!;
+        caps["inFlightSteerSupported"] = supported;
+        caps["inFlightSteerAvailable"] = available;
+        caps["inFlightSteer"] = available;
+        caps["inFlightConfigApplySupported"] = inFlightConfigApplySupported;
+        if (!string.IsNullOrWhiteSpace(unavailableReason))
+        {
+            caps["inFlightSteerUnavailableReason"] = unavailableReason;
+        }
+        else
+        {
+            caps.Remove("inFlightSteerUnavailableReason");
+        }
+
+        stateObj["controlledByUser"] = controlledByUser;
+        s.AgentStateVersion++;
+        s.UpdatedAt = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+    }
+
+    public void SeedPendingMessage(
+        string sessionId,
+        string localId,
+        string text,
+        string requestedActionKind = "enqueue",
+        string? deliveryState = null,
+        string? deliveryBlockedReason = null)
+    {
+        var s = _sessions[sessionId];
+        var encCtx = new HappierEncryptionContext(HappierEncryptionVariant.DataKey, s.Dek);
+        var record = new JObject
+        {
+            ["role"] = "user",
+            ["content"] = new JObject
+            {
+                ["type"] = "text",
+                ["text"] = text
+            },
+            ["meta"] = new JObject
+            {
+                ["sentFrom"] = "web",
+                ["source"] = "ui"
+            }
+        };
+
+        var now = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+        lock (s.PendingQueue)
+        {
+            s.PendingQueue.RemoveAll(x => string.Equals(x.LocalId, localId, StringComparison.Ordinal));
+            s.PendingQueue.Add(new FakePendingMessageRecord
+            {
+                LocalId = localId,
+                Ciphertext = HappierCrypto.EncryptToBase64(encCtx, record),
+                RequestedActionKind = requestedActionKind,
+                DeliveryState = deliveryState,
+                DeliveryBlockedReason = deliveryBlockedReason,
+                Position = s.PendingQueue.Count,
+                CreatedAt = now,
+                UpdatedAt = now
+            });
+            RecomputePendingQueueCounts(s);
+        }
+    }
+
+    private static void RecomputePendingQueueCounts(FakeSessionRecord s)
+    {
+        s.PendingCount = s.PendingQueue.Count(x => !string.Equals(x.Status, "discarded", StringComparison.OrdinalIgnoreCase));
+        s.PendingBlockedCount = s.PendingQueue.Count(x => string.Equals(x.DeliveryState, "blocked", StringComparison.OrdinalIgnoreCase));
+        s.UpdatedAt = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
     }
 
     private static JObject EnsurePlainAgentState(FakeSessionRecord s)

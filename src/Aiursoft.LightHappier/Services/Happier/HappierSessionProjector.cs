@@ -109,7 +109,8 @@ public class HappierSessionProjector(HappierMetadataService metadataService) : I
         ResolvedHappierConfig cfg,
         RawSessionRow row,
         IReadOnlyDictionary<string, int> pinnedOrderMap,
-        bool includeAvailableModels = false)
+        bool includeAvailableModels = false,
+        HappierSteerCapabilitiesDto? steerCapabilities = null)
     {
         var meta = metadataService.GetOrDecryptSessionMetadata(cfg, row);
         var archived = row.ArchivedAt is > 0;
@@ -156,7 +157,9 @@ public class HappierSessionProjector(HappierMetadataService metadataService) : I
             Thinking = !archived && (row.Thinking || isWorking),
             LatestTurnStatus = row.LatestTurnStatus,
             PendingCount = row.PendingCount,
+            PendingBlockedCount = row.PendingBlockedCount,
             PendingAttentionCount = row.PendingPermissionRequestCount + row.PendingUserActionRequestCount + row.PendingBlockedCount,
+            SteerCapabilities = steerCapabilities,
             Seq = row.Seq,
             CreatedAt = row.CreatedAt,
             UpdatedAt = row.UpdatedAt,

@@ -205,6 +205,15 @@ public class HappierMetadataService(
 
         var (currentModelId, modelPendingSync, overrideState, overrideModelId, overrideUpdatedAt, availableModels) =
             ExtractSessionModelState(metaObj);
+        var vendorResumeId = ExtractVendorResumeId(metaObj, backend);
+        var runtimeDescriptor = metaObj?["agentRuntimeDescriptorV1"] is JObject descObj
+            ? (JObject)descObj.DeepClone()
+            : null;
+        var permissionModeUpdatedAt = HappierValueParsing.ConvertToLong(
+            metaObj?["permissionModeUpdatedAt"] is JValue pmJv ? pmJv.Value : null);
+        var (agentModeId, agentModeUpdatedAt) = ExtractAgentModeState(metaObj);
+        var rawTranscriptStorage = metaObj?["transcriptStorage"]?.Value<string>()?.Trim();
+        var transcriptStorage = rawTranscriptStorage is "direct" or "persisted" ? rawTranscriptStorage : null;
 
         if (!isSystemSession && !string.IsNullOrWhiteSpace(backend) && availableModels.Count > 0)
         {
@@ -225,7 +234,13 @@ public class HappierMetadataService(
             OverrideState: overrideState,
             OverrideModelId: overrideModelId,
             OverrideUpdatedAt: overrideUpdatedAt,
-            AvailableModels: availableModels);
+            AvailableModels: availableModels,
+            VendorResumeId: vendorResumeId,
+            AgentRuntimeDescriptorV1: runtimeDescriptor,
+            PermissionModeUpdatedAt: permissionModeUpdatedAt,
+            AgentModeId: agentModeId,
+            AgentModeUpdatedAt: agentModeUpdatedAt,
+            TranscriptStorage: transcriptStorage);
 
         memoryCache.Set(cacheKey, parsed, new MemoryCacheEntryOptions
         {
@@ -668,5 +683,129 @@ public class HappierMetadataService(
         }
 
         return best;
+    }
+
+    private static readonly IReadOnlyDictionary<string, string> BackendResumeIdFieldMap =
+        new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+        {
+            ["agy"] = "agySessionId",
+            ["claude"] = "claudeSessionId",
+            ["codex"] = "codexSessionId",
+            ["gemini"] = "geminiSessionId",
+            ["opencode"] = "opencodeSessionId",
+            ["copilot"] = "copilotSessionId",
+            ["cursor"] = "cursorSessionId",
+            ["pi"] = "piSessionId",
+            ["kimi"] = "kimiSessionId",
+            ["qwen"] = "qwenSessionId",
+            ["auggie"] = "auggieSessionId",
+            ["kilo"] = "kiloSessionId",
+            ["kiro"] = "kiroSessionId",
+            ["devin"] = "devinSessionId",
+            ["fx"] = "fxSessionId",
+            ["droid"] = "droidSessionId",
+            ["codebuddy"] = "codebuddySessionId",
+            ["grok"] = "grokSessionId"
+        };
+
+    internal static string? ExtractVendorResumeId(JObject? metaObj, string backend)
+    {
+        if (metaObj is null)
+        {
+            return null;
+        }
+
+        var cleanBackend = backend.Trim();
+        if (!string.IsNullOrEmpty(cleanBackend))
+        {
+            if (BackendResumeIdFieldMap.TryGetValue(cleanBackend, out var mappedField))
+            {
+                var mapped = metaObj[mappedField]?.Value<string>()?.Trim();
+                if (!string.IsNullOrWhiteSpace(mapped))
+                {
+                    return mapped;
+                }
+            }
+
+            var dynamicField = metaObj[$"{cleanBackend}SessionId"]?.Value<string>()?.Trim();
+            if (!string.IsNullOrWhiteSpace(dynamicField))
+            {
+                return dynamicField;
+            }
+        }
+
+        var fromRuntimeDescriptor = HappierValueParsing.FirstNonBlank(
+            metaObj["agentRuntimeDescriptorV1"]?["vendorSessionId"]?.Value<string>(),
+            metaObj["agentRuntimeDescriptorV1"]?["sessionId"]?.Value<string>(),
+            metaObj["acpSessionId"]?.Value<string>());
+        if (!string.IsNullOrWhiteSpace(fromRuntimeDescriptor))
+        {
+            return fromRuntimeDescriptor;
+        }
+
+        foreach (var field in BackendResumeIdFieldMap.Values)
+        {
+            var candidate = metaObj[field]?.Value<string>()?.Trim();
+            if (!string.IsNullOrWhiteSpace(candidate))
+            {
+                return candidate;
+            }
+        }
+
+        return null;
+    }
+
+    private static (string? AgentModeId, long AgentModeUpdatedAt) ExtractAgentModeState(JObject? metaObj)
+    {
+        if (metaObj is null)
+        {
+            return (null, 0);
+        }
+
+        string? bestModeId = null;
+        long bestUpdatedAt = -1;
+
+        foreach (var key in new[] { "sessionModeOverrideV1", "acpSessionModeOverrideV1" })
+        {
+            if (metaObj[key] is not JObject ovObj || ovObj["v"]?.Value<int>() != 1)
+            {
+                continue;
+            }
+
+            var ts = HappierValueParsing.ConvertToLong(ovObj["updatedAt"] is JValue jv ? jv.Value : null);
+            var modeId = ovObj["modeId"]?.Value<string>()?.Trim();
+            if (!string.IsNullOrWhiteSpace(modeId) &&
+                !string.Equals(modeId, "default", StringComparison.OrdinalIgnoreCase) &&
+                ts > bestUpdatedAt)
+            {
+                bestModeId = modeId;
+                bestUpdatedAt = ts;
+            }
+        }
+
+        if (!string.IsNullOrWhiteSpace(bestModeId))
+        {
+            return (bestModeId, Math.Max(0, bestUpdatedAt));
+        }
+
+        foreach (var key in new[] { "sessionModesV1", "acpSessionModesV1" })
+        {
+            if (metaObj[key] is not JObject modesObj || modesObj["v"]?.Value<int>() != 1)
+            {
+                continue;
+            }
+
+            var ts = HappierValueParsing.ConvertToLong(modesObj["updatedAt"] is JValue jv ? jv.Value : null);
+            var currentModeId = modesObj["currentModeId"]?.Value<string>()?.Trim();
+            if (!string.IsNullOrWhiteSpace(currentModeId) &&
+                !string.Equals(currentModeId, "default", StringComparison.OrdinalIgnoreCase) &&
+                ts > bestUpdatedAt)
+            {
+                bestModeId = currentModeId;
+                bestUpdatedAt = ts;
+            }
+        }
+
+        return (bestModeId, Math.Max(0, bestUpdatedAt));
     }
 }

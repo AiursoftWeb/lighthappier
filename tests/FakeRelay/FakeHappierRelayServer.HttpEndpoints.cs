@@ -372,6 +372,63 @@ public sealed partial class FakeHappierRelayServer
             return Results.Text(page.ToString(Formatting.None), "application/json");
         });
 
+        app.MapGet("/v2/sessions/{sessionId}/pending", (HttpContext ctx, string sessionId) =>
+        {
+            if (!IsAuthorized(ctx))
+            {
+                return Results.Unauthorized();
+            }
+
+            if (!_sessions.TryGetValue(sessionId, out var s))
+            {
+                return Results.NotFound();
+            }
+
+            var arr = new JArray();
+            lock (s.PendingQueue)
+            {
+                foreach (var item in s.PendingQueue.OrderBy(p => p.Position).ThenBy(p => p.CreatedAt))
+                {
+                    var obj = new JObject
+                    {
+                        ["localId"] = item.LocalId,
+                        ["messageRole"] = item.MessageRole,
+                        ["content"] = new JObject
+                        {
+                            ["t"] = "encrypted",
+                            ["c"] = item.Ciphertext
+                        },
+                        ["requestedAction"] = new JObject
+                        {
+                            ["v"] = 1,
+                            ["kind"] = item.RequestedActionKind
+                        },
+                        ["status"] = item.Status,
+                        ["deliveryStatus"] = item.DeliveryState ?? "pending",
+                        ["position"] = item.Position,
+                        ["createdAt"] = item.CreatedAt,
+                        ["updatedAt"] = item.UpdatedAt,
+                        ["discardedAt"] = JValue.CreateNull(),
+                        ["discardedReason"] = JValue.CreateNull()
+                    };
+                    if (!string.IsNullOrWhiteSpace(item.DeliveryState))
+                    {
+                        obj["deliveryState"] = item.DeliveryState;
+                    }
+
+                    if (!string.IsNullOrWhiteSpace(item.DeliveryBlockedReason))
+                    {
+                        obj["deliveryBlockedReason"] = item.DeliveryBlockedReason;
+                    }
+
+                    arr.Add(obj);
+                }
+            }
+
+            var body = new JObject { ["pending"] = arr };
+            return Results.Text(body.ToString(Formatting.None), "application/json");
+        });
+
         app.MapPost("/v2/sessions/{sessionId}/pending", async (HttpContext ctx, string sessionId) =>
         {
             if (!IsAuthorized(ctx))
@@ -389,6 +446,7 @@ public sealed partial class FakeHappierRelayServer
             var json = JObject.Parse(rawBody);
 
             var localId = json["localId"]?.Value<string>() ?? Guid.NewGuid().ToString();
+            var requestedActionKind = json["requestedAction"]?["kind"]?.Value<string>() ?? "enqueue";
             var cipher = json["ciphertext"]?.Value<string>();
             Assert.IsFalse(string.IsNullOrWhiteSpace(cipher), "Expected encrypted ciphertext in pending payload.");
 
@@ -397,15 +455,234 @@ public sealed partial class FakeHappierRelayServer
             Assert.IsNotNull(decrypted, "Pending message ciphertext failed AES-256-GCM decryption.");
 
             ReceivedPendingRecords.Enqueue(decrypted);
-            AppendEncryptedMessage(s, decrypted, localId);
+            ReceivedPendingPosts.Enqueue(new RecordedPendingPost(sessionId, localId, requestedActionKind, (JObject)decrypted.DeepClone()));
+
+            int pendingCount;
+            int pendingBlockedCount;
+            if (s.RetainPendingMessages)
+            {
+                var now = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+                lock (s.PendingQueue)
+                {
+                    s.PendingQueue.RemoveAll(x => string.Equals(x.LocalId, localId, StringComparison.Ordinal));
+                    s.PendingQueue.Add(new FakePendingMessageRecord
+                    {
+                        LocalId = localId,
+                        Ciphertext = cipher!,
+                        RequestedActionKind = requestedActionKind,
+                        Position = s.PendingQueue.Count,
+                        CreatedAt = now,
+                        UpdatedAt = now
+                    });
+                    RecomputePendingQueueCounts(s);
+                    pendingCount = s.PendingCount;
+                    pendingBlockedCount = s.PendingBlockedCount;
+                }
+            }
+            else
+            {
+                AppendEncryptedMessage(s, decrypted, localId);
+                pendingCount = 1;
+                pendingBlockedCount = 0;
+            }
 
             var resp = new JObject
             {
                 ["didWrite"] = true,
-                ["pendingCount"] = 1,
+                ["pendingCount"] = pendingCount,
+                ["pendingBlockedCount"] = pendingBlockedCount,
                 ["pendingVersion"] = 1
             };
             return Results.Text(resp.ToString(Formatting.None), "application/json");
+        });
+
+        app.MapPatch("/v2/sessions/{sessionId}/pending/{localId}", async (HttpContext ctx, string sessionId, string localId) =>
+        {
+            if (!IsAuthorized(ctx))
+            {
+                return Results.Unauthorized();
+            }
+
+            if (!_sessions.TryGetValue(sessionId, out var s))
+            {
+                return Results.NotFound();
+            }
+
+            using var sr = new StreamReader(ctx.Request.Body, Encoding.UTF8);
+            var json = JObject.Parse(await sr.ReadToEndAsync());
+            var cipher = json["ciphertext"]?.Value<string>();
+            Assert.IsFalse(string.IsNullOrWhiteSpace(cipher), "Expected encrypted ciphertext in pending PATCH payload.");
+
+            var encCtx = new HappierEncryptionContext(HappierEncryptionVariant.DataKey, s.Dek);
+            var decrypted = HappierCrypto.DecryptFromBase64(encCtx, cipher) as JObject;
+            Assert.IsNotNull(decrypted, "Pending PATCH ciphertext failed AES-256-GCM decryption.");
+
+            lock (s.PendingQueue)
+            {
+                var item = s.PendingQueue.FirstOrDefault(x => string.Equals(x.LocalId, localId, StringComparison.Ordinal));
+                if (item is null)
+                {
+                    return Results.NotFound(new { error = "not-found" });
+                }
+
+                if (string.Equals(item.DeliveryState, "delivering", StringComparison.OrdinalIgnoreCase))
+                {
+                    return Results.Text("""{"error":"delivery-settlement-conflict"}""", "application/json", statusCode: 409);
+                }
+
+                item.Ciphertext = cipher!;
+                item.UpdatedAt = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+                RecomputePendingQueueCounts(s);
+                return Results.Text(new JObject
+                {
+                    ["ok"] = true,
+                    ["pendingCount"] = s.PendingCount,
+                    ["pendingBlockedCount"] = s.PendingBlockedCount,
+                    ["pendingVersion"] = 2
+                }.ToString(Formatting.None), "application/json");
+            }
+        });
+
+        app.MapPatch("/v2/sessions/{sessionId}/pending/{localId}/action", async (HttpContext ctx, string sessionId, string localId) =>
+        {
+            if (!IsAuthorized(ctx))
+            {
+                return Results.Unauthorized();
+            }
+
+            if (!_sessions.TryGetValue(sessionId, out var s))
+            {
+                return Results.NotFound();
+            }
+
+            using var sr = new StreamReader(ctx.Request.Body, Encoding.UTF8);
+            var json = JObject.Parse(await sr.ReadToEndAsync());
+            var kind = json["requestedAction"]?["kind"]?.Value<string>();
+            if (string.IsNullOrWhiteSpace(kind))
+            {
+                return Results.BadRequest(new { error = "invalid-params" });
+            }
+
+            lock (s.PendingQueue)
+            {
+                var item = s.PendingQueue.FirstOrDefault(x => string.Equals(x.LocalId, localId, StringComparison.Ordinal));
+                if (item is null)
+                {
+                    return Results.NotFound(new { error = "not-found" });
+                }
+
+                item.RequestedActionKind = kind;
+                item.UpdatedAt = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+                RecomputePendingQueueCounts(s);
+                return Results.Text(new JObject
+                {
+                    ["ok"] = true,
+                    ["didUpdate"] = true,
+                    ["pendingCount"] = s.PendingCount,
+                    ["pendingBlockedCount"] = s.PendingBlockedCount,
+                    ["pendingVersion"] = 2
+                }.ToString(Formatting.None), "application/json");
+            }
+        });
+
+        app.MapDelete("/v2/sessions/{sessionId}/pending/{localId}", (HttpContext ctx, string sessionId, string localId) =>
+        {
+            if (!IsAuthorized(ctx))
+            {
+                return Results.Unauthorized();
+            }
+
+            if (!_sessions.TryGetValue(sessionId, out var s))
+            {
+                return Results.NotFound();
+            }
+
+            lock (s.PendingQueue)
+            {
+                var item = s.PendingQueue.FirstOrDefault(x => string.Equals(x.LocalId, localId, StringComparison.Ordinal));
+                if (item is not null && string.Equals(item.DeliveryState, "delivering", StringComparison.OrdinalIgnoreCase))
+                {
+                    return Results.Text("""{"error":"delivery-settlement-conflict"}""", "application/json", statusCode: 409);
+                }
+
+                s.PendingQueue.RemoveAll(x => string.Equals(x.LocalId, localId, StringComparison.Ordinal));
+                RecomputePendingQueueCounts(s);
+                return Results.Text(new JObject
+                {
+                    ["ok"] = true,
+                    ["pendingCount"] = s.PendingCount,
+                    ["pendingBlockedCount"] = s.PendingBlockedCount,
+                    ["pendingVersion"] = 2
+                }.ToString(Formatting.None), "application/json");
+            }
+        });
+
+        app.MapPost("/v2/sessions/{sessionId}/pending/{localId}/delivery/send-as-new", (HttpContext ctx, string sessionId, string localId) =>
+        {
+            if (!IsAuthorized(ctx))
+            {
+                return Results.Unauthorized();
+            }
+
+            if (!_sessions.TryGetValue(sessionId, out var s))
+            {
+                return Results.NotFound();
+            }
+
+            lock (s.PendingQueue)
+            {
+                var item = s.PendingQueue.FirstOrDefault(x => string.Equals(x.LocalId, localId, StringComparison.Ordinal));
+                if (item is null)
+                {
+                    return Results.NotFound(new { error = "not-found" });
+                }
+
+                item.DeliveryState = null;
+                item.DeliveryBlockedReason = null;
+                item.RequestedActionKind = "enqueue";
+                item.UpdatedAt = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+                RecomputePendingQueueCounts(s);
+                return Results.Text(new JObject
+                {
+                    ["ok"] = true,
+                    ["didWrite"] = true,
+                    ["pendingCount"] = s.PendingCount,
+                    ["pendingBlockedCount"] = s.PendingBlockedCount,
+                    ["pendingVersion"] = 2
+                }.ToString(Formatting.None), "application/json");
+            }
+        });
+
+        app.MapPost("/v2/sessions/{sessionId}/pending/{localId}/delivery/dismiss", (HttpContext ctx, string sessionId, string localId) =>
+        {
+            if (!IsAuthorized(ctx))
+            {
+                return Results.Unauthorized();
+            }
+
+            if (!_sessions.TryGetValue(sessionId, out var s))
+            {
+                return Results.NotFound();
+            }
+
+            lock (s.PendingQueue)
+            {
+                var removed = s.PendingQueue.RemoveAll(x => string.Equals(x.LocalId, localId, StringComparison.Ordinal)) > 0;
+                if (!removed)
+                {
+                    return Results.NotFound(new { error = "not-found" });
+                }
+
+                RecomputePendingQueueCounts(s);
+                return Results.Text(new JObject
+                {
+                    ["ok"] = true,
+                    ["didDismiss"] = true,
+                    ["pendingCount"] = s.PendingCount,
+                    ["pendingBlockedCount"] = s.PendingBlockedCount,
+                    ["pendingVersion"] = 2
+                }.ToString(Formatting.None), "application/json");
+            }
         });
 
         app.MapGet("/v1/machines", (HttpContext ctx) =>

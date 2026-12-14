@@ -218,8 +218,19 @@ else
 
                     <div id="pending-requests-dock" class="lh-pending-dock" hidden aria-live="polite"></div>
 
+                    <div id="pending-queue-tray" class="lh-queue-tray" hidden aria-live="polite"></div>
+
                     <form id="composer-form" class="lh-composer">
                         <div class="lh-composer-inner">
+                            <div id="composer-mode-bar" class="lh-mode-bar" hidden>
+                                <span class="lh-mode-label">@Localizer["While busy:"]</span>
+                                <div class="lh-mode-pills" role="radiogroup" aria-label="@Localizer["Busy send mode"]">
+                                    <button type="button" class="lh-mode-pill" data-send-mode="steer" aria-pressed="false">@Localizer["Steer"]</button>
+                                    <button type="button" class="lh-mode-pill" data-send-mode="queue" aria-pressed="false">@Localizer["Queue"]</button>
+                                    <button type="button" class="lh-mode-pill" data-send-mode="interrupt" aria-pressed="false">@Localizer["Interrupt"]</button>
+                                </div>
+                                <span id="composer-mode-hint" class="lh-mode-hint" hidden></span>
+                            </div>
                             <div id="composer-attachments"
                                  class="lh-staged-strip"
                                  aria-label="@Localizer["Staged image attachments"]"

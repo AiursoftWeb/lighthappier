@@ -8,10 +8,19 @@ public class HappierLifecycleService(
     HappierRelayHttpClient relayHttp,
     HappierMetadataService metadataService,
     HappierPinSettingsService pinSettingsService,
+    HappierPendingRequestService pendingRequestService,
     HappierSessionProjector sessionProjector,
     HappierSocketRpcClient socketRpcClient,
     ILogger<HappierLifecycleService> logger) : IScopedDependency
 {
+    private static readonly HashSet<string> AllowedPendingActionKinds = new(StringComparer.Ordinal)
+    {
+        "enqueue",
+        "steer_if_active",
+        "steer_now",
+        "send_now"
+    };
+
     internal async Task<HappierSendMessageResponse> SendMessageAsync(
         ResolvedHappierConfig cfg,
         string cleanSessionId,
@@ -28,9 +37,24 @@ public class HappierLifecycleService(
         var composedText = HappierAttachmentService.ComposeUserMessageWithAttachments(cleanText, validatedAttachments);
         var localId = HappierAttachmentService.NormalizeOrCreateMessageLocalId(input.LocalId);
 
-        var rawSession = await relayHttp.FetchSingleSessionAsync(cfg, cleanSessionId, ct);
+        var rawSession = await relayHttp.FetchSingleSessionAsync(cfg, cleanSessionId, ct, includeAgentState: true);
         var cachedMeta = metadataService.GetOrDecryptSessionMetadata(cfg, rawSession);
         var encCtx = metadataService.GetOrResolveSessionEncryptionContext(cfg.Credentials!, rawSession);
+
+        HappierSteerCapabilitiesDto? steerCapabilities = null;
+        if (rawSession.Active && rawSession.ArchivedAt is null or <= 0)
+        {
+            var agentSnapshot = pendingRequestService.GetPendingRequestsSnapshot(rawSession, encCtx);
+            steerCapabilities = agentSnapshot.SteerCapabilities;
+        }
+
+        var accountPrefs = pinSettingsService.GetCachedSessionListPreferences();
+        var (requestedActionKind, deliveryIntent) = ResolveSendActionAndIntent(
+            rawSession,
+            input.SendMode,
+            cleanText,
+            steerCapabilities,
+            accountPrefs);
 
         var permissionMode = !string.IsNullOrWhiteSpace(cachedMeta.PermissionMode)
             ? cachedMeta.PermissionMode
@@ -38,9 +62,10 @@ public class HappierLifecycleService(
 
         var msgMeta = new JObject
         {
-            ["sentFrom"] = "cli",
+            ["sentFrom"] = "web",
             ["source"] = "ui",
-            ["permissionMode"] = permissionMode
+            ["permissionMode"] = permissionMode,
+            ["happierDeliveryIntentV1"] = deliveryIntent
         };
 
         if (string.Equals(cachedMeta.OverrideState, "set", StringComparison.Ordinal) &&
@@ -74,7 +99,7 @@ public class HappierLifecycleService(
             ["requestedAction"] = new JObject
             {
                 ["v"] = 1,
-                ["kind"] = rawSession.Active ? "steer_if_active" : "send_now"
+                ["kind"] = requestedActionKind
             }
         };
 
@@ -96,90 +121,39 @@ public class HappierLifecycleService(
         var deliveryStatus = "queued";
         if (rawSession.Active)
         {
-            try
-            {
-                var wakeParams = encCtx.Variant == HappierEncryptionVariant.Plain
-                    ? new JObject { ["protocolVersion"] = 1 }
-                    : (JToken)new JValue(HappierCrypto.EncryptToBase64(encCtx, new JObject { ["protocolVersion"] = 1 }));
+            var isBusy = rawSession.Thinking ||
+                         string.Equals(rawSession.LatestTurnStatus, "running", StringComparison.OrdinalIgnoreCase);
 
-                var wakeAck = await socketRpcClient.CallRpcAsync(
-                    serverUrl: cfg.ServerUrl,
-                    token: cfg.Credentials!.Token,
-                    method: $"{cleanSessionId}:session.pendingQueue.wake.v1",
-                    encodedParams: wakeParams,
-                    sessionId: cleanSessionId,
-                    timeoutMs: 4000,
-                    cancellationToken: ct);
-                if (wakeAck.Ok)
+            if (string.Equals(requestedActionKind, "send_now", StringComparison.Ordinal) && isBusy)
+            {
+                var (interrupted, unsupported) = await TryInterruptAndRunRpcAsync(cfg, cleanSessionId, localId, encCtx, ct);
+                if (interrupted)
                 {
-                    deliveryStatus = "woken";
+                    deliveryStatus = "interrupted";
+                }
+                else
+                {
+                    if (unsupported)
+                    {
+                        await TryBestEffortAbortAsync(cfg, cleanSessionId, encCtx, ct);
+                    }
+
+                    if (await TryWakePendingQueueAsync(cfg, cleanSessionId, encCtx, ct))
+                    {
+                        deliveryStatus = unsupported ? "interrupted" : "woken";
+                    }
                 }
             }
-            catch (OperationCanceledException) when (ct.IsCancellationRequested)
+            else if (await TryWakePendingQueueAsync(cfg, cleanSessionId, encCtx, ct))
             {
-                throw;
-            }
-            catch (Exception ex)
-            {
-                logger.LogDebug(ex, "Best-effort pending queue wake skipped for active session {SessionId}.", cleanSessionId);
+                deliveryStatus = "woken";
             }
         }
         else if (!string.IsNullOrWhiteSpace(cachedMeta.MachineId) && !string.IsNullOrWhiteSpace(cachedMeta.Path))
         {
-            try
+            if (await TryResumeInactiveSessionAsync(cfg, cleanSessionId, rawSession, cachedMeta, ct))
             {
-                var machines = await relayHttp.FetchRawMachinesAsync(cfg, ct);
-                var targetMachine = machines.FirstOrDefault(m => string.Equals(m.Id, cachedMeta.MachineId, StringComparison.Ordinal));
-                var machineEnc = HappierCrypto.ResolveMachineEncryptionContext(cfg.Credentials!, targetMachine?.DataEncryptionKey);
-
-                var backendTarget = cachedMeta.BackendTarget ?? new JObject
-                {
-                    ["kind"] = "builtInAgent",
-                    ["agentId"] = !string.IsNullOrWhiteSpace(cachedMeta.Backend) ? cachedMeta.Backend : cfg.DefaultBackend
-                };
-
-                var resumePayload = new JObject
-                {
-                    ["type"] = "resume-session",
-                    ["sessionId"] = cleanSessionId,
-                    ["directory"] = cachedMeta.Path,
-                    ["backendTarget"] = backendTarget,
-                    ["approvedNewDirectoryCreation"] = true,
-                    ["initialTranscriptAfterSeq"] = Math.Max(0, rawSession.Seq)
-                };
-
-                if (string.Equals(cachedMeta.OverrideState, "set", StringComparison.Ordinal) &&
-                    !string.IsNullOrWhiteSpace(cachedMeta.OverrideModelId))
-                {
-                    resumePayload["modelId"] = cachedMeta.OverrideModelId;
-                    if (cachedMeta.OverrideUpdatedAt > 0)
-                    {
-                        resumePayload["modelUpdatedAt"] = cachedMeta.OverrideUpdatedAt;
-                    }
-                }
-
-                var encodedResume = machineEnc.Variant == HappierEncryptionVariant.Plain
-                    ? (JToken)resumePayload
-                    : new JValue(HappierCrypto.EncryptToBase64(machineEnc, resumePayload));
-
-                var resumeAck = await CallMachineSpawnRpcWithFallbackAsync(
-                    cfg,
-                    cachedMeta.MachineId,
-                    encodedResume,
-                    timeoutMs: 15000,
-                    ct);
-                if (resumeAck.Ok)
-                {
-                    deliveryStatus = "resumed";
-                }
-            }
-            catch (OperationCanceledException) when (ct.IsCancellationRequested)
-            {
-                throw;
-            }
-            catch (Exception ex)
-            {
-                logger.LogWarning(ex, "Best-effort session resume failed for inactive session {SessionId}.", cleanSessionId);
+                deliveryStatus = "resumed";
             }
         }
 
@@ -188,7 +162,678 @@ public class HappierLifecycleService(
             Ok = true,
             LocalId = localId,
             DeliveryStatus = deliveryStatus,
+            RequestedAction = requestedActionKind,
             PendingCount = pendingCount
+        };
+    }
+
+    internal static (string RequestedActionKind, string DeliveryIntent) ResolveSendActionAndIntent(
+        RawSessionRow rawSession,
+        string? rawSendMode,
+        string cleanText,
+        HappierSteerCapabilitiesDto? steerCapabilities,
+        HappierSessionListPreferences accountPrefs)
+    {
+        if (!rawSession.Active)
+        {
+            return ("send_now", "default");
+        }
+
+        var isNonSteerable = HappierValueParsing.IsNonSteerablePromptPayload(cleanText);
+        var steerAllowed = !isNonSteerable &&
+                           (steerCapabilities is null ||
+                            (steerCapabilities.InFlightSteerSupported &&
+                             steerCapabilities.InFlightSteerAvailable &&
+                             !steerCapabilities.ControlledByUser));
+
+        var normalizedMode = rawSendMode?.Trim().ToLowerInvariant();
+        if (string.Equals(normalizedMode, "queue", StringComparison.Ordinal))
+        {
+            return ("enqueue", "explicit_pending");
+        }
+
+        if (string.Equals(normalizedMode, "interrupt", StringComparison.Ordinal))
+        {
+            return ("send_now", "interrupt");
+        }
+
+        if (string.Equals(normalizedMode, "steer", StringComparison.Ordinal))
+        {
+            return steerAllowed
+                ? ("steer_if_active", "explicit_immediate")
+                : ("enqueue", "explicit_pending");
+        }
+
+        // Auto mode follows synced account preferences (sessionMessageSendMode + sessionBusySteerSendPolicy)
+        if (string.Equals(accountPrefs.DefaultBusySendBehavior, "interrupt", StringComparison.Ordinal))
+        {
+            return ("send_now", "interrupt");
+        }
+
+        if (string.Equals(accountPrefs.DefaultBusySendBehavior, "wait_for_turn", StringComparison.Ordinal))
+        {
+            return ("enqueue", "default");
+        }
+
+        return steerAllowed
+            ? ("steer_if_active", "default")
+            : ("enqueue", "default");
+    }
+
+    internal async Task<List<HappierPendingMessageDto>> FetchAndDecryptPendingMessagesAsync(
+        ResolvedHappierConfig cfg,
+        string cleanSessionId,
+        HappierEncryptionContext encCtx,
+        CancellationToken ct)
+    {
+        var rawRows = await relayHttp.FetchPendingMessagesAsync(cfg, cleanSessionId, ct);
+        return DecryptPendingRows(rawRows, encCtx);
+    }
+
+    internal async Task<HappierPendingMessagesResponse> ListPendingMessagesAsync(
+        ResolvedHappierConfig cfg,
+        string cleanSessionId,
+        CancellationToken ct)
+    {
+        var rawSession = await relayHttp.FetchSingleSessionAsync(cfg, cleanSessionId, ct);
+        var encCtx = metadataService.GetOrResolveSessionEncryptionContext(cfg.Credentials!, rawSession);
+        var items = await FetchAndDecryptPendingMessagesAsync(cfg, cleanSessionId, encCtx, ct);
+        return BuildPendingMessagesResponse(items);
+    }
+
+    internal async Task<HappierPendingMessagesResponse> UpdatePendingMessageAsync(
+        ResolvedHappierConfig cfg,
+        string cleanSessionId,
+        string cleanLocalId,
+        string newText,
+        CancellationToken ct)
+    {
+        var trimmed = newText.Trim();
+        if (string.IsNullOrWhiteSpace(trimmed))
+        {
+            throw new HappierApiException("Pending message text cannot be empty.", "empty_message", 400);
+        }
+
+        var rawSession = await relayHttp.FetchSingleSessionAsync(cfg, cleanSessionId, ct);
+        var cachedMeta = metadataService.GetOrDecryptSessionMetadata(cfg, rawSession);
+        var encCtx = metadataService.GetOrResolveSessionEncryptionContext(cfg.Credentials!, rawSession);
+
+        var rawRows = await relayHttp.FetchPendingMessagesAsync(cfg, cleanSessionId, ct);
+        var existingRow = rawRows.FirstOrDefault(r => string.Equals(r.LocalId, cleanLocalId, StringComparison.Ordinal))
+                          ?? throw new HappierApiException("Pending message was not found or has already been delivered.", "not_found", 404);
+
+        JObject record;
+        if (HappierTranscriptExtractor.DecryptTranscriptContent(existingRow.Content, encCtx) is JObject existingObj)
+        {
+            record = (JObject)existingObj.DeepClone();
+            var (_, existingAttachments) = HappierAttachmentService.ExtractUserMessageAndAttachments(existingObj);
+            var composedText = trimmed;
+            if (existingAttachments.Count > 0)
+            {
+                var uploadedInputs = existingAttachments
+                    .Where(a => !string.IsNullOrWhiteSpace(a.Path) && !string.IsNullOrWhiteSpace(a.Sha256))
+                    .Select(a => new HappierUploadedAttachmentInput
+                    {
+                        Name = a.Name,
+                        Path = a.Path,
+                        MimeType = a.MimeType,
+                        SizeBytes = a.SizeBytes,
+                        Sha256 = a.Sha256!
+                    })
+                    .ToList();
+                if (uploadedInputs.Count > 0)
+                {
+                    composedText = HappierAttachmentService.ComposeUserMessageWithAttachments(trimmed, uploadedInputs);
+                }
+            }
+
+            record["role"] = "user";
+            record["content"] = new JObject
+            {
+                ["type"] = "text",
+                ["text"] = composedText
+            };
+        }
+        else
+        {
+            record = new JObject
+            {
+                ["role"] = "user",
+                ["content"] = new JObject
+                {
+                    ["type"] = "text",
+                    ["text"] = trimmed
+                },
+                ["meta"] = new JObject
+                {
+                    ["sentFrom"] = "web",
+                    ["source"] = "ui",
+                    ["permissionMode"] = !string.IsNullOrWhiteSpace(cachedMeta.PermissionMode)
+                        ? cachedMeta.PermissionMode
+                        : cfg.DefaultPermissionMode
+                }
+            };
+        }
+
+        var patchBody = new JObject
+        {
+            ["messageRole"] = "user"
+        };
+        if (encCtx.Variant == HappierEncryptionVariant.Plain)
+        {
+            patchBody["content"] = new JObject
+            {
+                ["t"] = "plain",
+                ["v"] = record
+            };
+        }
+        else
+        {
+            patchBody["ciphertext"] = HappierCrypto.EncryptToBase64(encCtx, record);
+        }
+
+        await relayHttp.PatchPendingMessageAsync(cfg, cleanSessionId, cleanLocalId, patchBody, ct);
+        var updatedItems = await FetchAndDecryptPendingMessagesAsync(cfg, cleanSessionId, encCtx, ct);
+        return BuildPendingMessagesResponse(updatedItems);
+    }
+
+    internal async Task<HappierPendingMessagesResponse> UpdatePendingMessageActionAsync(
+        ResolvedHappierConfig cfg,
+        string cleanSessionId,
+        string cleanLocalId,
+        string rawAction,
+        CancellationToken ct)
+    {
+        var normalizedAction = rawAction.Trim().ToLowerInvariant();
+        if (!AllowedPendingActionKinds.Contains(normalizedAction))
+        {
+            throw new HappierApiException(
+                "Action must be 'enqueue', 'steer_if_active', 'steer_now', or 'send_now'.",
+                "invalid_pending_action",
+                400);
+        }
+
+        var rawSession = await relayHttp.FetchSingleSessionAsync(cfg, cleanSessionId, ct);
+        var cachedMeta = metadataService.GetOrDecryptSessionMetadata(cfg, rawSession);
+        var encCtx = metadataService.GetOrResolveSessionEncryptionContext(cfg.Credentials!, rawSession);
+
+        await relayHttp.PatchPendingRequestedActionAsync(cfg, cleanSessionId, cleanLocalId, normalizedAction, ct);
+
+        if (rawSession.Active)
+        {
+            await TryWakePendingQueueAsync(cfg, cleanSessionId, encCtx, ct);
+        }
+        else if (string.Equals(normalizedAction, "send_now", StringComparison.Ordinal) &&
+                 !string.IsNullOrWhiteSpace(cachedMeta.MachineId) &&
+                 !string.IsNullOrWhiteSpace(cachedMeta.Path))
+        {
+            await TryResumeInactiveSessionAsync(cfg, cleanSessionId, rawSession, cachedMeta, ct);
+        }
+
+        var updatedItems = await FetchAndDecryptPendingMessagesAsync(cfg, cleanSessionId, encCtx, ct);
+        return BuildPendingMessagesResponse(updatedItems);
+    }
+
+    internal async Task<HappierPendingMessagesResponse> DeletePendingMessageAsync(
+        ResolvedHappierConfig cfg,
+        string cleanSessionId,
+        string cleanLocalId,
+        CancellationToken ct)
+    {
+        var rawSession = await relayHttp.FetchSingleSessionAsync(cfg, cleanSessionId, ct);
+        var encCtx = metadataService.GetOrResolveSessionEncryptionContext(cfg.Credentials!, rawSession);
+
+        await relayHttp.DeletePendingMessageAsync(cfg, cleanSessionId, cleanLocalId, ct);
+        var updatedItems = await FetchAndDecryptPendingMessagesAsync(cfg, cleanSessionId, encCtx, ct);
+        return BuildPendingMessagesResponse(updatedItems);
+    }
+
+    internal async Task<HappierInterruptAndRunResponse> InterruptAndRunPendingMessageAsync(
+        ResolvedHappierConfig cfg,
+        string cleanSessionId,
+        string cleanLocalId,
+        CancellationToken ct)
+    {
+        var rawSession = await relayHttp.FetchSingleSessionAsync(cfg, cleanSessionId, ct);
+        var encCtx = metadataService.GetOrResolveSessionEncryptionContext(cfg.Credentials!, rawSession);
+
+        if (!rawSession.Active)
+        {
+            var cachedMeta = metadataService.GetOrDecryptSessionMetadata(cfg, rawSession);
+            await relayHttp.PatchPendingRequestedActionAsync(cfg, cleanSessionId, cleanLocalId, "send_now", ct);
+            if (!string.IsNullOrWhiteSpace(cachedMeta.MachineId) && !string.IsNullOrWhiteSpace(cachedMeta.Path))
+            {
+                await TryResumeInactiveSessionAsync(cfg, cleanSessionId, rawSession, cachedMeta, ct);
+            }
+
+            var afterResume = await FetchAndDecryptPendingMessagesAsync(cfg, cleanSessionId, encCtx, ct);
+            return new HappierInterruptAndRunResponse
+            {
+                Ok = true,
+                Status = "resumed",
+                FallbackUsed = true,
+                PendingMessages = afterResume
+            };
+        }
+
+        var payload = new JObject
+        {
+            ["sessionId"] = cleanSessionId,
+            ["localId"] = cleanLocalId
+        };
+        var encodedParams = encCtx.Variant == HappierEncryptionVariant.Plain
+            ? (JToken)payload
+            : new JValue(HappierCrypto.EncryptToBase64(encCtx, payload));
+
+        HappierRpcEnvelope ack;
+        try
+        {
+            ack = await socketRpcClient.CallRpcAsync(
+                serverUrl: cfg.ServerUrl,
+                token: cfg.Credentials!.Token,
+                method: $"{cleanSessionId}:session.pendingInput.interruptAndRun",
+                encodedParams: encodedParams,
+                sessionId: cleanSessionId,
+                timeoutMs: 12000,
+                cancellationToken: ct);
+        }
+        catch (OperationCanceledException) when (ct.IsCancellationRequested)
+        {
+            throw;
+        }
+        catch (Exception ex) when (ex is WebSocketException or HttpRequestException or TimeoutException or TaskCanceledException)
+        {
+            logger.LogWarning(ex, "interruptAndRun RPC transport failure for session {SessionId}.", cleanSessionId);
+            throw new HappierApiException("Failed to reach live session runner.", "runner_unreachable", 502);
+        }
+
+        if (ack.Ok)
+        {
+            var decoded = DecodeSessionRpcResult(ack.Result, encCtx);
+            if (decoded is JObject resObj)
+            {
+                var innerOk = resObj["ok"]?.Value<bool>() != false;
+                var innerStatus = resObj["status"]?.Value<string>()?.Trim() ?? (innerOk ? "interrupted" : "interrupt_failed");
+                if (innerOk)
+                {
+                    var items = await FetchAndDecryptPendingMessagesAsync(cfg, cleanSessionId, encCtx, ct);
+                    return new HappierInterruptAndRunResponse
+                    {
+                        Ok = true,
+                        Status = innerStatus,
+                        PendingMessages = items
+                    };
+                }
+
+                if (!string.Equals(innerStatus, "unsupported", StringComparison.OrdinalIgnoreCase))
+                {
+                    var errCode = resObj["errorCode"]?.Value<string>()?.Trim() ?? innerStatus;
+                    var errMsg = resObj["error"]?.Value<string>()?.Trim()
+                                 ?? $"Runner could not interrupt and run queued message ({innerStatus}).";
+                    var httpStatus = innerStatus is "stale_state" or "not_safe" or "no_live_terminal" ? 409 : 502;
+                    throw new HappierApiException(errMsg, errCode, httpStatus);
+                }
+            }
+            else
+            {
+                var items = await FetchAndDecryptPendingMessagesAsync(cfg, cleanSessionId, encCtx, ct);
+                return new HappierInterruptAndRunResponse
+                {
+                    Ok = true,
+                    Status = "interrupted",
+                    PendingMessages = items
+                };
+            }
+        }
+        else if (!HappierValueParsing.IsMethodUnavailable(ack))
+        {
+            throw new HappierApiException(
+                ack.Error ?? "Failed to interrupt active turn for queued message.",
+                ack.ErrorCode ?? "interrupt_and_run_failed",
+                502);
+        }
+
+        // Clean fallback for older runners without session.pendingInput.interruptAndRun:
+        // promote to send_now, best-effort abort current turn, and wake pending queue.
+        await relayHttp.PatchPendingRequestedActionAsync(cfg, cleanSessionId, cleanLocalId, "send_now", ct);
+        await TryBestEffortAbortAsync(cfg, cleanSessionId, encCtx, ct);
+        await TryWakePendingQueueAsync(cfg, cleanSessionId, encCtx, ct);
+
+        var remaining = await FetchAndDecryptPendingMessagesAsync(cfg, cleanSessionId, encCtx, ct);
+        return new HappierInterruptAndRunResponse
+        {
+            Ok = true,
+            Status = "interrupted",
+            FallbackUsed = true,
+            PendingMessages = remaining
+        };
+    }
+
+    internal async Task<HappierPendingMessagesResponse> RecoverBlockedPendingMessageAsync(
+        ResolvedHappierConfig cfg,
+        string cleanSessionId,
+        string cleanLocalId,
+        string rawAction,
+        CancellationToken ct)
+    {
+        var normalized = rawAction.Trim().ToLowerInvariant();
+        var segment = normalized switch
+        {
+            "send_as_new" or "send-as-new" => "send-as-new",
+            "dismiss" => "dismiss",
+            _ => throw new HappierApiException(
+                "Recovery action must be 'send_as_new' or 'dismiss'.",
+                "invalid_recovery_action",
+                400)
+        };
+
+        var rawSession = await relayHttp.FetchSingleSessionAsync(cfg, cleanSessionId, ct);
+        var encCtx = metadataService.GetOrResolveSessionEncryptionContext(cfg.Credentials!, rawSession);
+
+        await relayHttp.PostPendingDeliveryRecoveryAsync(cfg, cleanSessionId, cleanLocalId, segment, ct);
+
+        if (string.Equals(segment, "send-as-new", StringComparison.Ordinal) && rawSession.Active)
+        {
+            await TryWakePendingQueueAsync(cfg, cleanSessionId, encCtx, ct);
+        }
+
+        var updatedItems = await FetchAndDecryptPendingMessagesAsync(cfg, cleanSessionId, encCtx, ct);
+        return BuildPendingMessagesResponse(updatedItems);
+    }
+
+    private async Task<bool> TryWakePendingQueueAsync(
+        ResolvedHappierConfig cfg,
+        string cleanSessionId,
+        HappierEncryptionContext encCtx,
+        CancellationToken ct)
+    {
+        try
+        {
+            var wakeParams = encCtx.Variant == HappierEncryptionVariant.Plain
+                ? new JObject { ["protocolVersion"] = 1 }
+                : (JToken)new JValue(HappierCrypto.EncryptToBase64(encCtx, new JObject { ["protocolVersion"] = 1 }));
+
+            var wakeAck = await socketRpcClient.CallRpcAsync(
+                serverUrl: cfg.ServerUrl,
+                token: cfg.Credentials!.Token,
+                method: $"{cleanSessionId}:session.pendingQueue.wake.v1",
+                encodedParams: wakeParams,
+                sessionId: cleanSessionId,
+                timeoutMs: 4000,
+                cancellationToken: ct);
+            return wakeAck.Ok;
+        }
+        catch (OperationCanceledException) when (ct.IsCancellationRequested)
+        {
+            throw;
+        }
+        catch (Exception ex)
+        {
+            logger.LogDebug(ex, "Best-effort pending queue wake skipped for active session {SessionId}.", cleanSessionId);
+            return false;
+        }
+    }
+
+    private async Task<(bool Interrupted, bool Unsupported)> TryInterruptAndRunRpcAsync(
+        ResolvedHappierConfig cfg,
+        string cleanSessionId,
+        string localId,
+        HappierEncryptionContext encCtx,
+        CancellationToken ct)
+    {
+        try
+        {
+            var payload = new JObject
+            {
+                ["sessionId"] = cleanSessionId,
+                ["localId"] = localId
+            };
+            var encoded = encCtx.Variant == HappierEncryptionVariant.Plain
+                ? (JToken)payload
+                : new JValue(HappierCrypto.EncryptToBase64(encCtx, payload));
+
+            var ack = await socketRpcClient.CallRpcAsync(
+                serverUrl: cfg.ServerUrl,
+                token: cfg.Credentials!.Token,
+                method: $"{cleanSessionId}:session.pendingInput.interruptAndRun",
+                encodedParams: encoded,
+                sessionId: cleanSessionId,
+                timeoutMs: 8000,
+                cancellationToken: ct);
+
+            if (!ack.Ok)
+            {
+                return (false, HappierValueParsing.IsMethodUnavailable(ack));
+            }
+
+            var decoded = DecodeSessionRpcResult(ack.Result, encCtx);
+            if (decoded is JObject resObj && resObj["ok"]?.Value<bool>() == false)
+            {
+                var status = resObj["status"]?.Value<string>()?.Trim();
+                return (false, string.Equals(status, "unsupported", StringComparison.OrdinalIgnoreCase));
+            }
+
+            return (true, false);
+        }
+        catch (OperationCanceledException) when (ct.IsCancellationRequested)
+        {
+            throw;
+        }
+        catch (Exception ex)
+        {
+            logger.LogDebug(ex, "Best-effort interruptAndRun RPC skipped for active session {SessionId}.", cleanSessionId);
+            return (false, false);
+        }
+    }
+
+    private async Task TryBestEffortAbortAsync(
+        ResolvedHappierConfig cfg,
+        string cleanSessionId,
+        HappierEncryptionContext encCtx,
+        CancellationToken ct)
+    {
+        try
+        {
+            var emptyPayload = new JObject();
+            var encoded = encCtx.Variant == HappierEncryptionVariant.Plain
+                ? (JToken)emptyPayload
+                : new JValue(HappierCrypto.EncryptToBase64(encCtx, emptyPayload));
+
+            await socketRpcClient.CallRpcAsync(
+                serverUrl: cfg.ServerUrl,
+                token: cfg.Credentials!.Token,
+                method: $"{cleanSessionId}:abort",
+                encodedParams: encoded,
+                sessionId: cleanSessionId,
+                timeoutMs: 6000,
+                cancellationToken: ct);
+        }
+        catch (OperationCanceledException) when (ct.IsCancellationRequested)
+        {
+            throw;
+        }
+        catch (Exception ex)
+        {
+            logger.LogDebug(ex, "Best-effort abort fallback skipped for session {SessionId}.", cleanSessionId);
+        }
+    }
+
+    private async Task<bool> TryResumeInactiveSessionAsync(
+        ResolvedHappierConfig cfg,
+        string cleanSessionId,
+        RawSessionRow rawSession,
+        CachedSessionMetadata cachedMeta,
+        CancellationToken ct)
+    {
+        try
+        {
+            var machines = await relayHttp.FetchRawMachinesAsync(cfg, ct);
+            var targetMachine = machines.FirstOrDefault(m => string.Equals(m.Id, cachedMeta.MachineId, StringComparison.Ordinal));
+            var machineEnc = HappierCrypto.ResolveMachineEncryptionContext(cfg.Credentials!, targetMachine?.DataEncryptionKey);
+
+            var backendTarget = cachedMeta.BackendTarget ?? new JObject
+            {
+                ["kind"] = "builtInAgent",
+                ["agentId"] = !string.IsNullOrWhiteSpace(cachedMeta.Backend) ? cachedMeta.Backend : cfg.DefaultBackend
+            };
+
+            var resumePayload = new JObject
+            {
+                ["type"] = "resume-session",
+                ["sessionId"] = cleanSessionId,
+                ["directory"] = cachedMeta.Path,
+                ["backendTarget"] = backendTarget,
+                ["approvedNewDirectoryCreation"] = true,
+                ["initialTranscriptAfterSeq"] = Math.Max(0, rawSession.Seq)
+            };
+
+            if (!string.IsNullOrWhiteSpace(cachedMeta.VendorResumeId))
+            {
+                resumePayload["resume"] = cachedMeta.VendorResumeId;
+            }
+
+            if (cachedMeta.AgentRuntimeDescriptorV1 is not null)
+            {
+                resumePayload["agentRuntimeDescriptorV1"] = cachedMeta.AgentRuntimeDescriptorV1.DeepClone();
+            }
+
+            if (!string.IsNullOrWhiteSpace(cachedMeta.PermissionMode))
+            {
+                resumePayload["permissionMode"] = cachedMeta.PermissionMode;
+                if (cachedMeta.PermissionModeUpdatedAt > 0)
+                {
+                    resumePayload["permissionModeUpdatedAt"] = cachedMeta.PermissionModeUpdatedAt;
+                }
+            }
+
+            if (!string.IsNullOrWhiteSpace(cachedMeta.AgentModeId))
+            {
+                resumePayload["agentModeId"] = cachedMeta.AgentModeId;
+                if (cachedMeta.AgentModeUpdatedAt > 0)
+                {
+                    resumePayload["agentModeUpdatedAt"] = cachedMeta.AgentModeUpdatedAt;
+                }
+            }
+
+            if (!string.IsNullOrWhiteSpace(cachedMeta.TranscriptStorage))
+            {
+                resumePayload["transcriptStorage"] = cachedMeta.TranscriptStorage;
+            }
+
+            if (string.Equals(cachedMeta.OverrideState, "set", StringComparison.Ordinal) &&
+                !string.IsNullOrWhiteSpace(cachedMeta.OverrideModelId))
+            {
+                resumePayload["modelId"] = cachedMeta.OverrideModelId;
+                if (cachedMeta.OverrideUpdatedAt > 0)
+                {
+                    resumePayload["modelUpdatedAt"] = cachedMeta.OverrideUpdatedAt;
+                }
+            }
+
+            var encodedResume = machineEnc.Variant == HappierEncryptionVariant.Plain
+                ? (JToken)resumePayload
+                : new JValue(HappierCrypto.EncryptToBase64(machineEnc, resumePayload));
+
+            var resumeAck = await CallMachineSpawnRpcWithFallbackAsync(
+                cfg,
+                cachedMeta.MachineId,
+                encodedResume,
+                timeoutMs: 15000,
+                ct);
+            return resumeAck.Ok;
+        }
+        catch (OperationCanceledException) when (ct.IsCancellationRequested)
+        {
+            throw;
+        }
+        catch (Exception ex)
+        {
+            logger.LogWarning(ex, "Best-effort session resume failed for inactive session {SessionId}.", cleanSessionId);
+            return false;
+        }
+    }
+
+    private static JToken? DecodeSessionRpcResult(string? rawResult, HappierEncryptionContext encCtx)
+    {
+        if (string.IsNullOrWhiteSpace(rawResult))
+        {
+            return null;
+        }
+
+        return encCtx.Variant == HappierEncryptionVariant.Plain
+            ? HappierValueParsing.ParseLooseJson(rawResult)
+            : HappierCrypto.DecryptFromBase64(encCtx, rawResult) ?? HappierValueParsing.ParseLooseJson(rawResult);
+    }
+
+    private static List<HappierPendingMessageDto> DecryptPendingRows(
+        IReadOnlyList<RawPendingMessageRow> rawRows,
+        HappierEncryptionContext encCtx)
+    {
+        var items = new List<HappierPendingMessageDto>(rawRows.Count);
+        foreach (var row in rawRows.OrderBy(r => r.Position).ThenBy(r => r.CreatedAt))
+        {
+            if (string.Equals(row.Status, "discarded", StringComparison.OrdinalIgnoreCase))
+            {
+                continue;
+            }
+
+            if (!string.IsNullOrWhiteSpace(row.MessageRole) &&
+                !string.Equals(row.MessageRole, "user", StringComparison.OrdinalIgnoreCase))
+            {
+                continue;
+            }
+
+            var decrypted = HappierTranscriptExtractor.DecryptTranscriptContent(row.Content, encCtx) as JObject;
+            string text;
+            List<HappierAttachmentDto>? attachments = null;
+            var decryptFailed = false;
+
+            if (decrypted is not null)
+            {
+                var (cleanText, parsedAttachments) = HappierAttachmentService.ExtractUserMessageAndAttachments(decrypted);
+                text = cleanText;
+                if (parsedAttachments.Count > 0)
+                {
+                    attachments = parsedAttachments;
+                }
+            }
+            else
+            {
+                text = string.Empty;
+                decryptFailed = true;
+            }
+
+            items.Add(new HappierPendingMessageDto
+            {
+                LocalId = row.LocalId,
+                Text = text,
+                Attachments = attachments,
+                Status = row.Status,
+                DeliveryState = row.DeliveryState,
+                DeliveryBlockedReason = row.DeliveryBlockedReason,
+                DeliveryStatus = row.DeliveryStatus,
+                RequestedAction = !string.IsNullOrWhiteSpace(row.RequestedActionKind)
+                    ? row.RequestedActionKind!
+                    : "enqueue",
+                Position = row.Position,
+                CreatedAt = row.CreatedAt,
+                UpdatedAt = row.UpdatedAt,
+                DecryptFailed = decryptFailed
+            });
+        }
+
+        return items;
+    }
+
+    private static HappierPendingMessagesResponse BuildPendingMessagesResponse(List<HappierPendingMessageDto> items)
+    {
+        var blockedCount = items.Count(i => string.Equals(i.DeliveryState, "blocked", StringComparison.OrdinalIgnoreCase));
+        return new HappierPendingMessagesResponse
+        {
+            Ok = true,
+            PendingMessages = items,
+            PendingCount = items.Count,
+            PendingBlockedCount = blockedCount
         };
     }
 

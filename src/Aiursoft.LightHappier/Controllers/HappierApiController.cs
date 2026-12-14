@@ -67,6 +67,106 @@ public class HappierApiController(
             "send session message");
     }
 
+    [HttpGet("sessions/{sessionId}/pending")]
+    public async Task<IActionResult> ListPendingMessages(
+        [FromRoute] string sessionId,
+        CancellationToken ct = default)
+    {
+        return await ExecuteApiAsync(
+            () => happierService.ListPendingMessagesAsync(sessionId, ct),
+            "list pending session messages");
+    }
+
+    [HttpPatch("sessions/{sessionId}/pending/{localId}")]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> UpdatePendingMessage(
+        [FromRoute] string sessionId,
+        [FromRoute] string localId,
+        [FromBody] HappierUpdatePendingMessageRequest? model,
+        CancellationToken ct = default)
+    {
+        if (model is null || !ModelState.IsValid)
+        {
+            return BadRequest(new HappierErrorResponse
+            {
+                Error = "Invalid pending message edit payload.",
+                Code = "invalid_request"
+            });
+        }
+
+        return await ExecuteApiAsync(
+            () => happierService.UpdatePendingMessageAsync(sessionId, localId, model, ct),
+            "update pending session message");
+    }
+
+    [HttpPatch("sessions/{sessionId}/pending/{localId}/action")]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> UpdatePendingMessageAction(
+        [FromRoute] string sessionId,
+        [FromRoute] string localId,
+        [FromBody] HappierUpdatePendingActionRequest? model,
+        CancellationToken ct = default)
+    {
+        if (model is null || !ModelState.IsValid)
+        {
+            return BadRequest(new HappierErrorResponse
+            {
+                Error = "Invalid pending message action payload.",
+                Code = "invalid_request"
+            });
+        }
+
+        return await ExecuteApiAsync(
+            () => happierService.UpdatePendingMessageActionAsync(sessionId, localId, model, ct),
+            "update pending message requested action");
+    }
+
+    [HttpDelete("sessions/{sessionId}/pending/{localId}")]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> DeletePendingMessage(
+        [FromRoute] string sessionId,
+        [FromRoute] string localId,
+        CancellationToken ct = default)
+    {
+        return await ExecuteApiAsync(
+            () => happierService.DeletePendingMessageAsync(sessionId, localId, ct),
+            "delete pending session message");
+    }
+
+    [HttpPost("sessions/{sessionId}/pending/{localId}/interrupt-and-run")]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> InterruptAndRunPendingMessage(
+        [FromRoute] string sessionId,
+        [FromRoute] string localId,
+        CancellationToken ct = default)
+    {
+        return await ExecuteApiAsync(
+            () => happierService.InterruptAndRunPendingMessageAsync(sessionId, localId, ct),
+            "interrupt and run pending session message");
+    }
+
+    [HttpPost("sessions/{sessionId}/pending/{localId}/recover")]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> RecoverBlockedPendingMessage(
+        [FromRoute] string sessionId,
+        [FromRoute] string localId,
+        [FromBody] HappierRecoverPendingRequest? model,
+        CancellationToken ct = default)
+    {
+        if (model is null || !ModelState.IsValid)
+        {
+            return BadRequest(new HappierErrorResponse
+            {
+                Error = "Invalid pending recovery payload.",
+                Code = "invalid_request"
+            });
+        }
+
+        return await ExecuteApiAsync(
+            () => happierService.RecoverBlockedPendingMessageAsync(sessionId, localId, model, ct),
+            "recover blocked pending session message");
+    }
+
     [HttpPost("sessions/{sessionId}/attachments")]
     [ValidateAntiForgeryToken]
     [RequestSizeLimit(12 * 1024 * 1024)]
