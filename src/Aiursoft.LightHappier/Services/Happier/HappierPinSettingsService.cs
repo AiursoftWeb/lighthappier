@@ -9,7 +9,10 @@ namespace Aiursoft.LightHappier.Services.Happier;
 
 public sealed record HappierSessionListPreferences(
     string OrderingMode,
-    string WorkingIndicatorStyle)
+    string WorkingIndicatorStyle,
+    string MessageSendMode = "agent_queue",
+    string BusySteerSendPolicy = "steer_immediately",
+    string DefaultBusySendBehavior = "add_to_turn")
 {
     public static readonly HappierSessionListPreferences Default = new("custom", "spinner");
 }
@@ -34,6 +37,37 @@ public class HappierPinSettingsService(
         string.Equals(raw?.Trim(), "pulse", StringComparison.Ordinal)
             ? "pulse"
             : "spinner";
+
+    public static string NormalizeMessageSendMode(string? raw) =>
+        raw?.Trim() switch
+        {
+            "interrupt" => "interrupt",
+            "server_pending" => "server_pending",
+            _ => "agent_queue"
+        };
+
+    public static string NormalizeBusySteerSendPolicy(string? raw) =>
+        raw?.Trim() switch
+        {
+            "server_pending" => "server_pending",
+            "queue_for_review" => "server_pending",
+            _ => "steer_immediately"
+        };
+
+    public static string ResolveDefaultBusySendBehavior(string messageSendMode, string busySteerSendPolicy)
+    {
+        if (string.Equals(messageSendMode, "interrupt", StringComparison.Ordinal))
+        {
+            return "interrupt";
+        }
+
+        if (string.Equals(busySteerSendPolicy, "server_pending", StringComparison.Ordinal))
+        {
+            return "wait_for_turn";
+        }
+
+        return "add_to_turn";
+    }
 
     internal async Task<HappierSetPinResponse> SetSessionPinAsync(
         ResolvedHappierConfig cfg,
@@ -103,11 +137,25 @@ public class HappierPinSettingsService(
                     rawCipher) as JObject;
             }
 
-            var prefs = settingsObj is null
-                ? HappierSessionListPreferences.Default
-                : new HappierSessionListPreferences(
+            HappierSessionListPreferences prefs;
+            if (settingsObj is null)
+            {
+                prefs = HappierSessionListPreferences.Default;
+            }
+            else
+            {
+                var sendMode = NormalizeMessageSendMode(
+                    settingsObj["sessionMessageSendMode"]?.Value<string>()
+                    ?? settingsObj["messageSendMode"]?.Value<string>());
+                var steerPolicy = NormalizeBusySteerSendPolicy(
+                    settingsObj["sessionBusySteerSendPolicy"]?.Value<string>());
+                prefs = new HappierSessionListPreferences(
                     OrderingMode: NormalizeOrderingMode(settingsObj["sessionListOrderingModeV1"]?.Value<string>()),
-                    WorkingIndicatorStyle: NormalizeWorkingIndicatorStyle(settingsObj["sessionListNarrowWorkingIndicatorStyle"]?.Value<string>()));
+                    WorkingIndicatorStyle: NormalizeWorkingIndicatorStyle(settingsObj["sessionListNarrowWorkingIndicatorStyle"]?.Value<string>()),
+                    MessageSendMode: sendMode,
+                    BusySteerSendPolicy: steerPolicy,
+                    DefaultBusySendBehavior: ResolveDefaultBusySendBehavior(sendMode, steerPolicy));
+            }
 
             if (contentType != "plain")
             {

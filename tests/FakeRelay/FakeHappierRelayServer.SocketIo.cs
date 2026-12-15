@@ -227,6 +227,70 @@ public sealed partial class FakeHappierRelayServer
             return;
         }
 
+        if (method.EndsWith(":session.pendingInput.interruptAndRun", StringComparison.Ordinal))
+        {
+            if (SimulateInterruptAndRunUnsupported)
+            {
+                var unavailableAck = new JArray(new JObject
+                {
+                    ["ok"] = false,
+                    ["error"] = "RPC method not available",
+                    ["errorCode"] = "RPC_METHOD_NOT_AVAILABLE"
+                });
+                await SendFrameAsync(ws, $"43{ackId}{unavailableAck.ToString(Formatting.None)}", ct);
+                return;
+            }
+
+            var sid = connectedSessionId ?? method.Split(':')[0];
+            var s = _sessions[sid];
+            var sEnc = new HappierEncryptionContext(HappierEncryptionVariant.DataKey, s.Dek);
+            var decInterrupt = HappierCrypto.DecryptFromBase64(sEnc, rawParams) as JObject;
+            Assert.IsNotNull(decInterrupt, "interruptAndRun RPC ciphertext failed AES-256-GCM decryption.");
+            RpcCalls.Enqueue(new RecordedRpcCall(method, connectedSessionId, (JObject)decInterrupt.DeepClone()));
+
+            if (!string.IsNullOrWhiteSpace(SimulateInterruptAndRunErrorStatus))
+            {
+                var errPayload = HappierCrypto.EncryptToBase64(sEnc, new JObject
+                {
+                    ["ok"] = false,
+                    ["status"] = SimulateInterruptAndRunErrorStatus,
+                    ["errorCode"] = SimulateInterruptAndRunErrorStatus,
+                    ["error"] = $"Interrupt rejected: {SimulateInterruptAndRunErrorStatus}"
+                });
+                var errAck = new JArray(new JObject { ["ok"] = true, ["result"] = errPayload });
+                await SendFrameAsync(ws, $"43{ackId}{errAck.ToString(Formatting.None)}", ct);
+                return;
+            }
+
+            var targetLocalId = decInterrupt["localId"]?.Value<string>() ?? string.Empty;
+            FakePendingMessageRecord? popped;
+            lock (s.PendingQueue)
+            {
+                popped = s.PendingQueue.FirstOrDefault(x => string.Equals(x.LocalId, targetLocalId, StringComparison.Ordinal));
+                if (popped is not null)
+                {
+                    s.PendingQueue.Remove(popped);
+                    RecomputePendingQueueCounts(s);
+                }
+            }
+
+            if (popped is not null &&
+                HappierCrypto.DecryptFromBase64(sEnc, popped.Ciphertext) is JObject plainMsg)
+            {
+                AppendEncryptedMessage(s, plainMsg, popped.LocalId);
+            }
+
+            var intRes = HappierCrypto.EncryptToBase64(sEnc, new JObject
+            {
+                ["ok"] = true,
+                ["status"] = "interrupted",
+                ["localId"] = targetLocalId
+            });
+            var ack = new JArray(new JObject { ["ok"] = true, ["result"] = intRes });
+            await SendFrameAsync(ws, $"43{ackId}{ack.ToString(Formatting.None)}", ct);
+            return;
+        }
+
         if (method.EndsWith(":abort", StringComparison.Ordinal))
         {
             var sid = connectedSessionId ?? method.Split(':')[0];

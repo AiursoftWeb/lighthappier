@@ -44,6 +44,7 @@ import {
 } from "./chat-sync.mjs";
 import { bindAttachmentEvents } from "./attachments.mjs";
 import { clearPendingRequestsDock } from "./pending-requests.mjs";
+import { bindPendingQueueEvents, clearPendingQueueTray } from "./pending-queue.mjs";
 import { openSpawnDialog, submitSpawnSession, syncSpawnModelSuggestions } from "./spawn-dialog.mjs";
 
 function bootLightHappier() {
@@ -95,6 +96,7 @@ function bootLightHappier() {
     els.btnBack?.addEventListener("click", () => {
         closeAllPopovers();
         clearPendingRequestsDock();
+        clearPendingQueueTray();
         document.body.dataset.mobileView = "list";
         clearTimeout(state.pollTimer);
         state.activeSessionId = null;
@@ -111,6 +113,7 @@ function bootLightHappier() {
             selectSession(sid, false, { markRead: true });
         } else {
             clearPendingRequestsDock();
+            clearPendingQueueTray();
             document.body.dataset.mobileView = "list";
             clearTimeout(state.pollTimer);
             state.activeSessionId = null;
@@ -315,6 +318,7 @@ function bootLightHappier() {
     els.btnLoadOlder?.addEventListener("click", loadOlderMessages);
     els.btnAbortSession?.addEventListener("click", abortActiveSession);
     bindAttachmentEvents();
+    bindPendingQueueEvents();
 
     els.composerInput?.addEventListener("input", autoGrowComposer);
     els.composerInput?.addEventListener("keydown", e => {

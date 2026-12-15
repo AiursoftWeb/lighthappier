@@ -269,6 +269,46 @@ public class HappierRelayHttpClient(IHttpClientFactory httpClientFactory) : ISco
         return HappierValueParsing.ParseLooseJson(respRaw) as JObject;
     }
 
+    internal async Task<List<RawPendingMessageRow>> FetchPendingMessagesAsync(
+        ResolvedHappierConfig cfg,
+        string cleanSessionId,
+        CancellationToken ct)
+    {
+        var url = $"{cfg.ServerUrl}/v2/sessions/{Uri.EscapeDataString(cleanSessionId)}/pending";
+        using var req = CreateAuthorizedRequest(HttpMethod.Get, url, cfg.Credentials!.Token);
+        var client = httpClientFactory.CreateClient("Happier");
+        using var resp = await client.SendAsync(req, ct);
+        await EnsureSuccessAsync(resp, "/v2/sessions/:id/pending", ct);
+
+        var body = await resp.Content.ReadAsStringAsync(ct);
+        var root = HappierValueParsing.ParseLooseJson(body) as JObject;
+        var arr = root?["pending"] as JArray ?? [];
+        var rows = new List<RawPendingMessageRow>(arr.Count);
+        foreach (var item in arr.OfType<JObject>())
+        {
+            var localId = item["localId"]?.Value<string>()?.Trim();
+            if (string.IsNullOrWhiteSpace(localId))
+            {
+                continue;
+            }
+
+            rows.Add(new RawPendingMessageRow(
+                LocalId: localId,
+                MessageRole: item["messageRole"]?.Value<string>()?.Trim(),
+                Content: item["content"] as JObject,
+                RequestedActionKind: item["requestedAction"]?["kind"]?.Value<string>()?.Trim(),
+                Status: item["status"]?.Value<string>()?.Trim() ?? "queued",
+                DeliveryState: item["deliveryState"]?.Value<string>()?.Trim(),
+                DeliveryBlockedReason: item["deliveryBlockedReason"]?.Value<string>()?.Trim(),
+                DeliveryStatus: item["deliveryStatus"]?.Value<string>()?.Trim(),
+                Position: item["position"]?.Value<int>() ?? 0,
+                CreatedAt: item["createdAt"]?.Value<long>() ?? 0,
+                UpdatedAt: item["updatedAt"]?.Value<long>() ?? 0));
+        }
+
+        return rows;
+    }
+
     internal async Task<int?> PostPendingMessageAsync(
         ResolvedHappierConfig cfg,
         string cleanSessionId,
@@ -279,6 +319,14 @@ public class HappierRelayHttpClient(IHttpClientFactory httpClientFactory) : ISco
         using var httpReq = CreateAuthorizedRequest(HttpMethod.Post, pendingUrl, cfg.Credentials!.Token, pendingBody);
         var client = httpClientFactory.CreateClient("Happier");
         using var httpResp = await client.SendAsync(httpReq, ct);
+        if (httpResp.StatusCode == HttpStatusCode.Conflict)
+        {
+            throw new HappierApiException(
+                "Pending message action conflicted with existing queue state.",
+                "requested_action_conflict",
+                409);
+        }
+
         await EnsureSuccessAsync(httpResp, "/v2/sessions/:id/pending", ct);
 
         var respBody = await httpResp.Content.ReadAsStringAsync(ct);
@@ -289,6 +337,113 @@ public class HappierRelayHttpClient(IHttpClientFactory httpClientFactory) : ISco
 
         var parsed = HappierValueParsing.ParseLooseJson(respBody) as JObject;
         return parsed?["pendingCount"]?.Value<int?>();
+    }
+
+    internal async Task<(int? PendingCount, int? PendingBlockedCount)> PatchPendingMessageAsync(
+        ResolvedHappierConfig cfg,
+        string cleanSessionId,
+        string localId,
+        JObject body,
+        CancellationToken ct)
+    {
+        var url = $"{cfg.ServerUrl}/v2/sessions/{Uri.EscapeDataString(cleanSessionId)}/pending/{Uri.EscapeDataString(localId)}";
+        using var req = CreateAuthorizedRequest(HttpMethod.Patch, url, cfg.Credentials!.Token, body);
+        var client = httpClientFactory.CreateClient("Happier");
+        using var resp = await client.SendAsync(req, ct);
+        if (resp.StatusCode == HttpStatusCode.Conflict)
+        {
+            throw new HappierApiException(
+                "This queued message is already being delivered and cannot be edited.",
+                "delivery_conflict",
+                409);
+        }
+
+        await EnsureSuccessAsync(resp, "/v2/sessions/:id/pending/:localId", ct);
+
+        var parsed = HappierValueParsing.ParseLooseJson(await resp.Content.ReadAsStringAsync(ct)) as JObject;
+        return (parsed?["pendingCount"]?.Value<int?>(), parsed?["pendingBlockedCount"]?.Value<int?>());
+    }
+
+    internal async Task<(int? PendingCount, int? PendingBlockedCount)> PatchPendingRequestedActionAsync(
+        ResolvedHappierConfig cfg,
+        string cleanSessionId,
+        string localId,
+        string requestedActionKind,
+        CancellationToken ct)
+    {
+        var url = $"{cfg.ServerUrl}/v2/sessions/{Uri.EscapeDataString(cleanSessionId)}/pending/{Uri.EscapeDataString(localId)}/action";
+        var body = new JObject
+        {
+            ["requestedAction"] = new JObject
+            {
+                ["v"] = 1,
+                ["kind"] = requestedActionKind
+            }
+        };
+        using var req = CreateAuthorizedRequest(HttpMethod.Patch, url, cfg.Credentials!.Token, body);
+        var client = httpClientFactory.CreateClient("Happier");
+        using var resp = await client.SendAsync(req, ct);
+        if (resp.StatusCode == HttpStatusCode.Conflict)
+        {
+            throw new HappierApiException(
+                "Pending message action cannot be updated right now.",
+                "action_conflict",
+                409);
+        }
+
+        await EnsureSuccessAsync(resp, "/v2/sessions/:id/pending/:localId/action", ct);
+
+        var parsed = HappierValueParsing.ParseLooseJson(await resp.Content.ReadAsStringAsync(ct)) as JObject;
+        return (parsed?["pendingCount"]?.Value<int?>(), parsed?["pendingBlockedCount"]?.Value<int?>());
+    }
+
+    internal async Task<(int? PendingCount, int? PendingBlockedCount)> DeletePendingMessageAsync(
+        ResolvedHappierConfig cfg,
+        string cleanSessionId,
+        string localId,
+        CancellationToken ct)
+    {
+        var url = $"{cfg.ServerUrl}/v2/sessions/{Uri.EscapeDataString(cleanSessionId)}/pending/{Uri.EscapeDataString(localId)}";
+        using var req = CreateAuthorizedRequest(HttpMethod.Delete, url, cfg.Credentials!.Token);
+        var client = httpClientFactory.CreateClient("Happier");
+        using var resp = await client.SendAsync(req, ct);
+        if (resp.StatusCode == HttpStatusCode.Conflict)
+        {
+            throw new HappierApiException(
+                "This queued message is already being delivered and cannot be cancelled.",
+                "delivery_conflict",
+                409);
+        }
+
+        await EnsureSuccessAsync(resp, "/v2/sessions/:id/pending/:localId", ct);
+
+        var parsed = HappierValueParsing.ParseLooseJson(await resp.Content.ReadAsStringAsync(ct)) as JObject;
+        return (parsed?["pendingCount"]?.Value<int?>(), parsed?["pendingBlockedCount"]?.Value<int?>());
+    }
+
+    internal async Task<(int? PendingCount, int? PendingBlockedCount)> PostPendingDeliveryRecoveryAsync(
+        ResolvedHappierConfig cfg,
+        string cleanSessionId,
+        string localId,
+        string recoverySegment,
+        CancellationToken ct)
+    {
+        var url = $"{cfg.ServerUrl}/v2/sessions/{Uri.EscapeDataString(cleanSessionId)}/pending/{Uri.EscapeDataString(localId)}/delivery/{recoverySegment}";
+        using var req = CreateAuthorizedRequest(HttpMethod.Post, url, cfg.Credentials!.Token, new JObject());
+        var client = httpClientFactory.CreateClient("Happier");
+        using var resp = await client.SendAsync(req, ct);
+        if (resp.StatusCode == HttpStatusCode.Conflict)
+        {
+            throw new HappierApiException(
+                "Blocked pending message delivery state has already changed.",
+                "delivery_conflict",
+                409);
+        }
+
+        await EnsureSuccessAsync(resp, $"/v2/sessions/:id/pending/:localId/delivery/{recoverySegment}", ct);
+
+        var parsed = HappierValueParsing.ParseLooseJson(await resp.Content.ReadAsStringAsync(ct)) as JObject;
+        return (parsed?["pendingCount"]?.Value<int?>(), parsed?["pendingBlockedCount"]?.Value<int?>());
     }
 
     internal async Task<(bool Conflict, long? ArchivedAt)> TryPostArchiveMutationAsync(

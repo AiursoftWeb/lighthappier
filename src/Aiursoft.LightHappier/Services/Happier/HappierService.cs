@@ -71,6 +71,9 @@ public class HappierService(
             ServerTimeMs = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(),
             OrderingMode = listPrefs.OrderingMode,
             WorkingIndicatorStyle = listPrefs.WorkingIndicatorStyle,
+            MessageSendMode = listPrefs.MessageSendMode,
+            BusySteerSendPolicy = listPrefs.BusySteerSendPolicy,
+            DefaultBusySendBehavior = listPrefs.DefaultBusySendBehavior,
             Sessions = ordered
         };
     }
@@ -258,17 +261,19 @@ public class HappierService(
         var encCtx = metadataService.GetOrResolveSessionEncryptionContext(cfg.Credentials!, rawSession);
 
         List<HappierPendingRequestDto> pendingRequests = [];
+        HappierSteerCapabilitiesDto? steerCapabilities = null;
         var effectiveRow = rawSession;
         if (includeAgentState)
         {
             var snapshot = pendingRequestService.GetPendingRequestsSnapshot(rawSession, encCtx);
             pendingRequests = snapshot.Requests.ToList();
-            if (pendingRequests.Count > 0 || !rawSession.HasProjectedPendingCounts)
+            steerCapabilities = snapshot.SteerCapabilities;
+            if (pendingRequests.Count > 0 || (snapshot.ParsedAgentState && !rawSession.HasProjectedPendingCounts))
             {
                 effectiveRow = HappierPendingRequestService.ReconcileRowWithPendingRequests(
                     rawSession,
                     pendingRequests,
-                    inspectedAgentState: !string.IsNullOrWhiteSpace(rawSession.AgentState));
+                    inspectedAgentState: snapshot.ParsedAgentState);
             }
         }
 
@@ -276,16 +281,32 @@ public class HappierService(
             cfg,
             effectiveRow,
             pinSettingsService.GetCachedPinnedOrderMap(),
-            includeAvailableModels: true);
+            includeAvailableModels: true,
+            steerCapabilities: steerCapabilities);
+
+        var shouldFetchPendingMessages = !beforeSeq.HasValue &&
+                                         (rawSession.PendingCount > 0 ||
+                                          rawSession.PendingBlockedCount > 0 ||
+                                          !afterSeq.HasValue);
+
+        Task<List<HappierPendingMessageDto>>? pendingMessagesTask = null;
+        if (shouldFetchPendingMessages)
+        {
+            pendingMessagesTask = FetchPendingMessagesBestEffortAsync(cfg, cleanSessionId, encCtx, ct);
+        }
 
         // Fast-path delta poll: when upstream session seq hasn't advanced, zero message fetches needed!
         if (afterSeq.HasValue && rawSession.Seq <= afterSeq.Value)
         {
+            var pendingMessages = pendingMessagesTask is not null
+                ? await pendingMessagesTask
+                : [];
             return new HappierMessagesResponse
             {
                 Session = sessionSummary,
                 Messages = [],
                 PendingRequests = pendingRequests,
+                PendingMessages = pendingMessages,
                 LatestSeq = Math.Max(afterSeq.Value, rawSession.Seq),
                 OldestSeq = null,
                 HasOlder = false
@@ -314,12 +335,16 @@ public class HappierService(
                 ? Math.Max(rawSession.Seq, orderedDelta[^1].Seq)
                 : Math.Max(rawSession.Seq, afterSeq.Value);
             var collapsedDelta = HappierTranscriptExtractor.ExtractAndCollapseMessages(orderedDelta, encCtx);
+            var pendingMessages = pendingMessagesTask is not null
+                ? await pendingMessagesTask
+                : [];
 
             return new HappierMessagesResponse
             {
                 Session = sessionSummary,
                 Messages = collapsedDelta,
                 PendingRequests = pendingRequests,
+                PendingMessages = pendingMessages,
                 LatestSeq = latestSeq,
                 OldestSeq = collapsedDelta.Count > 0 ? collapsedDelta[0].Seq : null,
                 HasOlder = false
@@ -351,15 +376,111 @@ public class HappierService(
             ? window[0].Seq
             : orderedAsc.Count > 0 ? orderedAsc[0].Seq : null;
 
+        List<HappierPendingMessageDto>? windowPendingMessages = pendingMessagesTask is not null
+            ? await pendingMessagesTask
+            : null;
+
         return new HappierMessagesResponse
         {
             Session = sessionSummary,
             Messages = window,
             PendingRequests = pendingRequests,
+            PendingMessages = windowPendingMessages,
             LatestSeq = windowLatestSeq,
             OldestSeq = oldestSeq,
             HasOlder = upstreamHasMore || trimmed
         };
+    }
+
+    private async Task<List<HappierPendingMessageDto>> FetchPendingMessagesBestEffortAsync(
+        ResolvedHappierConfig cfg,
+        string cleanSessionId,
+        HappierEncryptionContext encCtx,
+        CancellationToken ct)
+    {
+        try
+        {
+            return await lifecycleService.FetchAndDecryptPendingMessagesAsync(cfg, cleanSessionId, encCtx, ct);
+        }
+        catch (OperationCanceledException) when (ct.IsCancellationRequested)
+        {
+            throw;
+        }
+        catch (HappierApiException ex) when (ex.StatusCode == 404)
+        {
+            return [];
+        }
+        catch (Exception)
+        {
+            return [];
+        }
+    }
+
+    public async Task<HappierPendingMessagesResponse> ListPendingMessagesAsync(
+        string sessionId,
+        CancellationToken ct = default)
+    {
+        var cfg = await configResolver.RequireConfiguredAsync();
+        var cleanSessionId = HappierValueParsing.RequireSessionId(sessionId);
+        return await lifecycleService.ListPendingMessagesAsync(cfg, cleanSessionId, ct);
+    }
+
+    public async Task<HappierPendingMessagesResponse> UpdatePendingMessageAsync(
+        string sessionId,
+        string localId,
+        HappierUpdatePendingMessageRequest input,
+        CancellationToken ct = default)
+    {
+        var cfg = await configResolver.RequireConfiguredAsync();
+        var cleanSessionId = HappierValueParsing.RequireSessionId(sessionId);
+        var cleanLocalId = HappierValueParsing.RequireLocalId(localId);
+        return await lifecycleService.UpdatePendingMessageAsync(cfg, cleanSessionId, cleanLocalId, input.Text, ct);
+    }
+
+    public async Task<HappierPendingMessagesResponse> UpdatePendingMessageActionAsync(
+        string sessionId,
+        string localId,
+        HappierUpdatePendingActionRequest input,
+        CancellationToken ct = default)
+    {
+        var cfg = await configResolver.RequireConfiguredAsync();
+        var cleanSessionId = HappierValueParsing.RequireSessionId(sessionId);
+        var cleanLocalId = HappierValueParsing.RequireLocalId(localId);
+        return await lifecycleService.UpdatePendingMessageActionAsync(cfg, cleanSessionId, cleanLocalId, input.Action, ct);
+    }
+
+    public async Task<HappierPendingMessagesResponse> DeletePendingMessageAsync(
+        string sessionId,
+        string localId,
+        CancellationToken ct = default)
+    {
+        var cfg = await configResolver.RequireConfiguredAsync();
+        var cleanSessionId = HappierValueParsing.RequireSessionId(sessionId);
+        var cleanLocalId = HappierValueParsing.RequireLocalId(localId);
+        return await lifecycleService.DeletePendingMessageAsync(cfg, cleanSessionId, cleanLocalId, ct);
+    }
+
+    public async Task<HappierInterruptAndRunResponse> InterruptAndRunPendingMessageAsync(
+        string sessionId,
+        string localId,
+        CancellationToken ct = default)
+    {
+        var cfg = await configResolver.RequireConfiguredAsync();
+        var cleanSessionId = HappierValueParsing.RequireSessionId(sessionId);
+        var cleanLocalId = HappierValueParsing.RequireLocalId(localId);
+        return await lifecycleService.InterruptAndRunPendingMessageAsync(cfg, cleanSessionId, cleanLocalId, ct);
+    }
+
+    public async Task<HappierPendingMessagesResponse> RecoverBlockedPendingMessageAsync(
+        string sessionId,
+        string localId,
+        HappierRecoverPendingRequest input,
+        CancellationToken ct = default)
+    {
+        var cfg = await configResolver.RequireConfiguredAsync();
+        var cleanSessionId = HappierValueParsing.RequireSessionId(sessionId);
+        var cleanLocalId = HappierValueParsing.RequireLocalId(localId);
+        return await lifecycleService.RecoverBlockedPendingMessageAsync(cfg, cleanSessionId, cleanLocalId, input.Action, ct);
     }
 
     public async Task<HappierRespondRequestResponse> RespondToPendingRequestAsync(

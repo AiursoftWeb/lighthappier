@@ -33,15 +33,6 @@ public class HappierPendingRequestService(
             return EmptySnapshot;
         }
 
-        if (!forceDecrypt &&
-            rawSession.HasProjectedPendingCounts &&
-            rawSession.PendingPermissionRequestCount <= 0 &&
-            rawSession.PendingUserActionRequestCount <= 0 &&
-            rawSession.PendingBlockedCount <= 0)
-        {
-            return EmptySnapshot;
-        }
-
         var generation = memoryCache.Get<int>(BuildGenerationKey(rawSession.Id));
         var cacheKey = $"lh:pending-reqs:{rawSession.Id}:g{generation}:v{rawSession.AgentStateVersion}";
         if (!forceDecrypt && memoryCache.TryGetValue<CachedPendingRequestsSnapshot>(cacheKey, out var cached) && cached is not null)
@@ -488,12 +479,13 @@ public class HappierPendingRequestService(
             return EmptySnapshot;
         }
 
-        var supportsV1 = stateObj["capabilities"] is JObject capsObj &&
-                         capsObj["structuredQuestionAnswersV1Supported"]?.Value<bool>() == true;
+        var capsObj = stateObj["capabilities"] as JObject;
+        var supportsV1 = capsObj?["structuredQuestionAnswersV1Supported"]?.Value<bool>() == true;
+        var steerCapabilities = ParseSteerCapabilities(stateObj, capsObj);
 
         if (stateObj["requests"] is not JObject requestsObj || !requestsObj.HasValues)
         {
-            return new CachedPendingRequestsSnapshot([], supportsV1);
+            return new CachedPendingRequestsSnapshot([], supportsV1, steerCapabilities, ParsedAgentState: true);
         }
 
         var completedObj = stateObj["completedRequests"] as JObject;
@@ -576,7 +568,52 @@ public class HappierPendingRequestService(
             .ThenBy(r => r.Id, StringComparer.Ordinal)
             .ToList();
 
-        return new CachedPendingRequestsSnapshot(ordered, supportsV1);
+        return new CachedPendingRequestsSnapshot(ordered, supportsV1, steerCapabilities, ParsedAgentState: true);
+    }
+
+    private static HappierSteerCapabilitiesDto? ParseSteerCapabilities(JObject stateObj, JObject? capsObj)
+    {
+        var controlledByUser = stateObj["controlledByUser"]?.Value<bool>() == true;
+        var hasSteerKeys = capsObj is not null &&
+                           (capsObj["inFlightSteerSupported"] is not null ||
+                            capsObj["inFlightSteerAvailable"] is not null ||
+                            capsObj["inFlightSteer"] is not null ||
+                            capsObj["inFlightSteerUnavailableReason"] is not null ||
+                            capsObj["inFlightConfigApplySupported"] is not null);
+
+        if (!hasSteerKeys && !controlledByUser)
+        {
+            return null;
+        }
+
+        var legacySteer = capsObj?["inFlightSteer"]?.Value<bool>();
+        var supported = capsObj?["inFlightSteerSupported"]?.Value<bool>() ?? legacySteer ?? false;
+        var available = capsObj?["inFlightSteerAvailable"]?.Value<bool>() ?? legacySteer ?? supported;
+        var unavailableReason = capsObj?["inFlightSteerUnavailableReason"]?.Value<string>()?.Trim();
+        if (string.IsNullOrWhiteSpace(unavailableReason))
+        {
+            unavailableReason = null;
+        }
+
+        if (controlledByUser)
+        {
+            available = false;
+            unavailableReason ??= "controlled_by_user";
+        }
+        else if (!supported)
+        {
+            available = false;
+        }
+
+        var inFlightConfigApply = capsObj?["inFlightConfigApplySupported"]?.Value<bool>() == true;
+        return new HappierSteerCapabilitiesDto
+        {
+            InFlightSteerSupported = supported,
+            InFlightSteerAvailable = available,
+            InFlightSteerUnavailableReason = unavailableReason,
+            InFlightConfigApplySupported = inFlightConfigApply,
+            ControlledByUser = controlledByUser
+        };
     }
 
     private static bool IsCoveredByCompletedRequests(

@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using Newtonsoft.Json;
 
@@ -37,6 +38,17 @@ public sealed class HappierSessionListResponse
 
     [JsonProperty("workingIndicatorStyle")]
     public string WorkingIndicatorStyle { get; init; } = "spinner";
+
+    [DefaultValue("agent_queue")]
+    [JsonProperty("messageSendMode", DefaultValueHandling = DefaultValueHandling.Ignore)]
+    public string MessageSendMode { get; init; } = "agent_queue";
+
+    [DefaultValue("steer_immediately")]
+    [JsonProperty("busySteerSendPolicy", DefaultValueHandling = DefaultValueHandling.Ignore)]
+    public string BusySteerSendPolicy { get; init; } = "steer_immediately";
+
+    [JsonProperty("defaultBusySendBehavior")]
+    public string DefaultBusySendBehavior { get; init; } = "add_to_turn";
 
     [JsonProperty("sessions")]
     public List<HappierSessionSummaryDto> Sessions { get; init; } = [];
@@ -104,8 +116,14 @@ public sealed class HappierSessionSummaryDto
     [JsonProperty("pendingCount")]
     public int PendingCount { get; init; }
 
+    [JsonProperty("pendingBlockedCount", DefaultValueHandling = DefaultValueHandling.Ignore)]
+    public int PendingBlockedCount { get; init; }
+
     [JsonProperty("pendingAttentionCount")]
     public int PendingAttentionCount { get; init; }
+
+    [JsonProperty("steerCapabilities", NullValueHandling = NullValueHandling.Ignore)]
+    public HappierSteerCapabilitiesDto? SteerCapabilities { get; init; }
 
     [JsonProperty("seq")]
     public int Seq { get; init; }
@@ -141,6 +159,117 @@ public sealed class HappierModelOptionDto
     public string? Description { get; init; }
 }
 
+public sealed class HappierSteerCapabilitiesDto
+{
+    [JsonProperty("inFlightSteerSupported")]
+    public bool InFlightSteerSupported { get; init; }
+
+    [JsonProperty("inFlightSteerAvailable")]
+    public bool InFlightSteerAvailable { get; init; }
+
+    [JsonProperty("inFlightSteerUnavailableReason", NullValueHandling = NullValueHandling.Ignore)]
+    public string? InFlightSteerUnavailableReason { get; init; }
+
+    [JsonProperty("inFlightConfigApplySupported")]
+    public bool InFlightConfigApplySupported { get; init; }
+
+    [JsonProperty("controlledByUser")]
+    public bool ControlledByUser { get; init; }
+}
+
+public sealed class HappierPendingMessageDto
+{
+    [JsonProperty("localId")]
+    public string LocalId { get; init; } = string.Empty;
+
+    [JsonProperty("text")]
+    public string Text { get; init; } = string.Empty;
+
+    [JsonProperty("attachments", NullValueHandling = NullValueHandling.Ignore)]
+    public List<HappierAttachmentDto>? Attachments { get; init; }
+
+    [JsonProperty("status")]
+    public string Status { get; init; } = "queued";
+
+    [JsonProperty("deliveryState", NullValueHandling = NullValueHandling.Ignore)]
+    public string? DeliveryState { get; init; }
+
+    [JsonProperty("deliveryBlockedReason", NullValueHandling = NullValueHandling.Ignore)]
+    public string? DeliveryBlockedReason { get; init; }
+
+    [JsonProperty("deliveryStatus", NullValueHandling = NullValueHandling.Ignore)]
+    public string? DeliveryStatus { get; init; }
+
+    [JsonProperty("requestedAction")]
+    public string RequestedAction { get; init; } = "enqueue";
+
+    [JsonProperty("position")]
+    public int Position { get; init; }
+
+    [JsonProperty("createdAt")]
+    public long CreatedAt { get; init; }
+
+    [JsonProperty("updatedAt")]
+    public long UpdatedAt { get; init; }
+
+    [JsonProperty("decryptFailed", DefaultValueHandling = DefaultValueHandling.Ignore)]
+    public bool DecryptFailed { get; init; }
+}
+
+public sealed class HappierPendingMessagesResponse
+{
+    [JsonProperty("ok")]
+    public bool Ok { get; init; } = true;
+
+    [JsonProperty("pendingMessages")]
+    public List<HappierPendingMessageDto> PendingMessages { get; init; } = [];
+
+    [JsonProperty("pendingCount")]
+    public int PendingCount { get; init; }
+
+    [JsonProperty("pendingBlockedCount")]
+    public int PendingBlockedCount { get; init; }
+}
+
+public sealed class HappierUpdatePendingMessageRequest
+{
+    [Required]
+    [MaxLength(65536)]
+    [JsonProperty("text")]
+    public string Text { get; set; } = string.Empty;
+}
+
+public sealed class HappierUpdatePendingActionRequest
+{
+    [Required]
+    [MaxLength(32)]
+    [JsonProperty("action")]
+    public string Action { get; set; } = string.Empty;
+}
+
+public sealed class HappierRecoverPendingRequest
+{
+    [Required]
+    [MaxLength(32)]
+    [JsonProperty("action")]
+    public string Action { get; set; } = string.Empty;
+}
+
+public sealed class HappierInterruptAndRunResponse
+{
+    [JsonProperty("ok")]
+    public bool Ok { get; init; }
+
+    [JsonProperty("status")]
+    public string Status { get; init; } = "interrupted";
+
+    [JsonProperty("fallbackUsed", DefaultValueHandling = DefaultValueHandling.Ignore)]
+    public bool FallbackUsed { get; init; }
+
+    [JsonProperty("pendingMessages")]
+    public List<HappierPendingMessageDto> PendingMessages { get; init; } = [];
+}
+
 public sealed class HappierMessagesResponse
 {
     [JsonProperty("session")]
@@ -151,6 +280,9 @@ public sealed class HappierMessagesResponse
 
     [JsonProperty("pendingRequests")]
     public List<HappierPendingRequestDto> PendingRequests { get; init; } = [];
+
+    [JsonProperty("pendingMessages", NullValueHandling = NullValueHandling.Ignore)]
+    public List<HappierPendingMessageDto>? PendingMessages { get; init; }
 
     [JsonProperty("latestSeq")]
     public int LatestSeq { get; init; }
@@ -371,6 +503,10 @@ public sealed class HappierSendMessageRequest
     [JsonProperty("localId")]
     public string? LocalId { get; set; }
 
+    [MaxLength(32)]
+    [JsonProperty("sendMode")]
+    public string? SendMode { get; set; }
+
     [MaxLength(6)]
     [JsonProperty("attachments")]
     public List<HappierUploadedAttachmentInput>? Attachments { get; set; }
@@ -386,6 +522,9 @@ public sealed class HappierSendMessageResponse
 
     [JsonProperty("deliveryStatus")]
     public string DeliveryStatus { get; init; } = "queued";
+
+    [JsonProperty("requestedAction")]
+    public string RequestedAction { get; init; } = "enqueue";
 
     [JsonProperty("pendingCount")]
     public int? PendingCount { get; init; }

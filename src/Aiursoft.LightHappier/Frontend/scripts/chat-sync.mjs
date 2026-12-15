@@ -27,6 +27,12 @@ import {
     uploadSingleAttachment
 } from "./attachments.mjs";
 import { clearPendingRequestsDock, syncPendingRequests } from "./pending-requests.mjs";
+import {
+    clearPendingQueueTray,
+    resolveComposerSendMode,
+    syncComposerSendModeBar,
+    syncPendingMessages
+} from "./pending-queue.mjs";
 
 function isNearBottom() {
     const el = els.chatScroll;
@@ -237,10 +243,22 @@ export async function loadSessions(silent = false) {
             if (res.workingIndicatorStyle === "pulse" || res.workingIndicatorStyle === "spinner") {
                 state.workingIndicatorStyle = res.workingIndicatorStyle;
             }
+            if (res.messageSendMode) {
+                state.messageSendMode = res.messageSendMode;
+            }
+            if (res.busySteerSendPolicy) {
+                state.busySteerSendPolicy = res.busySteerSendPolicy;
+            }
+            if (res.defaultBusySendBehavior) {
+                state.defaultBusySendBehavior = res.defaultBusySendBehavior;
+            }
             state.sessions = (res.sessions || []).map(raw => {
                 const normalized = normalizeSession(raw);
                 if (!Array.isArray(normalized.availableModels) && prevModelsBySession.has(normalized.id)) {
                     normalized.availableModels = prevModelsBySession.get(normalized.id);
+                }
+                if (!normalized.steerCapabilities && state.activeSession?.id === normalized.id && state.activeSession.steerCapabilities) {
+                    normalized.steerCapabilities = state.activeSession.steerCapabilities;
                 }
                 return normalized;
             });
@@ -258,6 +276,7 @@ export async function loadSessions(silent = false) {
                 if (updatedActive) {
                     state.activeSession = updatedActive;
                     syncChatHeaderControls(updatedActive);
+                    syncComposerSendModeBar();
                 }
             }
         } catch (err) {
@@ -280,6 +299,7 @@ export async function selectSession(sessionId, pushHistory = true, options = {})
 
     closeAllPopovers();
     clearPendingRequestsDock();
+    clearPendingQueueTray();
     const shouldMarkRead = options.markRead !== false;
     clearTimeout(state.pollTimer);
     const cached = state.sessions.find(s => s.id === sessionId);
@@ -335,6 +355,7 @@ export async function fetchSessionWindow(forceScrollBottom = false) {
         reconcileOptimisticMessages(state.messages);
         updateActiveSessionHeader(res.session);
         syncPendingRequests(res.pendingRequests || []);
+        syncPendingMessages(res.pendingMessages || []);
         renderMessages(forceScrollBottom);
     } catch (err) {
         showError(err.message);
@@ -390,6 +411,7 @@ export async function pollDelta() {
 
         updateActiveSessionHeader(res.session);
         syncPendingRequests(res.pendingRequests || []);
+        syncPendingMessages(res.pendingMessages || []);
         const incoming = res.messages || [];
         if (res.latestSeq > state.latestSeq) {
             state.latestSeq = res.latestSeq;
@@ -431,6 +453,7 @@ export function scheduleNextPoll() {
         state.activeSession?.thinking ||
         state.optimisticMessages.length > 0 ||
         state.pendingRequests.length > 0 ||
+        state.pendingMessages.length > 0 ||
         state.activeSession?.attentionState === "permission" ||
         state.activeSession?.attentionState === "action";
     const intervalMs = fast ? 2500 : state.activeSession?.active ? 6000 : 15000;
@@ -525,19 +548,22 @@ export async function sendComposerPayload(rawText, stagedItems = []) {
             renderMessages(true);
         }
 
-        const payload = { text, localId };
+        const sendMode = resolveComposerSendMode(state.activeSession);
+        const payload = { text, localId, sendMode };
         if (uploadedAttachments.length > 0) {
             payload.attachments = uploadedAttachments;
         }
 
-        await apiFetch(`/api/happier/sessions/${encodeURIComponent(sid)}/messages`, {
+        const sendRes = await apiFetch(`/api/happier/sessions/${encodeURIComponent(sid)}/messages`, {
             method: "POST",
             body: JSON.stringify(payload)
         });
-        optimisticItem.statusLabel = L.queued;
+        optimisticItem.statusLabel = sendRes?.requestedAction === "steer_if_active"
+            ? L.queueStatusSteering
+            : L.queued;
         renderMessages(true);
         clearTimeout(state.pollTimer);
-        state.pollTimer = setTimeout(pollDelta, 900);
+        state.pollTimer = setTimeout(pollDelta, 500);
     } catch (err) {
         const idx = state.optimisticMessages.indexOf(optimisticItem);
         if (idx >= 0) {
@@ -607,12 +633,14 @@ export async function abortActiveSession() {
         state.aborting = false;
         if (res?.session && state.activeSessionId === sid) {
             updateActiveSessionHeader(res.session);
+            syncComposerSendModeBar();
         } else if (state.activeSession && state.activeSession.id === sid) {
             state.activeSession.thinking = false;
             if (state.activeSession.attentionState === "working") {
                 state.activeSession.attentionState = "quiet";
             }
             syncChatHeaderControls(state.activeSession);
+            syncComposerSendModeBar();
             renderSessionList();
         }
         clearTimeout(state.pollTimer);
@@ -634,6 +662,7 @@ export async function toggleShowArchived() {
     if (!state.showArchived && state.activeSession?.archived) {
         clearTimeout(state.pollTimer);
         clearPendingRequestsDock();
+        clearPendingQueueTray();
         state.activeSessionId = null;
         state.activeSession = null;
         state.engagedSessionId = null;
@@ -681,6 +710,7 @@ export async function toggleSessionArchive(sessionId) {
             if (state.activeSessionId === sessionId) {
                 clearTimeout(state.pollTimer);
                 clearPendingRequestsDock();
+                clearPendingQueueTray();
                 if (window.innerWidth >= 860 && state.sessions.length > 0) {
                     renderSessionList();
                     await selectSession(state.sessions[0].id, true, { markRead: false });
@@ -710,6 +740,9 @@ export async function toggleSessionArchive(sessionId) {
             syncChatHeaderControls(normalized);
             if (nextArchived) {
                 clearPendingRequestsDock();
+                clearPendingQueueTray();
+            } else {
+                syncComposerSendModeBar();
             }
         }
         renderSessionList();

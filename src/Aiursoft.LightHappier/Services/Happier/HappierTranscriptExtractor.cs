@@ -200,7 +200,7 @@ public static partial class HappierTranscriptExtractor
         return result;
     }
 
-    private static JToken? DecryptTranscriptContent(JObject? contentWrapper, HappierEncryptionContext encCtx)
+    internal static JToken? DecryptTranscriptContent(JObject? contentWrapper, HappierEncryptionContext encCtx)
     {
         if (contentWrapper is null)
         {
