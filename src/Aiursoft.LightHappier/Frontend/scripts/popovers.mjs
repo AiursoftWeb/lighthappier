@@ -91,6 +91,22 @@ export function toggleTopbarMenu() {
     positionFloatingMenu(els.topbarMenu, els.btnTopbarMenu.getBoundingClientRect(), true);
 }
 
+function findPrimaryEffortOption(session) {
+    const opts = Array.isArray(session?.configOptions) ? session.configOptions : [];
+    return opts.find(o =>
+        o && (o.id === "thought_level" || o.id === "reasoning_effort" || o.id === "effort" || o.category === "thought_level")
+    ) || null;
+}
+
+function formatConfigOptionValueLabel(opt) {
+    if (!opt || !opt.currentValue) {
+        return "";
+    }
+    const choices = Array.isArray(opt.options) ? opt.options : [];
+    const matched = choices.find(c => c.value === opt.currentValue);
+    return matched?.name || opt.currentValue;
+}
+
 export function populateSessionInfoPopover(session) {
     if (!session || !els.sessionInfoPopover) {
         return;
@@ -116,6 +132,31 @@ export function populateSessionInfoPopover(session) {
         } else {
             els.infoModel.textContent = L.modelDefault;
         }
+    }
+    const effortOpt = findPrimaryEffortOption(session);
+    if (els.infoRowEffort && els.infoEffort) {
+        const effortVal = formatConfigOptionValueLabel(effortOpt);
+        if (effortVal) {
+            els.infoRowEffort.hidden = false;
+            els.infoEffort.textContent = effortOpt.pendingSync ? `${effortVal} \u00b7 ${L.modelPending}` : effortVal;
+        } else {
+            els.infoRowEffort.hidden = true;
+        }
+    }
+    if (els.infoRowMode && els.infoMode) {
+        const modeId = String(session.currentSessionModeId || "").trim();
+        if (modeId) {
+            const modes = Array.isArray(session.availableSessionModes) ? session.availableSessionModes : [];
+            const matchedMode = modes.find(m => m.id === modeId);
+            const modeLabel = matchedMode?.name || modeId;
+            els.infoRowMode.hidden = false;
+            els.infoMode.textContent = session.sessionModePendingSync ? `${modeLabel} \u00b7 ${L.modelPending}` : modeLabel;
+        } else {
+            els.infoRowMode.hidden = true;
+        }
+    }
+    if (els.infoPermission) {
+        els.infoPermission.textContent = session.permissionMode || "default";
     }
     if (els.infoRowHost && els.infoHost) {
         if (session.host) {
@@ -219,18 +260,35 @@ export function syncChatHeaderControls(session) {
             ? L.modelSwitching
             : (matched?.name || currentId || L.modelDefault);
 
+        const effortOpt = findPrimaryEffortOption(session);
+        const effortVal = formatConfigOptionValueLabel(effortOpt);
+        const anyPendingSync = Boolean(
+            session.modelPendingSync ||
+            session.sessionModePendingSync ||
+            (Array.isArray(session.configOptions) && session.configOptions.some(o => o?.pendingSync))
+        );
+
         els.chatModelLabel.textContent = displayLabel;
+        if (els.chatEffortBadge) {
+            if (effortVal && !state.switchingModel) {
+                els.chatEffortBadge.hidden = false;
+                els.chatEffortBadge.textContent = effortVal;
+            } else {
+                els.chatEffortBadge.hidden = true;
+                els.chatEffortBadge.textContent = "";
+            }
+        }
         els.btnModelPicker.dataset.modelId = currentId;
-        els.btnModelPicker.dataset.modelPending = session.modelPendingSync ? "true" : "false";
+        els.btnModelPicker.dataset.modelPending = anyPendingSync ? "true" : "false";
         els.btnModelPicker.classList.toggle("is-custom", Boolean(currentId));
-        els.btnModelPicker.classList.toggle("is-pending", Boolean(session.modelPendingSync));
+        els.btnModelPicker.classList.toggle("is-pending", anyPendingSync);
 
         if (els.chatModelSync) {
-            els.chatModelSync.hidden = !session.modelPendingSync;
+            els.chatModelSync.hidden = !anyPendingSync;
         }
 
         const tooltip = currentId
-            ? `${L.switchModel} (${currentId}${session.modelPendingSync ? ` \u00b7 ${L.modelPending}` : ""})`
+            ? `${L.switchModel} (${currentId}${effortVal ? ` / ${effortVal}` : ""}${anyPendingSync ? ` \u00b7 ${L.modelPending}` : ""})`
             : L.switchModel;
         els.btnModelPicker.title = tooltip;
     }

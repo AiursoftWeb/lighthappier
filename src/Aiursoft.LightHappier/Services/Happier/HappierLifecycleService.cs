@@ -876,9 +876,10 @@ public class HappierLifecycleService(
         var backend = !string.IsNullOrWhiteSpace(input.Backend)
             ? input.Backend.Trim()
             : cfg.DefaultBackend;
-        var permissionMode = !string.IsNullOrWhiteSpace(input.PermissionMode)
+        var rawPermissionMode = !string.IsNullOrWhiteSpace(input.PermissionMode)
             ? input.PermissionMode.Trim()
             : cfg.DefaultPermissionMode;
+        var permissionMode = HappierMetadataService.NormalizePermissionMode(rawPermissionMode) ?? rawPermissionMode;
 
         var spawnNonce = Guid.NewGuid().ToString();
         var nowMs = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
@@ -897,12 +898,72 @@ public class HappierLifecycleService(
             ["approvedNewDirectoryCreation"] = true
         };
 
+        var configOverrides = new Dictionary<string, string>(StringComparer.Ordinal);
+        if (input.ConfigOptions is { Count: > 0 })
+        {
+            foreach (var (rawKey, rawVal) in input.ConfigOptions)
+            {
+                var k = rawKey.Trim();
+                var v = rawVal.Trim();
+                if (!string.IsNullOrWhiteSpace(k) && !string.IsNullOrWhiteSpace(v) && k.Length <= 128 && v.Length <= 256)
+                {
+                    configOverrides[k] = v;
+                }
+            }
+        }
+
         var requestedModelId = input.ModelId?.Trim();
         if (!string.IsNullOrWhiteSpace(requestedModelId) &&
             !string.Equals(requestedModelId, "default", StringComparison.OrdinalIgnoreCase))
         {
+            var knownBackendModels = metadataService.ResolveAvailableModels(backend, []);
+            var (normalizedModelId, extractedEffort) = HappierMetadataService.SplitLegacyFamilyEffortModelId(
+                requestedModelId,
+                knownBackendModels);
+            if (!string.IsNullOrWhiteSpace(extractedEffort))
+            {
+                var effortKey = string.Equals(backend, "agy", StringComparison.OrdinalIgnoreCase)
+                    ? "thought_level"
+                    : "reasoning_effort";
+                if (!configOverrides.ContainsKey("thought_level") &&
+                    !configOverrides.ContainsKey("reasoning_effort"))
+                {
+                    configOverrides[effortKey] = extractedEffort;
+                }
+
+                requestedModelId = normalizedModelId;
+            }
+
             spawnPayload["modelId"] = requestedModelId;
             spawnPayload["modelUpdatedAt"] = nowMs;
+        }
+
+        var requestedModeId = input.AgentModeId?.Trim();
+        if (!string.IsNullOrWhiteSpace(requestedModeId) &&
+            !string.Equals(requestedModeId, "default", StringComparison.OrdinalIgnoreCase))
+        {
+            spawnPayload["agentModeId"] = requestedModeId;
+            spawnPayload["agentModeUpdatedAt"] = nowMs;
+        }
+
+        if (configOverrides.Count > 0)
+        {
+            var overridesObj = new JObject();
+            foreach (var (cfgKey, cfgVal) in configOverrides)
+            {
+                overridesObj[cfgKey] = new JObject
+                {
+                    ["updatedAt"] = nowMs,
+                    ["value"] = cfgVal
+                };
+            }
+
+            spawnPayload["sessionConfigOptionOverrides"] = new JObject
+            {
+                ["v"] = 1,
+                ["updatedAt"] = nowMs,
+                ["overrides"] = overridesObj
+            };
         }
 
         var initialMessage = input.InitialMessage?.Trim();

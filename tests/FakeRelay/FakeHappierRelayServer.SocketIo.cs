@@ -159,6 +159,47 @@ public sealed partial class FakeHappierRelayServer
             }
         }
 
+        if (SimulateRunnerImmediateModelApply &&
+            s.Active &&
+            decrypted["sessionConfigOptionOverridesV1"] is JObject cfgOvRoot &&
+            cfgOvRoot["overrides"] is JObject cfgOverrides &&
+            decrypted["sessionConfigOptionsV1"] is JObject cfgState &&
+            cfgState["configOptions"] is JArray cfgArr)
+        {
+            var maxTs = cfgState["updatedAt"]?.Value<long>() ?? 0;
+            foreach (var opt in cfgArr.OfType<JObject>())
+            {
+                var optId = opt["id"]?.Value<string>();
+                if (string.IsNullOrWhiteSpace(optId) || cfgOverrides[optId] is not JObject entry)
+                {
+                    continue;
+                }
+
+                var entryTs = entry["updatedAt"]?.Value<long>() ?? 0;
+                if (entryTs >= maxTs && entry["value"] is { Type: not JTokenType.Null } valToken)
+                {
+                    opt["currentValue"] = valToken.DeepClone();
+                    maxTs = Math.Max(maxTs, entryTs + 1);
+                }
+            }
+
+            cfgState["updatedAt"] = maxTs;
+        }
+
+        if (SimulateRunnerImmediateModelApply &&
+            s.Active &&
+            decrypted["sessionModeOverrideV1"] is JObject modeOv &&
+            decrypted["sessionModesV1"] is JObject modeState)
+        {
+            var modeOvTs = modeOv["updatedAt"]?.Value<long>() ?? 0;
+            var desiredMode = modeOv["modeId"]?.Type == JTokenType.String ? modeOv["modeId"]!.Value<string>() : null;
+            if (!string.IsNullOrWhiteSpace(desiredMode))
+            {
+                modeState["currentModeId"] = desiredMode;
+                modeState["updatedAt"] = Math.Max(modeState["updatedAt"]?.Value<long>() ?? 0, modeOvTs + 1);
+            }
+        }
+
         s.PlainMetadata = decrypted;
         s.MetadataVersion++;
         MetadataSocketCalls.Enqueue(new RecordedMetadataSocketCall(
@@ -439,6 +480,31 @@ public sealed partial class FakeHappierRelayServer
                     ["updatedAt"] = spawnModelTs,
                     ["modelId"] = spawnModelId
                 };
+            }
+
+            if (decSpawn?["permissionMode"]?.Value<string>() is { Length: > 0 } spawnPerm)
+            {
+                spawned.PlainMetadata["permissionMode"] = spawnPerm;
+                if (decSpawn["permissionModeUpdatedAt"]?.Value<long>() is > 0 and var permTs)
+                {
+                    spawned.PlainMetadata["permissionModeUpdatedAt"] = permTs;
+                }
+            }
+
+            if (decSpawn?["agentModeId"]?.Value<string>() is { Length: > 0 } spawnModeId)
+            {
+                var modeTs = decSpawn["agentModeUpdatedAt"]?.Value<long>() ?? DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+                spawned.PlainMetadata["sessionModeOverrideV1"] = new JObject
+                {
+                    ["v"] = 1,
+                    ["updatedAt"] = modeTs,
+                    ["modeId"] = spawnModeId
+                };
+            }
+
+            if (decSpawn?["sessionConfigOptionOverrides"] is JObject spawnCfgOv)
+            {
+                spawned.PlainMetadata["sessionConfigOptionOverridesV1"] = spawnCfgOv.DeepClone();
             }
 
             if (!string.IsNullOrWhiteSpace(firstText))
