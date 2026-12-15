@@ -33,6 +33,9 @@
   <data name="Back to sessions" xml:space="preserve">
     <value>Quay lại các phiên</value>
   </data>
+  <data name="Busy send mode" xml:space="preserve">
+    <value>Chế độ gửi khi bận</value>
+  </data>
   <data name="Clear search" xml:space="preserve">
     <value>Xóa tìm kiếm</value>
   </data>
@@ -50,6 +53,9 @@
   </data>
   <data name="Happier access.key is not configured yet." xml:space="preserve">
     <value>Chưa cấu hình access.key của Happier.</value>
+  </data>
+  <data name="Interrupt" xml:space="preserve">
+    <value>Gián đoạn</value>
   </data>
   <data name="Load older messages" xml:space="preserve">
     <value>Tải tin nhắn cũ hơn</value>
@@ -74,6 +80,9 @@
   </data>
   <data name="Permission Required" xml:space="preserve">
     <value>Cần quyền</value>
+  </data>
+  <data name="Queue" xml:space="preserve">
+    <value>Xếp hàng</value>
   </data>
   <data name="Quick Reply" xml:space="preserve">
     <value>Phản hồi nhanh</value>
@@ -129,6 +138,9 @@
   <data name="Start New Session" xml:space="preserve">
     <value>Bắt đầu phiên mới</value>
   </data>
+  <data name="Steer" xml:space="preserve">
+    <value>Định hướng</value>
+  </data>
   <data name="Stop" xml:space="preserve">
     <value>Dừng</value>
   </data>
@@ -140,6 +152,9 @@
   </data>
   <data name="Ultra-Light Web Console" xml:space="preserve">
     <value>Bảng điều khiển Web siêu nhẹ</value>
+  </data>
+  <data name="While busy:" xml:space="preserve">
+    <value>Khi bận:</value>
   </data>
   <data name="Your account needs the TalkWithHappier permission to access Happier sessions." xml:space="preserve">
     <value>Tài khoản của bạn cần quyền TalkWithHappier để truy cập các phiên Happier.</value>

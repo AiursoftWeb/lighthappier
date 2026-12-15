@@ -42,8 +42,20 @@
   <data name="Archived" xml:space="preserve">
     <value>Diarsipkan</value>
   </data>
+  <data name="Artifact" xml:space="preserve">
+    <value>Artefak</value>
+  </data>
   <data name="Attach images (paste, drop, or pick)" xml:space="preserve">
     <value>Lampirkan gambar (tempel, seret, atau pilih)</value>
+  </data>
+  <data name="Blocked" xml:space="preserve">
+    <value>Diblokir</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Batal</value>
+  </data>
+  <data name="Controlled locally in terminal" xml:space="preserve">
+    <value>Dikendalikan secara lokal di terminal</value>
   </data>
   <data name="Copied" xml:space="preserve">
     <value>Disalin</value>
@@ -60,17 +72,32 @@
   <data name="Default" xml:space="preserve">
     <value>Bawaan</value>
   </data>
+  <data name="Delivering" xml:space="preserve">
+    <value>Mengirim</value>
+  </data>
   <data name="Deny" xml:space="preserve">
     <value>Tolak</value>
   </data>
   <data name="Dismiss" xml:space="preserve">
     <value>Tutup</value>
   </data>
+  <data name="Downloading..." xml:space="preserve">
+    <value>Mengunduh...</value>
+  </data>
   <data name="Each image must be 10 MB or smaller." xml:space="preserve">
     <value>Setiap gambar harus berukuran 10 MB atau lebih kecil.</value>
   </data>
+  <data name="Edit" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+  <data name="Encrypted message (unable to preview)" xml:space="preserve">
+    <value>Pesan terenkripsi (tidak dapat pratinjau)</value>
+  </data>
   <data name="Failed" xml:space="preserve">
     <value>Gagal</value>
+  </data>
+  <data name="Generated" xml:space="preserve">
+    <value>Dibuat</value>
   </data>
   <data name="Hide archived sessions" xml:space="preserve">
     <value>Sembunyikan sesi yang diarsipkan</value>
@@ -78,8 +105,17 @@
   <data name="Idle" xml:space="preserve">
     <value>Tidak Aktif</value>
   </data>
+  <data name="Image exceeds the maximum upload size" xml:space="preserve">
+    <value>Ukuran gambar melebihi ukuran unggah maksimum</value>
+  </data>
+  <data name="In-flight steer unavailable" xml:space="preserve">
+    <value>Steer saat berjalan tidak tersedia</value>
+  </data>
   <data name="Inactive" xml:space="preserve">
     <value>Tidak Aktif</value>
+  </data>
+  <data name="Interrupt &amp; Run" xml:space="preserve">
+    <value>Interupsi &amp; Jalankan</value>
   </data>
   <data name="Loading preview..." xml:space="preserve">
     <value>Memuat pratinjau...</value>
@@ -89,6 +125,9 @@
   </data>
   <data name="Mark as unread" xml:space="preserve">
     <value>Tandai sebagai tidak dibaca</value>
+  </data>
+  <data name="Media unavailable" xml:space="preserve">
+    <value>Media tidak tersedia</value>
   </data>
   <data name="Needs attention" xml:space="preserve">
     <value>Perlu perhatian</value>
@@ -102,11 +141,20 @@
   <data name="No sessions found." xml:space="preserve">
     <value>Tidak ada sesi yang ditemukan.</value>
   </data>
+  <data name="Off" xml:space="preserve">
+    <value>Nonaktif</value>
+  </data>
   <data name="Offline — waiting for connection" xml:space="preserve">
     <value>Luring — menunggu koneksi</value>
   </data>
+  <data name="On" xml:space="preserve">
+    <value>Aktif</value>
+  </data>
   <data name="Only PNG, JPEG, WebP, and GIF images are supported." xml:space="preserve">
     <value>Hanya gambar PNG, JPEG, WebP, dan GIF yang didukung.</value>
+  </data>
+  <data name="Permission mode" xml:space="preserve">
+    <value>Mode izin</value>
   </data>
   <data name="Permission required" xml:space="preserve">
     <value>Izin diperlukan</value>
@@ -123,14 +171,23 @@
   <data name="Queued" xml:space="preserve">
     <value>Dalam Antrean</value>
   </data>
+  <data name="Queued messages" xml:space="preserve">
+    <value>Pesan dalam antrean</value>
+  </data>
   <data name="Ready for review" xml:space="preserve">
     <value>Siap untuk ditinjau</value>
+  </data>
+  <data name="Remove" xml:space="preserve">
+    <value>Hapus</value>
   </data>
   <data name="Remove image" xml:space="preserve">
     <value>Hapus gambar</value>
   </data>
   <data name="Rename session" xml:space="preserve">
     <value>Ubah Nama Sesi</value>
+  </data>
+  <data name="Retry" xml:space="preserve">
+    <value>Coba lagi</value>
   </data>
   <data name="Save" xml:space="preserve">
     <value>Simpan</value>
@@ -141,17 +198,32 @@
   <data name="Select or enter an answer first." xml:space="preserve">
     <value>Pilih atau masukkan jawaban terlebih dahulu.</value>
   </data>
+  <data name="Send now" xml:space="preserve">
+    <value>Kirim sekarang</value>
+  </data>
   <data name="Sending..." xml:space="preserve">
     <value>Mengirim...</value>
   </data>
   <data name="Session actions" xml:space="preserve">
     <value>Aksi sesi</value>
   </data>
+  <data name="Session mode" xml:space="preserve">
+    <value>Mode sesi</value>
+  </data>
   <data name="Show archived sessions" xml:space="preserve">
     <value>Tampilkan sesi yang diarsipkan</value>
   </data>
   <data name="Spawning..." xml:space="preserve">
     <value>Menciptakan...</value>
+  </data>
+  <data name="Steer" xml:space="preserve">
+    <value>Arahkan</value>
+  </data>
+  <data name="Steering" xml:space="preserve">
+    <value>Pengarahan</value>
+  </data>
+  <data name="Steering unavailable" xml:space="preserve">
+    <value>Steering tidak tersedia</value>
   </data>
   <data name="Stop" xml:space="preserve">
     <value>Hentikan</value>
@@ -170,6 +242,9 @@
   </data>
   <data name="Switching..." xml:space="preserve">
     <value>Mengganti...</value>
+  </data>
+  <data name="Tap to download" xml:space="preserve">
+    <value>Ketuk untuk mengunduh</value>
   </data>
   <data name="Tap to preview" xml:space="preserve">
     <value>Ketuk untuk pratinjau</value>

@@ -72,11 +72,17 @@
   <data name="Save" xml:space="preserve">
     <value>Kaydet</value>
   </data>
+  <data name="Session Mode (Optional)" xml:space="preserve">
+    <value>Oturum Modu (İsteğe Bağlı)</value>
+  </data>
   <data name="Session Title" xml:space="preserve">
     <value>Oturum Başlığı</value>
   </data>
   <data name="Switch Runtime Model" xml:space="preserve">
     <value>Çalışma Zamanı Modelini Değiştir</value>
+  </data>
+  <data name="Thinking (Optional)" xml:space="preserve">
+    <value>Düşünme (İsteğe Bağlı)</value>
   </data>
   <data name="Workspace Directory" xml:space="preserve">
     <value>Çalışma Alanı Dizin</value>

@@ -72,11 +72,17 @@
   <data name="Save" xml:space="preserve">
     <value>Gem</value>
   </data>
+  <data name="Session Mode (Optional)" xml:space="preserve">
+    <value>Sessionstilstand (valgfri)</value>
+  </data>
   <data name="Session Title" xml:space="preserve">
     <value>Sessions titel</value>
   </data>
   <data name="Switch Runtime Model" xml:space="preserve">
     <value>Skift kørselsmodel</value>
+  </data>
+  <data name="Thinking (Optional)" xml:space="preserve">
+    <value>Tænkning (Valgfrit)</value>
   </data>
   <data name="Workspace Directory" xml:space="preserve">
     <value>Arbejdsområde-mappe</value>

@@ -42,8 +42,20 @@
   <data name="Archived" xml:space="preserve">
     <value>已封存</value>
   </data>
+  <data name="Artifact" xml:space="preserve">
+    <value>產物</value>
+  </data>
   <data name="Attach images (paste, drop, or pick)" xml:space="preserve">
     <value>附加圖片（支援貼上截圖、拖放或揀選檔案）</value>
+  </data>
+  <data name="Blocked" xml:space="preserve">
+    <value>已封鎖</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="Controlled locally in terminal" xml:space="preserve">
+    <value>於終端機本地控制</value>
   </data>
   <data name="Copied" xml:space="preserve">
     <value>已複製</value>
@@ -60,17 +72,32 @@
   <data name="Default" xml:space="preserve">
     <value>預設</value>
   </data>
+  <data name="Delivering" xml:space="preserve">
+    <value>傳送中</value>
+  </data>
   <data name="Deny" xml:space="preserve">
     <value>拒絕</value>
   </data>
   <data name="Dismiss" xml:space="preserve">
     <value>略過</value>
   </data>
+  <data name="Downloading..." xml:space="preserve">
+    <value>下載中...</value>
+  </data>
   <data name="Each image must be 10 MB or smaller." xml:space="preserve">
     <value>每張圖片大細唔可以超過 10 MB。</value>
   </data>
+  <data name="Edit" xml:space="preserve">
+    <value>編輯</value>
+  </data>
+  <data name="Encrypted message (unable to preview)" xml:space="preserve">
+    <value>加密訊息（無法預覽）</value>
+  </data>
   <data name="Failed" xml:space="preserve">
     <value>失敗</value>
+  </data>
+  <data name="Generated" xml:space="preserve">
+    <value>已生成</value>
   </data>
   <data name="Hide archived sessions" xml:space="preserve">
     <value>隱藏已存檔的對話</value>
@@ -78,8 +105,17 @@
   <data name="Idle" xml:space="preserve">
     <value>閒置</value>
   </data>
+  <data name="Image exceeds the maximum upload size" xml:space="preserve">
+    <value>圖片超過最大上傳大小</value>
+  </data>
+  <data name="In-flight steer unavailable" xml:space="preserve">
+    <value>執行中無法引導</value>
+  </data>
   <data name="Inactive" xml:space="preserve">
     <value>非活躍</value>
+  </data>
+  <data name="Interrupt &amp; Run" xml:space="preserve">
+    <value>中斷並執行</value>
   </data>
   <data name="Loading preview..." xml:space="preserve">
     <value>正在載入預覽...</value>
@@ -89,6 +125,9 @@
   </data>
   <data name="Mark as unread" xml:space="preserve">
     <value>標記為未讀</value>
+  </data>
+  <data name="Media unavailable" xml:space="preserve">
+    <value>媒體無法使用</value>
   </data>
   <data name="Needs attention" xml:space="preserve">
     <value>需要處理</value>
@@ -102,11 +141,20 @@
   <data name="No sessions found." xml:space="preserve">
     <value>搵唔到任何 session。</value>
   </data>
+  <data name="Off" xml:space="preserve">
+    <value>關閉</value>
+  </data>
   <data name="Offline — waiting for connection" xml:space="preserve">
     <value>離線 — 等待連線</value>
   </data>
+  <data name="On" xml:space="preserve">
+    <value>開</value>
+  </data>
   <data name="Only PNG, JPEG, WebP, and GIF images are supported." xml:space="preserve">
     <value>只支援 PNG、JPEG、WebP 同 GIF 格式嘅圖片。</value>
+  </data>
+  <data name="Permission mode" xml:space="preserve">
+    <value>權限模式</value>
   </data>
   <data name="Permission required" xml:space="preserve">
     <value>需要權限審批</value>
@@ -123,14 +171,23 @@
   <data name="Queued" xml:space="preserve">
     <value>排隊中</value>
   </data>
+  <data name="Queued messages" xml:space="preserve">
+    <value>排隊訊息</value>
+  </data>
   <data name="Ready for review" xml:space="preserve">
     <value>準備好供審閱</value>
+  </data>
+  <data name="Remove" xml:space="preserve">
+    <value>移除</value>
   </data>
   <data name="Remove image" xml:space="preserve">
     <value>移除圖片</value>
   </data>
   <data name="Rename session" xml:space="preserve">
     <value>重新命名會話</value>
+  </data>
+  <data name="Retry" xml:space="preserve">
+    <value>重試</value>
   </data>
   <data name="Save" xml:space="preserve">
     <value>儲存</value>
@@ -141,17 +198,32 @@
   <data name="Select or enter an answer first." xml:space="preserve">
     <value>請先選擇或輸入回答。</value>
   </data>
+  <data name="Send now" xml:space="preserve">
+    <value>立即發送</value>
+  </data>
   <data name="Sending..." xml:space="preserve">
     <value>發送中...</value>
   </data>
   <data name="Session actions" xml:space="preserve">
     <value>工作階段操作</value>
   </data>
+  <data name="Session mode" xml:space="preserve">
+    <value>會話模式</value>
+  </data>
   <data name="Show archived sessions" xml:space="preserve">
     <value>顯示已封存工作階段</value>
   </data>
   <data name="Spawning..." xml:space="preserve">
     <value>啟動中...</value>
+  </data>
+  <data name="Steer" xml:space="preserve">
+    <value>引導</value>
+  </data>
+  <data name="Steering" xml:space="preserve">
+    <value>引導中</value>
+  </data>
+  <data name="Steering unavailable" xml:space="preserve">
+    <value>操控功能無法使用</value>
   </data>
   <data name="Stop" xml:space="preserve">
     <value>停止</value>
@@ -170,6 +242,9 @@
   </data>
   <data name="Switching..." xml:space="preserve">
     <value>切換中...</value>
+  </data>
+  <data name="Tap to download" xml:space="preserve">
+    <value>輕觸以下載</value>
   </data>
   <data name="Tap to preview" xml:space="preserve">
     <value>點擊預覽</value>

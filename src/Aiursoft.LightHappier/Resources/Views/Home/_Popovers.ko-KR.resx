@@ -54,6 +54,9 @@
   <data name="Number of recent messages" xml:space="preserve">
     <value>최근 메시지 수</value>
   </data>
+  <data name="Permission" xml:space="preserve">
+    <value>권한</value>
+  </data>
   <data name="Pin session" xml:space="preserve">
     <value>세션 고정</value>
   </data>
@@ -69,6 +72,9 @@
   <data name="Session ID" xml:space="preserve">
     <value>세션 ID</value>
   </data>
+  <data name="Session Mode" xml:space="preserve">
+    <value>세션 모드</value>
+  </data>
   <data name="Session details" xml:space="preserve">
     <value>세션 정보</value>
   </data>
@@ -83,6 +89,9 @@
   </data>
   <data name="Tab Traffic" xml:space="preserve">
     <value>탭 트래픽</value>
+  </data>
+  <data name="Thinking" xml:space="preserve">
+    <value>추론</value>
   </data>
   <data name="Toggle theme" xml:space="preserve">
     <value>테마 전환</value>

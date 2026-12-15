@@ -54,6 +54,9 @@
   <data name="Number of recent messages" xml:space="preserve">
     <value>Αριθμός πρόσφατων μηνυμάτων</value>
   </data>
+  <data name="Permission" xml:space="preserve">
+    <value>Άδεια</value>
+  </data>
   <data name="Pin session" xml:space="preserve">
     <value>Στερέωση συνεδρίας</value>
   </data>
@@ -69,6 +72,9 @@
   <data name="Session ID" xml:space="preserve">
     <value>Αναγνωριστικό συνεδρίας</value>
   </data>
+  <data name="Session Mode" xml:space="preserve">
+    <value>Λειτουργία συνεδρίας</value>
+  </data>
   <data name="Session details" xml:space="preserve">
     <value>Λεπτομέρειες συνεδρίας</value>
   </data>
@@ -83,6 +89,9 @@
   </data>
   <data name="Tab Traffic" xml:space="preserve">
     <value>Κίνηση καρτέλας</value>
+  </data>
+  <data name="Thinking" xml:space="preserve">
+    <value>Σκέψη</value>
   </data>
   <data name="Toggle theme" xml:space="preserve">
     <value>Εναλλαγή θέματος</value>

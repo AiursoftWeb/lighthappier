@@ -54,6 +54,9 @@
   <data name="Number of recent messages" xml:space="preserve">
     <value>हाल के संदेशों की संख्या</value>
   </data>
+  <data name="Permission" xml:space="preserve">
+    <value>अनुमति</value>
+  </data>
   <data name="Pin session" xml:space="preserve">
     <value>सत्र पिन करें</value>
   </data>
@@ -69,6 +72,9 @@
   <data name="Session ID" xml:space="preserve">
     <value>सत्र ID</value>
   </data>
+  <data name="Session Mode" xml:space="preserve">
+    <value>सेशन मोड</value>
+  </data>
   <data name="Session details" xml:space="preserve">
     <value>सत्र विवरण</value>
   </data>
@@ -83,6 +89,9 @@
   </data>
   <data name="Tab Traffic" xml:space="preserve">
     <value>टैब ट्रैफ़िक</value>
+  </data>
+  <data name="Thinking" xml:space="preserve">
+    <value>सोच रहा है</value>
   </data>
   <data name="Toggle theme" xml:space="preserve">
     <value>थीम बदलें</value>

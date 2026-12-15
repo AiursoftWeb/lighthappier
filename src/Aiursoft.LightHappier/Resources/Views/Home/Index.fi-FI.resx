@@ -33,6 +33,9 @@
   <data name="Back to sessions" xml:space="preserve">
     <value>Takaisin istuntoihin</value>
   </data>
+  <data name="Busy send mode" xml:space="preserve">
+    <value>Lähetystapa kiireessä</value>
+  </data>
   <data name="Clear search" xml:space="preserve">
     <value>Tyhjennä haku</value>
   </data>
@@ -50,6 +53,9 @@
   </data>
   <data name="Happier access.key is not configured yet." xml:space="preserve">
     <value>Happier access.keyiä ei ole vielä määritetty.</value>
+  </data>
+  <data name="Interrupt" xml:space="preserve">
+    <value>Keskeytä</value>
   </data>
   <data name="Load older messages" xml:space="preserve">
     <value>Lataa vanhemmat viestit</value>
@@ -74,6 +80,9 @@
   </data>
   <data name="Permission Required" xml:space="preserve">
     <value>Oikeudet vaaditaan</value>
+  </data>
+  <data name="Queue" xml:space="preserve">
+    <value>Jono</value>
   </data>
   <data name="Quick Reply" xml:space="preserve">
     <value>Nopea vastaus</value>
@@ -129,6 +138,9 @@
   <data name="Start New Session" xml:space="preserve">
     <value>Aloita uusi istunto</value>
   </data>
+  <data name="Steer" xml:space="preserve">
+    <value>Ohjaa</value>
+  </data>
   <data name="Stop" xml:space="preserve">
     <value>Pysäytä</value>
   </data>
@@ -140,6 +152,9 @@
   </data>
   <data name="Ultra-Light Web Console" xml:space="preserve">
     <value>Ultra-kevyt web-konsoli</value>
+  </data>
+  <data name="While busy:" xml:space="preserve">
+    <value>Kun kiireessä:</value>
   </data>
   <data name="Your account needs the TalkWithHappier permission to access Happier sessions." xml:space="preserve">
     <value>Tilisi tarvitsee TalkWithHappier-luvan päästäkseen Happier-istuntoihin.</value>

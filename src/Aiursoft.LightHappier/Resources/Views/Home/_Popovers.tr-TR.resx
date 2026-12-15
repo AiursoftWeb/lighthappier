@@ -54,6 +54,9 @@
   <data name="Number of recent messages" xml:space="preserve">
     <value>Son mesaj sayısı</value>
   </data>
+  <data name="Permission" xml:space="preserve">
+    <value>İzin</value>
+  </data>
   <data name="Pin session" xml:space="preserve">
     <value>Oturumu Sabitle</value>
   </data>
@@ -69,6 +72,9 @@
   <data name="Session ID" xml:space="preserve">
     <value>Oturum Kimliği</value>
   </data>
+  <data name="Session Mode" xml:space="preserve">
+    <value>Oturum Modu</value>
+  </data>
   <data name="Session details" xml:space="preserve">
     <value>Oturum ayrıntıları</value>
   </data>
@@ -83,6 +89,9 @@
   </data>
   <data name="Tab Traffic" xml:space="preserve">
     <value>Sekme Trafiği</value>
+  </data>
+  <data name="Thinking" xml:space="preserve">
+    <value>Düşünme</value>
   </data>
   <data name="Toggle theme" xml:space="preserve">
     <value>Temayı değiştir</value>

@@ -72,11 +72,17 @@
   <data name="Save" xml:space="preserve">
     <value>सहेजें</value>
   </data>
+  <data name="Session Mode (Optional)" xml:space="preserve">
+    <value>सत्र मोड (वैकल्पिक)</value>
+  </data>
   <data name="Session Title" xml:space="preserve">
     <value>सत्र शीर्षक</value>
   </data>
   <data name="Switch Runtime Model" xml:space="preserve">
     <value>रनटाइम मॉडल बदलें</value>
+  </data>
+  <data name="Thinking (Optional)" xml:space="preserve">
+    <value>चिंतन (वैकल्पिक)</value>
   </data>
   <data name="Workspace Directory" xml:space="preserve">
     <value>कार्यक्षेत्र निर्देशिका</value>

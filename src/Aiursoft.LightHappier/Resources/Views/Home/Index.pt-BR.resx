@@ -33,6 +33,9 @@
   <data name="Back to sessions" xml:space="preserve">
     <value>Voltar às sessões</value>
   </data>
+  <data name="Busy send mode" xml:space="preserve">
+    <value>Modo de envio ocupado</value>
+  </data>
   <data name="Clear search" xml:space="preserve">
     <value>Limpar pesquisa</value>
   </data>
@@ -50,6 +53,9 @@
   </data>
   <data name="Happier access.key is not configured yet." xml:space="preserve">
     <value>A chave de acesso do Happier ainda não está configurada.</value>
+  </data>
+  <data name="Interrupt" xml:space="preserve">
+    <value>Interromper</value>
   </data>
   <data name="Load older messages" xml:space="preserve">
     <value>Carregar mensagens anteriores</value>
@@ -74,6 +80,9 @@
   </data>
   <data name="Permission Required" xml:space="preserve">
     <value>Permissão Necessária</value>
+  </data>
+  <data name="Queue" xml:space="preserve">
+    <value>Fila</value>
   </data>
   <data name="Quick Reply" xml:space="preserve">
     <value>Resposta Rápida</value>
@@ -129,6 +138,9 @@
   <data name="Start New Session" xml:space="preserve">
     <value>Iniciar Nova Sessão</value>
   </data>
+  <data name="Steer" xml:space="preserve">
+    <value>Direcionar</value>
+  </data>
   <data name="Stop" xml:space="preserve">
     <value>Parar</value>
   </data>
@@ -140,6 +152,9 @@
   </data>
   <data name="Ultra-Light Web Console" xml:space="preserve">
     <value>Console Web Ultra-Leve</value>
+  </data>
+  <data name="While busy:" xml:space="preserve">
+    <value>Enquanto ocupado:</value>
   </data>
   <data name="Your account needs the TalkWithHappier permission to access Happier sessions." xml:space="preserve">
     <value>Sua conta precisa da permissão TalkWithHappier para acessar sessões do Happier.</value>

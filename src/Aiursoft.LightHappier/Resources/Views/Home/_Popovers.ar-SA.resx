@@ -54,6 +54,9 @@
   <data name="Number of recent messages" xml:space="preserve">
     <value>عدد الرسائل الأخيرة</value>
   </data>
+  <data name="Permission" xml:space="preserve">
+    <value>الإذن</value>
+  </data>
   <data name="Pin session" xml:space="preserve">
     <value>تثبيت الجلسة</value>
   </data>
@@ -69,6 +72,9 @@
   <data name="Session ID" xml:space="preserve">
     <value>معرف الجلسة</value>
   </data>
+  <data name="Session Mode" xml:space="preserve">
+    <value>وضع الجلسة</value>
+  </data>
   <data name="Session details" xml:space="preserve">
     <value>تفاصيل الجلسة</value>
   </data>
@@ -83,6 +89,9 @@
   </data>
   <data name="Tab Traffic" xml:space="preserve">
     <value>حركة البيانات في التبويب</value>
+  </data>
+  <data name="Thinking" xml:space="preserve">
+    <value>التفكير</value>
   </data>
   <data name="Toggle theme" xml:space="preserve">
     <value>تبديل السمة</value>

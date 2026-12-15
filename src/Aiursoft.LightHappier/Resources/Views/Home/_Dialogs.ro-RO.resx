@@ -72,11 +72,17 @@
   <data name="Save" xml:space="preserve">
     <value>Salvează</value>
   </data>
+  <data name="Session Mode (Optional)" xml:space="preserve">
+    <value>Mod de sesiune (Opțional)</value>
+  </data>
   <data name="Session Title" xml:space="preserve">
     <value>Titlul sesiunii</value>
   </data>
   <data name="Switch Runtime Model" xml:space="preserve">
     <value>Comută modelul de runtime</value>
+  </data>
+  <data name="Thinking (Optional)" xml:space="preserve">
+    <value>Gândire (Opțional)</value>
   </data>
   <data name="Workspace Directory" xml:space="preserve">
     <value>Directoriu de lucru</value>

@@ -42,8 +42,20 @@
   <data name="Archived" xml:space="preserve">
     <value>ถูกจัดเก็บถาวร</value>
   </data>
+  <data name="Artifact" xml:space="preserve">
+    <value>Artefact</value>
+  </data>
   <data name="Attach images (paste, drop, or pick)" xml:space="preserve">
     <value>แนบรูปภาพ (วาง เลื่อน หรือเลือก)</value>
+  </data>
+  <data name="Blocked" xml:space="preserve">
+    <value>ถูกบล็อก</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>ยกเลิก</value>
+  </data>
+  <data name="Controlled locally in terminal" xml:space="preserve">
+    <value>ควบคุมจากเทอร์มินัลในเครื่อง</value>
   </data>
   <data name="Copied" xml:space="preserve">
     <value>คัดลอกแล้ว</value>
@@ -60,17 +72,32 @@
   <data name="Default" xml:space="preserve">
     <value>ค่าเริ่มต้น</value>
   </data>
+  <data name="Delivering" xml:space="preserve">
+    <value>กำลังส่ง</value>
+  </data>
   <data name="Deny" xml:space="preserve">
     <value>ปฏิเสธ</value>
   </data>
   <data name="Dismiss" xml:space="preserve">
     <value>ปิด</value>
   </data>
+  <data name="Downloading..." xml:space="preserve">
+    <value>กำลังดาวน์โหลด...</value>
+  </data>
   <data name="Each image must be 10 MB or smaller." xml:space="preserve">
     <value>รูปภาพแต่ละไฟล์ต้องมีขนาดไม่เกิน 10 MB</value>
   </data>
+  <data name="Edit" xml:space="preserve">
+    <value>แก้ไข</value>
+  </data>
+  <data name="Encrypted message (unable to preview)" xml:space="preserve">
+    <value>ข้อความเข้ารหัส (ไม่สามารถดูตัวอย่างได้)</value>
+  </data>
   <data name="Failed" xml:space="preserve">
     <value>ล้มเหลว</value>
+  </data>
+  <data name="Generated" xml:space="preserve">
+    <value>สร้างแล้ว</value>
   </data>
   <data name="Hide archived sessions" xml:space="preserve">
     <value>ซ่อนเซสชันที่เก็บถาวร</value>
@@ -78,8 +105,17 @@
   <data name="Idle" xml:space="preserve">
     <value>ว่าง</value>
   </data>
+  <data name="Image exceeds the maximum upload size" xml:space="preserve">
+    <value>รูปภาพมีขนาดเกินขีดจำกัดสูงสุดสำหรับการอัปโหลด</value>
+  </data>
+  <data name="In-flight steer unavailable" xml:space="preserve">
+    <value>ไม่สามารถควบคุมระหว่างดำเนินการได้</value>
+  </data>
   <data name="Inactive" xml:space="preserve">
     <value>ไม่ใช้งาน</value>
+  </data>
+  <data name="Interrupt &amp; Run" xml:space="preserve">
+    <value>หยุดชั่วคราวและทำงาน</value>
   </data>
   <data name="Loading preview..." xml:space="preserve">
     <value>กำลังโหลดตัวอย่าง...</value>
@@ -89,6 +125,9 @@
   </data>
   <data name="Mark as unread" xml:space="preserve">
     <value>ทำเครื่องหมายว่ายังไม่ได้อ่าน</value>
+  </data>
+  <data name="Media unavailable" xml:space="preserve">
+    <value>มีเดียไม่พร้อมใช้งาน</value>
   </data>
   <data name="Needs attention" xml:space="preserve">
     <value>ต้องการความสนใจ</value>
@@ -102,11 +141,20 @@
   <data name="No sessions found." xml:space="preserve">
     <value>ไม่พบเซสชัน</value>
   </data>
+  <data name="Off" xml:space="preserve">
+    <value>ปิด</value>
+  </data>
   <data name="Offline — waiting for connection" xml:space="preserve">
     <value>ออฟไลน์ — รอคอยการเชื่อมต่อ</value>
   </data>
+  <data name="On" xml:space="preserve">
+    <value>เปิด</value>
+  </data>
   <data name="Only PNG, JPEG, WebP, and GIF images are supported." xml:space="preserve">
     <value>รองรับเฉพาะรูปภาพ PNG, JPEG, WebP และ GIF เท่านั้น</value>
+  </data>
+  <data name="Permission mode" xml:space="preserve">
+    <value>โหมดสิทธิ์</value>
   </data>
   <data name="Permission required" xml:space="preserve">
     <value>ต้องได้รับอนุญาต</value>
@@ -123,14 +171,23 @@
   <data name="Queued" xml:space="preserve">
     <value>อยู่ในคิว</value>
   </data>
+  <data name="Queued messages" xml:space="preserve">
+    <value>ข้อความในคิว</value>
+  </data>
   <data name="Ready for review" xml:space="preserve">
     <value>พร้อมสำหรับตรวจสอบ</value>
+  </data>
+  <data name="Remove" xml:space="preserve">
+    <value>ลบ</value>
   </data>
   <data name="Remove image" xml:space="preserve">
     <value>ลบรูปภาพ</value>
   </data>
   <data name="Rename session" xml:space="preserve">
     <value>เปลี่ยนชื่อเซสชัน</value>
+  </data>
+  <data name="Retry" xml:space="preserve">
+    <value>ลองใหม่</value>
   </data>
   <data name="Save" xml:space="preserve">
     <value>บันทึก</value>
@@ -141,17 +198,32 @@
   <data name="Select or enter an answer first." xml:space="preserve">
     <value>เลือกหรือป้อนคำตอบก่อน</value>
   </data>
+  <data name="Send now" xml:space="preserve">
+    <value>ส่งทันที</value>
+  </data>
   <data name="Sending..." xml:space="preserve">
     <value>กำลังส่ง...</value>
   </data>
   <data name="Session actions" xml:space="preserve">
     <value>การดำเนินการเซสชัน</value>
   </data>
+  <data name="Session mode" xml:space="preserve">
+    <value>โหมดเซสชัน</value>
+  </data>
   <data name="Show archived sessions" xml:space="preserve">
     <value>แสดงเซสชันที่เก็บถาวร</value>
   </data>
   <data name="Spawning..." xml:space="preserve">
     <value>กำลังสร้าง...</value>
+  </data>
+  <data name="Steer" xml:space="preserve">
+    <value>บังคับทิศทาง</value>
+  </data>
+  <data name="Steering" xml:space="preserve">
+    <value>การควบคุม</value>
+  </data>
+  <data name="Steering unavailable" xml:space="preserve">
+    <value>การควบคุมทิศทางไม่พร้อมใช้งาน</value>
   </data>
   <data name="Stop" xml:space="preserve">
     <value>หยุด</value>
@@ -170,6 +242,9 @@
   </data>
   <data name="Switching..." xml:space="preserve">
     <value>กำลังสลับ...</value>
+  </data>
+  <data name="Tap to download" xml:space="preserve">
+    <value>แตะเพื่อดาวน์โหลด</value>
   </data>
   <data name="Tap to preview" xml:space="preserve">
     <value>แตะเพื่อแสดงตัวอย่าง</value>

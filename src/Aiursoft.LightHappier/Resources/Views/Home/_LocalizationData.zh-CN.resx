@@ -42,8 +42,20 @@
   <data name="Archived" xml:space="preserve">
     <value>已归档</value>
   </data>
+  <data name="Artifact" xml:space="preserve">
+    <value>制品</value>
+  </data>
   <data name="Attach images (paste, drop, or pick)" xml:space="preserve">
     <value>添加图片（支持粘贴截图、拖拽或选择文件）</value>
+  </data>
+  <data name="Blocked" xml:space="preserve">
+    <value>已阻止</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="Controlled locally in terminal" xml:space="preserve">
+    <value>在终端中本地控制</value>
   </data>
   <data name="Copied" xml:space="preserve">
     <value>已复制</value>
@@ -60,17 +72,32 @@
   <data name="Default" xml:space="preserve">
     <value>默认</value>
   </data>
+  <data name="Delivering" xml:space="preserve">
+    <value>正在发送</value>
+  </data>
   <data name="Deny" xml:space="preserve">
     <value>拒绝</value>
   </data>
   <data name="Dismiss" xml:space="preserve">
     <value>跳过</value>
   </data>
+  <data name="Downloading..." xml:space="preserve">
+    <value>正在下载...</value>
+  </data>
   <data name="Each image must be 10 MB or smaller." xml:space="preserve">
     <value>单张图片大小不能超过 10 MB。</value>
   </data>
+  <data name="Edit" xml:space="preserve">
+    <value>编辑</value>
+  </data>
+  <data name="Encrypted message (unable to preview)" xml:space="preserve">
+    <value>加密消息（无法预览）</value>
+  </data>
   <data name="Failed" xml:space="preserve">
     <value>失败</value>
+  </data>
+  <data name="Generated" xml:space="preserve">
+    <value>已生成</value>
   </data>
   <data name="Hide archived sessions" xml:space="preserve">
     <value>隐藏已归档会话</value>
@@ -78,8 +105,17 @@
   <data name="Idle" xml:space="preserve">
     <value>空闲</value>
   </data>
+  <data name="Image exceeds the maximum upload size" xml:space="preserve">
+    <value>图片超过最大上传大小</value>
+  </data>
+  <data name="In-flight steer unavailable" xml:space="preserve">
+    <value>飞行中转向不可用</value>
+  </data>
   <data name="Inactive" xml:space="preserve">
     <value>未激活</value>
+  </data>
+  <data name="Interrupt &amp; Run" xml:space="preserve">
+    <value>中断并运行</value>
   </data>
   <data name="Loading preview..." xml:space="preserve">
     <value>正在加载预览...</value>
@@ -89,6 +125,9 @@
   </data>
   <data name="Mark as unread" xml:space="preserve">
     <value>标记为未读</value>
+  </data>
+  <data name="Media unavailable" xml:space="preserve">
+    <value>媒体不可用</value>
   </data>
   <data name="Needs attention" xml:space="preserve">
     <value>需要关注</value>
@@ -102,11 +141,20 @@
   <data name="No sessions found." xml:space="preserve">
     <value>未找到会话。</value>
   </data>
+  <data name="Off" xml:space="preserve">
+    <value>关闭</value>
+  </data>
   <data name="Offline — waiting for connection" xml:space="preserve">
     <value>离线 — 等待连接</value>
   </data>
+  <data name="On" xml:space="preserve">
+    <value>开</value>
+  </data>
   <data name="Only PNG, JPEG, WebP, and GIF images are supported." xml:space="preserve">
     <value>仅支持 PNG、JPEG、WebP 和 GIF 格式的图片。</value>
+  </data>
+  <data name="Permission mode" xml:space="preserve">
+    <value>权限模式</value>
   </data>
   <data name="Permission required" xml:space="preserve">
     <value>需要权限审批</value>
@@ -123,14 +171,23 @@
   <data name="Queued" xml:space="preserve">
     <value>排队中</value>
   </data>
+  <data name="Queued messages" xml:space="preserve">
+    <value>排队中的消息</value>
+  </data>
   <data name="Ready for review" xml:space="preserve">
     <value>待审核</value>
+  </data>
+  <data name="Remove" xml:space="preserve">
+    <value>移除</value>
   </data>
   <data name="Remove image" xml:space="preserve">
     <value>移除图片</value>
   </data>
   <data name="Rename session" xml:space="preserve">
     <value>重命名会话</value>
+  </data>
+  <data name="Retry" xml:space="preserve">
+    <value>重试</value>
   </data>
   <data name="Save" xml:space="preserve">
     <value>保存</value>
@@ -141,17 +198,32 @@
   <data name="Select or enter an answer first." xml:space="preserve">
     <value>请先选择或输入回答。</value>
   </data>
+  <data name="Send now" xml:space="preserve">
+    <value>立即发送</value>
+  </data>
   <data name="Sending..." xml:space="preserve">
     <value>发送中...</value>
   </data>
   <data name="Session actions" xml:space="preserve">
     <value>会话操作</value>
   </data>
+  <data name="Session mode" xml:space="preserve">
+    <value>会话模式</value>
+  </data>
   <data name="Show archived sessions" xml:space="preserve">
     <value>显示已归档的会话</value>
   </data>
   <data name="Spawning..." xml:space="preserve">
     <value>正在生成...</value>
+  </data>
+  <data name="Steer" xml:space="preserve">
+    <value>转向</value>
+  </data>
+  <data name="Steering" xml:space="preserve">
+    <value>转向中</value>
+  </data>
+  <data name="Steering unavailable" xml:space="preserve">
+    <value>转向不可用</value>
   </data>
   <data name="Stop" xml:space="preserve">
     <value>停止</value>
@@ -170,6 +242,9 @@
   </data>
   <data name="Switching..." xml:space="preserve">
     <value>切换中...</value>
+  </data>
+  <data name="Tap to download" xml:space="preserve">
+    <value>点击以下载</value>
   </data>
   <data name="Tap to preview" xml:space="preserve">
     <value>点击预览</value>

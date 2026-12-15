@@ -54,6 +54,9 @@
   <data name="Number of recent messages" xml:space="preserve">
     <value>最近のメッセージ数</value>
   </data>
+  <data name="Permission" xml:space="preserve">
+    <value>権限</value>
+  </data>
   <data name="Pin session" xml:space="preserve">
     <value>セッションをピン留め</value>
   </data>
@@ -69,6 +72,9 @@
   <data name="Session ID" xml:space="preserve">
     <value>セッションID</value>
   </data>
+  <data name="Session Mode" xml:space="preserve">
+    <value>セッションモード</value>
+  </data>
   <data name="Session details" xml:space="preserve">
     <value>セッションの詳細</value>
   </data>
@@ -83,6 +89,9 @@
   </data>
   <data name="Tab Traffic" xml:space="preserve">
     <value>タブトラフィック</value>
+  </data>
+  <data name="Thinking" xml:space="preserve">
+    <value>思考</value>
   </data>
   <data name="Toggle theme" xml:space="preserve">
     <value>テーマの切り替え</value>

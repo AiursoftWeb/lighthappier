@@ -72,11 +72,17 @@
   <data name="Save" xml:space="preserve">
     <value>บันทึก</value>
   </data>
+  <data name="Session Mode (Optional)" xml:space="preserve">
+    <value>โหมดเซสชัน (ไม่บังคับ)</value>
+  </data>
   <data name="Session Title" xml:space="preserve">
     <value>ชื่อเซสชัน</value>
   </data>
   <data name="Switch Runtime Model" xml:space="preserve">
     <value>สลับโมเดลรันไทม์</value>
+  </data>
+  <data name="Thinking (Optional)" xml:space="preserve">
+    <value>การคิด (ไม่บังคับ)</value>
   </data>
   <data name="Workspace Directory" xml:space="preserve">
     <value>ไดเรกทอรีพื้นที่ทำงาน</value>

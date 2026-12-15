@@ -54,6 +54,9 @@
   <data name="Number of recent messages" xml:space="preserve">
     <value>Jumlah pesan terbaru</value>
   </data>
+  <data name="Permission" xml:space="preserve">
+    <value>Izin</value>
+  </data>
   <data name="Pin session" xml:space="preserve">
     <value>Sematkan sesi</value>
   </data>
@@ -69,6 +72,9 @@
   <data name="Session ID" xml:space="preserve">
     <value>ID Sesi</value>
   </data>
+  <data name="Session Mode" xml:space="preserve">
+    <value>Mode Sesi</value>
+  </data>
   <data name="Session details" xml:space="preserve">
     <value>Detail sesi</value>
   </data>
@@ -83,6 +89,9 @@
   </data>
   <data name="Tab Traffic" xml:space="preserve">
     <value>Lalu Lintas Tab</value>
+  </data>
+  <data name="Thinking" xml:space="preserve">
+    <value>Pemikiran</value>
   </data>
   <data name="Toggle theme" xml:space="preserve">
     <value>Ganti tema</value>

@@ -54,6 +54,9 @@
   <data name="Number of recent messages" xml:space="preserve">
     <value>近期訊息數量</value>
   </data>
+  <data name="Permission" xml:space="preserve">
+    <value>權限</value>
+  </data>
   <data name="Pin session" xml:space="preserve">
     <value>釘選對話</value>
   </data>
@@ -69,6 +72,9 @@
   <data name="Session ID" xml:space="preserve">
     <value>工作階段 ID</value>
   </data>
+  <data name="Session Mode" xml:space="preserve">
+    <value>工作階段模式</value>
+  </data>
   <data name="Session details" xml:space="preserve">
     <value>工作階段詳細資訊</value>
   </data>
@@ -83,6 +89,9 @@
   </data>
   <data name="Tab Traffic" xml:space="preserve">
     <value>分頁流量</value>
+  </data>
+  <data name="Thinking" xml:space="preserve">
+    <value>思考</value>
   </data>
   <data name="Toggle theme" xml:space="preserve">
     <value>切換主題</value>

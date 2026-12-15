@@ -42,8 +42,20 @@
   <data name="Archived" xml:space="preserve">
     <value>Arkiverad</value>
   </data>
+  <data name="Artifact" xml:space="preserve">
+    <value>Artefakt</value>
+  </data>
   <data name="Attach images (paste, drop, or pick)" xml:space="preserve">
     <value>Bifoga bilder (klistra in, släpp eller välj)</value>
+  </data>
+  <data name="Blocked" xml:space="preserve">
+    <value>Blockerad</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Avbryt</value>
+  </data>
+  <data name="Controlled locally in terminal" xml:space="preserve">
+    <value>Kontrolleras lokalt i terminalen</value>
   </data>
   <data name="Copied" xml:space="preserve">
     <value>Kopierad</value>
@@ -60,17 +72,32 @@
   <data name="Default" xml:space="preserve">
     <value>Standard</value>
   </data>
+  <data name="Delivering" xml:space="preserve">
+    <value>Levererar</value>
+  </data>
   <data name="Deny" xml:space="preserve">
     <value>Neka</value>
   </data>
   <data name="Dismiss" xml:space="preserve">
     <value>Avvisa</value>
   </data>
+  <data name="Downloading..." xml:space="preserve">
+    <value>Laddar ner...</value>
+  </data>
   <data name="Each image must be 10 MB or smaller." xml:space="preserve">
     <value>Varje bild måste vara 10 MB eller mindre.</value>
   </data>
+  <data name="Edit" xml:space="preserve">
+    <value>Redigera</value>
+  </data>
+  <data name="Encrypted message (unable to preview)" xml:space="preserve">
+    <value>Krypterad meddelande (kan inte visas som förhandsvisning)</value>
+  </data>
   <data name="Failed" xml:space="preserve">
     <value>Misslyckad</value>
+  </data>
+  <data name="Generated" xml:space="preserve">
+    <value>Genererad</value>
   </data>
   <data name="Hide archived sessions" xml:space="preserve">
     <value>Dölj arkiverade sessioner</value>
@@ -78,8 +105,17 @@
   <data name="Idle" xml:space="preserve">
     <value>Inaktiv</value>
   </data>
+  <data name="Image exceeds the maximum upload size" xml:space="preserve">
+    <value>Bilden överskrider den maximala uppladdningsstorleken</value>
+  </data>
+  <data name="In-flight steer unavailable" xml:space="preserve">
+    <value>In-flight styrning otillgänglig</value>
+  </data>
   <data name="Inactive" xml:space="preserve">
     <value>Inaktiv</value>
+  </data>
+  <data name="Interrupt &amp; Run" xml:space="preserve">
+    <value>Avbryt &amp; kör</value>
   </data>
   <data name="Loading preview..." xml:space="preserve">
     <value>Läser in förhandsvisning...</value>
@@ -89,6 +125,9 @@
   </data>
   <data name="Mark as unread" xml:space="preserve">
     <value>Markera som oläst</value>
+  </data>
+  <data name="Media unavailable" xml:space="preserve">
+    <value>Media ej tillgänglig</value>
   </data>
   <data name="Needs attention" xml:space="preserve">
     <value>Kräver uppmärksamhet</value>
@@ -102,11 +141,20 @@
   <data name="No sessions found." xml:space="preserve">
     <value>Inga sessioner hittades.</value>
   </data>
+  <data name="Off" xml:space="preserve">
+    <value>Av</value>
+  </data>
   <data name="Offline — waiting for connection" xml:space="preserve">
     <value>Offline — väntar på anslutning</value>
   </data>
+  <data name="On" xml:space="preserve">
+    <value>På</value>
+  </data>
   <data name="Only PNG, JPEG, WebP, and GIF images are supported." xml:space="preserve">
     <value>Endast PNG-, JPEG-, WebP- och GIF-bilder stöds.</value>
+  </data>
+  <data name="Permission mode" xml:space="preserve">
+    <value>Tillståndsläge</value>
   </data>
   <data name="Permission required" xml:space="preserve">
     <value>Behörighet krävs</value>
@@ -123,14 +171,23 @@
   <data name="Queued" xml:space="preserve">
     <value>I kö</value>
   </data>
+  <data name="Queued messages" xml:space="preserve">
+    <value>Meddelanden i kö</value>
+  </data>
   <data name="Ready for review" xml:space="preserve">
     <value>Klar för granskning</value>
+  </data>
+  <data name="Remove" xml:space="preserve">
+    <value>Ta bort</value>
   </data>
   <data name="Remove image" xml:space="preserve">
     <value>Ta bort bild</value>
   </data>
   <data name="Rename session" xml:space="preserve">
     <value>Byt namn på session</value>
+  </data>
+  <data name="Retry" xml:space="preserve">
+    <value>Försök igen</value>
   </data>
   <data name="Save" xml:space="preserve">
     <value>Spara</value>
@@ -141,17 +198,32 @@
   <data name="Select or enter an answer first." xml:space="preserve">
     <value>Välj eller ange ett svar först.</value>
   </data>
+  <data name="Send now" xml:space="preserve">
+    <value>Skicka nu</value>
+  </data>
   <data name="Sending..." xml:space="preserve">
     <value>Skickar...</value>
   </data>
   <data name="Session actions" xml:space="preserve">
     <value>Sessionåtgärder</value>
   </data>
+  <data name="Session mode" xml:space="preserve">
+    <value>Sessionsläge</value>
+  </data>
   <data name="Show archived sessions" xml:space="preserve">
     <value>Visa arkiverade sessioner</value>
   </data>
   <data name="Spawning..." xml:space="preserve">
     <value>Skapar...</value>
+  </data>
+  <data name="Steer" xml:space="preserve">
+    <value>Styr</value>
+  </data>
+  <data name="Steering" xml:space="preserve">
+    <value>Styrning</value>
+  </data>
+  <data name="Steering unavailable" xml:space="preserve">
+    <value>Styrning otillgänglig</value>
   </data>
   <data name="Stop" xml:space="preserve">
     <value>Stoppa</value>
@@ -170,6 +242,9 @@
   </data>
   <data name="Switching..." xml:space="preserve">
     <value>Byter...</value>
+  </data>
+  <data name="Tap to download" xml:space="preserve">
+    <value>Tryck för att ladda ner</value>
   </data>
   <data name="Tap to preview" xml:space="preserve">
     <value>Tryck för att förhandsvisa</value>
