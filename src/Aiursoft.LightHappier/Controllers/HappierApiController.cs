@@ -39,10 +39,11 @@ public class HappierApiController(
         [FromQuery] int limit = 12,
         [FromQuery] int? afterSeq = null,
         [FromQuery] int? beforeSeq = null,
+        [FromQuery] int? refreshFromSeq = null,
         CancellationToken ct = default)
     {
         return await ExecuteApiAsync(
-            () => happierService.GetRecentMessagesAsync(sessionId, limit, afterSeq, beforeSeq, ct),
+            () => happierService.GetRecentMessagesAsync(sessionId, limit, afterSeq, beforeSeq, refreshFromSeq, ct),
             "read session messages");
     }
 

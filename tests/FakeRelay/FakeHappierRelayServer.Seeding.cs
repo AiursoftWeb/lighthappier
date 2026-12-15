@@ -42,6 +42,93 @@ public sealed partial class FakeHappierRelayServer
             });
     }
 
+    public void SetSessionThinking(string sessionId, bool thinking)
+    {
+        var session = GetSession(sessionId);
+        var now = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+        session.Thinking = thinking;
+        session.UpdatedAt = now;
+    }
+
+    public int UpsertStreamedAgentMessage(
+        string sessionId,
+        string localId,
+        string markdownMessage,
+        string segmentState,
+        string? segmentLocalId = null,
+        long? updatedAtMs = null,
+        bool forceNewRow = false)
+    {
+        var session = GetSession(sessionId);
+        var now = updatedAtMs ?? DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+        var plainRecord = new JObject
+        {
+            ["role"] = "agent",
+            ["content"] = new JObject
+            {
+                ["type"] = "acp",
+                ["data"] = new JObject
+                {
+                    ["type"] = "message",
+                    ["message"] = markdownMessage
+                }
+            },
+            ["meta"] = new JObject
+            {
+                ["happierStreamSegmentV1"] = new JObject
+                {
+                    ["v"] = 1,
+                    ["segmentKind"] = "assistant",
+                    ["segmentLocalId"] = segmentLocalId ?? localId,
+                    ["segmentState"] = segmentState,
+                    ["updatedAtMs"] = now
+                }
+            }
+        };
+
+        var encCtx = new HappierEncryptionContext(HappierEncryptionVariant.DataKey, session.Dek);
+        var cipher = HappierCrypto.EncryptToBase64(encCtx, plainRecord);
+
+        lock (session.Messages)
+        {
+            if (!forceNewRow)
+            {
+                var existing = session.Messages.FirstOrDefault(m =>
+                    string.Equals(m["localId"]?.Value<string>(), localId, StringComparison.Ordinal));
+                if (existing is not null)
+                {
+                    // Replicates upstream Happier didUpdate=true: updates row content in-place WITHOUT incrementing seq!
+                    existing["updatedAt"] = now;
+                    existing["content"] = new JObject
+                    {
+                        ["t"] = "encrypted",
+                        ["c"] = cipher
+                    };
+                    session.UpdatedAt = now;
+                    return existing["seq"]!.Value<int>();
+                }
+            }
+
+            session.Seq++;
+            session.UpdatedAt = now;
+            session.MeaningfulActivityAt = now;
+            session.Messages.Add(new JObject
+            {
+                ["id"] = $"msg-{session.Id}-{session.Seq}",
+                ["seq"] = session.Seq,
+                ["localId"] = localId,
+                ["createdAt"] = now,
+                ["updatedAt"] = now,
+                ["content"] = new JObject
+                {
+                    ["t"] = "encrypted",
+                    ["c"] = cipher
+                }
+            });
+            return session.Seq;
+        }
+    }
+
     private void SeedDefaultSessions()
     {
         var active = CreateSessionRecord(
