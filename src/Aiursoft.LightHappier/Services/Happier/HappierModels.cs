@@ -50,6 +50,10 @@ public sealed class HappierSessionListResponse
     [JsonProperty("defaultBusySendBehavior")]
     public string DefaultBusySendBehavior { get; init; } = "add_to_turn";
 
+    [DefaultValue(HappierAttachmentService.DefaultMaxAttachmentSizeBytes)]
+    [JsonProperty("attachmentMaxFileBytes", DefaultValueHandling = DefaultValueHandling.Ignore)]
+    public long AttachmentMaxFileBytes { get; init; } = HappierAttachmentService.DefaultMaxAttachmentSizeBytes;
+
     [JsonProperty("sessions")]
     public List<HappierSessionSummaryDto> Sessions { get; init; } = [];
 }
@@ -495,8 +499,23 @@ public sealed class HappierMessageDto
     [JsonProperty("attachments", NullValueHandling = NullValueHandling.Ignore)]
     public List<HappierAttachmentDto>? Attachments { get; init; }
 
+    [JsonProperty("unavailableMedia", NullValueHandling = NullValueHandling.Ignore)]
+    public List<HappierUnavailableMediaDto>? UnavailableMedia { get; init; }
+
     [JsonProperty("createdAt")]
     public long CreatedAt { get; init; }
+}
+
+public sealed class HappierUnavailableMediaDto
+{
+    [JsonProperty("id")]
+    public string Id { get; init; } = string.Empty;
+
+    [JsonProperty("category")]
+    public string Category { get; init; } = "generated";
+
+    [JsonProperty("code")]
+    public string Code { get; init; } = string.Empty;
 }
 
 public sealed class HappierAttachmentDto
@@ -518,6 +537,21 @@ public sealed class HappierAttachmentDto
 
     [JsonProperty("isImage")]
     public bool IsImage { get; init; }
+
+    [JsonProperty("category", NullValueHandling = NullValueHandling.Ignore)]
+    public string? Category { get; init; }
+
+    [JsonProperty("role", NullValueHandling = NullValueHandling.Ignore)]
+    public string? Role { get; init; }
+
+    [JsonProperty("description", NullValueHandling = NullValueHandling.Ignore)]
+    public string? Description { get; init; }
+
+    [JsonProperty("width", NullValueHandling = NullValueHandling.Ignore)]
+    public int? Width { get; init; }
+
+    [JsonProperty("height", NullValueHandling = NullValueHandling.Ignore)]
+    public int? Height { get; init; }
 }
 
 public sealed class HappierUploadedAttachmentInput
@@ -537,7 +571,7 @@ public sealed class HappierUploadedAttachmentInput
     [JsonProperty("mimeType")]
     public string MimeType { get; set; } = "image/png";
 
-    [Range(1, 20 * 1024 * 1024)]
+    [Range(1, 50 * 1024 * 1024)]
     [JsonProperty("sizeBytes")]
     public long SizeBytes { get; set; }
 

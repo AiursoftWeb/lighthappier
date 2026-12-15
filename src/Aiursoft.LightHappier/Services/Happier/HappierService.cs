@@ -74,6 +74,7 @@ public class HappierService(
             MessageSendMode = listPrefs.MessageSendMode,
             BusySteerSendPolicy = listPrefs.BusySteerSendPolicy,
             DefaultBusySendBehavior = listPrefs.DefaultBusySendBehavior,
+            AttachmentMaxFileBytes = listPrefs.AttachmentMaxFileBytes,
             Sessions = ordered
         };
     }
@@ -466,7 +467,11 @@ public class HappierService(
             var latestSeq = orderedDelta.Count > 0
                 ? Math.Max(rawSession.Seq, orderedDelta[^1].Seq)
                 : Math.Max(rawSession.Seq, afterSeq.Value);
-            var collapsedDelta = HappierTranscriptExtractor.ExtractAndCollapseMessages(orderedDelta, encCtx);
+            var accountPrefs = pinSettingsService.GetCachedSessionListPreferences();
+            var collapsedDelta = HappierTranscriptExtractor.ExtractAndCollapseMessages(
+                orderedDelta,
+                encCtx,
+                accountPrefs.AttachmentWorkspaceRelativeDir);
             var pendingMessages = pendingMessagesTask is not null
                 ? await pendingMessagesTask
                 : [];
@@ -498,7 +503,11 @@ public class HappierService(
             ? rawSession.Seq
             : Math.Max(rawSession.Seq, orderedAsc.Count > 0 ? orderedAsc[^1].Seq : 0);
 
-        var allCollapsed = HappierTranscriptExtractor.ExtractAndCollapseMessages(orderedAsc, encCtx);
+        var windowAccountPrefs = pinSettingsService.GetCachedSessionListPreferences();
+        var allCollapsed = HappierTranscriptExtractor.ExtractAndCollapseMessages(
+            orderedAsc,
+            encCtx,
+            windowAccountPrefs.AttachmentWorkspaceRelativeDir);
         var trimmed = allCollapsed.Count > clampedLimit;
         var window = trimmed
             ? allCollapsed.Skip(allCollapsed.Count - clampedLimit).ToList()

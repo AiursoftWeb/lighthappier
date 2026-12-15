@@ -84,6 +84,174 @@ public sealed partial class FakeHappierRelayServer
         return relPath;
     }
 
+    public string SeedAgentSessionMediaMessage(
+        string sessionId,
+        string? agentText,
+        string fileName,
+        string mimeType,
+        byte[] fileBytes,
+        string category = "generated",
+        string metaKey = "happier",
+        int? width = null,
+        int? height = null,
+        string? description = null,
+        string? unavailableCode = null)
+    {
+        var s = _sessions[sessionId];
+        var folder = string.Equals(category, "tool-artifact", StringComparison.Ordinal)
+            ? "artifacts"
+            : "generated";
+        var itemId = $"media-{Guid.NewGuid():N}"[..16];
+        var relPath = $".happier/uploads/{folder}/{itemId}/{fileName}";
+        var workspaceRoot = (s.PlainMetadata["path"]?.Value<string>() ?? "/tmp").TrimEnd('/');
+        UploadedFiles[$"{workspaceRoot}/{relPath}"] = fileBytes.ToArray();
+
+        var sha256 = Convert.ToHexStringLower(SHA256.HashData(fileBytes));
+        var mediaItem = new JObject
+        {
+            ["id"] = itemId,
+            ["role"] = "output",
+            ["category"] = category,
+            ["mediaKind"] = "image",
+            ["mimeType"] = mimeType,
+            ["name"] = fileName,
+            ["path"] = relPath,
+            ["sizeBytes"] = fileBytes.Length,
+            ["sha256"] = sha256,
+            ["origin"] = new JObject
+            {
+                ["source"] = string.Equals(category, "tool-artifact", StringComparison.Ordinal)
+                    ? "tool-output"
+                    : "provider-generated"
+            }
+        };
+        if (width.HasValue)
+        {
+            mediaItem["width"] = width.Value;
+        }
+
+        if (height.HasValue)
+        {
+            mediaItem["height"] = height.Value;
+        }
+
+        if (!string.IsNullOrWhiteSpace(description))
+        {
+            mediaItem["description"] = description;
+        }
+
+        var payload = new JObject
+        {
+            ["media"] = new JArray(mediaItem)
+        };
+        if (!string.IsNullOrWhiteSpace(unavailableCode))
+        {
+            payload["unavailable"] = new JArray(new JObject
+            {
+                ["id"] = $"unavail-{itemId}",
+                ["role"] = "output",
+                ["category"] = category,
+                ["mediaKind"] = "image",
+                ["code"] = unavailableCode,
+                ["origin"] = new JObject
+                {
+                    ["source"] = "tool-output"
+                }
+            });
+        }
+
+        var meta = new JObject
+        {
+            [metaKey] = new JObject
+            {
+                ["kind"] = "session_media.v1",
+                ["payload"] = payload
+            }
+        };
+
+        var content = string.IsNullOrWhiteSpace(agentText)
+            ? new JObject
+            {
+                ["type"] = "acp",
+                ["data"] = new JObject
+                {
+                    ["type"] = "tool-result",
+                    ["output"] = "ok"
+                }
+            }
+            : new JObject
+            {
+                ["type"] = "acp",
+                ["data"] = new JObject
+                {
+                    ["type"] = "message",
+                    ["message"] = agentText
+                }
+            };
+
+        AppendEncryptedMessage(
+            s,
+            new JObject
+            {
+                ["role"] = "agent",
+                ["content"] = content,
+                ["meta"] = meta
+            });
+
+        return relPath;
+    }
+
+    public string SeedHistoricalFileAttachmentMessage(
+        string sessionId,
+        string userText,
+        string fileName,
+        string mimeType,
+        byte[] fileBytes)
+    {
+        var s = _sessions[sessionId];
+        var localId = $"hist-file-{Guid.NewGuid():N}";
+        var relPath = $".happier/uploads/messages/{localId}/deadbeef-{fileName}";
+        var workspaceRoot = (s.PlainMetadata["path"]?.Value<string>() ?? "/tmp").TrimEnd('/');
+        UploadedFiles[$"{workspaceRoot}/{relPath}"] = fileBytes.ToArray();
+
+        var sha256 = Convert.ToHexStringLower(SHA256.HashData(fileBytes));
+        var meta = new JObject
+        {
+            ["sentFrom"] = "cli",
+            ["happierAttachments"] = new JObject
+            {
+                ["kind"] = "attachments.v1",
+                ["payload"] = new JObject
+                {
+                    ["attachments"] = new JArray(new JObject
+                    {
+                        ["name"] = fileName,
+                        ["path"] = relPath,
+                        ["mimeType"] = mimeType,
+                        ["sizeBytes"] = fileBytes.Length,
+                        ["sha256"] = sha256
+                    })
+                }
+            }
+        };
+
+        AppendEncryptedMessage(
+            s,
+            new JObject
+            {
+                ["role"] = "user",
+                ["content"] = new JObject
+                {
+                    ["type"] = "text",
+                    ["text"] = userText
+                },
+                ["meta"] = meta
+            },
+            localId);
+
+        return relPath;
+    }
+
     private JArray HandleBulkTransferRpc(string method, string? rawParams, string? connectedSessionId)
     {
         var colonIdx = method.IndexOf(':');
@@ -151,6 +319,13 @@ public sealed partial class FakeHappierRelayServer
                 var msgLocalId = decParams["messageLocalId"]!.Value<string>()!;
                 var fileName = decParams["fileName"]!.Value<string>()!;
                 var workspaceRoot = (decParams["workspaceRootPath"]?.Value<string>() ?? defaultWorkingDir).TrimEnd('/');
+                var uploadLocation = decParams["uploadLocation"]?.Value<string>()?.Trim() ?? "workspace";
+                var workspaceRelDir = (decParams["workspaceRelativeDir"]?.Value<string>() ?? ".happier/uploads")
+                    .Trim()
+                    .TrimEnd('/');
+                var targetRelOrTempPath = string.Equals(uploadLocation, "os_temp", StringComparison.Ordinal)
+                    ? $"/tmp/happier/uploads/{scopePrefix}/messages/{msgLocalId}/a1b2c3d4-{fileName}"
+                    : $"{workspaceRelDir}/messages/{msgLocalId}/a1b2c3d4-{fileName}";
                 var uploadId = $"up-{Guid.NewGuid():N}";
                 var recipientSeed = RandomNumberGenerator.GetBytes(32);
                 var recipientPubB64 = Convert.ToBase64String(HappierCrypto.DeriveBoxPublicKeyFromSeed(recipientSeed));
@@ -158,7 +333,7 @@ public sealed partial class FakeHappierRelayServer
                 _activeUploads[uploadId] = new ActiveUploadSession
                 {
                     WorkspaceRootPath = workspaceRoot,
-                    RelativePath = $".happier/uploads/messages/{msgLocalId}/a1b2c3d4-{fileName}",
+                    RelativePath = targetRelOrTempPath,
                     RecipientSeed = recipientSeed
                 };
 
@@ -201,7 +376,9 @@ public sealed partial class FakeHappierRelayServer
                 var uploadId = decParams["uploadId"]!.Value<string>()!;
                 Assert.IsTrue(_activeUploads.TryRemove(uploadId, out var up));
                 var finalBytes = up!.Buffer.ToArray();
-                var fullKey = $"{up.WorkspaceRootPath}/{up.RelativePath}";
+                var fullKey = up.RelativePath.StartsWith('/')
+                    ? up.RelativePath
+                    : $"{up.WorkspaceRootPath}/{up.RelativePath}";
                 UploadedFiles[fullKey] = finalBytes;
 
                 return new JArray(WrapSuccess(new JObject

@@ -176,14 +176,98 @@ public class ImageAttachmentBrowserTests : BrowserTestBase
         await Expect(Page.Locator(".msg-attachment-pill").Filter(new() { HasText = "screenshot-1.png" })).ToBeVisibleAsync();
         await Expect(Page.Locator("#btn-send-msg")).ToBeEnabledAsync();
 
-        // Verify upstream pending queue received native multimodal happierStructuredInputV1 on both sends
+        // Verify upstream pending queue received canonical multimodal happierStructuredInputV1.attachments on both sends
         var pendingRecords = _fakeRelay.ReceivedPendingRecords.ToArray();
         Assert.HasCount(2, pendingRecords);
         foreach (var rec in pendingRecords)
         {
             Assert.AreEqual(
+                "localImage",
+                rec["meta"]?["happierStructuredInputV1"]?["attachments"]?[0]?["type"]?.Value<string>());
+            Assert.AreEqual(
                 "sessionAttachmentUpload",
-                rec["meta"]?["happierStructuredInputV1"]?["imageInputs"]?[0]?["provenance"]?["kind"]?.Value<string>());
+                rec["meta"]?["happierStructuredInputV1"]?["attachments"]?[0]?["provenance"]?["kind"]?.Value<string>());
+            Assert.IsNull(rec["meta"]?["happierStructuredInputV1"]?["imageInputs"]);
+        }
+    }
+
+    [TestMethod]
+    public async Task BrowserDisplaysAgentSessionMediaPreviewsDownloadsNonImageArtifactsAndHasNoOverflow()
+    {
+        var generatedPath = _fakeRelay!.SeedAgentSessionMediaMessage(
+            sessionId: "sess-active",
+            agentText: "Generated your UI mockup.",
+            fileName: "mockup.png",
+            mimeType: "image/png",
+            fileBytes: OneByOnePngBytes,
+            category: "generated",
+            metaKey: "happier",
+            width: 800,
+            height: 600,
+            description: "Clean mobile layout mockup");
+
+        var pdfBytes = System.Text.Encoding.UTF8.GetBytes("%PDF-1.4\n%browser-artifact\n");
+        var artifactPath = _fakeRelay.SeedAgentSessionMediaMessage(
+            sessionId: "sess-active",
+            agentText: null,
+            fileName: "bundle-report.pdf",
+            mimeType: "application/pdf",
+            fileBytes: pdfBytes,
+            category: "tool-artifact",
+            metaKey: "happierMedia",
+            unavailableCode: "file_missing");
+
+        await Page.SetViewportSizeAsync(1440, 900);
+        await Page.GotoAsync("/Account/Login?returnUrl=%2F");
+        var loginForm = Page.Locator("form").Filter(new() { Has = Page.Locator("#EmailOrUserName") });
+        await loginForm.Locator("#EmailOrUserName").FillAsync("admin@default.com");
+        await loginForm.Locator("#Password").FillAsync("Admin@123456!");
+        await loginForm.Locator("button[type=submit]").ClickAsync();
+        await Expect(Page).ToHaveURLAsync(new Regex(@"\/(?:#session=.*)?$"));
+        await Expect(Page.Locator("#chat-title")).ToHaveTextAsync("Build Aiursoft.LightHappier");
+
+        // 1. Agent generated image pill renders with Generated badge & dimensions without auto-downloading
+        var genPill = Page.Locator($".msg-row-agent .msg-attachment-pill[data-attachment-path='{generatedPath}']");
+        await Expect(genPill).ToBeVisibleAsync();
+        await Expect(genPill).ToContainTextAsync("mockup.png");
+        await Expect(genPill).ToContainTextAsync("Generated");
+        await Expect(genPill).ToContainTextAsync("800\u00d7600");
+        Assert.AreEqual(0, _fakeRelay.BulkDownloadHitCount);
+
+        // 2. Clicking agent generated image opens preview lightbox and lazily downloads once
+        await genPill.ClickAsync();
+        var previewDialog = Page.Locator("#image-preview-dialog");
+        await Expect(previewDialog).ToBeVisibleAsync();
+        await Expect(Page.Locator("#preview-dialog-title")).ToHaveTextAsync("mockup.png");
+        await Expect(Page.Locator("#preview-dialog-size")).ToContainTextAsync("800\u00d7600");
+        Assert.AreEqual(1, _fakeRelay.BulkDownloadHitCount);
+        await Page.Locator("#btn-close-preview").ClickAsync();
+        await Expect(previewDialog).Not.ToBeVisibleAsync();
+
+        // 3. Media-only agent turn renders non-image artifact pill + unavailable badge without an empty text bubble
+        var artifactPill = Page.Locator($".msg-row-agent .msg-attachment-pill.is-file[data-attachment-path='{artifactPath}']");
+        await Expect(artifactPill).ToBeVisibleAsync();
+        await Expect(artifactPill).ToContainTextAsync("bundle-report.pdf");
+        await Expect(artifactPill).ToContainTextAsync("Tap to download");
+        await Expect(Page.Locator(".msg-attachment-pill.is-unavailable")).ToContainTextAsync("file_missing");
+
+        var mediaOnlyAgentRow = Page.Locator(".msg-row-agent").Filter(new() { Has = artifactPill });
+        await Expect(mediaOnlyAgentRow.Locator(".msg-bubble")).ToHaveCountAsync(0);
+
+        // 4. Clicking non-image artifact triggers a download event without opening the image preview lightbox
+        var downloadTask = Page.WaitForDownloadAsync();
+        await artifactPill.ClickAsync();
+        var download = await downloadTask;
+        Assert.AreEqual("bundle-report.pdf", download.SuggestedFilename);
+        await Expect(previewDialog).Not.ToBeVisibleAsync();
+        Assert.AreEqual(2, _fakeRelay.BulkDownloadHitCount);
+
+        // 5. Verify zero horizontal overflow across 1440x900, 390x844, and 320x568
+        foreach (var (w, h) in new[] { (1440, 900), (390, 844), (320, 568) })
+        {
+            await Page.SetViewportSizeAsync(w, h);
+            var overflow = await Page.EvaluateAsync<int>("() => document.documentElement.scrollWidth - window.innerWidth");
+            Assert.IsLessThanOrEqualTo(0, overflow, $"Horizontal overflow detected at {w}x{h} (overflow={overflow}px).");
         }
     }
 }

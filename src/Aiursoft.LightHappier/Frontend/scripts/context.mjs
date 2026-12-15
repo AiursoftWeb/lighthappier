@@ -51,8 +51,13 @@ export const L = {
     removeImage: locEl?.dataset.removeImage || "Remove image",
     uploadingImages: locEl?.dataset.uploadingImages || "Uploading images...",
     tapToPreview: locEl?.dataset.tapToPreview || "Tap to preview",
+    tapToDownload: locEl?.dataset.tapToDownload || "Tap to download",
     loadingPreview: locEl?.dataset.loadingPreview || "Loading preview...",
-    imageTooLarge: locEl?.dataset.imageTooLarge || "Each image must be 10 MB or smaller.",
+    downloadingFile: locEl?.dataset.downloadingFile || "Downloading...",
+    mediaGeneratedBadge: locEl?.dataset.mediaGeneratedBadge || "Generated",
+    mediaArtifactBadge: locEl?.dataset.mediaArtifactBadge || "Artifact",
+    mediaUnavailable: locEl?.dataset.mediaUnavailable || "Media unavailable",
+    imageTooLarge: locEl?.dataset.imageTooLarge || "Image exceeds the maximum upload size",
     tooManyImages: locEl?.dataset.tooManyImages || "You can attach up to 6 images per message.",
     unsupportedImage: locEl?.dataset.unsupportedImage || "Only PNG, JPEG, WebP, and GIF images are supported.",
     permTitle: locEl?.dataset.permTitle || "Permission required",
@@ -213,12 +218,15 @@ export const MORE_ICON_SVG = '<svg viewBox="0 0 24 24" width="14" height="14" fi
 export const CHECK_ICON_SVG = '<svg class="lh-model-option-check" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
 export const EDIT_ICON_SVG = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
 export const IMAGE_ICON_SVG = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2.5"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>';
-export const MAX_ATTACHMENT_BYTES = 10 * 1024 * 1024;
+export const FILE_ICON_SVG = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>';
+export const UNAVAILABLE_MEDIA_ICON_SVG = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>';
+export const MAX_ATTACHMENT_BYTES = 25 * 1024 * 1024;
 export const MAX_ATTACHMENTS_PER_MSG = 6;
 export const SUPPORTED_IMAGE_MIMES = new Set(["image/png", "image/jpeg", "image/webp", "image/gif"]);
 
 export const state = {
     totalBytes: 0,
+    maxAttachmentBytes: MAX_ATTACHMENT_BYTES,
     orderingMode: "custom",
     workingIndicatorStyle: "spinner",
     messageSendMode: "agent_queue",

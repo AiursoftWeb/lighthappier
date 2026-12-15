@@ -55,7 +55,8 @@ public static partial class HappierTranscriptExtractor
 
     internal static List<HappierMessageDto> ExtractAndCollapseMessages(
         IReadOnlyList<RawTranscriptRow> orderedRows,
-        HappierEncryptionContext encCtx)
+        HappierEncryptionContext encCtx,
+        string? customWorkspaceRelativeDir = null)
     {
         var result = new List<HappierMessageDto>();
         var pendingToolCounts = new Dictionary<string, int>(StringComparer.Ordinal);
@@ -128,7 +129,9 @@ public static partial class HappierTranscriptExtractor
                 var rawUserText = ExtractUserMessageText(body);
                 if (!IsCliCaveatNoise(rawUserText))
                 {
-                    var (cleanUserText, userAttachments) = HappierAttachmentService.ExtractUserMessageAndAttachments(msgObj);
+                    var (cleanUserText, userAttachments) = HappierAttachmentService.ExtractUserMessageAndAttachments(
+                        msgObj,
+                        customWorkspaceRelativeDir);
                     if (!string.IsNullOrWhiteSpace(cleanUserText) || userAttachments.Count > 0)
                     {
                         FlushPendingTools();
@@ -152,6 +155,10 @@ public static partial class HappierTranscriptExtractor
             }
 
             ExtractAgentItems(body, role, out var agentText, out var toolNames, out var eventText);
+            var (agentMedia, unavailableMedia) = HappierAttachmentService.ExtractSessionMediaAttachments(
+                msgObj,
+                customWorkspaceRelativeDir);
+            var hasAgentMedia = agentMedia.Count > 0 || unavailableMedia.Count > 0;
 
             foreach (var tool in toolNames)
             {
@@ -162,7 +169,7 @@ public static partial class HappierTranscriptExtractor
             {
                 FlushPendingTools();
                 var (cleanText, options) = ExtractTrailingOptions(agentText);
-                if (!string.IsNullOrWhiteSpace(cleanText) || options.Count > 0)
+                if (!string.IsNullOrWhiteSpace(cleanText) || options.Count > 0 || hasAgentMedia)
                 {
                     result.Add(new HappierMessageDto
                     {
@@ -174,9 +181,29 @@ public static partial class HappierTranscriptExtractor
                         Text = cleanText,
                         Tools = [],
                         Options = options,
+                        Attachments = agentMedia.Count > 0 ? agentMedia : null,
+                        UnavailableMedia = unavailableMedia.Count > 0 ? unavailableMedia : null,
                         CreatedAt = row.CreatedAt
                     });
                 }
+            }
+            else if (hasAgentMedia)
+            {
+                FlushPendingTools();
+                result.Add(new HappierMessageDto
+                {
+                    Id = row.Id,
+                    Seq = row.Seq,
+                    LocalId = row.LocalId,
+                    Role = "agent",
+                    Kind = "message",
+                    Text = string.Empty,
+                    Tools = [],
+                    Options = [],
+                    Attachments = agentMedia.Count > 0 ? agentMedia : null,
+                    UnavailableMedia = unavailableMedia.Count > 0 ? unavailableMedia : null,
+                    CreatedAt = row.CreatedAt
+                });
             }
             else if (!string.IsNullOrWhiteSpace(eventText))
             {

@@ -15,10 +15,13 @@ public sealed record DownloadedSessionAttachment(
 public partial class HappierAttachmentService(
     HappierRelayHttpClient relayHttp,
     HappierMetadataService metadataService,
+    HappierPinSettingsService pinSettingsService,
     HappierSocketRpcClient socketRpcClient,
     ILogger<HappierAttachmentService> logger) : IScopedDependency
 {
-    public const int MaxAttachmentSizeBytes = 10 * 1024 * 1024;
+    public const int DefaultMaxAttachmentSizeBytes = 25 * 1024 * 1024;
+    public const int MaxAllowedAttachmentSizeBytes = 50 * 1024 * 1024;
+    public const int MaxAttachmentSizeBytes = DefaultMaxAttachmentSizeBytes;
     public const int MaxAttachmentsPerMessage = 6;
     private const int DefaultTransferChunkSizeBytes = 262_144;
 
@@ -145,7 +148,101 @@ public partial class HappierAttachmentService(
         return $"{stem}{finalExt}";
     }
 
-    public static string? NormalizeSessionAttachmentUploadPath(string? rawPath)
+    public static bool IsPreviewableImageMimeType(string? mimeType)
+    {
+        var clean = mimeType?.Trim().ToLowerInvariant();
+        return clean is "image/png" or "image/jpeg" or "image/webp" or "image/gif";
+    }
+
+    public static string SanitizeDownloadFileName(string? rawFileName, string fallbackExtension = ".bin")
+    {
+        var normalizedRaw = (rawFileName ?? string.Empty).Replace('\\', '/').Trim();
+        var leaf = Path.GetFileName(normalizedRaw);
+        var rawStem = Path.GetFileNameWithoutExtension(leaf);
+        var sb = new StringBuilder(rawStem.Length);
+        var lastWasSeparator = false;
+        foreach (var ch in rawStem)
+        {
+            if (char.IsLetterOrDigit(ch) || ch is '.' or '-' or '_')
+            {
+                sb.Append(ch);
+                lastWasSeparator = false;
+            }
+            else if (!lastWasSeparator && sb.Length > 0)
+            {
+                sb.Append('_');
+                lastWasSeparator = true;
+            }
+        }
+
+        var stem = sb.ToString().Trim('.', '_', '-');
+        if (string.IsNullOrWhiteSpace(stem))
+        {
+            stem = "attachment";
+        }
+
+        if (stem.Length > 64)
+        {
+            stem = stem[..64].TrimEnd('.', '_', '-');
+        }
+
+        var rawExt = Path.GetExtension(leaf).ToLowerInvariant();
+        if (rawExt.Length is >= 2 and <= 11 &&
+            rawExt[0] == '.' &&
+            rawExt[1..].All(char.IsLetterOrDigit))
+        {
+            return $"{stem}{rawExt}";
+        }
+
+        var cleanFallback = string.IsNullOrWhiteSpace(fallbackExtension) ? ".bin" : fallbackExtension.ToLowerInvariant();
+        return $"{stem}{cleanFallback}";
+    }
+
+    public static string ResolveSafeDownloadMimeType(string? fileName)
+    {
+        var ext = Path.GetExtension(fileName ?? string.Empty).ToLowerInvariant();
+        return ext switch
+        {
+            ".pdf" => "application/pdf",
+            ".txt" or ".log" => "text/plain",
+            ".json" => "application/json",
+            ".csv" => "text/csv",
+            ".md" => "text/markdown",
+            ".zip" => "application/zip",
+            ".tar" => "application/x-tar",
+            ".gz" => "application/gzip",
+            _ => "application/octet-stream"
+        };
+    }
+
+    private static bool IsAllowedMediaCategoryAndDepth(string[] segments, int categoryIndex)
+    {
+        if (categoryIndex < 0 || categoryIndex >= segments.Length)
+        {
+            return false;
+        }
+
+        var category = segments[categoryIndex];
+        if (string.Equals(category, "messages", StringComparison.Ordinal))
+        {
+            return segments.Length >= categoryIndex + 3 &&
+                   !string.IsNullOrWhiteSpace(segments[categoryIndex + 1]) &&
+                   !string.IsNullOrWhiteSpace(segments[categoryIndex + 2]);
+        }
+
+        if (string.Equals(category, "generated", StringComparison.Ordinal) ||
+            string.Equals(category, "artifacts", StringComparison.Ordinal))
+        {
+            return segments.Length >= categoryIndex + 2 &&
+                   !string.IsNullOrWhiteSpace(segments[categoryIndex + 1]);
+        }
+
+        return false;
+    }
+
+    public static string? NormalizeSessionAttachmentUploadPath(
+        string? rawPath,
+        string? customWorkspaceRelativeDir = null)
     {
         if (string.IsNullOrWhiteSpace(rawPath))
         {
@@ -161,7 +258,7 @@ public partial class HappierAttachmentService(
         var normalized = trimmed.Replace('\\', '/');
         var isRooted = normalized.StartsWith('/');
         var segments = normalized.Split('/', StringSplitOptions.RemoveEmptyEntries);
-        if (segments.Length < 5)
+        if (segments.Length < 4)
         {
             return null;
         }
@@ -174,24 +271,48 @@ public partial class HappierAttachmentService(
             }
         }
 
-        if (!isRooted &&
-            string.Equals(segments[0], ".happier", StringComparison.Ordinal) &&
-            string.Equals(segments[1], "uploads", StringComparison.Ordinal) &&
-            string.Equals(segments[2], "messages", StringComparison.Ordinal))
+        if (!isRooted)
         {
-            return string.Join('/', segments);
+            if (string.Equals(segments[0], ".happier", StringComparison.Ordinal) &&
+                string.Equals(segments[1], "uploads", StringComparison.Ordinal) &&
+                IsAllowedMediaCategoryAndDepth(segments, 2))
+            {
+                return string.Join('/', segments);
+            }
+
+            if (!string.IsNullOrWhiteSpace(customWorkspaceRelativeDir))
+            {
+                var normalizedCustomDir = HappierPinSettingsService.NormalizeAttachmentWorkspaceRelativeDir(customWorkspaceRelativeDir);
+                var customSegments = normalizedCustomDir.Split('/', StringSplitOptions.RemoveEmptyEntries);
+                if (customSegments.Length > 0 &&
+                    segments.Length >= customSegments.Length + 2)
+                {
+                    var prefixMatches = true;
+                    for (var i = 0; i < customSegments.Length; i++)
+                    {
+                        if (!string.Equals(segments[i], customSegments[i], StringComparison.Ordinal))
+                        {
+                            prefixMatches = false;
+                            break;
+                        }
+                    }
+
+                    if (prefixMatches && IsAllowedMediaCategoryAndDepth(segments, customSegments.Length))
+                    {
+                        return string.Join('/', segments);
+                    }
+                }
+            }
         }
 
         if (isRooted)
         {
-            for (var i = 0; i <= segments.Length - 6; i++)
+            for (var i = 0; i <= segments.Length - 5; i++)
             {
                 if (string.Equals(segments[i], "happier", StringComparison.Ordinal) &&
                     string.Equals(segments[i + 1], "uploads", StringComparison.Ordinal) &&
                     !string.IsNullOrWhiteSpace(segments[i + 2]) &&
-                    string.Equals(segments[i + 3], "messages", StringComparison.Ordinal) &&
-                    !string.IsNullOrWhiteSpace(segments[i + 4]) &&
-                    !string.IsNullOrWhiteSpace(segments[i + 5]))
+                    IsAllowedMediaCategoryAndDepth(segments, i + 3))
                 {
                     return "/" + string.Join('/', segments);
                 }
@@ -221,7 +342,9 @@ public partial class HappierAttachmentService(
     }
 
     public static List<HappierUploadedAttachmentInput> ValidateUploadedAttachmentsForSend(
-        IReadOnlyList<HappierUploadedAttachmentInput>? attachments)
+        IReadOnlyList<HappierUploadedAttachmentInput>? attachments,
+        long? maxFileBytes = null,
+        string? customWorkspaceRelativeDir = null)
     {
         if (attachments is null || attachments.Count == 0)
         {
@@ -236,11 +359,16 @@ public partial class HappierAttachmentService(
                 400);
         }
 
+        var effectiveMaxBytes = Math.Clamp(
+            maxFileBytes ?? DefaultMaxAttachmentSizeBytes,
+            1024L,
+            MaxAllowedAttachmentSizeBytes);
+
         var validated = new List<HappierUploadedAttachmentInput>(attachments.Count);
         var seenPaths = new HashSet<string>(StringComparer.Ordinal);
         foreach (var item in attachments)
         {
-            var normalizedPath = NormalizeSessionAttachmentUploadPath(item.Path)
+            var normalizedPath = NormalizeSessionAttachmentUploadPath(item.Path, customWorkspaceRelativeDir)
                                  ?? throw new HappierApiException(
                                      "Invalid attachment upload path.",
                                      "invalid_attachment_path",
@@ -264,10 +392,10 @@ public partial class HappierAttachmentService(
                     400)
             };
 
-            if (item.SizeBytes <= 0 || item.SizeBytes > MaxAttachmentSizeBytes)
+            if (item.SizeBytes <= 0 || item.SizeBytes > effectiveMaxBytes)
             {
                 throw new HappierApiException(
-                    "Attachment size is invalid or exceeds the 10 MB limit.",
+                    $"Attachment size is invalid or exceeds the {FormatByteLimit(effectiveMaxBytes)} limit.",
                     "attachment_too_large",
                     400);
             }
@@ -341,7 +469,7 @@ public partial class HappierAttachmentService(
         }
 
         var envelopeArray = new JArray();
-        var imageInputsArray = new JArray();
+        var structuredAttachmentsArray = new JArray();
         foreach (var att in validatedAttachments)
         {
             envelopeArray.Add(new JObject
@@ -354,8 +482,9 @@ public partial class HappierAttachmentService(
                 ["sha256"] = att.Sha256
             });
 
-            imageInputsArray.Add(new JObject
+            structuredAttachmentsArray.Add(new JObject
             {
+                ["type"] = "localImage",
                 ["kind"] = "image",
                 ["name"] = att.Name,
                 ["path"] = att.Path,
@@ -382,24 +511,146 @@ public partial class HappierAttachmentService(
         msgMeta["happierStructuredInputV1"] = new JObject
         {
             ["v"] = 1,
-            ["imageInputs"] = imageInputsArray
+            ["attachments"] = structuredAttachmentsArray
         };
     }
 
+    public static (List<HappierAttachmentDto> Media, List<HappierUnavailableMediaDto> Unavailable)
+        ExtractSessionMediaAttachments(
+            JObject msgObj,
+            string? customWorkspaceRelativeDir = null)
+    {
+        var media = new List<HappierAttachmentDto>();
+        var unavailable = new List<HappierUnavailableMediaDto>();
+        var seenPaths = new HashSet<string>(StringComparer.Ordinal);
+        var seenUnavailableIds = new HashSet<string>(StringComparer.Ordinal);
+
+        if (msgObj["meta"] is not JObject metaObj)
+        {
+            return (media, unavailable);
+        }
+
+        foreach (var envelopeKey in new[] { "happier", "happierMedia" })
+        {
+            if (metaObj[envelopeKey] is not JObject envelope ||
+                !string.Equals(envelope["kind"]?.Value<string>(), "session_media.v1", StringComparison.Ordinal) ||
+                envelope["payload"] is not JObject payload)
+            {
+                continue;
+            }
+
+            if (payload["media"] is JArray mediaArr)
+            {
+                foreach (var item in mediaArr.OfType<JObject>())
+                {
+                    var normalizedPath = NormalizeSessionAttachmentUploadPath(
+                        item["path"]?.Value<string>(),
+                        customWorkspaceRelativeDir);
+                    if (normalizedPath is null || !seenPaths.Add(normalizedPath))
+                    {
+                        continue;
+                    }
+
+                    var mimeType = item["mimeType"]?.Value<string>()?.Trim();
+                    if (string.IsNullOrWhiteSpace(mimeType))
+                    {
+                        mimeType = GuessMimeTypeFromPath(normalizedPath);
+                    }
+
+                    var name = item["name"]?.Value<string>()?.Trim();
+                    if (string.IsNullOrWhiteSpace(name))
+                    {
+                        name = Path.GetFileName(normalizedPath);
+                    }
+
+                    var sizeBytes = item["sizeBytes"]?.Value<long?>() ?? 0;
+                    var sha = item["sha256"]?.Value<string>()?.Trim();
+                    var category = item["category"]?.Value<string>()?.Trim();
+                    var role = item["role"]?.Value<string>()?.Trim();
+                    var description = item["description"]?.Value<string>()?.Trim();
+                    var width = item["width"]?.Value<int?>();
+                    var height = item["height"]?.Value<int?>();
+
+                    media.Add(new HappierAttachmentDto
+                    {
+                        Name = name,
+                        Path = normalizedPath,
+                        MimeType = mimeType,
+                        SizeBytes = Math.Max(0, sizeBytes),
+                        Sha256 = string.IsNullOrWhiteSpace(sha) ? null : sha,
+                        IsImage = IsPreviewableImageMimeType(mimeType),
+                        Category = string.IsNullOrWhiteSpace(category) ? null : category,
+                        Role = string.IsNullOrWhiteSpace(role) ? null : role,
+                        Description = string.IsNullOrWhiteSpace(description) ? null : description,
+                        Width = width is > 0 ? width : null,
+                        Height = height is > 0 ? height : null
+                    });
+                }
+            }
+
+            if (payload["unavailable"] is JArray unavailableArr)
+            {
+                foreach (var item in unavailableArr.OfType<JObject>())
+                {
+                    var id = item["id"]?.Value<string>()?.Trim();
+                    var code = item["code"]?.Value<string>()?.Trim();
+                    if (string.IsNullOrWhiteSpace(id) ||
+                        string.IsNullOrWhiteSpace(code) ||
+                        !seenUnavailableIds.Add(id))
+                    {
+                        continue;
+                    }
+
+                    var category = item["category"]?.Value<string>()?.Trim();
+                    unavailable.Add(new HappierUnavailableMediaDto
+                    {
+                        Id = id,
+                        Category = string.IsNullOrWhiteSpace(category) ? "generated" : category,
+                        Code = code
+                    });
+                }
+            }
+        }
+
+        return (media, unavailable);
+    }
+
     public static (string CleanText, List<HappierAttachmentDto> Attachments) ExtractUserMessageAndAttachments(
-        JObject msgObj)
+        JObject msgObj,
+        string? customWorkspaceRelativeDir = null)
     {
         var rawText = HappierTranscriptExtractor.ExtractUserMessageText(msgObj["content"]);
         var attachments = new List<HappierAttachmentDto>();
         var seenPaths = new HashSet<string>(StringComparer.Ordinal);
 
-        if (msgObj["meta"]?["happier"] is JObject happierMeta &&
-            string.Equals(happierMeta["kind"]?.Value<string>(), "attachments.v1", StringComparison.Ordinal) &&
-            happierMeta["payload"]?["attachments"] is JArray metaAttachments)
+        var (sessionMedia, _) = ExtractSessionMediaAttachments(msgObj, customWorkspaceRelativeDir);
+        foreach (var mediaItem in sessionMedia)
+        {
+            if (seenPaths.Add(mediaItem.Path))
+            {
+                attachments.Add(mediaItem);
+            }
+        }
+
+        JObject? attachmentsEnvelope = null;
+        if (msgObj["meta"]?["happier"] is JObject primaryMeta &&
+            string.Equals(primaryMeta["kind"]?.Value<string>(), "attachments.v1", StringComparison.Ordinal))
+        {
+            attachmentsEnvelope = primaryMeta;
+        }
+        else if (msgObj["meta"]?["happierAttachments"] is JObject secondaryMeta &&
+                 string.Equals(secondaryMeta["kind"]?.Value<string>(), "attachments.v1", StringComparison.Ordinal))
+        {
+            attachmentsEnvelope = secondaryMeta;
+        }
+
+        if (attachmentsEnvelope?["payload"]?["attachments"] is JArray metaAttachments)
         {
             foreach (var entry in metaAttachments.OfType<JObject>())
             {
-                var normalizedPath = NormalizeSessionAttachmentUploadPath(entry["path"]?.Value<string>());
+                var normalizedPath = NormalizeSessionAttachmentUploadPath(
+                    entry["path"]?.Value<string>(),
+                    customWorkspaceRelativeDir);
                 if (normalizedPath is null || !seenPaths.Add(normalizedPath))
                 {
                     continue;
@@ -412,8 +663,9 @@ public partial class HappierAttachmentService(
                 }
 
                 var kind = entry["kind"]?.Value<string>()?.Trim();
-                var isImage = string.Equals(kind, "image", StringComparison.OrdinalIgnoreCase) ||
-                              mimeType.StartsWith("image/", StringComparison.OrdinalIgnoreCase);
+                var isImage = IsPreviewableImageMimeType(mimeType) ||
+                              (string.Equals(kind, "image", StringComparison.OrdinalIgnoreCase) &&
+                               !string.Equals(mimeType, "image/svg+xml", StringComparison.OrdinalIgnoreCase));
 
                 var name = entry["name"]?.Value<string>()?.Trim();
                 if (string.IsNullOrWhiteSpace(name))
@@ -457,7 +709,9 @@ public partial class HappierAttachmentService(
                         continue;
                     }
 
-                    var normalizedPath = NormalizeSessionAttachmentUploadPath(lineMatch.Groups["path"].Value);
+                    var normalizedPath = NormalizeSessionAttachmentUploadPath(
+                        lineMatch.Groups["path"].Value,
+                        customWorkspaceRelativeDir);
                     if (normalizedPath is null || !seenPaths.Add(normalizedPath))
                     {
                         continue;
@@ -480,7 +734,7 @@ public partial class HappierAttachmentService(
                         Path = normalizedPath,
                         MimeType = mimeType,
                         SizeBytes = Math.Max(0, sizeBytes),
-                        IsImage = mimeType.StartsWith("image/", StringComparison.OrdinalIgnoreCase)
+                        IsImage = IsPreviewableImageMimeType(mimeType)
                     });
                 }
 
@@ -504,10 +758,12 @@ public partial class HappierAttachmentService(
             throw new HappierApiException("Attachment file cannot be empty.", "empty_attachment", 400);
         }
 
-        if (fileBytes.Length > MaxAttachmentSizeBytes)
+        var accountPrefs = await pinSettingsService.FetchSessionListPreferencesAsync(cfg, ct);
+        var effectiveMaxBytes = Math.Clamp(accountPrefs.AttachmentMaxFileBytes, 1024L, MaxAllowedAttachmentSizeBytes);
+        if (fileBytes.Length > effectiveMaxBytes)
         {
             throw new HappierApiException(
-                "Image exceeds the 10 MB upload limit.",
+                $"Image exceeds the {FormatByteLimit(effectiveMaxBytes)} upload limit.",
                 "attachment_too_large",
                 413);
         }
@@ -527,14 +783,20 @@ public partial class HappierAttachmentService(
         var cachedMeta = metadataService.GetOrDecryptSessionMetadata(cfg, rawSession);
         var sessionEnc = metadataService.GetOrResolveSessionEncryptionContext(cfg.Credentials!, rawSession);
 
+        var effectiveUploadLocation = string.IsNullOrWhiteSpace(cachedMeta.Path)
+            ? "os_temp"
+            : accountPrefs.AttachmentUploadLocation;
+
         var initPayload = new JObject
         {
             ["t"] = "session_attachment_upload_v1",
             ["messageLocalId"] = cleanLocalId,
             ["fileName"] = cleanFileName,
             ["sizeBytes"] = fileBytes.Length,
-            ["uploadLocation"] = string.IsNullOrWhiteSpace(cachedMeta.Path) ? "os_temp" : "workspace",
-            ["workspaceRelativeDir"] = ".happier/uploads"
+            ["uploadLocation"] = effectiveUploadLocation,
+            ["workspaceRelativeDir"] = accountPrefs.AttachmentWorkspaceRelativeDir,
+            ["vcsIgnoreStrategy"] = accountPrefs.AttachmentVcsIgnoreStrategy,
+            ["vcsIgnoreWritesEnabled"] = accountPrefs.AttachmentVcsIgnoreWritesEnabled
         };
         if (!string.IsNullOrWhiteSpace(cachedMeta.Path))
         {
@@ -590,7 +852,9 @@ public partial class HappierAttachmentService(
             throw new HappierApiException(errMsg, "attachment_upload_failed", 502);
         }
 
-        var normalizedPath = NormalizeSessionAttachmentUploadPath(uploadResult.Path)
+        var normalizedPath = NormalizeSessionAttachmentUploadPath(
+                                 uploadResult.Path,
+                                 accountPrefs.AttachmentWorkspaceRelativeDir)
                              ?? throw new HappierApiException(
                                  "Upstream daemon returned an invalid attachment upload path.",
                                  "invalid_uploaded_path",
@@ -628,11 +892,30 @@ public partial class HappierAttachmentService(
         string? rawPath,
         CancellationToken ct)
     {
-        var normalizedPath = NormalizeSessionAttachmentUploadPath(rawPath)
-                             ?? throw new HappierApiException(
-                                 "Invalid or disallowed attachment path.",
-                                 "invalid_attachment_path",
-                                 400);
+        var accountPrefs = pinSettingsService.GetCachedSessionListPreferences();
+        var normalizedPath = NormalizeSessionAttachmentUploadPath(rawPath, accountPrefs.AttachmentWorkspaceRelativeDir);
+        if (normalizedPath is null &&
+            !string.IsNullOrWhiteSpace(rawPath) &&
+            !rawPath.Contains("..", StringComparison.Ordinal) &&
+            !rawPath.Contains('\0') &&
+            !UrlSchemePrefixRegex().IsMatch(rawPath.Trim()))
+        {
+            accountPrefs = await pinSettingsService.FetchSessionListPreferencesAsync(cfg, ct);
+            normalizedPath = NormalizeSessionAttachmentUploadPath(rawPath, accountPrefs.AttachmentWorkspaceRelativeDir);
+        }
+
+        if (normalizedPath is null)
+        {
+            throw new HappierApiException(
+                "Invalid or disallowed attachment path.",
+                "invalid_attachment_path",
+                400);
+        }
+
+        var effectiveDownloadMaxBytes = Math.Clamp(
+            Math.Max(accountPrefs.AttachmentMaxFileBytes, DefaultMaxAttachmentSizeBytes),
+            DefaultMaxAttachmentSizeBytes,
+            MaxAllowedAttachmentSizeBytes);
 
         var rawSession = await relayHttp.FetchSingleSessionAsync(cfg, cleanSessionId, ct);
         var cachedMeta = metadataService.GetOrDecryptSessionMetadata(cfg, rawSession);
@@ -647,6 +930,7 @@ public partial class HappierAttachmentService(
                 socketSessionId: cleanSessionId,
                 encCtx: sessionEnc,
                 targetPath: normalizedPath,
+                maxDownloadBytes: effectiveDownloadMaxBytes,
                 ct: ct);
         }
 
@@ -671,6 +955,7 @@ public partial class HappierAttachmentService(
                     socketSessionId: null,
                     encCtx: machineEnc,
                     targetPath: machineTargetPath,
+                    maxDownloadBytes: effectiveDownloadMaxBytes,
                     ct: ct);
             }
         }
@@ -689,17 +974,20 @@ public partial class HappierAttachmentService(
             throw new HappierApiException(errMsg, "attachment_download_failed", 404);
         }
 
-        if (!TryDetectSupportedImageMimeType(downloadResult.Content, out var mimeType, out var defaultExt))
+        var rawFileName = downloadResult.FileName ?? Path.GetFileName(normalizedPath);
+        string mimeType;
+        string fileName;
+        if (TryDetectSupportedImageMimeType(downloadResult.Content, out var detectedImageMime, out var defaultImageExt))
         {
-            throw new HappierApiException(
-                "Requested attachment is not a supported image.",
-                "unsupported_image_type",
-                415);
+            mimeType = detectedImageMime;
+            fileName = SanitizeAttachmentFileName(rawFileName, defaultImageExt);
+        }
+        else
+        {
+            fileName = SanitizeDownloadFileName(rawFileName);
+            mimeType = ResolveSafeDownloadMimeType(fileName);
         }
 
-        var fileName = SanitizeAttachmentFileName(
-            downloadResult.FileName ?? Path.GetFileName(normalizedPath),
-            defaultExt);
         var sha256 = Convert.ToHexStringLower(SHA256.HashData(downloadResult.Content));
 
         return new DownloadedSessionAttachment(
@@ -893,6 +1181,7 @@ public partial class HappierAttachmentService(
         string? socketSessionId,
         HappierEncryptionContext encCtx,
         string targetPath,
+        long maxDownloadBytes,
         CancellationToken ct)
     {
         var recipientSeed = RandomNumberGenerator.GetBytes(32);
@@ -945,9 +1234,12 @@ public partial class HappierAttachmentService(
                     }
 
                     var totalSize = initObj["sizeBytes"]?.Value<long?>() ?? 0;
-                    if (totalSize > MaxAttachmentSizeBytes)
+                    if (totalSize > maxDownloadBytes)
                     {
-                        throw new HappierApiException("Attachment exceeds the 10 MB preview limit.", "attachment_too_large", 413);
+                        throw new HappierApiException(
+                            $"Attachment exceeds the {FormatByteLimit(maxDownloadBytes)} download limit.",
+                            "attachment_too_large",
+                            413);
                     }
 
                     var fileName = initObj["name"]?.Value<string>()?.Trim();
@@ -955,7 +1247,7 @@ public partial class HappierAttachmentService(
 
                     try
                     {
-                        for (var chunkIndex = 0; chunkIndex < 512; chunkIndex++)
+                        for (var chunkIndex = 0; chunkIndex < 2048; chunkIndex++)
                         {
                             var chunkAck = await callRpc(
                                 $"{scopePrefix}:daemon.bulkTransfer.download.chunk",
@@ -1004,10 +1296,10 @@ public partial class HappierAttachmentService(
                                 chunkBytes = [];
                             }
 
-                            if (ms.Length + chunkBytes.Length > MaxAttachmentSizeBytes)
+                            if (ms.Length + chunkBytes.Length > maxDownloadBytes)
                             {
                                 throw new HappierApiException(
-                                    "Attachment exceeds the 10 MB preview limit.",
+                                    $"Attachment exceeds the {FormatByteLimit(maxDownloadBytes)} download limit.",
                                     "attachment_too_large",
                                     413);
                             }
@@ -1082,6 +1374,22 @@ public partial class HappierAttachmentService(
         return token as JObject;
     }
 
+    private static string FormatByteLimit(long bytes)
+    {
+        if (bytes >= 1024L * 1024L)
+        {
+            var mb = bytes / (1024.0 * 1024.0);
+            return mb % 1 == 0 ? $"{(long)mb} MB" : $"{mb:0.#} MB";
+        }
+
+        if (bytes >= 1024L)
+        {
+            return $"{bytes / 1024L} KB";
+        }
+
+        return $"{bytes} B";
+    }
+
     private static string GuessMimeTypeFromPath(string path)
     {
         var ext = Path.GetExtension(path).ToLowerInvariant();
@@ -1091,7 +1399,7 @@ public partial class HappierAttachmentService(
             ".jpg" or ".jpeg" => "image/jpeg",
             ".webp" => "image/webp",
             ".gif" => "image/gif",
-            _ => "application/octet-stream"
+            _ => ResolveSafeDownloadMimeType(path)
         };
     }
 }

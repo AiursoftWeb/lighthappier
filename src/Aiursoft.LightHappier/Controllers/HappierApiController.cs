@@ -169,7 +169,8 @@ public class HappierApiController(
 
     [HttpPost("sessions/{sessionId}/attachments")]
     [ValidateAntiForgeryToken]
-    [RequestSizeLimit(12 * 1024 * 1024)]
+    [RequestSizeLimit(52 * 1024 * 1024)]
+    [RequestFormLimits(MultipartBodyLengthLimit = 52 * 1024 * 1024)]
     public async Task<IActionResult> UploadAttachment(
         [FromRoute] string sessionId,
         [FromForm] IFormFile? file,
@@ -185,11 +186,11 @@ public class HappierApiController(
             });
         }
 
-        if (file.Length > HappierService.MaxAttachmentSizeBytes)
+        if (file.Length > HappierAttachmentService.MaxAllowedAttachmentSizeBytes)
         {
             return StatusCode(StatusCodes.Status413PayloadTooLarge, new HappierErrorResponse
             {
-                Error = "Image exceeds the 10 MB upload limit.",
+                Error = $"Image exceeds the {HappierAttachmentService.MaxAllowedAttachmentSizeBytes / (1024 * 1024)} MB maximum upload limit.",
                 Code = "attachment_too_large"
             });
         }
