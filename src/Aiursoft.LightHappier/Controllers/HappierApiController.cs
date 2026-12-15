@@ -366,6 +366,69 @@ public class HappierApiController(
             "switch session model");
     }
 
+    [HttpPost("sessions/{sessionId}/config-option")]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> SetConfigOption(
+        [FromRoute] string sessionId,
+        [FromBody] HappierSetConfigOptionRequest? model,
+        CancellationToken ct = default)
+    {
+        if (model is null || !ModelState.IsValid)
+        {
+            return BadRequest(new HappierErrorResponse
+            {
+                Error = "Invalid config option request payload.",
+                Code = "invalid_request"
+            });
+        }
+
+        return await ExecuteApiAsync(
+            () => happierService.SetSessionConfigOptionAsync(sessionId, model, ct),
+            "update session config option");
+    }
+
+    [HttpPost("sessions/{sessionId}/mode")]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> SetSessionMode(
+        [FromRoute] string sessionId,
+        [FromBody] HappierSetSessionModeRequest? model,
+        CancellationToken ct = default)
+    {
+        if (model is null || !ModelState.IsValid)
+        {
+            return BadRequest(new HappierErrorResponse
+            {
+                Error = "Invalid session mode request payload.",
+                Code = "invalid_request"
+            });
+        }
+
+        return await ExecuteApiAsync(
+            () => happierService.SetSessionModeAsync(sessionId, model, ct),
+            "switch session mode");
+    }
+
+    [HttpPost("sessions/{sessionId}/permission-mode")]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> SetPermissionMode(
+        [FromRoute] string sessionId,
+        [FromBody] HappierSetPermissionModeRequest? model,
+        CancellationToken ct = default)
+    {
+        if (model is null || !ModelState.IsValid)
+        {
+            return BadRequest(new HappierErrorResponse
+            {
+                Error = "Invalid permission mode request payload.",
+                Code = "invalid_request"
+            });
+        }
+
+        return await ExecuteApiAsync(
+            () => happierService.SetSessionPermissionModeAsync(sessionId, model, ct),
+            "switch session permission mode");
+    }
+
     [HttpPost("sessions/{sessionId}/abort")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> AbortSession(

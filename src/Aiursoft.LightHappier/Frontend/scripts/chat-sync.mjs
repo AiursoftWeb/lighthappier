@@ -260,6 +260,12 @@ export async function loadSessions(silent = false) {
                 if (!normalized.steerCapabilities && state.activeSession?.id === normalized.id && state.activeSession.steerCapabilities) {
                     normalized.steerCapabilities = state.activeSession.steerCapabilities;
                 }
+                if (!Array.isArray(normalized.configOptions) && state.activeSession?.id === normalized.id && Array.isArray(state.activeSession.configOptions)) {
+                    normalized.configOptions = state.activeSession.configOptions;
+                }
+                if (!Array.isArray(normalized.availableSessionModes) && state.activeSession?.id === normalized.id && Array.isArray(state.activeSession.availableSessionModes)) {
+                    normalized.availableSessionModes = state.activeSession.availableSessionModes;
+                }
                 return normalized;
             });
             renderSessionList();

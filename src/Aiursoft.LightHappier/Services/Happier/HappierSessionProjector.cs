@@ -143,9 +143,17 @@ public class HappierSessionProjector(HappierMetadataService metadataService) : I
             Backend = meta.Backend,
             PermissionMode = meta.PermissionMode,
             CurrentModelId = meta.CurrentModelId,
-            ModelPendingSync = meta.ModelPendingSync,
+            ModelPendingSync = row.Active && !archived && meta.ModelPendingSync,
             AvailableModels = includeAvailableModels
                 ? metadataService.ResolveAvailableModels(meta.Backend, meta.AvailableModels)
+                : null,
+            ConfigOptions = includeAvailableModels
+                ? ProjectConfigOptionsForSession(meta.ConfigOptions, row.Active && !archived)
+                : null,
+            CurrentSessionModeId = meta.AgentModeId,
+            SessionModePendingSync = row.Active && !archived && meta.SessionModePendingSync,
+            AvailableSessionModes = includeAvailableModels && meta.AvailableSessionModes is { Count: > 0 }
+                ? meta.AvailableSessionModes.ToList()
                 : null,
             Section = section,
             Pinned = isPinned,
@@ -169,6 +177,36 @@ public class HappierSessionProjector(HappierMetadataService metadataService) : I
             ArchivedAt = archived ? row.ArchivedAt : null
         };
         return (summary, meta.IsSystemSession);
+    }
+
+    private static List<HappierConfigOptionDto>? ProjectConfigOptionsForSession(
+        IReadOnlyList<HappierConfigOptionDto>? options,
+        bool isActiveSession)
+    {
+        if (options is null || options.Count == 0)
+        {
+            return null;
+        }
+
+        if (isActiveSession)
+        {
+            return options.ToList();
+        }
+
+        return options
+            .Select(o => new HappierConfigOptionDto
+            {
+                Id = o.Id,
+                Name = o.Name,
+                Description = o.Description,
+                Category = o.Category,
+                Type = o.Type,
+                CurrentValue = o.CurrentValue,
+                AppliedValue = o.AppliedValue,
+                PendingSync = false,
+                Options = o.Options
+            })
+            .ToList();
     }
 
     private static long GetUpdatedBucket(long meaningfulActivityAt) =>

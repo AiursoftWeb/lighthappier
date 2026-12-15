@@ -4,6 +4,8 @@ import { normalizeSession, resolveAvailableModels } from "./session-model.mjs";
 import { closeAllPopovers, positionFloatingMenu, syncChatHeaderControls } from "./popovers.mjs";
 import { renderSessionList, updateActiveSessionHeader } from "./session-list.mjs";
 
+const PERMISSION_MODES = ["yolo", "safe-yolo", "default", "read-only", "plan"];
+
 function createModelMenuOptionButton({ modelId, name, showIdBadge, description, isSelected }) {
     const btn = document.createElement("button");
     btn.type = "button";
@@ -38,6 +40,151 @@ function createModelMenuOptionButton({ modelId, name, showIdBadge, description, 
         }
     });
     return btn;
+}
+
+function appendDivider(frag) {
+    const divider = document.createElement("div");
+    divider.className = "lh-menu-divider";
+    divider.setAttribute("role", "separator");
+    frag.appendChild(divider);
+}
+
+function createRuntimeSection({ label, pending, pills }) {
+    const sec = document.createElement("div");
+    sec.className = "lh-runtime-section";
+
+    const head = document.createElement("div");
+    head.className = "lh-runtime-head";
+
+    const lbl = document.createElement("span");
+    lbl.className = "lh-runtime-label";
+    lbl.textContent = label;
+    head.appendChild(lbl);
+
+    if (pending) {
+        const pendingSpan = document.createElement("span");
+        pendingSpan.className = "lh-runtime-pending";
+        pendingSpan.textContent = L.modelPending;
+        head.appendChild(pendingSpan);
+    }
+
+    sec.appendChild(head);
+
+    const pillsWrap = document.createElement("div");
+    pillsWrap.className = "lh-runtime-pills";
+    for (const pill of pills) {
+        pillsWrap.appendChild(pill);
+    }
+    sec.appendChild(pillsWrap);
+    return sec;
+}
+
+function buildConfigOptionsSections(frag, session) {
+    const configOptions = Array.isArray(session.configOptions) ? session.configOptions : [];
+    if (configOptions.length === 0) {
+        return;
+    }
+
+    appendDivider(frag);
+    for (const opt of configOptions) {
+        if (!opt?.id) {
+            continue;
+        }
+        const rawChoices = Array.isArray(opt.options) && opt.options.length > 0
+            ? opt.options
+            : (opt.type === "boolean"
+                ? [{ value: "true", name: L.toggleOn }, { value: "false", name: L.toggleOff }]
+                : []);
+        if (rawChoices.length === 0) {
+            continue;
+        }
+
+        const pills = rawChoices.map(choice => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            const isSelected = String(opt.currentValue ?? "") === String(choice.value);
+            btn.className = `lh-runtime-pill${isSelected ? " is-active" : ""}`;
+            btn.dataset.configOptionId = opt.id;
+            btn.dataset.configOptionValue = String(choice.value);
+            btn.setAttribute("aria-pressed", isSelected ? "true" : "false");
+            btn.textContent = choice.name || choice.value;
+            if (choice.description) {
+                btn.title = choice.description;
+            }
+            btn.addEventListener("click", () => {
+                if (state.activeSessionId) {
+                    switchSessionConfigOption(state.activeSessionId, opt.id, String(choice.value));
+                }
+            });
+            return btn;
+        });
+
+        frag.appendChild(createRuntimeSection({
+            label: opt.name || opt.id,
+            pending: Boolean(opt.pendingSync),
+            pills
+        }));
+    }
+}
+
+function buildSessionModesSection(frag, session) {
+    const modes = Array.isArray(session.availableSessionModes) ? session.availableSessionModes : [];
+    if (modes.length === 0) {
+        return;
+    }
+
+    appendDivider(frag);
+    const currentModeId = String(session.currentSessionModeId || "").trim();
+    const pills = modes.map(mode => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const isSelected = currentModeId === mode.id;
+        btn.className = `lh-runtime-pill${isSelected ? " is-active" : ""}`;
+        btn.dataset.sessionModeOption = mode.id;
+        btn.setAttribute("aria-pressed", isSelected ? "true" : "false");
+        btn.textContent = mode.name || mode.id;
+        if (mode.description) {
+            btn.title = mode.description;
+        }
+        btn.addEventListener("click", () => {
+            if (state.activeSessionId) {
+                switchSessionMode(state.activeSessionId, mode.id);
+            }
+        });
+        return btn;
+    });
+
+    frag.appendChild(createRuntimeSection({
+        label: L.sessionModeLabel,
+        pending: Boolean(session.sessionModePendingSync),
+        pills
+    }));
+}
+
+function buildPermissionModeSection(frag, session) {
+    appendDivider(frag);
+    const currentPerm = String(session.permissionMode || "default").trim();
+    const pills = PERMISSION_MODES.map(mode => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const isSelected = currentPerm === mode;
+        btn.className = `lh-runtime-pill${isSelected ? " is-active" : ""}`;
+        btn.dataset.permissionModeOption = mode;
+        btn.setAttribute("aria-pressed", isSelected ? "true" : "false");
+        btn.textContent = mode;
+        btn.addEventListener("click", () => {
+            if (state.activeSessionId) {
+                switchSessionPermissionMode(state.activeSessionId, mode);
+            }
+        });
+        return btn;
+    });
+
+    frag.appendChild(createRuntimeSection({
+        label: L.permissionModeLabel,
+        pending: false,
+        pills
+    }));
 }
 
 export function openModelPickerMenu() {
@@ -87,10 +234,7 @@ export function openModelPickerMenu() {
         }));
     }
 
-    const divider = document.createElement("div");
-    divider.className = "lh-menu-divider";
-    divider.setAttribute("role", "separator");
-    frag.appendChild(divider);
+    appendDivider(frag);
 
     const customBtn = document.createElement("button");
     customBtn.type = "button";
@@ -103,6 +247,10 @@ export function openModelPickerMenu() {
         openCustomModelDialog();
     });
     frag.appendChild(customBtn);
+
+    buildConfigOptionsSections(frag, session);
+    buildSessionModesSection(frag, session);
+    buildPermissionModeSection(frag, session);
 
     els.modelPickerMenu.replaceChildren(frag);
     els.modelPickerMenu.hidden = false;
@@ -131,8 +279,7 @@ export function openCustomModelDialog() {
     els.customModelInput.select();
 }
 
-export async function switchSessionModel(sessionId, nextModelId) {
-    const targetId = String(nextModelId ?? "").trim();
+async function applyRuntimeControlMutation(sessionId, endpointSuffix, bodyObj) {
     closeAllPopovers();
     if (!sessionId || state.switchingModel) {
         return false;
@@ -148,9 +295,9 @@ export async function switchSessionModel(sessionId, nextModelId) {
     showError("");
 
     try {
-        const res = await apiFetch(`/api/happier/sessions/${encodeURIComponent(sessionId)}/model`, {
+        const res = await apiFetch(`/api/happier/sessions/${encodeURIComponent(sessionId)}/${endpointSuffix}`, {
             method: "POST",
-            body: JSON.stringify({ modelId: targetId || null })
+            body: JSON.stringify(bodyObj)
         });
 
         if (res?.session) {
@@ -178,6 +325,24 @@ export async function switchSessionModel(sessionId, nextModelId) {
             syncChatHeaderControls(state.activeSession);
         }
     }
+}
+
+export async function switchSessionModel(sessionId, nextModelId) {
+    const targetId = String(nextModelId ?? "").trim();
+    return applyRuntimeControlMutation(sessionId, "model", { modelId: targetId || null });
+}
+
+export async function switchSessionConfigOption(sessionId, configId, value) {
+    return applyRuntimeControlMutation(sessionId, "config-option", { configId, value });
+}
+
+export async function switchSessionMode(sessionId, modeId) {
+    const targetMode = String(modeId ?? "").trim();
+    return applyRuntimeControlMutation(sessionId, "mode", { modeId: targetMode || null });
+}
+
+export async function switchSessionPermissionMode(sessionId, permissionMode) {
+    return applyRuntimeControlMutation(sessionId, "permission-mode", { permissionMode });
 }
 
 export async function submitCustomModel(e) {

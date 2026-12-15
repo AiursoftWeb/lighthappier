@@ -81,7 +81,11 @@ export const L = {
     queueDecryptFailed: locEl?.dataset.queueDecryptFailed || "Encrypted message (unable to preview)",
     steerUnavailableLocal: locEl?.dataset.steerUnavailableLocal || "Controlled locally in terminal",
     steerUnavailableGeneric: locEl?.dataset.steerUnavailableGeneric || "In-flight steer unavailable",
-    blockedSteeringUnavailable: locEl?.dataset.blockedSteeringUnavailable || "Steering unavailable"
+    blockedSteeringUnavailable: locEl?.dataset.blockedSteeringUnavailable || "Steering unavailable",
+    sessionModeLabel: locEl?.dataset.sessionModeLabel || "Session mode",
+    permissionModeLabel: locEl?.dataset.permissionModeLabel || "Permission mode",
+    toggleOn: locEl?.dataset.toggleOn || "On",
+    toggleOff: locEl?.dataset.toggleOff || "Off"
 };
 
 const csrfInput = document.querySelector('#csrf-form input[name="__RequestVerificationToken"]');
@@ -108,6 +112,7 @@ export const els = {
     chatTitle: document.getElementById("chat-title"),
     btnModelPicker: document.getElementById("btn-model-picker"),
     chatModelLabel: document.getElementById("chat-model-label"),
+    chatEffortBadge: document.getElementById("chat-effort-badge"),
     chatModelSync: document.getElementById("chat-model-sync"),
     modelPickerMenu: document.getElementById("model-picker-menu"),
     btnSessionInfo: document.getElementById("btn-session-info"),
@@ -115,6 +120,11 @@ export const els = {
     infoStatus: document.getElementById("info-status"),
     infoBackend: document.getElementById("info-backend"),
     infoModel: document.getElementById("info-model"),
+    infoRowEffort: document.getElementById("info-row-effort"),
+    infoEffort: document.getElementById("info-effort"),
+    infoRowMode: document.getElementById("info-row-mode"),
+    infoMode: document.getElementById("info-mode"),
+    infoPermission: document.getElementById("info-permission"),
     infoRowHost: document.getElementById("info-row-host"),
     infoHost: document.getElementById("info-host"),
     infoRowPath: document.getElementById("info-row-path"),
@@ -190,6 +200,12 @@ export const els = {
     spawnPerm: document.getElementById("spawn-perm"),
     spawnModel: document.getElementById("spawn-model"),
     spawnModelsList: document.getElementById("spawn-models-list"),
+    spawnControlsGrid: document.getElementById("spawn-controls-grid"),
+    spawnEffortField: document.getElementById("spawn-effort-field"),
+    spawnEffortLabel: document.getElementById("spawn-effort-label"),
+    spawnEffort: document.getElementById("spawn-effort"),
+    spawnModeField: document.getElementById("spawn-mode-field"),
+    spawnMode: document.getElementById("spawn-mode"),
     spawnInitialMsg: document.getElementById("spawn-initial-msg")
 };
 
@@ -224,6 +240,8 @@ export const state = {
     switchingModel: false,
     modelsByBackend: new Map(),
     spawnModelsByBackend: {},
+    spawnConfigOptionsByBackend: {},
+    spawnModesByBackend: {},
     markedReadSeq: new Map(),
     messages: [],
     optimisticMessages: [],

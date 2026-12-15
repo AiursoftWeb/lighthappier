@@ -166,11 +166,151 @@ public class HappierService(
             cleanModelId = string.Empty;
         }
 
+        var (transport, latestVersion, updatedSummary) = await MutateSessionMetadataWithSocketFallbackAsync(
+            cfg,
+            cleanSessionId,
+            metaObj => HappierMetadataService.ApplyModelOverrideToMetadata(
+                metaObj,
+                cleanModelId,
+                DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()),
+            "Failed to decrypt existing session metadata; aborting model switch to prevent data loss.",
+            ct);
+
+        return new HappierSetModelResponse
+        {
+            Ok = true,
+            CurrentModelId = updatedSummary.CurrentModelId,
+            ModelPendingSync = updatedSummary.ModelPendingSync,
+            Transport = transport,
+            MetadataVersion = latestVersion,
+            Session = updatedSummary
+        };
+    }
+
+    public async Task<HappierSetConfigOptionResponse> SetSessionConfigOptionAsync(
+        string sessionId,
+        HappierSetConfigOptionRequest input,
+        CancellationToken ct = default)
+    {
+        var cfg = await configResolver.RequireConfiguredAsync();
+        var cleanSessionId = HappierValueParsing.RequireSessionId(sessionId);
+        var cleanConfigId = input.ConfigId.Trim();
+        if (string.IsNullOrWhiteSpace(cleanConfigId))
+        {
+            throw new HappierApiException("Config option ID is required.", "invalid_config_option", 400);
+        }
+
+        var appliedConfigId = cleanConfigId;
+        var (transport, latestVersion, updatedSummary) = await MutateSessionMetadataWithSocketFallbackAsync(
+            cfg,
+            cleanSessionId,
+            metaObj => appliedConfigId = HappierMetadataService.ApplyConfigOptionOverrideToMetadata(
+                metaObj,
+                cleanConfigId,
+                input.Value,
+                DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()),
+            "Failed to decrypt existing session metadata; aborting config option update to prevent data loss.",
+            ct);
+
+        var matchedOption = updatedSummary.ConfigOptions?
+            .FirstOrDefault(o => string.Equals(o.Id, appliedConfigId, StringComparison.Ordinal));
+
+        return new HappierSetConfigOptionResponse
+        {
+            Ok = true,
+            ConfigId = appliedConfigId,
+            Value = matchedOption?.CurrentValue ?? (string.IsNullOrWhiteSpace(input.Value) ? null : input.Value.Trim()),
+            PendingSync = matchedOption?.PendingSync ?? false,
+            Transport = transport,
+            MetadataVersion = latestVersion,
+            Session = updatedSummary
+        };
+    }
+
+    public async Task<HappierSetSessionModeResponse> SetSessionModeAsync(
+        string sessionId,
+        HappierSetSessionModeRequest input,
+        CancellationToken ct = default)
+    {
+        var cfg = await configResolver.RequireConfiguredAsync();
+        var cleanSessionId = HappierValueParsing.RequireSessionId(sessionId);
+
+        var cleanModeId = input.ModeId?.Trim() ?? string.Empty;
+        if (string.Equals(cleanModeId, "default", StringComparison.OrdinalIgnoreCase))
+        {
+            cleanModeId = string.Empty;
+        }
+
+        var (transport, latestVersion, updatedSummary) = await MutateSessionMetadataWithSocketFallbackAsync(
+            cfg,
+            cleanSessionId,
+            metaObj => HappierMetadataService.ApplySessionModeOverrideToMetadata(
+                metaObj,
+                cleanModeId,
+                DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()),
+            "Failed to decrypt existing session metadata; aborting session mode update to prevent data loss.",
+            ct);
+
+        return new HappierSetSessionModeResponse
+        {
+            Ok = true,
+            CurrentSessionModeId = updatedSummary.CurrentSessionModeId,
+            SessionModePendingSync = updatedSummary.SessionModePendingSync,
+            Transport = transport,
+            MetadataVersion = latestVersion,
+            Session = updatedSummary
+        };
+    }
+
+    public async Task<HappierSetPermissionModeResponse> SetSessionPermissionModeAsync(
+        string sessionId,
+        HappierSetPermissionModeRequest input,
+        CancellationToken ct = default)
+    {
+        var cfg = await configResolver.RequireConfiguredAsync();
+        var cleanSessionId = HappierValueParsing.RequireSessionId(sessionId);
+
+        var canonicalMode = HappierMetadataService.NormalizePermissionMode(input.PermissionMode);
+        if (string.IsNullOrWhiteSpace(canonicalMode))
+        {
+            throw new HappierApiException(
+                "Permission mode must be 'default', 'read-only', 'safe-yolo', 'yolo', or 'plan'.",
+                "invalid_permission_mode",
+                400);
+        }
+
+        long appliedUpdatedAt = 0;
+        var (transport, latestVersion, updatedSummary) = await MutateSessionMetadataWithSocketFallbackAsync(
+            cfg,
+            cleanSessionId,
+            metaObj => appliedUpdatedAt = HappierMetadataService.ApplyPermissionModeToMetadata(
+                metaObj,
+                canonicalMode,
+                DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()),
+            "Failed to decrypt existing session metadata; aborting permission mode update to prevent data loss.",
+            ct);
+
+        return new HappierSetPermissionModeResponse
+        {
+            Ok = true,
+            PermissionMode = updatedSummary.PermissionMode,
+            PermissionModeUpdatedAt = appliedUpdatedAt,
+            Transport = transport,
+            MetadataVersion = latestVersion,
+            Session = updatedSummary
+        };
+    }
+
+    private async Task<(string Transport, int MetadataVersion, HappierSessionSummaryDto Summary)>
+        MutateSessionMetadataWithSocketFallbackAsync(
+            ResolvedHappierConfig cfg,
+            string cleanSessionId,
+            Action<JObject> mutateMetadata,
+            string decryptFailureMessage,
+            CancellationToken ct)
+    {
         var rawSession = await relayHttp.FetchSingleSessionAsync(cfg, cleanSessionId, ct);
         var encCtx = metadataService.GetOrResolveSessionEncryptionContext(cfg.Credentials!, rawSession);
-
-        void ApplyOverride(JObject metaObj) =>
-            HappierMetadataService.ApplyModelOverrideToMetadata(metaObj, cleanModelId, DateTimeOffset.UtcNow.ToUnixTimeMilliseconds());
 
         string transport;
         int finalVersion;
@@ -181,7 +321,7 @@ public class HappierService(
             cleanSessionId,
             rawSession,
             encCtx,
-            ApplyOverride,
+            mutateMetadata,
             ct);
 
         if (socketOutcome.Succeeded)
@@ -198,8 +338,8 @@ public class HappierService(
                 cleanSessionId,
                 refreshed,
                 encCtx,
-                ApplyOverride,
-                "Failed to decrypt existing session metadata; aborting model switch to prevent data loss.",
+                mutateMetadata,
+                decryptFailureMessage,
                 ct);
             transport = "http-patch";
         }
@@ -234,15 +374,7 @@ public class HappierService(
             pinSettingsService.GetCachedPinnedOrderMap(),
             includeAvailableModels: true);
 
-        return new HappierSetModelResponse
-        {
-            Ok = true,
-            CurrentModelId = updatedSummary.CurrentModelId,
-            ModelPendingSync = updatedSummary.ModelPendingSync,
-            Transport = transport,
-            MetadataVersion = latestRow.MetadataVersion,
-            Session = updatedSummary
-        };
+        return (transport, latestRow.MetadataVersion, updatedSummary);
     }
 
     public async Task<HappierMessagesResponse> GetRecentMessagesAsync(
@@ -531,6 +663,8 @@ public class HappierService(
     {
         var cfg = await configResolver.ResolveRuntimeConfigAsync();
         var modelsByBackend = metadataService.BuildModelsByBackendCatalog();
+        var configOptionsByBackend = metadataService.BuildConfigOptionsByBackendCatalog();
+        var modesByBackend = metadataService.BuildModesByBackendCatalog();
 
         if (cfg.Credentials is null)
         {
@@ -539,6 +673,8 @@ public class HappierService(
                 Configured = false,
                 Backends = HappierMetadataService.BuiltInBackends.ToList(),
                 ModelsByBackend = modelsByBackend,
+                ConfigOptionsByBackend = configOptionsByBackend.Count > 0 ? configOptionsByBackend : null,
+                ModesByBackend = modesByBackend.Count > 0 ? modesByBackend : null,
                 DefaultDirectory = cfg.DefaultDirectory,
                 DefaultBackend = cfg.DefaultBackend,
                 DefaultPermissionMode = cfg.DefaultPermissionMode
@@ -569,6 +705,8 @@ public class HappierService(
             RecentDirectories = recentDirs,
             Backends = HappierMetadataService.BuiltInBackends.ToList(),
             ModelsByBackend = modelsByBackend,
+            ConfigOptionsByBackend = configOptionsByBackend.Count > 0 ? configOptionsByBackend : null,
+            ModesByBackend = modesByBackend.Count > 0 ? modesByBackend : null,
             DefaultMachineId = defaultMachineId,
             DefaultDirectory = cfg.DefaultDirectory,
             DefaultBackend = cfg.DefaultBackend,

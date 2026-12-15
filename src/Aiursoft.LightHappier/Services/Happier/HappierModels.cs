@@ -86,6 +86,18 @@ public sealed class HappierSessionSummaryDto
     [JsonProperty("availableModels", NullValueHandling = NullValueHandling.Ignore)]
     public List<HappierModelOptionDto>? AvailableModels { get; init; }
 
+    [JsonProperty("configOptions", NullValueHandling = NullValueHandling.Ignore)]
+    public List<HappierConfigOptionDto>? ConfigOptions { get; init; }
+
+    [JsonProperty("currentSessionModeId", NullValueHandling = NullValueHandling.Ignore)]
+    public string? CurrentSessionModeId { get; init; }
+
+    [JsonProperty("sessionModePendingSync", DefaultValueHandling = DefaultValueHandling.Ignore)]
+    public bool SessionModePendingSync { get; init; }
+
+    [JsonProperty("availableSessionModes", NullValueHandling = NullValueHandling.Ignore)]
+    public List<HappierSessionModeOptionDto>? AvailableSessionModes { get; init; }
+
     [JsonProperty("section")]
     public string Section { get; init; } = "inactive";
 
@@ -148,6 +160,63 @@ public sealed class HappierSessionSummaryDto
 }
 
 public sealed class HappierModelOptionDto
+{
+    [JsonProperty("id")]
+    public string Id { get; init; } = string.Empty;
+
+    [JsonProperty("name")]
+    public string Name { get; init; } = string.Empty;
+
+    [JsonProperty("description", NullValueHandling = NullValueHandling.Ignore)]
+    public string? Description { get; init; }
+
+    [JsonProperty("modelOptions", NullValueHandling = NullValueHandling.Ignore)]
+    public List<HappierConfigOptionDto>? ModelOptions { get; init; }
+}
+
+public sealed class HappierConfigOptionChoiceDto
+{
+    [JsonProperty("value")]
+    public string Value { get; init; } = string.Empty;
+
+    [JsonProperty("name")]
+    public string Name { get; init; } = string.Empty;
+
+    [JsonProperty("description", NullValueHandling = NullValueHandling.Ignore)]
+    public string? Description { get; init; }
+}
+
+public sealed class HappierConfigOptionDto
+{
+    [JsonProperty("id")]
+    public string Id { get; init; } = string.Empty;
+
+    [JsonProperty("name")]
+    public string Name { get; init; } = string.Empty;
+
+    [JsonProperty("description", NullValueHandling = NullValueHandling.Ignore)]
+    public string? Description { get; init; }
+
+    [JsonProperty("category", NullValueHandling = NullValueHandling.Ignore)]
+    public string? Category { get; init; }
+
+    [JsonProperty("type")]
+    public string Type { get; init; } = "select";
+
+    [JsonProperty("currentValue", NullValueHandling = NullValueHandling.Ignore)]
+    public string? CurrentValue { get; init; }
+
+    [JsonProperty("appliedValue", NullValueHandling = NullValueHandling.Ignore)]
+    public string? AppliedValue { get; init; }
+
+    [JsonProperty("pendingSync", DefaultValueHandling = DefaultValueHandling.Ignore)]
+    public bool PendingSync { get; init; }
+
+    [JsonProperty("options", NullValueHandling = NullValueHandling.Ignore)]
+    public List<HappierConfigOptionChoiceDto>? Options { get; init; }
+}
+
+public sealed class HappierSessionModeOptionDto
 {
     [JsonProperty("id")]
     public string Id { get; init; } = string.Empty;
@@ -613,6 +682,99 @@ public sealed class HappierSetModelResponse
     public HappierSessionSummaryDto? Session { get; init; }
 }
 
+public sealed class HappierSetConfigOptionRequest
+{
+    [Required]
+    [MaxLength(128)]
+    [JsonProperty("configId")]
+    public string ConfigId { get; set; } = string.Empty;
+
+    [MaxLength(256)]
+    [JsonProperty("value")]
+    public string? Value { get; set; }
+}
+
+public sealed class HappierSetConfigOptionResponse
+{
+    [JsonProperty("ok")]
+    public bool Ok { get; init; }
+
+    [JsonProperty("configId")]
+    public string ConfigId { get; init; } = string.Empty;
+
+    [JsonProperty("value")]
+    public string? Value { get; init; }
+
+    [JsonProperty("pendingSync")]
+    public bool PendingSync { get; init; }
+
+    [JsonProperty("transport")]
+    public string Transport { get; init; } = "socket";
+
+    [JsonProperty("metadataVersion")]
+    public int MetadataVersion { get; init; }
+
+    [JsonProperty("session", NullValueHandling = NullValueHandling.Ignore)]
+    public HappierSessionSummaryDto? Session { get; init; }
+}
+
+public sealed class HappierSetSessionModeRequest
+{
+    [MaxLength(128)]
+    [JsonProperty("modeId")]
+    public string? ModeId { get; set; }
+}
+
+public sealed class HappierSetSessionModeResponse
+{
+    [JsonProperty("ok")]
+    public bool Ok { get; init; }
+
+    [JsonProperty("currentSessionModeId")]
+    public string? CurrentSessionModeId { get; init; }
+
+    [JsonProperty("sessionModePendingSync")]
+    public bool SessionModePendingSync { get; init; }
+
+    [JsonProperty("transport")]
+    public string Transport { get; init; } = "socket";
+
+    [JsonProperty("metadataVersion")]
+    public int MetadataVersion { get; init; }
+
+    [JsonProperty("session", NullValueHandling = NullValueHandling.Ignore)]
+    public HappierSessionSummaryDto? Session { get; init; }
+}
+
+public sealed class HappierSetPermissionModeRequest
+{
+    [Required]
+    [MaxLength(64)]
+    [JsonProperty("permissionMode")]
+    public string PermissionMode { get; set; } = string.Empty;
+}
+
+public sealed class HappierSetPermissionModeResponse
+{
+    [JsonProperty("ok")]
+    public bool Ok { get; init; }
+
+    [JsonProperty("permissionMode")]
+    public string PermissionMode { get; init; } = "default";
+
+    [JsonProperty("permissionModeUpdatedAt")]
+    public long PermissionModeUpdatedAt { get; init; }
+
+    [JsonProperty("transport")]
+    public string Transport { get; init; } = "socket";
+
+    [JsonProperty("metadataVersion")]
+    public int MetadataVersion { get; init; }
+
+    [JsonProperty("session", NullValueHandling = NullValueHandling.Ignore)]
+    public HappierSessionSummaryDto? Session { get; init; }
+}
+
 public sealed class HappierAbortSessionResponse
 {
     [JsonProperty("ok")]
@@ -663,6 +825,12 @@ public sealed class HappierSpawnTargetsResponse
 
     [JsonProperty("modelsByBackend")]
     public Dictionary<string, List<HappierModelOptionDto>> ModelsByBackend { get; init; } = new(StringComparer.Ordinal);
+
+    [JsonProperty("configOptionsByBackend", NullValueHandling = NullValueHandling.Ignore)]
+    public Dictionary<string, List<HappierConfigOptionDto>>? ConfigOptionsByBackend { get; init; }
+
+    [JsonProperty("modesByBackend", NullValueHandling = NullValueHandling.Ignore)]
+    public Dictionary<string, List<HappierSessionModeOptionDto>>? ModesByBackend { get; init; }
 
     [JsonProperty("defaultMachineId")]
     public string DefaultMachineId { get; init; } = string.Empty;
@@ -729,6 +897,13 @@ public sealed class HappierSpawnSessionRequest
     [MaxLength(128)]
     [JsonProperty("modelId")]
     public string? ModelId { get; set; }
+
+    [MaxLength(128)]
+    [JsonProperty("agentModeId")]
+    public string? AgentModeId { get; set; }
+
+    [JsonProperty("configOptions")]
+    public Dictionary<string, string>? ConfigOptions { get; set; }
 
     [MaxLength(65536)]
     [JsonProperty("initialMessage")]

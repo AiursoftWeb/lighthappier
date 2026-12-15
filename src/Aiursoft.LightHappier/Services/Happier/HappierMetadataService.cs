@@ -13,6 +13,8 @@ public class HappierMetadataService(
     ILogger<HappierMetadataService> logger) : IScopedDependency
 {
     private const string BackendModelsCachePrefix = "happier-backend-models:";
+    private const string BackendConfigOptionsCachePrefix = "happier-backend-config-options:";
+    private const string BackendModesCachePrefix = "happier-backend-modes:";
     private const string RecentDirsCacheKey = "happier-recent-dirs";
 
     internal static readonly IReadOnlyList<HappierBackendOptionDto> BuiltInBackends =
@@ -42,12 +44,83 @@ public class HappierMetadataService(
             ]
         };
 
+    public static string? NormalizePermissionMode(string? raw)
+    {
+        var trimmed = raw?.Trim();
+        if (string.IsNullOrWhiteSpace(trimmed))
+        {
+            return null;
+        }
+
+        return trimmed.ToLowerInvariant() switch
+        {
+            "default" => "default",
+            "yolo" or "bypasspermissions" or "bypass-permissions" or "bypass_permissions" or "full-access" or "full_access" => "yolo",
+            "safe-yolo" or "safe_yolo" or "acceptedits" or "accept-edits" or "accept_edits" or "auto" => "safe-yolo",
+            "read-only" or "read_only" or "readonly" or "ro" or "dontask" or "dont-ask" => "read-only",
+            "plan" => "plan",
+            _ => null
+        };
+    }
+
+    public static (string ModelId, string? ExtractedEffort) SplitLegacyFamilyEffortModelId(
+        string modelId,
+        IReadOnlyList<HappierModelOptionDto> availableModels)
+    {
+        var clean = modelId.Trim();
+        if (string.IsNullOrEmpty(clean) || availableModels.Count == 0)
+        {
+            return (clean, null);
+        }
+
+        if (availableModels.Any(m => string.Equals(m.Id, clean, StringComparison.Ordinal)))
+        {
+            return (clean, null);
+        }
+
+        var matchedFamily = availableModels
+            .Select(m => m.Id)
+            .Where(id => !string.IsNullOrWhiteSpace(id) &&
+                         clean.Length > id.Length + 1 &&
+                         clean.StartsWith($"{id}-", StringComparison.Ordinal))
+            .OrderByDescending(id => id.Length)
+            .FirstOrDefault();
+
+        if (string.IsNullOrWhiteSpace(matchedFamily))
+        {
+            return (clean, null);
+        }
+
+        var suffix = clean[(matchedFamily.Length + 1)..].Trim();
+        return string.IsNullOrWhiteSpace(suffix)
+            ? (clean, null)
+            : (matchedFamily, suffix);
+    }
+
     public static void ApplyModelOverrideToMetadata(JObject metaObj, string? desiredModelId, long desiredUpdatedAt)
     {
         var cleanModel = desiredModelId?.Trim() ?? string.Empty;
         if (string.Equals(cleanModel, "default", StringComparison.OrdinalIgnoreCase))
         {
             cleanModel = string.Empty;
+        }
+
+        var modelsState = ReadNewestModelsState(metaObj);
+        string? normalizedEffortConfigId = null;
+        string? normalizedEffortValue = null;
+        if (!string.IsNullOrEmpty(cleanModel) && modelsState is not null)
+        {
+            var (familyId, extractedEffort) = SplitLegacyFamilyEffortModelId(cleanModel, modelsState.AvailableModels);
+            if (!string.IsNullOrWhiteSpace(extractedEffort))
+            {
+                var effortConfigId = ResolveEffortConfigOptionId(metaObj, modelsState, familyId);
+                if (!string.IsNullOrWhiteSpace(effortConfigId))
+                {
+                    cleanModel = familyId;
+                    normalizedEffortConfigId = effortConfigId;
+                    normalizedEffortValue = extractedEffort;
+                }
+            }
         }
 
         var prevOverrideUpdatedAt = HappierValueParsing.ConvertToLong(
@@ -62,33 +135,98 @@ public class HappierMetadataService(
         };
 
         // Retire config option overrides owned by the provider-confirmed previous model (matching Happier publish.ts).
-        var modelsState = ReadNewestModelsState(metaObj);
-        if (modelsState is null ||
-            string.IsNullOrWhiteSpace(modelsState.CurrentModelId) ||
-            string.Equals(modelsState.CurrentModelId, cleanModel, StringComparison.Ordinal))
+        if (modelsState is not null &&
+            !string.IsNullOrWhiteSpace(modelsState.CurrentModelId) &&
+            !string.Equals(modelsState.CurrentModelId, cleanModel, StringComparison.Ordinal))
         {
-            return;
+            var prevModelObj = modelsState.RawAvailableModels
+                .OfType<JObject>()
+                .FirstOrDefault(m => string.Equals(m["id"]?.Value<string>()?.Trim(), modelsState.CurrentModelId, StringComparison.Ordinal));
+            if (prevModelObj?["modelOptions"] is JArray modelOptsArr && modelOptsArr.Count > 0)
+            {
+                var optionIds = modelOptsArr
+                    .OfType<JObject>()
+                    .Select(o => o["id"]?.Value<string>()?.Trim())
+                    .Where(id => !string.IsNullOrWhiteSpace(id) &&
+                                 !string.Equals(id, normalizedEffortConfigId, StringComparison.Ordinal))
+                    .Select(id => id!)
+                    .Distinct(StringComparer.Ordinal)
+                    .ToList();
+                if (optionIds.Count > 0)
+                {
+                    var prevRoot = ReadNewestConfigOptionOverridesRoot(metaObj);
+                    var prevRootUpdatedAt = prevRoot is not null
+                        ? HappierValueParsing.ConvertToLong(prevRoot["updatedAt"] is JValue rJv ? rJv.Value : null)
+                        : 0;
+                    var nextOverrides = prevRoot?["overrides"] is JObject existingOverrides
+                        ? (JObject)existingOverrides.DeepClone()
+                        : new JObject();
+
+                    var maxEntryUpdatedAt = prevRootUpdatedAt;
+                    var mutatedAny = false;
+                    foreach (var configId in optionIds)
+                    {
+                        var existingEntry = nextOverrides[configId] as JObject;
+                        var entryUpdatedAt = existingEntry is not null
+                            ? HappierValueParsing.ConvertToLong(existingEntry["updatedAt"] is JValue eJv ? eJv.Value : null)
+                            : 0;
+                        if (entryUpdatedAt > emittedUpdatedAt)
+                        {
+                            continue;
+                        }
+
+                        var tombstoneTs = Math.Max(emittedUpdatedAt + 1, entryUpdatedAt + 1);
+                        nextOverrides[configId] = new JObject
+                        {
+                            ["updatedAt"] = tombstoneTs,
+                            ["value"] = JValue.CreateNull()
+                        };
+                        maxEntryUpdatedAt = Math.Max(maxEntryUpdatedAt, tombstoneTs);
+                        mutatedAny = true;
+                    }
+
+                    if (mutatedAny)
+                    {
+                        var nextRoot = new JObject
+                        {
+                            ["v"] = 1,
+                            ["updatedAt"] = maxEntryUpdatedAt,
+                            ["overrides"] = nextOverrides
+                        };
+                        metaObj["sessionConfigOptionOverridesV1"] = nextRoot;
+                        metaObj["acpConfigOptionOverridesV1"] = (JObject)nextRoot.DeepClone();
+                    }
+                }
+            }
         }
 
-        var prevModelObj = modelsState.RawAvailableModels
-            .OfType<JObject>()
-            .FirstOrDefault(m => string.Equals(m["id"]?.Value<string>()?.Trim(), modelsState.CurrentModelId, StringComparison.Ordinal));
-        if (prevModelObj?["modelOptions"] is not JArray modelOptsArr || modelOptsArr.Count == 0)
+        if (!string.IsNullOrWhiteSpace(normalizedEffortConfigId) && !string.IsNullOrWhiteSpace(normalizedEffortValue))
         {
-            return;
+            ApplyConfigOptionOverrideToMetadata(metaObj, normalizedEffortConfigId, normalizedEffortValue, emittedUpdatedAt + 2);
+        }
+    }
+
+    public static string ApplyConfigOptionOverrideToMetadata(
+        JObject metaObj,
+        string configId,
+        string? desiredValue,
+        long desiredUpdatedAt)
+    {
+        var cleanConfigId = configId.Trim();
+        if (string.IsNullOrWhiteSpace(cleanConfigId))
+        {
+            throw new HappierApiException("Config option ID is required.", "invalid_config_option", 400);
         }
 
-        var optionIds = modelOptsArr
-            .OfType<JObject>()
-            .Select(o => o["id"]?.Value<string>()?.Trim())
-            .Where(id => !string.IsNullOrWhiteSpace(id))
-            .Select(id => id!)
-            .Distinct(StringComparer.Ordinal)
-            .ToList();
-        if (optionIds.Count == 0)
+        // Map provider-neutral reasoning_effort to thought_level when the session advertises thought_level (e.g. agy).
+        if (string.Equals(cleanConfigId, "reasoning_effort", StringComparison.Ordinal) &&
+            SessionAdvertisesConfigOptionId(metaObj, "thought_level"))
         {
-            return;
+            cleanConfigId = "thought_level";
         }
+
+        var cleanVal = desiredValue?.Trim();
+        var isClear = string.IsNullOrWhiteSpace(cleanVal);
 
         var prevRoot = ReadNewestConfigOptionOverridesRoot(metaObj);
         var prevRootUpdatedAt = prevRoot is not null
@@ -98,42 +236,78 @@ public class HappierMetadataService(
             ? (JObject)existingOverrides.DeepClone()
             : new JObject();
 
-        var maxEntryUpdatedAt = prevRootUpdatedAt;
-        var mutatedAny = false;
-        foreach (var configId in optionIds)
+        var existingEntry = nextOverrides[cleanConfigId] as JObject;
+        var prevEntryUpdatedAt = existingEntry is not null
+            ? HappierValueParsing.ConvertToLong(existingEntry["updatedAt"] is JValue eJv ? eJv.Value : null)
+            : 0;
+
+        var nextEntryUpdatedAt = Math.Max(desiredUpdatedAt, prevEntryUpdatedAt + 1);
+        nextOverrides[cleanConfigId] = new JObject
         {
-            var existingEntry = nextOverrides[configId] as JObject;
-            var entryUpdatedAt = existingEntry is not null
-                ? HappierValueParsing.ConvertToLong(existingEntry["updatedAt"] is JValue eJv ? eJv.Value : null)
-                : 0;
-            if (entryUpdatedAt > emittedUpdatedAt)
-            {
-                continue;
-            }
+            ["updatedAt"] = nextEntryUpdatedAt,
+            ["value"] = isClear ? JValue.CreateNull() : ConvertConfigOverrideValueToken(metaObj, cleanConfigId, cleanVal!)
+        };
 
-            var tombstoneTs = Math.Max(emittedUpdatedAt + 1, entryUpdatedAt + 1);
-            nextOverrides[configId] = new JObject
-            {
-                ["updatedAt"] = tombstoneTs,
-                ["value"] = JValue.CreateNull()
-            };
-            maxEntryUpdatedAt = Math.Max(maxEntryUpdatedAt, tombstoneTs);
-            mutatedAny = true;
-        }
-
-        if (!mutatedAny)
-        {
-            return;
-        }
-
+        var nextRootUpdatedAt = Math.Max(prevRootUpdatedAt, nextEntryUpdatedAt);
         var nextRoot = new JObject
         {
             ["v"] = 1,
-            ["updatedAt"] = maxEntryUpdatedAt,
+            ["updatedAt"] = nextRootUpdatedAt,
             ["overrides"] = nextOverrides
         };
+
         metaObj["sessionConfigOptionOverridesV1"] = nextRoot;
         metaObj["acpConfigOptionOverridesV1"] = (JObject)nextRoot.DeepClone();
+        return cleanConfigId;
+    }
+
+    public static void ApplySessionModeOverrideToMetadata(
+        JObject metaObj,
+        string? desiredModeId,
+        long desiredUpdatedAt)
+    {
+        var cleanMode = desiredModeId?.Trim() ?? string.Empty;
+        if (string.Equals(cleanMode, "default", StringComparison.OrdinalIgnoreCase))
+        {
+            cleanMode = string.Empty;
+        }
+
+        long prevUpdatedAt = 0;
+        foreach (var key in new[] { "sessionModeOverrideV1", "acpSessionModeOverrideV1" })
+        {
+            if (metaObj[key] is JObject existing)
+            {
+                var ts = HappierValueParsing.ConvertToLong(existing["updatedAt"] is JValue jv ? jv.Value : null);
+                if (ts > prevUpdatedAt)
+                {
+                    prevUpdatedAt = ts;
+                }
+            }
+        }
+
+        var emittedUpdatedAt = Math.Max(desiredUpdatedAt, prevUpdatedAt + 1);
+        var nextOverride = new JObject
+        {
+            ["v"] = 1,
+            ["updatedAt"] = emittedUpdatedAt,
+            ["modeId"] = string.IsNullOrEmpty(cleanMode) ? JValue.CreateNull() : new JValue(cleanMode)
+        };
+
+        metaObj["sessionModeOverrideV1"] = nextOverride;
+        metaObj["acpSessionModeOverrideV1"] = (JObject)nextOverride.DeepClone();
+    }
+
+    public static long ApplyPermissionModeToMetadata(
+        JObject metaObj,
+        string canonicalPermissionMode,
+        long desiredUpdatedAt)
+    {
+        var prevUpdatedAt = HappierValueParsing.ConvertToLong(
+            metaObj["permissionModeUpdatedAt"] is JValue jv ? jv.Value : null);
+        var nextUpdatedAt = Math.Max(desiredUpdatedAt, prevUpdatedAt + 1);
+        metaObj["permissionMode"] = canonicalPermissionMode;
+        metaObj["permissionModeUpdatedAt"] = nextUpdatedAt;
+        return nextUpdatedAt;
     }
 
     internal HappierEncryptionContext GetOrResolveSessionEncryptionContext(
@@ -205,19 +379,35 @@ public class HappierMetadataService(
 
         var (currentModelId, modelPendingSync, overrideState, overrideModelId, overrideUpdatedAt, availableModels) =
             ExtractSessionModelState(metaObj);
+        var configOptions = ExtractSessionConfigOptions(metaObj, currentModelId);
+        var (agentModeId, agentModeUpdatedAt, sessionModePendingSync, availableSessionModes) =
+            ExtractSessionModesState(metaObj);
         var vendorResumeId = ExtractVendorResumeId(metaObj, backend);
         var runtimeDescriptor = metaObj?["agentRuntimeDescriptorV1"] is JObject descObj
             ? (JObject)descObj.DeepClone()
             : null;
         var permissionModeUpdatedAt = HappierValueParsing.ConvertToLong(
             metaObj?["permissionModeUpdatedAt"] is JValue pmJv ? pmJv.Value : null);
-        var (agentModeId, agentModeUpdatedAt) = ExtractAgentModeState(metaObj);
         var rawTranscriptStorage = metaObj?["transcriptStorage"]?.Value<string>()?.Trim();
         var transcriptStorage = rawTranscriptStorage is "direct" or "persisted" ? rawTranscriptStorage : null;
 
-        if (!isSystemSession && !string.IsNullOrWhiteSpace(backend) && availableModels.Count > 0)
+        if (!isSystemSession && !string.IsNullOrWhiteSpace(backend))
         {
-            memoryCache.Set($"{BackendModelsCachePrefix}{backend.ToLowerInvariant()}", availableModels, TimeSpan.FromHours(12));
+            var backendKey = backend.ToLowerInvariant();
+            if (availableModels.Count > 0)
+            {
+                memoryCache.Set($"{BackendModelsCachePrefix}{backendKey}", availableModels, TimeSpan.FromHours(12));
+            }
+
+            if (configOptions.Count > 0)
+            {
+                memoryCache.Set($"{BackendConfigOptionsCachePrefix}{backendKey}", configOptions, TimeSpan.FromHours(12));
+            }
+
+            if (availableSessionModes.Count > 0)
+            {
+                memoryCache.Set($"{BackendModesCachePrefix}{backendKey}", availableSessionModes, TimeSpan.FromHours(12));
+            }
         }
 
         var parsed = new CachedSessionMetadata(
@@ -240,7 +430,10 @@ public class HappierMetadataService(
             PermissionModeUpdatedAt: permissionModeUpdatedAt,
             AgentModeId: agentModeId,
             AgentModeUpdatedAt: agentModeUpdatedAt,
-            TranscriptStorage: transcriptStorage);
+            TranscriptStorage: transcriptStorage,
+            ConfigOptions: configOptions,
+            AvailableSessionModes: availableSessionModes,
+            SessionModePendingSync: sessionModePendingSync);
 
         memoryCache.Set(cacheKey, parsed, new MemoryCacheEntryOptions
         {
@@ -429,6 +622,36 @@ public class HappierMetadataService(
         return dict;
     }
 
+    internal Dictionary<string, List<HappierConfigOptionDto>> BuildConfigOptionsByBackendCatalog()
+    {
+        var dict = new Dictionary<string, List<HappierConfigOptionDto>>(StringComparer.Ordinal);
+        foreach (var b in BuiltInBackends)
+        {
+            if (memoryCache.TryGetValue($"{BackendConfigOptionsCachePrefix}{b.Id.ToLowerInvariant()}", out List<HappierConfigOptionDto>? cached) &&
+                cached is { Count: > 0 })
+            {
+                dict[b.Id] = cached.ToList();
+            }
+        }
+
+        return dict;
+    }
+
+    internal Dictionary<string, List<HappierSessionModeOptionDto>> BuildModesByBackendCatalog()
+    {
+        var dict = new Dictionary<string, List<HappierSessionModeOptionDto>>(StringComparer.Ordinal);
+        foreach (var b in BuiltInBackends)
+        {
+            if (memoryCache.TryGetValue($"{BackendModesCachePrefix}{b.Id.ToLowerInvariant()}", out List<HappierSessionModeOptionDto>? cached) &&
+                cached is { Count: > 0 })
+            {
+                dict[b.Id] = cached.ToList();
+            }
+        }
+
+        return dict;
+    }
+
     internal void CacheRecentDirectories(IEnumerable<HappierSessionSummaryDto> sessions)
     {
         var dirs = sessions
@@ -590,13 +813,20 @@ public class HappierMetadataService(
         string? currentModelId;
         var modelPendingSync = false;
 
+        var normalizedProviderFamily = !string.IsNullOrWhiteSpace(providerModelId)
+            ? SplitLegacyFamilyEffortModelId(providerModelId, availableModels).ModelId
+            : null;
+        var normalizedOverrideFamily = !string.IsNullOrWhiteSpace(overrideModelId)
+            ? SplitLegacyFamilyEffortModelId(overrideModelId, availableModels).ModelId
+            : null;
+
         if (string.Equals(overrideState, "set", StringComparison.Ordinal) &&
-            !string.IsNullOrWhiteSpace(overrideModelId) &&
-            (overrideUpdatedAt >= providerUpdatedAt || string.IsNullOrWhiteSpace(providerModelId)))
+            !string.IsNullOrWhiteSpace(normalizedOverrideFamily) &&
+            (overrideUpdatedAt >= providerUpdatedAt || string.IsNullOrWhiteSpace(normalizedProviderFamily)))
         {
-            currentModelId = overrideModelId;
-            modelPendingSync = !string.IsNullOrWhiteSpace(providerModelId) &&
-                               !string.Equals(overrideModelId, providerModelId, StringComparison.Ordinal);
+            currentModelId = normalizedOverrideFamily;
+            modelPendingSync = !string.IsNullOrWhiteSpace(normalizedProviderFamily) &&
+                               !string.Equals(normalizedOverrideFamily, normalizedProviderFamily, StringComparison.Ordinal);
         }
         else if (string.Equals(overrideState, "cleared", StringComparison.Ordinal) &&
                  overrideUpdatedAt > providerUpdatedAt)
@@ -605,10 +835,10 @@ public class HappierMetadataService(
         }
         else
         {
-            currentModelId = providerModelId;
+            currentModelId = normalizedProviderFamily;
         }
 
-        return (currentModelId, modelPendingSync, overrideState, overrideModelId, overrideUpdatedAt, availableModels);
+        return (currentModelId, modelPendingSync, overrideState, normalizedOverrideFamily ?? overrideModelId, overrideUpdatedAt, availableModels);
     }
 
     private static ParsedModelsState? ReadNewestModelsState(JObject metaObj)
@@ -644,11 +874,22 @@ public class HappierMetadataService(
                     desc = $"{desc[..137]}...";
                 }
 
+                List<HappierConfigOptionDto>? parsedModelOptions = null;
+                if (item["modelOptions"] is JArray modelOptsRaw && modelOptsRaw.Count > 0)
+                {
+                    var parsedOpts = ParseConfigOptionsArray(modelOptsRaw, overridesObj: null, stateUpdatedAt: updatedAt);
+                    if (parsedOpts.Count > 0)
+                    {
+                        parsedModelOptions = parsedOpts;
+                    }
+                }
+
                 parsedModels.Add(new HappierModelOptionDto
                 {
                     Id = id,
                     Name = !string.IsNullOrWhiteSpace(name) ? name : id,
-                    Description = string.IsNullOrWhiteSpace(desc) ? null : desc
+                    Description = string.IsNullOrWhiteSpace(desc) ? null : desc,
+                    ModelOptions = parsedModelOptions
                 });
             }
 
@@ -755,38 +996,21 @@ public class HappierMetadataService(
         return null;
     }
 
-    private static (string? AgentModeId, long AgentModeUpdatedAt) ExtractAgentModeState(JObject? metaObj)
+    private static (
+        string? CurrentModeId,
+        long ModeUpdatedAt,
+        bool ModePendingSync,
+        List<HappierSessionModeOptionDto> AvailableModes)
+        ExtractSessionModesState(JObject? metaObj)
     {
         if (metaObj is null)
         {
-            return (null, 0);
+            return (null, 0, false, []);
         }
 
-        string? bestModeId = null;
-        long bestUpdatedAt = -1;
-
-        foreach (var key in new[] { "sessionModeOverrideV1", "acpSessionModeOverrideV1" })
-        {
-            if (metaObj[key] is not JObject ovObj || ovObj["v"]?.Value<int>() != 1)
-            {
-                continue;
-            }
-
-            var ts = HappierValueParsing.ConvertToLong(ovObj["updatedAt"] is JValue jv ? jv.Value : null);
-            var modeId = ovObj["modeId"]?.Value<string>()?.Trim();
-            if (!string.IsNullOrWhiteSpace(modeId) &&
-                !string.Equals(modeId, "default", StringComparison.OrdinalIgnoreCase) &&
-                ts > bestUpdatedAt)
-            {
-                bestModeId = modeId;
-                bestUpdatedAt = ts;
-            }
-        }
-
-        if (!string.IsNullOrWhiteSpace(bestModeId))
-        {
-            return (bestModeId, Math.Max(0, bestUpdatedAt));
-        }
+        string? providerModeId = null;
+        long providerUpdatedAt = 0;
+        var availableModes = new List<HappierSessionModeOptionDto>();
 
         foreach (var key in new[] { "sessionModesV1", "acpSessionModesV1" })
         {
@@ -796,16 +1020,343 @@ public class HappierMetadataService(
             }
 
             var ts = HappierValueParsing.ConvertToLong(modesObj["updatedAt"] is JValue jv ? jv.Value : null);
-            var currentModeId = modesObj["currentModeId"]?.Value<string>()?.Trim();
-            if (!string.IsNullOrWhiteSpace(currentModeId) &&
-                !string.Equals(currentModeId, "default", StringComparison.OrdinalIgnoreCase) &&
-                ts > bestUpdatedAt)
+            if (availableModes.Count > 0 && ts <= providerUpdatedAt)
             {
-                bestModeId = currentModeId;
+                continue;
+            }
+
+            var parsedModes = new List<HappierSessionModeOptionDto>();
+            var seen = new HashSet<string>(StringComparer.Ordinal);
+            if (modesObj["availableModes"] is JArray rawModes)
+            {
+                foreach (var item in rawModes.OfType<JObject>())
+                {
+                    var id = item["id"]?.Value<string>()?.Trim();
+                    if (string.IsNullOrWhiteSpace(id) || !seen.Add(id))
+                    {
+                        continue;
+                    }
+
+                    var name = item["name"]?.Value<string>()?.Trim();
+                    var desc = item["description"]?.Value<string>()?.Trim();
+                    parsedModes.Add(new HappierSessionModeOptionDto
+                    {
+                        Id = id,
+                        Name = !string.IsNullOrWhiteSpace(name) ? name : id,
+                        Description = string.IsNullOrWhiteSpace(desc) ? null : desc
+                    });
+                }
+            }
+
+            var currentMode = modesObj["currentModeId"]?.Value<string>()?.Trim();
+            if (string.Equals(currentMode, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                currentMode = null;
+            }
+
+            providerModeId = string.IsNullOrWhiteSpace(currentMode) ? null : currentMode;
+            providerUpdatedAt = Math.Max(0, ts);
+            availableModes = parsedModes;
+        }
+
+        string? overrideState = null;
+        string? overrideModeId = null;
+        long overrideUpdatedAt = 0;
+
+        foreach (var key in new[] { "sessionModeOverrideV1", "acpSessionModeOverrideV1" })
+        {
+            if (metaObj[key] is not JObject ovObj ||
+                ovObj["v"]?.Value<int>() != 1 ||
+                !ovObj.ContainsKey("modeId"))
+            {
+                continue;
+            }
+
+            var ts = HappierValueParsing.ConvertToLong(ovObj["updatedAt"] is JValue jv ? jv.Value : null);
+            if (overrideState is not null && ts <= overrideUpdatedAt)
+            {
+                continue;
+            }
+
+            overrideUpdatedAt = Math.Max(0, ts);
+            var rawMode = ovObj["modeId"]?.Type == JTokenType.Null
+                ? null
+                : ovObj["modeId"]?.Value<string>()?.Trim();
+            if (!string.IsNullOrWhiteSpace(rawMode) &&
+                !string.Equals(rawMode, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                overrideState = "set";
+                overrideModeId = rawMode;
+            }
+            else
+            {
+                overrideState = "cleared";
+                overrideModeId = null;
+            }
+        }
+
+        if (string.Equals(overrideState, "set", StringComparison.Ordinal) &&
+            !string.IsNullOrWhiteSpace(overrideModeId) &&
+            (overrideUpdatedAt >= providerUpdatedAt || string.IsNullOrWhiteSpace(providerModeId)))
+        {
+            var pending = !string.IsNullOrWhiteSpace(providerModeId) &&
+                          !string.Equals(overrideModeId, providerModeId, StringComparison.Ordinal);
+            return (overrideModeId, overrideUpdatedAt, pending, availableModes);
+        }
+
+        if (string.Equals(overrideState, "cleared", StringComparison.Ordinal) &&
+            overrideUpdatedAt > providerUpdatedAt)
+        {
+            return (null, overrideUpdatedAt, false, availableModes);
+        }
+
+        return (providerModeId, providerUpdatedAt, false, availableModes);
+    }
+
+    private static List<HappierConfigOptionDto> ExtractSessionConfigOptions(
+        JObject? metaObj,
+        string? currentModelId)
+    {
+        if (metaObj is null)
+        {
+            return [];
+        }
+
+        var overridesRoot = ReadNewestConfigOptionOverridesRoot(metaObj);
+        var overridesObj = overridesRoot?["overrides"] as JObject;
+
+        JArray? bestConfigArray = null;
+        long bestUpdatedAt = -1;
+        foreach (var key in new[] { "sessionConfigOptionsV1", "acpConfigOptionsV1" })
+        {
+            if (metaObj[key] is not JObject candidate ||
+                candidate["v"]?.Value<int>() != 1 ||
+                candidate["configOptions"] is not JArray arr)
+            {
+                continue;
+            }
+
+            var ts = HappierValueParsing.ConvertToLong(candidate["updatedAt"] is JValue jv ? jv.Value : null);
+            if (bestConfigArray is null || ts > bestUpdatedAt)
+            {
+                bestConfigArray = arr;
                 bestUpdatedAt = ts;
             }
         }
 
-        return (bestModeId, Math.Max(0, bestUpdatedAt));
+        var result = bestConfigArray is not null
+            ? ParseConfigOptionsArray(bestConfigArray, overridesObj, Math.Max(0, bestUpdatedAt))
+            : [];
+
+        // Also surface model-scoped options from sessionModelsV1[currentModel].modelOptions if not already advertised top-level.
+        var modelsState = ReadNewestModelsState(metaObj);
+        if (modelsState is not null)
+        {
+            var targetModelId = !string.IsNullOrWhiteSpace(currentModelId)
+                ? currentModelId
+                : modelsState.CurrentModelId;
+            var currentModelObj = modelsState.RawAvailableModels
+                .OfType<JObject>()
+                .FirstOrDefault(m => string.Equals(m["id"]?.Value<string>()?.Trim(), targetModelId, StringComparison.Ordinal));
+            if (currentModelObj?["modelOptions"] is JArray modelOptsArr && modelOptsArr.Count > 0)
+            {
+                var seenIds = new HashSet<string>(result.Select(o => o.Id), StringComparer.Ordinal);
+                foreach (var opt in ParseConfigOptionsArray(modelOptsArr, overridesObj, modelsState.UpdatedAt))
+                {
+                    if (seenIds.Add(opt.Id))
+                    {
+                        result.Add(opt);
+                    }
+                }
+            }
+        }
+
+        return result;
+    }
+
+    private static List<HappierConfigOptionDto> ParseConfigOptionsArray(
+        JArray rawOptions,
+        JObject? overridesObj,
+        long stateUpdatedAt)
+    {
+        var list = new List<HappierConfigOptionDto>(rawOptions.Count);
+        var seen = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var item in rawOptions.OfType<JObject>())
+        {
+            var id = item["id"]?.Value<string>()?.Trim();
+            if (string.IsNullOrWhiteSpace(id) ||
+                string.Equals(id, "model", StringComparison.OrdinalIgnoreCase) ||
+                !seen.Add(id))
+            {
+                continue;
+            }
+
+            var name = item["name"]?.Value<string>()?.Trim();
+            var desc = item["description"]?.Value<string>()?.Trim();
+            var category = item["category"]?.Value<string>()?.Trim();
+            var type = item["type"]?.Value<string>()?.Trim();
+            if (string.IsNullOrWhiteSpace(type))
+            {
+                type = "select";
+            }
+
+            var appliedValue = TokenToOptionString(item["currentValue"]);
+            var currentValue = appliedValue;
+            var pendingSync = false;
+
+            if (overridesObj?[id] is JObject ovEntry)
+            {
+                var ovTs = HappierValueParsing.ConvertToLong(ovEntry["updatedAt"] is JValue jv ? jv.Value : null);
+                var ovValue = TokenToOptionString(ovEntry["value"]);
+                if (ovValue is not null && (ovTs >= stateUpdatedAt || appliedValue is null))
+                {
+                    currentValue = ovValue;
+                    pendingSync = appliedValue is not null &&
+                                  !string.Equals(ovValue, appliedValue, StringComparison.Ordinal);
+                }
+            }
+
+            List<HappierConfigOptionChoiceDto>? choices = null;
+            if (item["options"] is JArray choicesRaw && choicesRaw.Count > 0)
+            {
+                choices = [];
+                var seenChoices = new HashSet<string>(StringComparer.Ordinal);
+                foreach (var choiceObj in choicesRaw.OfType<JObject>())
+                {
+                    var valStr = TokenToOptionString(choiceObj["value"]);
+                    if (valStr is null || !seenChoices.Add(valStr))
+                    {
+                        continue;
+                    }
+
+                    var choiceName = choiceObj["name"]?.Value<string>()?.Trim();
+                    var choiceDesc = choiceObj["description"]?.Value<string>()?.Trim();
+                    choices.Add(new HappierConfigOptionChoiceDto
+                    {
+                        Value = valStr,
+                        Name = !string.IsNullOrWhiteSpace(choiceName) ? choiceName : valStr,
+                        Description = string.IsNullOrWhiteSpace(choiceDesc) ? null : choiceDesc
+                    });
+                }
+
+                if (choices.Count == 0)
+                {
+                    choices = null;
+                }
+            }
+
+            list.Add(new HappierConfigOptionDto
+            {
+                Id = id,
+                Name = !string.IsNullOrWhiteSpace(name) ? name : id,
+                Description = string.IsNullOrWhiteSpace(desc) ? null : desc,
+                Category = string.IsNullOrWhiteSpace(category) ? null : category,
+                Type = type,
+                CurrentValue = currentValue,
+                AppliedValue = appliedValue,
+                PendingSync = pendingSync,
+                Options = choices
+            });
+        }
+
+        return list;
+    }
+
+    private static string? TokenToOptionString(JToken? token)
+    {
+        if (token is null || token.Type == JTokenType.Null)
+        {
+            return null;
+        }
+
+        if (token.Type == JTokenType.Boolean)
+        {
+            return token.Value<bool>() ? "true" : "false";
+        }
+
+        var str = token.ToString().Trim();
+        return string.IsNullOrWhiteSpace(str) ? null : str;
+    }
+
+    private static bool SessionAdvertisesConfigOptionId(JObject metaObj, string targetId)
+    {
+        foreach (var key in new[] { "sessionConfigOptionsV1", "acpConfigOptionsV1" })
+        {
+            if (metaObj[key]?["configOptions"] is JArray arr &&
+                arr.OfType<JObject>().Any(o => string.Equals(o["id"]?.Value<string>()?.Trim(), targetId, StringComparison.Ordinal)))
+            {
+                return true;
+            }
+        }
+
+        var modelsState = ReadNewestModelsState(metaObj);
+        if (modelsState is not null)
+        {
+            foreach (var modelObj in modelsState.RawAvailableModels.OfType<JObject>())
+            {
+                if (modelObj["modelOptions"] is JArray mOpts &&
+                    mOpts.OfType<JObject>().Any(o => string.Equals(o["id"]?.Value<string>()?.Trim(), targetId, StringComparison.Ordinal)))
+                {
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+
+    private static string? ResolveEffortConfigOptionId(
+        JObject metaObj,
+        ParsedModelsState modelsState,
+        string familyId)
+    {
+        var familyObj = modelsState.RawAvailableModels
+            .OfType<JObject>()
+            .FirstOrDefault(m => string.Equals(m["id"]?.Value<string>()?.Trim(), familyId, StringComparison.Ordinal));
+        if (familyObj?["modelOptions"] is JArray familyOpts)
+        {
+            foreach (var opt in familyOpts.OfType<JObject>())
+            {
+                var optId = opt["id"]?.Value<string>()?.Trim();
+                var optCat = opt["category"]?.Value<string>()?.Trim();
+                if (optId is "thought_level" or "reasoning_effort" or "effort" ||
+                    string.Equals(optCat, "thought_level", StringComparison.OrdinalIgnoreCase))
+                {
+                    return optId;
+                }
+            }
+        }
+
+        foreach (var candidate in new[] { "thought_level", "reasoning_effort", "effort" })
+        {
+            if (SessionAdvertisesConfigOptionId(metaObj, candidate))
+            {
+                return candidate;
+            }
+        }
+
+        return null;
+    }
+
+    private static JToken ConvertConfigOverrideValueToken(JObject metaObj, string configId, string rawVal)
+    {
+        foreach (var key in new[] { "sessionConfigOptionsV1", "acpConfigOptionsV1" })
+        {
+            if (metaObj[key]?["configOptions"] is not JArray arr)
+            {
+                continue;
+            }
+
+            var matched = arr.OfType<JObject>()
+                .FirstOrDefault(o => string.Equals(o["id"]?.Value<string>()?.Trim(), configId, StringComparison.Ordinal));
+            var optType = matched?["type"]?.Value<string>()?.Trim();
+            if (string.Equals(optType, "boolean", StringComparison.OrdinalIgnoreCase) &&
+                bool.TryParse(rawVal, out var boolVal))
+            {
+                return new JValue(boolVal);
+            }
+        }
+
+        return new JValue(rawVal);
     }
 }

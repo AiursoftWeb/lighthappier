@@ -80,6 +80,7 @@
                         <option value="default">default</option>
                         <option value="safe-yolo">safe-yolo</option>
                         <option value="read-only">read-only</option>
+                        <option value="plan">plan</option>
                     </select>
                 </label>
             </div>
@@ -93,6 +94,16 @@
                        placeholder="@Localizer["Default (or pick / type e.g. neon, carbon)"]" />
                 <datalist id="spawn-models-list"></datalist>
             </label>
+            <div id="spawn-controls-grid" class="lh-field-grid" hidden>
+                <label id="spawn-effort-field" class="lh-field" hidden>
+                    <span id="spawn-effort-label">@Localizer["Thinking (Optional)"]</span>
+                    <select id="spawn-effort" class="lh-select"></select>
+                </label>
+                <label id="spawn-mode-field" class="lh-field" hidden>
+                    <span>@Localizer["Session Mode (Optional)"]</span>
+                    <select id="spawn-mode" class="lh-select"></select>
+                </label>
+            </div>
             <label class="lh-field">
                 <span>@Localizer["First Message (Optional)"]</span>
                 <textarea id="spawn-initial-msg"

@@ -31,7 +31,10 @@ internal sealed record CachedSessionMetadata(
     long PermissionModeUpdatedAt = 0,
     string? AgentModeId = null,
     long AgentModeUpdatedAt = 0,
-    string? TranscriptStorage = null);
+    string? TranscriptStorage = null,
+    IReadOnlyList<HappierConfigOptionDto>? ConfigOptions = null,
+    IReadOnlyList<HappierSessionModeOptionDto>? AvailableSessionModes = null,
+    bool SessionModePendingSync = false);
 
 internal sealed record ParsedModelsState(
     string CurrentModelId,
