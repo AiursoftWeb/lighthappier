@@ -287,9 +287,14 @@ export async function loadSessions(silent = false) {
             } else if (state.activeSessionId) {
                 const updatedActive = state.sessions.find(s => s.id === state.activeSessionId);
                 if (updatedActive) {
+                    const prevThinking = Boolean(state.activeSession?.thinking);
                     state.activeSession = updatedActive;
                     syncChatHeaderControls(updatedActive);
                     syncComposerSendModeBar();
+                    if (prevThinking && !updatedActive.thinking) {
+                        state.pendingTailRefresh = true;
+                        hooks.pollDeltaSoon?.(150);
+                    }
                 }
             }
         } catch (err) {
@@ -326,6 +331,8 @@ export async function selectSession(sessionId, pushHistory = true, options = {})
     state.latestSeq = 0;
     state.oldestSeq = null;
     state.hasOlder = false;
+    state.pendingTailRefresh = false;
+    state.staleStreamingPolls = 0;
 
     document.body.dataset.mobileView = "chat";
     updateUrlHash(sessionId, pushHistory);
@@ -365,6 +372,8 @@ export async function fetchSessionWindow(forceScrollBottom = false) {
         state.latestSeq = res.latestSeq || 0;
         state.oldestSeq = res.oldestSeq ?? null;
         state.hasOlder = Boolean(res.hasOlder);
+        state.pendingTailRefresh = false;
+        state.staleStreamingPolls = 0;
         reconcileOptimisticMessages(state.messages);
         updateActiveSessionHeader(res.session);
         syncPendingRequests(res.pendingRequests || []);
@@ -409,6 +418,100 @@ export async function loadOlderMessages() {
     }
 }
 
+function hasActiveStreamingMessage() {
+    if (!state.messages.some(m => m.streamState === "streaming")) {
+        return false;
+    }
+    if (state.activeSession?.thinking) {
+        return true;
+    }
+    return Boolean(state.activeSession?.active) && state.staleStreamingPolls < 6;
+}
+
+function computeRefreshFromSeq() {
+    if (hasActiveStreamingMessage()) {
+        const streamingMsg = state.messages.find(m => m.streamState === "streaming" && typeof m.seq === "number" && m.seq > 0);
+        if (streamingMsg) {
+            return streamingMsg.seq;
+        }
+    }
+
+    if (state.activeSession?.thinking || state.pendingTailRefresh) {
+        for (let i = state.messages.length - 1; i >= 0; i--) {
+            const m = state.messages[i];
+            if (m.role === "agent" && m.kind === "message" && typeof m.seq === "number" && m.seq > 0) {
+                if (state.latestSeq - m.seq <= 30) {
+                    return m.seq;
+                }
+                break;
+            }
+        }
+    }
+
+    return null;
+}
+
+function messagesDiffer(existing, incoming) {
+    if (!existing || !incoming) {
+        return true;
+    }
+    return (
+        existing.id !== incoming.id ||
+        existing.seq !== incoming.seq ||
+        existing.text !== incoming.text ||
+        (existing.streamState || null) !== (incoming.streamState || null) ||
+        (existing.streamSegmentLocalId || null) !== (incoming.streamSegmentLocalId || null) ||
+        JSON.stringify(existing.options || []) !== JSON.stringify(incoming.options || []) ||
+        JSON.stringify(existing.attachments || null) !== JSON.stringify(incoming.attachments || null) ||
+        JSON.stringify(existing.unavailableMedia || null) !== JSON.stringify(incoming.unavailableMedia || null)
+    );
+}
+
+function upsertIncomingMessages(incoming) {
+    let changed = false;
+    for (const item of incoming) {
+        if (item.kind === "tools") {
+            if (state.messages.some(m => m.seq === item.seq && m.kind === "tools")) {
+                continue;
+            }
+            const last = state.messages[state.messages.length - 1];
+            if (last && last.kind === "tools" && item.seq > last.seq) {
+                last.tools = mergeToolLists(last.tools, item.tools);
+                last.seq = item.seq;
+                changed = true;
+            } else {
+                state.messages.push(item);
+                changed = true;
+            }
+            continue;
+        }
+
+        let existingIdx = -1;
+        if (item.role === "agent" && item.kind === "message" && item.streamSegmentLocalId) {
+            existingIdx = state.messages.findIndex(
+                m => m.role === "agent" && m.kind === "message" && m.streamSegmentLocalId === item.streamSegmentLocalId
+            );
+        }
+        if (existingIdx < 0 && item.id) {
+            existingIdx = state.messages.findIndex(m => m.id === item.id && m.kind === item.kind);
+        }
+        if (existingIdx < 0) {
+            existingIdx = state.messages.findIndex(m => m.seq === item.seq && m.kind === item.kind);
+        }
+
+        if (existingIdx >= 0) {
+            if (messagesDiffer(state.messages[existingIdx], item)) {
+                state.messages[existingIdx] = item;
+                changed = true;
+            }
+        } else {
+            state.messages.push(item);
+            changed = true;
+        }
+    }
+    return changed;
+}
+
 export async function pollDelta() {
     const sid = state.activeSessionId;
     if (!sid || document.hidden || isBrowserOffline() || state.loadingChat) {
@@ -416,12 +519,20 @@ export async function pollDelta() {
         return;
     }
 
+    const prevThinking = Boolean(state.activeSession?.thinking);
+    const refreshFromSeq = computeRefreshFromSeq();
+
     try {
-        const res = await apiFetch(`/api/happier/sessions/${encodeURIComponent(sid)}/messages?afterSeq=${state.latestSeq}`);
+        let deltaUrl = `/api/happier/sessions/${encodeURIComponent(sid)}/messages?afterSeq=${state.latestSeq}`;
+        if (refreshFromSeq) {
+            deltaUrl += `&refreshFromSeq=${refreshFromSeq}`;
+        }
+        const res = await apiFetch(deltaUrl);
         if (state.activeSessionId !== sid) {
             return;
         }
 
+        const nowThinking = Boolean(res.session?.thinking);
         updateActiveSessionHeader(res.session);
         syncPendingRequests(res.pendingRequests || []);
         syncPendingMessages(res.pendingMessages || []);
@@ -430,18 +541,26 @@ export async function pollDelta() {
             state.latestSeq = res.latestSeq;
         }
 
+        let changed = false;
         if (incoming.length > 0) {
             reconcileOptimisticMessages(incoming);
-            for (const item of incoming) {
-                const last = state.messages[state.messages.length - 1];
-                if (last && last.kind === "tools" && item.kind === "tools") {
-                    last.tools = mergeToolLists(last.tools, item.tools);
-                    last.seq = item.seq;
-                } else if (!state.messages.some(m => m.seq === item.seq && m.kind === item.kind)) {
-                    state.messages.push(item);
-                }
+            changed = upsertIncomingMessages(incoming);
+            if (changed) {
+                state.staleStreamingPolls = 0;
+                renderMessages(false);
             }
-            renderMessages(false);
+        }
+
+        if (nowThinking) {
+            state.staleStreamingPolls = 0;
+        } else if (!changed && state.messages.some(m => m.streamState === "streaming")) {
+            state.staleStreamingPolls += 1;
+        }
+
+        if (refreshFromSeq) {
+            state.pendingTailRefresh = false;
+        } else if (prevThinking && !nowThinking && state.messages.some(m => m.role === "agent" && m.kind === "message")) {
+            state.pendingTailRefresh = true;
         }
     } catch {
         // Silent retry on transient mobile drops during background poll.
@@ -464,12 +583,20 @@ export function scheduleNextPoll() {
     }
     const fast =
         state.activeSession?.thinking ||
+        hasActiveStreamingMessage() ||
+        state.pendingTailRefresh ||
         state.optimisticMessages.length > 0 ||
         state.pendingRequests.length > 0 ||
         state.pendingMessages.length > 0 ||
         state.activeSession?.attentionState === "permission" ||
         state.activeSession?.attentionState === "action";
-    const intervalMs = fast ? 2500 : state.activeSession?.active ? 6000 : 15000;
+    const intervalMs = state.pendingTailRefresh
+        ? 400
+        : fast
+            ? 2500
+            : state.activeSession?.active
+                ? 6000
+                : 15000;
     state.pollTimer = setTimeout(pollDelta, intervalMs);
 }
 

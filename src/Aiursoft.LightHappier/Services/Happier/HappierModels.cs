@@ -502,6 +502,12 @@ public sealed class HappierMessageDto
     [JsonProperty("unavailableMedia", NullValueHandling = NullValueHandling.Ignore)]
     public List<HappierUnavailableMediaDto>? UnavailableMedia { get; init; }
 
+    [JsonProperty("streamState", NullValueHandling = NullValueHandling.Ignore)]
+    public string? StreamState { get; init; }
+
+    [JsonProperty("streamSegmentLocalId", NullValueHandling = NullValueHandling.Ignore)]
+    public string? StreamSegmentLocalId { get; init; }
+
     [JsonProperty("createdAt")]
     public long CreatedAt { get; init; }
 }

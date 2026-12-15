@@ -61,7 +61,42 @@ public static partial class HappierTranscriptExtractor
         var result = new List<HappierMessageDto>();
         var pendingToolCounts = new Dictionary<string, int>(StringComparer.Ordinal);
         var pendingToolOrder = new List<string>();
+        var streamSegmentIndexByLocalId = new Dictionary<string, int>(StringComparer.Ordinal);
+        var streamSegmentUpdatedAtByLocalId = new Dictionary<string, long>(StringComparer.Ordinal);
         RawTranscriptRow? lastToolRow = null;
+
+        void UpsertAgentMessage(HappierMessageDto message, long? streamUpdatedAtMs)
+        {
+            if (!string.IsNullOrWhiteSpace(message.StreamSegmentLocalId) &&
+                streamSegmentIndexByLocalId.TryGetValue(message.StreamSegmentLocalId, out var existingIdx))
+            {
+                if (streamUpdatedAtMs.HasValue &&
+                    streamSegmentUpdatedAtByLocalId.TryGetValue(message.StreamSegmentLocalId, out var prevUpdatedAt) &&
+                    streamUpdatedAtMs.Value < prevUpdatedAt)
+                {
+                    return;
+                }
+
+                result[existingIdx] = message;
+                if (streamUpdatedAtMs.HasValue)
+                {
+                    streamSegmentUpdatedAtByLocalId[message.StreamSegmentLocalId] = streamUpdatedAtMs.Value;
+                }
+
+                return;
+            }
+
+            if (!string.IsNullOrWhiteSpace(message.StreamSegmentLocalId))
+            {
+                streamSegmentIndexByLocalId[message.StreamSegmentLocalId] = result.Count;
+                if (streamUpdatedAtMs.HasValue)
+                {
+                    streamSegmentUpdatedAtByLocalId[message.StreamSegmentLocalId] = streamUpdatedAtMs.Value;
+                }
+            }
+
+            result.Add(message);
+        }
 
         void FlushPendingTools()
         {
@@ -159,6 +194,7 @@ public static partial class HappierTranscriptExtractor
                 msgObj,
                 customWorkspaceRelativeDir);
             var hasAgentMedia = agentMedia.Count > 0 || unavailableMedia.Count > 0;
+            var (streamState, streamSegmentLocalId, streamUpdatedAtMs) = ExtractAssistantStreamSegmentMeta(msgObj);
 
             foreach (var tool in toolNames)
             {
@@ -171,39 +207,47 @@ public static partial class HappierTranscriptExtractor
                 var (cleanText, options) = ExtractTrailingOptions(agentText);
                 if (!string.IsNullOrWhiteSpace(cleanText) || options.Count > 0 || hasAgentMedia)
                 {
-                    result.Add(new HappierMessageDto
+                    UpsertAgentMessage(
+                        new HappierMessageDto
+                        {
+                            Id = row.Id,
+                            Seq = row.Seq,
+                            LocalId = row.LocalId,
+                            Role = "agent",
+                            Kind = "message",
+                            Text = cleanText,
+                            Tools = [],
+                            Options = options,
+                            Attachments = agentMedia.Count > 0 ? agentMedia : null,
+                            UnavailableMedia = unavailableMedia.Count > 0 ? unavailableMedia : null,
+                            StreamState = streamState,
+                            StreamSegmentLocalId = streamSegmentLocalId,
+                            CreatedAt = row.CreatedAt
+                        },
+                        streamUpdatedAtMs);
+                }
+            }
+            else if (hasAgentMedia)
+            {
+                FlushPendingTools();
+                UpsertAgentMessage(
+                    new HappierMessageDto
                     {
                         Id = row.Id,
                         Seq = row.Seq,
                         LocalId = row.LocalId,
                         Role = "agent",
                         Kind = "message",
-                        Text = cleanText,
+                        Text = string.Empty,
                         Tools = [],
-                        Options = options,
+                        Options = [],
                         Attachments = agentMedia.Count > 0 ? agentMedia : null,
                         UnavailableMedia = unavailableMedia.Count > 0 ? unavailableMedia : null,
+                        StreamState = streamState,
+                        StreamSegmentLocalId = streamSegmentLocalId,
                         CreatedAt = row.CreatedAt
-                    });
-                }
-            }
-            else if (hasAgentMedia)
-            {
-                FlushPendingTools();
-                result.Add(new HappierMessageDto
-                {
-                    Id = row.Id,
-                    Seq = row.Seq,
-                    LocalId = row.LocalId,
-                    Role = "agent",
-                    Kind = "message",
-                    Text = string.Empty,
-                    Tools = [],
-                    Options = [],
-                    Attachments = agentMedia.Count > 0 ? agentMedia : null,
-                    UnavailableMedia = unavailableMedia.Count > 0 ? unavailableMedia : null,
-                    CreatedAt = row.CreatedAt
-                });
+                    },
+                    streamUpdatedAtMs);
             }
             else if (!string.IsNullOrWhiteSpace(eventText))
             {
@@ -225,6 +269,38 @@ public static partial class HappierTranscriptExtractor
 
         FlushPendingTools();
         return result;
+    }
+
+    internal static (string? StreamState, string? SegmentLocalId, long? UpdatedAtMs) ExtractAssistantStreamSegmentMeta(JObject msgObj)
+    {
+        if (msgObj["meta"]?["happierStreamSegmentV1"] is not JObject segment)
+        {
+            return (null, null, null);
+        }
+
+        if (segment["v"]?.Value<int?>() != 1)
+        {
+            return (null, null, null);
+        }
+
+        var kind = segment["segmentKind"]?.Value<string>()?.Trim();
+        if (!string.Equals(kind, "assistant", StringComparison.Ordinal))
+        {
+            return (null, null, null);
+        }
+
+        var rawState = segment["segmentState"]?.Value<string>()?.Trim();
+        var streamState = string.Equals(rawState, "streaming", StringComparison.Ordinal)
+            ? "streaming"
+            : null;
+        var segmentLocalId = segment["segmentLocalId"]?.Value<string>()?.Trim();
+        if (string.IsNullOrWhiteSpace(segmentLocalId))
+        {
+            segmentLocalId = null;
+        }
+
+        var updatedAtMs = segment["updatedAtMs"]?.Value<long?>();
+        return (streamState, segmentLocalId, updatedAtMs);
     }
 
     internal static JToken? DecryptTranscriptContent(JObject? contentWrapper, HappierEncryptionContext encCtx)

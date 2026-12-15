@@ -270,6 +270,8 @@ export const state = {
     latestSeq: 0,
     oldestSeq: null,
     hasOlder: false,
+    pendingTailRefresh: false,
+    staleStreamingPolls: 0,
     messageLimit: 12,
     pollTimer: null,
     listTimer: null,

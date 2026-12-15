@@ -383,6 +383,7 @@ public class HappierService(
         int limit = 12,
         int? afterSeq = null,
         int? beforeSeq = null,
+        int? refreshFromSeq = null,
         CancellationToken ct = default)
     {
         var cfg = await configResolver.RequireConfiguredAsync();
@@ -428,8 +429,13 @@ public class HappierService(
             pendingMessagesTask = FetchPendingMessagesBestEffortAsync(cfg, cleanSessionId, encCtx, ct);
         }
 
-        // Fast-path delta poll: when upstream session seq hasn't advanced, zero message fetches needed!
-        if (afterSeq.HasValue && rawSession.Seq <= afterSeq.Value)
+        var shouldTailRefresh = afterSeq.HasValue &&
+                                refreshFromSeq.HasValue &&
+                                refreshFromSeq.Value > 0 &&
+                                rawSession.Seq > 0;
+
+        // Fast-path delta poll: when upstream session seq hasn't advanced and no in-place tail refresh is requested, zero message fetches needed!
+        if (afterSeq.HasValue && !shouldTailRefresh && rawSession.Seq <= afterSeq.Value)
         {
             var pendingMessages = pendingMessagesTask is not null
                 ? await pendingMessagesTask
@@ -450,6 +456,13 @@ public class HappierService(
         {
             var rawDeltaRows = new List<RawTranscriptRow>();
             var cursor = Math.Max(0, afterSeq.Value);
+            if (shouldTailRefresh)
+            {
+                var maxKnownSeq = Math.Max(afterSeq.Value, rawSession.Seq);
+                var minAllowedRefreshSeq = Math.Max(1, maxKnownSeq - 30);
+                var clampedRefreshSeq = Math.Clamp(refreshFromSeq!.Value, minAllowedRefreshSeq, maxKnownSeq);
+                cursor = Math.Max(0, Math.Min(cursor, clampedRefreshSeq - 1));
+            }
             for (var pageIdx = 0; pageIdx < 3; pageIdx++)
             {
                 var pageUrl = $"{cfg.ServerUrl}/v1/sessions/{Uri.EscapeDataString(cleanSessionId)}/messages?afterSeq={cursor}&limit=100";
