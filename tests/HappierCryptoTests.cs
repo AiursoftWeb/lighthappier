@@ -156,6 +156,17 @@ public class HappierCryptoTests
             ".happier/uploads/messages/loc-1/a1b2c3d4-shot.png",
             HappierAttachmentService.NormalizeSessionAttachmentUploadPath("  .happier\\uploads\\messages\\loc-1\\a1b2c3d4-shot.png  "));
         Assert.AreEqual(
+            ".happier/uploads/generated/turn-1/diagram.png",
+            HappierAttachmentService.NormalizeSessionAttachmentUploadPath(".happier/uploads/generated/turn-1/diagram.png"));
+        Assert.AreEqual(
+            ".happier/uploads/artifacts/tool-9/report.pdf",
+            HappierAttachmentService.NormalizeSessionAttachmentUploadPath(".happier/uploads/artifacts/tool-9/report.pdf"));
+        Assert.AreEqual(
+            "custom/media/messages/loc-2/shot.png",
+            HappierAttachmentService.NormalizeSessionAttachmentUploadPath("custom/media/messages/loc-2/shot.png", "custom/media"));
+        Assert.IsNull(
+            HappierAttachmentService.NormalizeSessionAttachmentUploadPath("custom/media/messages/loc-2/shot.png"));
+        Assert.AreEqual(
             "/tmp/happier/uploads/999/messages/loc-1/shot.webp",
             HappierAttachmentService.NormalizeSessionAttachmentUploadPath("/tmp/happier/uploads/999/messages/loc-1/shot.webp"));
 
@@ -215,6 +226,16 @@ public class HappierCryptoTests
         var meta = new JObject();
         HappierAttachmentService.PopulateAttachmentMetadata(meta, validated);
 
+        // Verify canonical happierStructuredInputV1.attachments (localImage) without legacy imageInputs duplication
+        var structured = meta["happierStructuredInputV1"] as JObject;
+        Assert.IsNotNull(structured);
+        Assert.IsNull(structured["imageInputs"], "Legacy imageInputs must not be emitted alongside attachments.");
+        Assert.AreEqual("localImage", structured["attachments"]?[0]?["type"]?.Value<string>());
+        Assert.AreEqual("image", structured["attachments"]?[0]?["kind"]?.Value<string>());
+        Assert.AreEqual(
+            "sessionAttachmentUpload",
+            structured["attachments"]?[0]?["provenance"]?["kind"]?.Value<string>());
+
         var record = new JObject
         {
             ["role"] = "user",
@@ -241,6 +262,72 @@ public class HappierCryptoTests
         var (emptyCleanText, imageOnlyExtracted) = HappierAttachmentService.ExtractUserMessageAndAttachments(imageOnlyRecord);
         Assert.AreEqual(string.Empty, emptyCleanText);
         Assert.HasCount(1, imageOnlyExtracted);
+
+        // Verify session_media.v1 extraction across meta.happier and meta.happierMedia + unavailable media + safe download MIME
+        var mediaRecord = new JObject
+        {
+            ["role"] = "agent",
+            ["meta"] = new JObject
+            {
+                ["happierMedia"] = new JObject
+                {
+                    ["kind"] = "session_media.v1",
+                    ["payload"] = new JObject
+                    {
+                        ["media"] = new JArray(
+                            new JObject
+                            {
+                                ["id"] = "m1",
+                                ["role"] = "output",
+                                ["category"] = "generated",
+                                ["mediaKind"] = "image",
+                                ["mimeType"] = "image/png",
+                                ["name"] = "arch.png",
+                                ["path"] = ".happier/uploads/generated/m1/arch.png",
+                                ["sizeBytes"] = 4096,
+                                ["width"] = 1024,
+                                ["height"] = 768,
+                                ["description"] = "System architecture diagram"
+                            },
+                            new JObject
+                            {
+                                ["id"] = "m2",
+                                ["role"] = "output",
+                                ["category"] = "tool-artifact",
+                                ["mediaKind"] = "image",
+                                ["mimeType"] = "image/svg+xml",
+                                ["name"] = "vector.svg",
+                                ["path"] = ".happier/uploads/artifacts/m2/vector.svg",
+                                ["sizeBytes"] = 512
+                            }),
+                        ["unavailable"] = new JArray(
+                            new JObject
+                            {
+                                ["id"] = "u1",
+                                ["role"] = "output",
+                                ["category"] = "generated",
+                                ["mediaKind"] = "image",
+                                ["code"] = "payload_too_large"
+                            })
+                    }
+                }
+            }
+        };
+        var (extractedMedia, extractedUnavailable) = HappierAttachmentService.ExtractSessionMediaAttachments(mediaRecord);
+        Assert.HasCount(2, extractedMedia);
+        Assert.IsTrue(extractedMedia[0].IsImage);
+        Assert.AreEqual("generated", extractedMedia[0].Category);
+        Assert.AreEqual(1024, extractedMedia[0].Width);
+        Assert.AreEqual(768, extractedMedia[0].Height);
+        Assert.AreEqual("System architecture diagram", extractedMedia[0].Description);
+        Assert.IsFalse(extractedMedia[1].IsImage, "SVG must be treated as non-previewable downloadable file for safety.");
+        Assert.HasCount(1, extractedUnavailable);
+        Assert.AreEqual("payload_too_large", extractedUnavailable[0].Code);
+
+        Assert.AreEqual("application/pdf", HappierAttachmentService.ResolveSafeDownloadMimeType("summary.pdf"));
+        Assert.AreEqual("application/octet-stream", HappierAttachmentService.ResolveSafeDownloadMimeType("xss.html"));
+        Assert.AreEqual("application/octet-stream", HappierAttachmentService.ResolveSafeDownloadMimeType("vector.svg"));
+        Assert.AreEqual("report_2026.pdf", HappierAttachmentService.SanitizeDownloadFileName("report (2026).pdf"));
     }
 
     [TestMethod]

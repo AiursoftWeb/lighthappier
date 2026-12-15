@@ -1,4 +1,4 @@
-import { appEl, els, hooks, L, state, syncCadence, syncState } from "./context.mjs";
+import { appEl, els, hooks, L, MAX_ATTACHMENT_BYTES, state, syncCadence, syncState } from "./context.mjs";
 import {
     apiFetch,
     escapeHtml,
@@ -77,8 +77,10 @@ export function renderMessages(forceScrollBottom = false) {
 
         const textVal = String(m.text || "");
         const hasAttachments = Array.isArray(m.attachments) && m.attachments.length > 0;
+        const hasUnavailableMedia = Array.isArray(m.unavailableMedia) && m.unavailableMedia.length > 0;
+        const hasMedia = hasAttachments || hasUnavailableMedia;
 
-        if (!isUser || textVal.trim().length > 0 || !hasAttachments) {
+        if (textVal.trim().length > 0 || !hasMedia) {
             const bubble = document.createElement("div");
             bubble.className = "msg-bubble";
             if (isUser) {
@@ -91,8 +93,8 @@ export function renderMessages(forceScrollBottom = false) {
             row.appendChild(bubble);
         }
 
-        if (hasAttachments) {
-            row.appendChild(buildMessageAttachmentsNode(m.attachments));
+        if (hasMedia) {
+            row.appendChild(buildMessageAttachmentsNode(m.attachments || [], m.unavailableMedia || []));
         }
 
         if (!isUser && Array.isArray(m.options) && m.options.length > 0) {
@@ -251,6 +253,11 @@ export async function loadSessions(silent = false) {
             }
             if (res.defaultBusySendBehavior) {
                 state.defaultBusySendBehavior = res.defaultBusySendBehavior;
+            }
+            if (typeof res.attachmentMaxFileBytes === "number" && res.attachmentMaxFileBytes > 0) {
+                state.maxAttachmentBytes = res.attachmentMaxFileBytes;
+            } else {
+                state.maxAttachmentBytes = MAX_ATTACHMENT_BYTES;
             }
             state.sessions = (res.sessions || []).map(raw => {
                 const normalized = normalizeSession(raw);

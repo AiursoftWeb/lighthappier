@@ -835,6 +835,22 @@
     flex-shrink: 0;
 }
 
+.msg-attachment-icon.is-file {
+    background: var(--bg-elevated);
+    color: var(--fg-secondary);
+}
+
+.msg-attachment-pill.is-unavailable {
+    cursor: default;
+    border-style: dashed;
+    opacity: 0.78;
+}
+
+.msg-attachment-icon.is-unavailable {
+    background: var(--bg-elevated);
+    color: var(--fg-muted);
+}
+
 .msg-attachment-thumb {
     width: 42px;
     height: 42px;

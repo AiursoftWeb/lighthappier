@@ -27,7 +27,11 @@ public class HappierLifecycleService(
         HappierSendMessageRequest input,
         CancellationToken ct)
     {
-        var validatedAttachments = HappierAttachmentService.ValidateUploadedAttachmentsForSend(input.Attachments);
+        var accountPrefs = pinSettingsService.GetCachedSessionListPreferences();
+        var validatedAttachments = HappierAttachmentService.ValidateUploadedAttachmentsForSend(
+            input.Attachments,
+            accountPrefs.AttachmentMaxFileBytes,
+            accountPrefs.AttachmentWorkspaceRelativeDir);
         var cleanText = (input.Text ?? string.Empty).Trim();
         if (string.IsNullOrWhiteSpace(cleanText) && validatedAttachments.Count == 0)
         {
@@ -48,7 +52,6 @@ public class HappierLifecycleService(
             steerCapabilities = agentSnapshot.SteerCapabilities;
         }
 
-        var accountPrefs = pinSettingsService.GetCachedSessionListPreferences();
         var (requestedActionKind, deliveryIntent) = ResolveSendActionAndIntent(
             rawSession,
             input.SendMode,
@@ -227,7 +230,8 @@ public class HappierLifecycleService(
         CancellationToken ct)
     {
         var rawRows = await relayHttp.FetchPendingMessagesAsync(cfg, cleanSessionId, ct);
-        return DecryptPendingRows(rawRows, encCtx);
+        var customDir = pinSettingsService.GetCachedSessionListPreferences().AttachmentWorkspaceRelativeDir;
+        return DecryptPendingRows(rawRows, encCtx, customDir);
     }
 
     internal async Task<HappierPendingMessagesResponse> ListPendingMessagesAsync(
@@ -266,7 +270,8 @@ public class HappierLifecycleService(
         if (HappierTranscriptExtractor.DecryptTranscriptContent(existingRow.Content, encCtx) is JObject existingObj)
         {
             record = (JObject)existingObj.DeepClone();
-            var (_, existingAttachments) = HappierAttachmentService.ExtractUserMessageAndAttachments(existingObj);
+            var customDir = pinSettingsService.GetCachedSessionListPreferences().AttachmentWorkspaceRelativeDir;
+            var (_, existingAttachments) = HappierAttachmentService.ExtractUserMessageAndAttachments(existingObj, customDir);
             var composedText = trimmed;
             if (existingAttachments.Count > 0)
             {
@@ -767,7 +772,8 @@ public class HappierLifecycleService(
 
     private static List<HappierPendingMessageDto> DecryptPendingRows(
         IReadOnlyList<RawPendingMessageRow> rawRows,
-        HappierEncryptionContext encCtx)
+        HappierEncryptionContext encCtx,
+        string? customWorkspaceRelativeDir)
     {
         var items = new List<HappierPendingMessageDto>(rawRows.Count);
         foreach (var row in rawRows.OrderBy(r => r.Position).ThenBy(r => r.CreatedAt))
@@ -790,7 +796,9 @@ public class HappierLifecycleService(
 
             if (decrypted is not null)
             {
-                var (cleanText, parsedAttachments) = HappierAttachmentService.ExtractUserMessageAndAttachments(decrypted);
+                var (cleanText, parsedAttachments) = HappierAttachmentService.ExtractUserMessageAndAttachments(
+                    decrypted,
+                    customWorkspaceRelativeDir);
                 text = cleanText;
                 if (parsedAttachments.Count > 0)
                 {

@@ -165,12 +165,19 @@ public class AttachmentApiControllerTests : TestBase
 
             var structuredMeta = pendingRecord["meta"]?["happierStructuredInputV1"] as JObject;
             Assert.AreEqual(1, structuredMeta?["v"]?.Value<int>());
+            Assert.IsNull(structuredMeta?["imageInputs"], "Canonical payload should use attachments rather than duplicating imageInputs.");
+            Assert.AreEqual(
+                "localImage",
+                structuredMeta?["attachments"]?[0]?["type"]?.Value<string>());
+            Assert.AreEqual(
+                "image",
+                structuredMeta?["attachments"]?[0]?["kind"]?.Value<string>());
             Assert.AreEqual(
                 "sessionAttachmentUpload",
-                structuredMeta?["imageInputs"]?[0]?["provenance"]?["kind"]?.Value<string>());
+                structuredMeta?["attachments"]?[0]?["provenance"]?["kind"]?.Value<string>());
             Assert.AreEqual(
                 upDto.Attachment.Path,
-                structuredMeta?["imageInputs"]?[0]?["localPath"]?.Value<string>());
+                structuredMeta?["attachments"]?[0]?["localPath"]?.Value<string>());
 
             // 3. Also send an image-only message (empty text)
             var imgOnlyPayload = new HappierSendMessageRequest
@@ -305,5 +312,177 @@ public class AttachmentApiControllerTests : TestBase
             Assert.AreEqual("invalid_attachment_path", err.Code);
         }
         Assert.AreEqual(0, _fakeRelay!.BulkDownloadHitCount);
+    }
+
+    [TestMethod]
+    public async Task HonorsSyncedAccountUploadSettingsForInitParametersCustomDirectoryAndSizeLimit()
+    {
+        _fakeRelay!.SetAccountSettings(new JObject
+        {
+            ["attachmentsUploadsUploadLocation"] = "workspace",
+            ["attachmentsUploadsWorkspaceRelativeDir"] = "custom/uploads",
+            ["attachmentsUploadsVcsIgnoreStrategy"] = "gitignore",
+            ["attachmentsUploadsVcsIgnoreWritesEnabled"] = false,
+            ["attachmentsUploadsMaxFileBytes"] = 2048
+        });
+
+        await LoginAsAdmin();
+        var csrf = await GetAntiCsrfToken("/");
+
+        // 1. /api/happier/sessions surfaces the non-default synced attachmentMaxFileBytes to frontend
+        using (var listResp = await Http.GetAsync("/api/happier/sessions?limit=20"))
+        {
+            listResp.EnsureSuccessStatusCode();
+            var listDto = JsonConvert.DeserializeObject<HappierSessionListResponse>(
+                await listResp.Content.ReadAsStringAsync())!;
+            Assert.AreEqual(2048, listDto.AttachmentMaxFileBytes);
+        }
+
+        // 2. Upload exceeding synced 2048-byte limit is rejected with 413 attachment_too_large before RPC
+        var oversizedPng = CreateMultiChunkPngBytes();
+        using (var bigForm = new MultipartFormDataContent())
+        {
+            bigForm.Add(new ByteArrayContent(oversizedPng), "file", "too-big.png");
+            using var bigReq = new HttpRequestMessage(HttpMethod.Post, "/api/happier/sessions/sess-active/attachments");
+            bigReq.Content = bigForm;
+            bigReq.Headers.Add("RequestVerificationToken", csrf);
+            using var bigResp = await Http.SendAsync(bigReq);
+            Assert.AreEqual(HttpStatusCode.RequestEntityTooLarge, bigResp.StatusCode);
+            var err = JsonConvert.DeserializeObject<HappierErrorResponse>(await bigResp.Content.ReadAsStringAsync())!;
+            Assert.AreEqual("attachment_too_large", err.Code);
+        }
+
+        // 3. Upload within limit forwards all synced account settings in session_attachment_upload_v1
+        var smallWebp = CreateMinimalWebpBytes();
+        using (var okForm = new MultipartFormDataContent())
+        {
+            okForm.Add(new ByteArrayContent(smallWebp), "file", "tiny.webp");
+            okForm.Add(new StringContent("loc-cfg-1"), "messageLocalId");
+            using var okReq = new HttpRequestMessage(HttpMethod.Post, "/api/happier/sessions/sess-active/attachments");
+            okReq.Content = okForm;
+            okReq.Headers.Add("RequestVerificationToken", csrf);
+            using var okResp = await Http.SendAsync(okReq);
+            okResp.EnsureSuccessStatusCode();
+            var upDto = JsonConvert.DeserializeObject<HappierUploadAttachmentResponse>(
+                await okResp.Content.ReadAsStringAsync())!;
+            Assert.StartsWith("custom/uploads/messages/loc-cfg-1/", upDto.Attachment.Path);
+
+            var initCall = _fakeRelay.RpcCalls.Last(c => c.Method == "sess-active:daemon.bulkTransfer.upload.init");
+            Assert.AreEqual("workspace", initCall.DecryptedParams?["uploadLocation"]?.Value<string>());
+            Assert.AreEqual("custom/uploads", initCall.DecryptedParams?["workspaceRelativeDir"]?.Value<string>());
+            Assert.AreEqual("gitignore", initCall.DecryptedParams?["vcsIgnoreStrategy"]?.Value<string>());
+            Assert.AreEqual(false, initCall.DecryptedParams?["vcsIgnoreWritesEnabled"]?.Value<bool>());
+
+            // 4. Download from custom configured workspaceRelativeDir succeeds
+            using var dlResp = await Http.GetAsync(
+                $"/api/happier/sessions/sess-active/attachments?path={Uri.EscapeDataString(upDto.Attachment.Path)}");
+            dlResp.EnsureSuccessStatusCode();
+            CollectionAssert.AreEqual(smallWebp, await dlResp.Content.ReadAsByteArrayAsync());
+        }
+    }
+
+    [TestMethod]
+    public async Task ExtractsAgentSessionMediaV1AndLazilyDownloadsGeneratedImagesAndNonImageArtifacts()
+    {
+        var generatedPng = CreateMultiChunkPngBytes(1400);
+        var generatedPath = _fakeRelay!.SeedAgentSessionMediaMessage(
+            sessionId: "sess-active",
+            agentText: "Here is the generated architecture diagram.",
+            fileName: "architecture.png",
+            mimeType: "image/png",
+            fileBytes: generatedPng,
+            category: "generated",
+            metaKey: "happier",
+            width: 1280,
+            height: 720,
+            description: "High-level LightHappier architecture");
+
+        var pdfBytes = Encoding.UTF8.GetBytes("%PDF-1.4\n%fake-report-payload\n");
+        var artifactPath = _fakeRelay.SeedAgentSessionMediaMessage(
+            sessionId: "sess-active",
+            agentText: null,
+            fileName: "audit-report.pdf",
+            mimeType: "application/pdf",
+            fileBytes: pdfBytes,
+            category: "tool-artifact",
+            metaKey: "happierMedia",
+            unavailableCode: "payload_too_large");
+
+        var userTextBytes = Encoding.UTF8.GetBytes("{\"ok\":true,\"stage\":3}\n");
+        var userJsonPath = _fakeRelay.SeedHistoricalFileAttachmentMessage(
+            sessionId: "sess-active",
+            userText: "Please review this config JSON.",
+            fileName: "config.json",
+            mimeType: "application/json",
+            fileBytes: userTextBytes);
+
+        await LoginAsAdmin();
+
+        // 1. Transcript poll surfaces agent generated image, media-only tool artifact + unavailable item, and user non-image attachment with 0 bulk downloads
+        Assert.AreEqual(0, _fakeRelay.BulkDownloadHitCount);
+        using var msgResp = await Http.GetAsync("/api/happier/sessions/sess-active/messages?limit=12");
+        msgResp.EnsureSuccessStatusCode();
+        Assert.AreEqual(0, _fakeRelay.BulkDownloadHitCount, "Transcript polling must never auto-download session media bytes.");
+
+        var msgDto = JsonConvert.DeserializeObject<HappierMessagesResponse>(
+            await msgResp.Content.ReadAsStringAsync())!;
+
+        var genMsg = msgDto.Messages.First(m => m.Role == "agent" && m.Text.Contains("architecture diagram", StringComparison.Ordinal));
+        Assert.IsNotNull(genMsg.Attachments);
+        Assert.HasCount(1, genMsg.Attachments);
+        Assert.AreEqual(generatedPath, genMsg.Attachments[0].Path);
+        Assert.IsTrue(genMsg.Attachments[0].IsImage);
+        Assert.AreEqual("generated", genMsg.Attachments[0].Category);
+        Assert.AreEqual(1280, genMsg.Attachments[0].Width);
+        Assert.AreEqual(720, genMsg.Attachments[0].Height);
+        Assert.AreEqual("High-level LightHappier architecture", genMsg.Attachments[0].Description);
+
+        var artifactMsg = msgDto.Messages.First(m =>
+            m.Role == "agent" &&
+            string.IsNullOrEmpty(m.Text) &&
+            m.Attachments is { Count: 1 } &&
+            m.Attachments[0].Path == artifactPath);
+        Assert.IsFalse(artifactMsg.Attachments![0].IsImage);
+        Assert.AreEqual("tool-artifact", artifactMsg.Attachments[0].Category);
+        Assert.IsNotNull(artifactMsg.UnavailableMedia);
+        Assert.HasCount(1, artifactMsg.UnavailableMedia);
+        Assert.AreEqual("payload_too_large", artifactMsg.UnavailableMedia[0].Code);
+
+        var userJsonMsg = msgDto.Messages.First(m => m.Role == "user" && m.Text.Contains("config JSON", StringComparison.Ordinal));
+        Assert.IsNotNull(userJsonMsg.Attachments);
+        Assert.AreEqual(userJsonPath, userJsonMsg.Attachments[0].Path);
+        Assert.IsFalse(userJsonMsg.Attachments[0].IsImage);
+
+        // 2. Lazy download of generated image succeeds with image/png & immutable cache headers
+        using (var dlGen = await Http.GetAsync(
+                   $"/api/happier/sessions/sess-active/attachments?path={Uri.EscapeDataString(generatedPath)}"))
+        {
+            dlGen.EnsureSuccessStatusCode();
+            Assert.AreEqual("image/png", dlGen.Content.Headers.ContentType?.MediaType);
+            Assert.AreEqual("attachment", dlGen.Content.Headers.ContentDisposition?.DispositionType);
+            CollectionAssert.AreEqual(generatedPng, await dlGen.Content.ReadAsByteArrayAsync());
+        }
+
+        // 3. Lazy download of non-image PDF artifact succeeds with application/pdf + nosniff + attachment disposition
+        using (var dlPdf = await Http.GetAsync(
+                   $"/api/happier/sessions/sess-active/attachments?path={Uri.EscapeDataString(artifactPath)}"))
+        {
+            dlPdf.EnsureSuccessStatusCode();
+            Assert.AreEqual("application/pdf", dlPdf.Content.Headers.ContentType?.MediaType);
+            Assert.AreEqual("attachment", dlPdf.Content.Headers.ContentDisposition?.DispositionType);
+            Assert.AreEqual("nosniff", dlPdf.Headers.GetValues(HeaderNames.XContentTypeOptions).FirstOrDefault());
+            CollectionAssert.AreEqual(pdfBytes, await dlPdf.Content.ReadAsByteArrayAsync());
+        }
+
+        // 4. Lazy download of non-image JSON user attachment succeeds with application/json
+        using (var dlJson = await Http.GetAsync(
+                   $"/api/happier/sessions/sess-active/attachments?path={Uri.EscapeDataString(userJsonPath)}"))
+        {
+            dlJson.EnsureSuccessStatusCode();
+            Assert.AreEqual("application/json", dlJson.Content.Headers.ContentType?.MediaType);
+            CollectionAssert.AreEqual(userTextBytes, await dlJson.Content.ReadAsByteArrayAsync());
+        }
+
+        Assert.AreEqual(3, _fakeRelay.BulkDownloadHitCount);
     }
 }

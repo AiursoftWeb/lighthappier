@@ -12,7 +12,12 @@ public sealed record HappierSessionListPreferences(
     string WorkingIndicatorStyle,
     string MessageSendMode = "agent_queue",
     string BusySteerSendPolicy = "steer_immediately",
-    string DefaultBusySendBehavior = "add_to_turn")
+    string DefaultBusySendBehavior = "add_to_turn",
+    string AttachmentUploadLocation = "workspace",
+    string AttachmentWorkspaceRelativeDir = ".happier/uploads",
+    string AttachmentVcsIgnoreStrategy = "git_info_exclude",
+    bool AttachmentVcsIgnoreWritesEnabled = true,
+    long AttachmentMaxFileBytes = HappierAttachmentService.DefaultMaxAttachmentSizeBytes)
 {
     public static readonly HappierSessionListPreferences Default = new("custom", "spinner");
 }
@@ -67,6 +72,57 @@ public class HappierPinSettingsService(
         }
 
         return "add_to_turn";
+    }
+
+    public static string NormalizeAttachmentUploadLocation(string? raw) =>
+        string.Equals(raw?.Trim(), "os_temp", StringComparison.Ordinal)
+            ? "os_temp"
+            : "workspace";
+
+    public static string NormalizeAttachmentWorkspaceRelativeDir(string? raw)
+    {
+        if (string.IsNullOrWhiteSpace(raw))
+        {
+            return ".happier/uploads";
+        }
+
+        var trimmed = raw.Trim();
+        if (trimmed.Length > 128 || trimmed.Contains('\0') || trimmed.Contains(':'))
+        {
+            return ".happier/uploads";
+        }
+
+        var normalized = trimmed.Replace('\\', '/').TrimEnd('/');
+        if (string.IsNullOrWhiteSpace(normalized) || normalized.StartsWith('/'))
+        {
+            return ".happier/uploads";
+        }
+
+        var segments = normalized.Split('/');
+        if (segments.Length == 0 || segments.Any(s => string.IsNullOrWhiteSpace(s) || s is "." or ".."))
+        {
+            return ".happier/uploads";
+        }
+
+        return string.Join('/', segments);
+    }
+
+    public static string NormalizeAttachmentVcsIgnoreStrategy(string? raw) =>
+        raw?.Trim() switch
+        {
+            "gitignore" => "gitignore",
+            "none" => "none",
+            _ => "git_info_exclude"
+        };
+
+    public static long NormalizeAttachmentMaxFileBytes(long? raw)
+    {
+        if (raw is null or <= 0)
+        {
+            return HappierAttachmentService.DefaultMaxAttachmentSizeBytes;
+        }
+
+        return Math.Clamp(raw.Value, 1024L, HappierAttachmentService.MaxAllowedAttachmentSizeBytes);
     }
 
     internal async Task<HappierSetPinResponse> SetSessionPinAsync(
@@ -149,12 +205,26 @@ public class HappierPinSettingsService(
                     ?? settingsObj["messageSendMode"]?.Value<string>());
                 var steerPolicy = NormalizeBusySteerSendPolicy(
                     settingsObj["sessionBusySteerSendPolicy"]?.Value<string>());
+                var uploadLocation = NormalizeAttachmentUploadLocation(
+                    settingsObj["attachmentsUploadsUploadLocation"]?.Value<string>());
+                var workspaceRelativeDir = NormalizeAttachmentWorkspaceRelativeDir(
+                    settingsObj["attachmentsUploadsWorkspaceRelativeDir"]?.Value<string>());
+                var vcsIgnoreStrategy = NormalizeAttachmentVcsIgnoreStrategy(
+                    settingsObj["attachmentsUploadsVcsIgnoreStrategy"]?.Value<string>());
+                var vcsIgnoreWritesEnabled = settingsObj["attachmentsUploadsVcsIgnoreWritesEnabled"]?.Value<bool?>() ?? true;
+                var maxFileBytes = NormalizeAttachmentMaxFileBytes(
+                    settingsObj["attachmentsUploadsMaxFileBytes"]?.Value<long?>());
                 prefs = new HappierSessionListPreferences(
                     OrderingMode: NormalizeOrderingMode(settingsObj["sessionListOrderingModeV1"]?.Value<string>()),
                     WorkingIndicatorStyle: NormalizeWorkingIndicatorStyle(settingsObj["sessionListNarrowWorkingIndicatorStyle"]?.Value<string>()),
                     MessageSendMode: sendMode,
                     BusySteerSendPolicy: steerPolicy,
-                    DefaultBusySendBehavior: ResolveDefaultBusySendBehavior(sendMode, steerPolicy));
+                    DefaultBusySendBehavior: ResolveDefaultBusySendBehavior(sendMode, steerPolicy),
+                    AttachmentUploadLocation: uploadLocation,
+                    AttachmentWorkspaceRelativeDir: workspaceRelativeDir,
+                    AttachmentVcsIgnoreStrategy: vcsIgnoreStrategy,
+                    AttachmentVcsIgnoreWritesEnabled: vcsIgnoreWritesEnabled,
+                    AttachmentMaxFileBytes: maxFileBytes);
             }
 
             if (contentType != "plain")

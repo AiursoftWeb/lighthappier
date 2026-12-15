@@ -1,13 +1,15 @@
 import {
     csrfToken,
     els,
+    FILE_ICON_SVG,
     hooks,
     IMAGE_ICON_SVG,
     L,
     MAX_ATTACHMENT_BYTES,
     MAX_ATTACHMENTS_PER_MSG,
     state,
-    SUPPORTED_IMAGE_MIMES
+    SUPPORTED_IMAGE_MIMES,
+    UNAVAILABLE_MEDIA_ICON_SVG
 } from "./context.mjs";
 import {
     addTransferredByteCount,
@@ -73,10 +75,17 @@ export function openImagePreviewDialog(blobUrl, att) {
         els.previewDialogTitle.textContent = fileName;
     }
     if (els.previewDialogSize) {
-        els.previewDialogSize.textContent = att?.sizeBytes > 0 ? formatFileSize(att.sizeBytes) : "";
+        const metaParts = [];
+        if (att?.width > 0 && att?.height > 0) {
+            metaParts.push(`${att.width}\u00d7${att.height}`);
+        }
+        if (att?.sizeBytes > 0) {
+            metaParts.push(formatFileSize(att.sizeBytes));
+        }
+        els.previewDialogSize.textContent = metaParts.join(" \u00b7 ");
     }
     els.previewDialogImg.src = blobUrl;
-    els.previewDialogImg.alt = fileName;
+    els.previewDialogImg.alt = att?.description || fileName;
     if (els.previewDownloadLink) {
         els.previewDownloadLink.href = blobUrl;
         els.previewDownloadLink.download = fileName;
@@ -179,6 +188,7 @@ export function stageImageFiles(rawFiles, sourceKind = "picker") {
     let addedAny = false;
     showError("");
 
+    const effectiveMaxBytes = state.maxAttachmentBytes || MAX_ATTACHMENT_BYTES;
     for (const file of Array.from(rawFiles)) {
         if (!file) {
             continue;
@@ -188,8 +198,9 @@ export function stageImageFiles(rawFiles, sourceKind = "picker") {
             showError(L.unsupportedImage);
             continue;
         }
-        if (file.size <= 0 || file.size > MAX_ATTACHMENT_BYTES) {
-            showError(L.imageTooLarge);
+        if (file.size <= 0 || file.size > effectiveMaxBytes) {
+            const limitLabel = formatFileSize(effectiveMaxBytes);
+            showError(`${L.imageTooLarge} (${limitLabel}).`);
             continue;
         }
         if (staged.length >= MAX_ATTACHMENTS_PER_MSG) {
@@ -285,53 +296,142 @@ export async function fetchAttachmentBlobUrl(sessionId, att) {
     }
 }
 
-export function buildMessageAttachmentsNode(attachments) {
+export async function triggerAttachmentDownload(sessionId, att) {
+    const path = String(att?.path || "").trim();
+    if (!sessionId || !path) {
+        throw new Error("Missing attachment path.");
+    }
+    const url = `/api/happier/sessions/${encodeURIComponent(sessionId)}/attachments?path=${encodeURIComponent(path)}`;
+    const resp = await fetch(url, { credentials: "same-origin" });
+    if (!resp.ok) {
+        const rawErr = await resp.text();
+        addTransferredBytes(rawErr);
+        let parsedErr = null;
+        try {
+            parsedErr = JSON.parse(rawErr);
+        } catch {
+            parsedErr = null;
+        }
+        throw new Error(parsedErr?.error || `HTTP ${resp.status}`);
+    }
+
+    const blob = await resp.blob();
+    addTransferredByteCount(blob.size);
+    const objectUrl = URL.createObjectURL(blob);
+    try {
+        const link = document.createElement("a");
+        link.href = objectUrl;
+        link.download = att?.name || "attachment";
+        link.style.display = "none";
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+    } finally {
+        setTimeout(() => URL.revokeObjectURL(objectUrl), 1500);
+    }
+}
+
+function formatCategoryBadge(category) {
+    if (category === "generated") {
+        return L.mediaGeneratedBadge;
+    }
+    if (category === "tool-artifact") {
+        return L.mediaArtifactBadge;
+    }
+    return "";
+}
+
+export function buildMessageAttachmentsNode(attachments, unavailableMedia = []) {
     const wrap = document.createElement("div");
     wrap.className = "msg-attachments";
     const sid = state.activeSessionId;
 
-    for (const att of attachments) {
+    for (const att of attachments || []) {
+        const isImage = att.isImage !== false;
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "msg-attachment-pill";
+        btn.className = isImage ? "msg-attachment-pill" : "msg-attachment-pill is-file";
+        btn.dataset.attachmentKind = isImage ? "image" : "file";
         if (att.path) {
             btn.dataset.attachmentPath = att.path;
         }
+        if (att.category) {
+            btn.dataset.mediaCategory = att.category;
+        }
+        if (att.description) {
+            btn.title = att.description;
+        }
 
-        const cacheKey = sid && att.path ? `${sid}:${att.path}` : "";
-        const cachedUrl = att.localBlobUrl || (cacheKey ? state.localAttachmentBlobUrls.get(cacheKey) : null);
+        const cacheKey = isImage && sid && att.path ? `${sid}:${att.path}` : "";
+        const cachedUrl = isImage
+            ? (att.localBlobUrl || (cacheKey ? state.localAttachmentBlobUrls.get(cacheKey) : null))
+            : null;
         const sizeLabel = formatFileSize(att.sizeBytes);
+        const categoryBadge = formatCategoryBadge(att.category);
 
-        if (cachedUrl) {
+        if (isImage && cachedUrl) {
             const thumb = document.createElement("img");
             thumb.className = "msg-attachment-thumb";
             thumb.src = cachedUrl;
-            thumb.alt = att.name || "image";
+            thumb.alt = att.description || att.name || "image";
             btn.appendChild(thumb);
         } else {
             const iconSpan = document.createElement("span");
-            iconSpan.className = "msg-attachment-icon";
-            iconSpan.innerHTML = IMAGE_ICON_SVG;
+            iconSpan.className = isImage ? "msg-attachment-icon" : "msg-attachment-icon is-file";
+            iconSpan.innerHTML = isImage ? IMAGE_ICON_SVG : FILE_ICON_SVG;
             btn.appendChild(iconSpan);
         }
 
         const info = document.createElement("span");
         info.className = "msg-attachment-info";
         const subParts = [];
+        if (categoryBadge) {
+            subParts.push(categoryBadge);
+        }
+        if (isImage && att.width > 0 && att.height > 0) {
+            subParts.push(`${att.width}\u00d7${att.height}`);
+        }
         if (sizeLabel) {
             subParts.push(sizeLabel);
         }
-        if (!cachedUrl && att.path) {
+        if (isImage && !cachedUrl && att.path) {
             subParts.push(L.tapToPreview);
+        } else if (!isImage && att.path) {
+            subParts.push(L.tapToDownload);
         }
+
         info.innerHTML = `
-            <span class="msg-attachment-name">${escapeHtml(att.name || "image")}</span>
+            <span class="msg-attachment-name">${escapeHtml(att.name || (isImage ? "image" : "file"))}</span>
             ${subParts.length > 0 ? `<span class="msg-attachment-sub">${escapeHtml(subParts.join(" \u00b7 "))}</span>` : ""}
         `;
         btn.appendChild(info);
 
         btn.addEventListener("click", async () => {
             const currentSid = state.activeSessionId;
+            if (!isImage) {
+                if (!currentSid || !att.path) {
+                    return;
+                }
+                btn.disabled = true;
+                const subEl = info.querySelector(".msg-attachment-sub");
+                const prevSub = subEl?.textContent || "";
+                if (subEl) {
+                    subEl.textContent = L.downloadingFile;
+                }
+                try {
+                    showError("");
+                    await triggerAttachmentDownload(currentSid, att);
+                } catch (err) {
+                    showError(err.message);
+                } finally {
+                    btn.disabled = false;
+                    if (subEl) {
+                        subEl.textContent = prevSub;
+                    }
+                }
+                return;
+            }
+
             const liveUrl = att.localBlobUrl ||
                 (currentSid && att.path ? state.localAttachmentBlobUrls.get(`${currentSid}:${att.path}`) : null);
             if (liveUrl) {
@@ -366,6 +466,35 @@ export function buildMessageAttachmentsNode(attachments) {
         });
 
         wrap.appendChild(btn);
+    }
+
+    for (const item of unavailableMedia || []) {
+        const badge = document.createElement("div");
+        badge.className = "msg-attachment-pill is-unavailable";
+        badge.dataset.unavailableMediaId = item.id || "";
+        badge.dataset.unavailableCode = item.code || "";
+
+        const iconSpan = document.createElement("span");
+        iconSpan.className = "msg-attachment-icon is-unavailable";
+        iconSpan.innerHTML = UNAVAILABLE_MEDIA_ICON_SVG;
+        badge.appendChild(iconSpan);
+
+        const info = document.createElement("span");
+        info.className = "msg-attachment-info";
+        const subParts = [];
+        const categoryBadge = formatCategoryBadge(item.category);
+        if (categoryBadge) {
+            subParts.push(categoryBadge);
+        }
+        if (item.code) {
+            subParts.push(item.code);
+        }
+        info.innerHTML = `
+            <span class="msg-attachment-name">${escapeHtml(L.mediaUnavailable)}</span>
+            ${subParts.length > 0 ? `<span class="msg-attachment-sub">${escapeHtml(subParts.join(" \u00b7 "))}</span>` : ""}
+        `;
+        badge.appendChild(info);
+        wrap.appendChild(badge);
     }
 
     return wrap;
