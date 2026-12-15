@@ -72,11 +72,17 @@
   <data name="Save" xml:space="preserve">
     <value>Salva</value>
   </data>
+  <data name="Session Mode (Optional)" xml:space="preserve">
+    <value>Modalità sessione (Facoltativo)</value>
+  </data>
   <data name="Session Title" xml:space="preserve">
     <value>Titolo sessione</value>
   </data>
   <data name="Switch Runtime Model" xml:space="preserve">
     <value>Cambia modello runtime</value>
+  </data>
+  <data name="Thinking (Optional)" xml:space="preserve">
+    <value>Ragionamento (Facoltativo)</value>
   </data>
   <data name="Workspace Directory" xml:space="preserve">
     <value>Directory di lavoro</value>

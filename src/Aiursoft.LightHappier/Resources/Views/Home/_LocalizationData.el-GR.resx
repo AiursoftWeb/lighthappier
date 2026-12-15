@@ -42,8 +42,20 @@
   <data name="Archived" xml:space="preserve">
     <value>Αρχειοθετημένο</value>
   </data>
+  <data name="Artifact" xml:space="preserve">
+    <value>Προϊόν</value>
+  </data>
   <data name="Attach images (paste, drop, or pick)" xml:space="preserve">
     <value>Συνηψίστε εικόνες (επικόλληση, απόθεση ή επιλογή)</value>
+  </data>
+  <data name="Blocked" xml:space="preserve">
+    <value>Με μπλοκ</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Ακύρωση</value>
+  </data>
+  <data name="Controlled locally in terminal" xml:space="preserve">
+    <value>Ελεγχόμενο τοπικά στο τερματικό</value>
   </data>
   <data name="Copied" xml:space="preserve">
     <value>Αντιγράφηκε</value>
@@ -60,17 +72,32 @@
   <data name="Default" xml:space="preserve">
     <value>Προεπιλογή</value>
   </data>
+  <data name="Delivering" xml:space="preserve">
+    <value>Αποστολή</value>
+  </data>
   <data name="Deny" xml:space="preserve">
     <value>Απόρριψη</value>
   </data>
   <data name="Dismiss" xml:space="preserve">
     <value>Απόρριψη</value>
   </data>
+  <data name="Downloading..." xml:space="preserve">
+    <value>Λήψη...</value>
+  </data>
   <data name="Each image must be 10 MB or smaller." xml:space="preserve">
     <value>Κάθε εικόνα πρέπει να είναι 10 MB ή μικρότερη.</value>
   </data>
+  <data name="Edit" xml:space="preserve">
+    <value>Επεξεργασία</value>
+  </data>
+  <data name="Encrypted message (unable to preview)" xml:space="preserve">
+    <value>Κρυπτογραφημένο μήνυμα (δεν είναι δυνατή η προεπισκόπηση)</value>
+  </data>
   <data name="Failed" xml:space="preserve">
     <value>Απέτυχε</value>
+  </data>
+  <data name="Generated" xml:space="preserve">
+    <value>Παραγωγή</value>
   </data>
   <data name="Hide archived sessions" xml:space="preserve">
     <value>Απόκρυψη αρχειοθετημένων συνεδριών</value>
@@ -78,8 +105,17 @@
   <data name="Idle" xml:space="preserve">
     <value>Ανενεργό</value>
   </data>
+  <data name="Image exceeds the maximum upload size" xml:space="preserve">
+    <value>Η εικόνα υπερβαίνει το μέγιστο μέγεθος ανέλιξης</value>
+  </data>
+  <data name="In-flight steer unavailable" xml:space="preserve">
+    <value>Η πλοήγηση κατά την εκτέλεση δεν είναι διαθέσιμη</value>
+  </data>
   <data name="Inactive" xml:space="preserve">
     <value>Ανενεργό</value>
+  </data>
+  <data name="Interrupt &amp; Run" xml:space="preserve">
+    <value>Διακοπή &amp; Εκτέλεση</value>
   </data>
   <data name="Loading preview..." xml:space="preserve">
     <value>Φόρτωση προεπισκόπησης...</value>
@@ -89,6 +125,9 @@
   </data>
   <data name="Mark as unread" xml:space="preserve">
     <value>Σημείωση ως μη αναγνωσμένο</value>
+  </data>
+  <data name="Media unavailable" xml:space="preserve">
+    <value>Μέσα μη διαθέσιμα</value>
   </data>
   <data name="Needs attention" xml:space="preserve">
     <value>Χρειάζεται προσοχή</value>
@@ -102,11 +141,20 @@
   <data name="No sessions found." xml:space="preserve">
     <value>Δεν βρέθηκαν συνεδρίες.</value>
   </data>
+  <data name="Off" xml:space="preserve">
+    <value>Απενεργοποιημένο</value>
+  </data>
   <data name="Offline — waiting for connection" xml:space="preserve">
     <value>Εκτός σύνδεσης — αναμονή για σύνδεση</value>
   </data>
+  <data name="On" xml:space="preserve">
+    <value>Ενεργό</value>
+  </data>
   <data name="Only PNG, JPEG, WebP, and GIF images are supported." xml:space="preserve">
     <value>Υποστηρίζονται μόνο εικόνες PNG, JPEG, WebP και GIF.</value>
+  </data>
+  <data name="Permission mode" xml:space="preserve">
+    <value>Λειτουργία αδειών</value>
   </data>
   <data name="Permission required" xml:space="preserve">
     <value>Απαιτείται άδεια</value>
@@ -123,14 +171,23 @@
   <data name="Queued" xml:space="preserve">
     <value>Σε ουρά</value>
   </data>
+  <data name="Queued messages" xml:space="preserve">
+    <value>Μηνύματα στην ουρά</value>
+  </data>
   <data name="Ready for review" xml:space="preserve">
     <value>Έτοιμο για ανασκόπηση</value>
+  </data>
+  <data name="Remove" xml:space="preserve">
+    <value>Αφαίρεση</value>
   </data>
   <data name="Remove image" xml:space="preserve">
     <value>Αφαίρεση εικόνας</value>
   </data>
   <data name="Rename session" xml:space="preserve">
     <value>Μετονομασία Συνεδρίας</value>
+  </data>
+  <data name="Retry" xml:space="preserve">
+    <value>Επανάληψη</value>
   </data>
   <data name="Save" xml:space="preserve">
     <value>Αποθήκευση</value>
@@ -141,17 +198,32 @@
   <data name="Select or enter an answer first." xml:space="preserve">
     <value>Επιλέξτε ή πληκτρολογήστε πρώτα μια απάντηση.</value>
   </data>
+  <data name="Send now" xml:space="preserve">
+    <value>Αποστολή τώρα</value>
+  </data>
   <data name="Sending..." xml:space="preserve">
     <value>Αποστολή...</value>
   </data>
   <data name="Session actions" xml:space="preserve">
     <value>Ενέργειες συνεδρίας</value>
   </data>
+  <data name="Session mode" xml:space="preserve">
+    <value>Λειτουργία συνεδρίας</value>
+  </data>
   <data name="Show archived sessions" xml:space="preserve">
     <value>Εμφάνιση αρχειοθετημένων συνεδριών</value>
   </data>
   <data name="Spawning..." xml:space="preserve">
     <value>Δημιουργία...</value>
+  </data>
+  <data name="Steer" xml:space="preserve">
+    <value>Οδηγία</value>
+  </data>
+  <data name="Steering" xml:space="preserve">
+    <value>Οδηγός</value>
+  </data>
+  <data name="Steering unavailable" xml:space="preserve">
+    <value>Οδηγός μη διαθέσιμος</value>
   </data>
   <data name="Stop" xml:space="preserve">
     <value>Στάμα</value>
@@ -170,6 +242,9 @@
   </data>
   <data name="Switching..." xml:space="preserve">
     <value>Μεταβολή...</value>
+  </data>
+  <data name="Tap to download" xml:space="preserve">
+    <value>Αγγίξτε για λήψη</value>
   </data>
   <data name="Tap to preview" xml:space="preserve">
     <value>Πατήστε για προεπισκόπηση</value>

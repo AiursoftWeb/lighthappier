@@ -54,6 +54,9 @@
   <data name="Number of recent messages" xml:space="preserve">
     <value>Кількість останніх повідомлень</value>
   </data>
+  <data name="Permission" xml:space="preserve">
+    <value>Дозвіл</value>
+  </data>
   <data name="Pin session" xml:space="preserve">
     <value>Закріпити сесію</value>
   </data>
@@ -69,6 +72,9 @@
   <data name="Session ID" xml:space="preserve">
     <value>Ідентифікатор сесії</value>
   </data>
+  <data name="Session Mode" xml:space="preserve">
+    <value>Режим сесії</value>
+  </data>
   <data name="Session details" xml:space="preserve">
     <value>Деталі сесії</value>
   </data>
@@ -83,6 +89,9 @@
   </data>
   <data name="Tab Traffic" xml:space="preserve">
     <value>Трафік вкладки</value>
+  </data>
+  <data name="Thinking" xml:space="preserve">
+    <value>Мислення</value>
   </data>
   <data name="Toggle theme" xml:space="preserve">
     <value>Перемкнути тему</value>

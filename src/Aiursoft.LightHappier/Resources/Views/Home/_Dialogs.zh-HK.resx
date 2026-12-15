@@ -72,11 +72,17 @@
   <data name="Save" xml:space="preserve">
     <value>儲存</value>
   </data>
+  <data name="Session Mode (Optional)" xml:space="preserve">
+    <value>會話模式（選填）</value>
+  </data>
   <data name="Session Title" xml:space="preserve">
     <value>工作階段標題</value>
   </data>
   <data name="Switch Runtime Model" xml:space="preserve">
     <value>切換執行時模型</value>
+  </data>
+  <data name="Thinking (Optional)" xml:space="preserve">
+    <value>思考（可選）</value>
   </data>
   <data name="Workspace Directory" xml:space="preserve">
     <value>工作區目錄</value>

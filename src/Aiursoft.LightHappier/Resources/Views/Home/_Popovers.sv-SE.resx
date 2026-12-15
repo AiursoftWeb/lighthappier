@@ -54,6 +54,9 @@
   <data name="Number of recent messages" xml:space="preserve">
     <value>Antal senaste meddelanden</value>
   </data>
+  <data name="Permission" xml:space="preserve">
+    <value>Tillstånd</value>
+  </data>
   <data name="Pin session" xml:space="preserve">
     <value>Fästa session</value>
   </data>
@@ -69,6 +72,9 @@
   <data name="Session ID" xml:space="preserve">
     <value>Session-ID</value>
   </data>
+  <data name="Session Mode" xml:space="preserve">
+    <value>Sessionsläge</value>
+  </data>
   <data name="Session details" xml:space="preserve">
     <value>Sessiondetails</value>
   </data>
@@ -83,6 +89,9 @@
   </data>
   <data name="Tab Traffic" xml:space="preserve">
     <value>Fliktrafik</value>
+  </data>
+  <data name="Thinking" xml:space="preserve">
+    <value>Tänkande</value>
   </data>
   <data name="Toggle theme" xml:space="preserve">
     <value>Växla tema</value>

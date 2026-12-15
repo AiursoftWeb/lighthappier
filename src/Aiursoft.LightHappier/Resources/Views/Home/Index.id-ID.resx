@@ -33,6 +33,9 @@
   <data name="Back to sessions" xml:space="preserve">
     <value>Kembali ke sesi</value>
   </data>
+  <data name="Busy send mode" xml:space="preserve">
+    <value>Mode kirim saat sibuk</value>
+  </data>
   <data name="Clear search" xml:space="preserve">
     <value>Hapus pencarian</value>
   </data>
@@ -50,6 +53,9 @@
   </data>
   <data name="Happier access.key is not configured yet." xml:space="preserve">
     <value>Happier access.key belum dikonfigurasi.</value>
+  </data>
+  <data name="Interrupt" xml:space="preserve">
+    <value>Putus</value>
   </data>
   <data name="Load older messages" xml:space="preserve">
     <value>Muat pesan sebelumnya</value>
@@ -74,6 +80,9 @@
   </data>
   <data name="Permission Required" xml:space="preserve">
     <value>Izin Diperlukan</value>
+  </data>
+  <data name="Queue" xml:space="preserve">
+    <value>Antrian</value>
   </data>
   <data name="Quick Reply" xml:space="preserve">
     <value>Balasan Cepat</value>
@@ -129,6 +138,9 @@
   <data name="Start New Session" xml:space="preserve">
     <value>Mulai Sesi Baru</value>
   </data>
+  <data name="Steer" xml:space="preserve">
+    <value>Arahkan</value>
+  </data>
   <data name="Stop" xml:space="preserve">
     <value>Hentikan</value>
   </data>
@@ -140,6 +152,9 @@
   </data>
   <data name="Ultra-Light Web Console" xml:space="preserve">
     <value>Konsol Web Ultra-Ringan</value>
+  </data>
+  <data name="While busy:" xml:space="preserve">
+    <value>Saat sibuk:</value>
   </data>
   <data name="Your account needs the TalkWithHappier permission to access Happier sessions." xml:space="preserve">
     <value>Akun Anda memerlukan izin TalkWithHappier untuk mengakses sesi Happier.</value>

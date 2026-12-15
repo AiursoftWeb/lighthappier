@@ -42,8 +42,20 @@
   <data name="Archived" xml:space="preserve">
     <value>Архівовано</value>
   </data>
+  <data name="Artifact" xml:space="preserve">
+    <value>Артефакт</value>
+  </data>
   <data name="Attach images (paste, drop, or pick)" xml:space="preserve">
     <value>Додати зображення (вставте, перетягніть або оберіть)</value>
+  </data>
+  <data name="Blocked" xml:space="preserve">
+    <value>Заблоковано</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Скасувати</value>
+  </data>
+  <data name="Controlled locally in terminal" xml:space="preserve">
+    <value>Керується локально в терміналі</value>
   </data>
   <data name="Copied" xml:space="preserve">
     <value>Скопійовано</value>
@@ -60,17 +72,32 @@
   <data name="Default" xml:space="preserve">
     <value>За замовчуванням</value>
   </data>
+  <data name="Delivering" xml:space="preserve">
+    <value>Доставка</value>
+  </data>
   <data name="Deny" xml:space="preserve">
     <value>Відмовити</value>
   </data>
   <data name="Dismiss" xml:space="preserve">
     <value>Закрити</value>
   </data>
+  <data name="Downloading..." xml:space="preserve">
+    <value>Завантаження...</value>
+  </data>
   <data name="Each image must be 10 MB or smaller." xml:space="preserve">
     <value>Кожне зображення має бути 10 МБ або менше.</value>
   </data>
+  <data name="Edit" xml:space="preserve">
+    <value>Редагувати</value>
+  </data>
+  <data name="Encrypted message (unable to preview)" xml:space="preserve">
+    <value>Зашифроване повідомлення (неможливо переглянути)</value>
+  </data>
   <data name="Failed" xml:space="preserve">
     <value>Помилка</value>
+  </data>
+  <data name="Generated" xml:space="preserve">
+    <value>Згенеровано</value>
   </data>
   <data name="Hide archived sessions" xml:space="preserve">
     <value>Сховати архівовані сесії</value>
@@ -78,8 +105,17 @@
   <data name="Idle" xml:space="preserve">
     <value>Бездіяльність</value>
   </data>
+  <data name="Image exceeds the maximum upload size" xml:space="preserve">
+    <value>Зображення перевищує максимальний розмір завантаження</value>
+  </data>
+  <data name="In-flight steer unavailable" xml:space="preserve">
+    <value>Керування під час виконання недоступне</value>
+  </data>
   <data name="Inactive" xml:space="preserve">
     <value>Неактивні</value>
+  </data>
+  <data name="Interrupt &amp; Run" xml:space="preserve">
+    <value>Перервати та запустити</value>
   </data>
   <data name="Loading preview..." xml:space="preserve">
     <value>Завантаження попереднього перегляду...</value>
@@ -89,6 +125,9 @@
   </data>
   <data name="Mark as unread" xml:space="preserve">
     <value>Позначити як непрочитане</value>
+  </data>
+  <data name="Media unavailable" xml:space="preserve">
+    <value>Медіа недоступні</value>
   </data>
   <data name="Needs attention" xml:space="preserve">
     <value>Потребує уваги</value>
@@ -102,11 +141,20 @@
   <data name="No sessions found." xml:space="preserve">
     <value>Сесій не знайдено.</value>
   </data>
+  <data name="Off" xml:space="preserve">
+    <value>Вимкнено</value>
+  </data>
   <data name="Offline — waiting for connection" xml:space="preserve">
     <value>Офлайн — очікування з’єднання</value>
   </data>
+  <data name="On" xml:space="preserve">
+    <value>Увімкнено</value>
+  </data>
   <data name="Only PNG, JPEG, WebP, and GIF images are supported." xml:space="preserve">
     <value>Підтримуються лише зображення у форматах PNG, JPEG, WebP та GIF.</value>
+  </data>
+  <data name="Permission mode" xml:space="preserve">
+    <value>Режим дозволу</value>
   </data>
   <data name="Permission required" xml:space="preserve">
     <value>Потрібне дозволення</value>
@@ -123,14 +171,23 @@
   <data name="Queued" xml:space="preserve">
     <value>У черзі</value>
   </data>
+  <data name="Queued messages" xml:space="preserve">
+    <value>Повідомлення в черзі</value>
+  </data>
   <data name="Ready for review" xml:space="preserve">
     <value>Готово до перегляду</value>
+  </data>
+  <data name="Remove" xml:space="preserve">
+    <value>Видалити</value>
   </data>
   <data name="Remove image" xml:space="preserve">
     <value>Видалити зображення</value>
   </data>
   <data name="Rename session" xml:space="preserve">
     <value>Перейменувати сесію</value>
+  </data>
+  <data name="Retry" xml:space="preserve">
+    <value>Повторити</value>
   </data>
   <data name="Save" xml:space="preserve">
     <value>Зберегти</value>
@@ -141,17 +198,32 @@
   <data name="Select or enter an answer first." xml:space="preserve">
     <value>Спершу оберіть або введіть відповідь.</value>
   </data>
+  <data name="Send now" xml:space="preserve">
+    <value>Надіслати зараз</value>
+  </data>
   <data name="Sending..." xml:space="preserve">
     <value>Надсилання...</value>
   </data>
   <data name="Session actions" xml:space="preserve">
     <value>Дії сесії</value>
   </data>
+  <data name="Session mode" xml:space="preserve">
+    <value>Режим сесії</value>
+  </data>
   <data name="Show archived sessions" xml:space="preserve">
     <value>Показати архівовані сесії</value>
   </data>
   <data name="Spawning..." xml:space="preserve">
     <value>Створення...</value>
+  </data>
+  <data name="Steer" xml:space="preserve">
+    <value>Керувати</value>
+  </data>
+  <data name="Steering" xml:space="preserve">
+    <value>Керування</value>
+  </data>
+  <data name="Steering unavailable" xml:space="preserve">
+    <value>Керування недоступне</value>
   </data>
   <data name="Stop" xml:space="preserve">
     <value>Зупинити</value>
@@ -170,6 +242,9 @@
   </data>
   <data name="Switching..." xml:space="preserve">
     <value>Перемикання...</value>
+  </data>
+  <data name="Tap to download" xml:space="preserve">
+    <value>Торкніться, щоб завантажити</value>
   </data>
   <data name="Tap to preview" xml:space="preserve">
     <value>Натисніть, щоб переглянути</value>

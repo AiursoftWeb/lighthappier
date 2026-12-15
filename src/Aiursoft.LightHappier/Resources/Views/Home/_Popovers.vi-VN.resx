@@ -54,6 +54,9 @@
   <data name="Number of recent messages" xml:space="preserve">
     <value>Số lượng tin nhắn gần đây</value>
   </data>
+  <data name="Permission" xml:space="preserve">
+    <value>Quyền</value>
+  </data>
   <data name="Pin session" xml:space="preserve">
     <value>Ghim phiên</value>
   </data>
@@ -69,6 +72,9 @@
   <data name="Session ID" xml:space="preserve">
     <value>ID phiên</value>
   </data>
+  <data name="Session Mode" xml:space="preserve">
+    <value>Chế độ phiên</value>
+  </data>
   <data name="Session details" xml:space="preserve">
     <value>Chi tiết phiên</value>
   </data>
@@ -83,6 +89,9 @@
   </data>
   <data name="Tab Traffic" xml:space="preserve">
     <value>Lượng traffic tab</value>
+  </data>
+  <data name="Thinking" xml:space="preserve">
+    <value>Suy luận</value>
   </data>
   <data name="Toggle theme" xml:space="preserve">
     <value>Chuyển đổi giao diện</value>

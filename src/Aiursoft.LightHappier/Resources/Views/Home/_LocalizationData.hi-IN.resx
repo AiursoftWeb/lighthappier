@@ -42,8 +42,20 @@
   <data name="Archived" xml:space="preserve">
     <value>संग्रहीत</value>
   </data>
+  <data name="Artifact" xml:space="preserve">
+    <value>आर्टिफैक्ट</value>
+  </data>
   <data name="Attach images (paste, drop, or pick)" xml:space="preserve">
     <value>छवियाँ जोड़ें (पेस्ट करें, ड्रॉप करें, या चुनें)</value>
+  </data>
+  <data name="Blocked" xml:space="preserve">
+    <value>अवरुद्ध</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>रद्द करें</value>
+  </data>
+  <data name="Controlled locally in terminal" xml:space="preserve">
+    <value>टर्मिनल में स्थानीय रूप से नियंत्रित</value>
   </data>
   <data name="Copied" xml:space="preserve">
     <value>कॉपी किया गया</value>
@@ -60,17 +72,32 @@
   <data name="Default" xml:space="preserve">
     <value>डिफ़ॉल्ट</value>
   </data>
+  <data name="Delivering" xml:space="preserve">
+    <value>प्रेषित हो रहा है</value>
+  </data>
   <data name="Deny" xml:space="preserve">
     <value>अस्वीकार करें</value>
   </data>
   <data name="Dismiss" xml:space="preserve">
     <value>खारिज करें</value>
   </data>
+  <data name="Downloading..." xml:space="preserve">
+    <value>डाउनलोड हो रहा है...</value>
+  </data>
   <data name="Each image must be 10 MB or smaller." xml:space="preserve">
     <value>प्रत्येक इमेज 10 MB या उससे छोटी होनी चाहिए।</value>
   </data>
+  <data name="Edit" xml:space="preserve">
+    <value>संपादित करें</value>
+  </data>
+  <data name="Encrypted message (unable to preview)" xml:space="preserve">
+    <value>एन्क्रिप्टेड संदेश (पूर्वावलोकन संभव नहीं)</value>
+  </data>
   <data name="Failed" xml:space="preserve">
     <value>विफल</value>
+  </data>
+  <data name="Generated" xml:space="preserve">
+    <value>जनरेटेड</value>
   </data>
   <data name="Hide archived sessions" xml:space="preserve">
     <value>अर्काइव्ड सत्र छिपाएं</value>
@@ -78,8 +105,17 @@
   <data name="Idle" xml:space="preserve">
     <value>निष्क्रिय</value>
   </data>
+  <data name="Image exceeds the maximum upload size" xml:space="preserve">
+    <value>छवि अधिकतम अपलोड आकार से अधिक है</value>
+  </data>
+  <data name="In-flight steer unavailable" xml:space="preserve">
+    <value>उड़ान के दौरान स्टीयरिंग उपलब्ध नहीं है</value>
+  </data>
   <data name="Inactive" xml:space="preserve">
     <value>निष्क्रिय</value>
+  </data>
+  <data name="Interrupt &amp; Run" xml:space="preserve">
+    <value>अवरोधित करें और चलाएँ</value>
   </data>
   <data name="Loading preview..." xml:space="preserve">
     <value>पूर्वावलोकन लोड हो रहा है...</value>
@@ -89,6 +125,9 @@
   </data>
   <data name="Mark as unread" xml:space="preserve">
     <value>अपठित के रूप में चिह्नित करें</value>
+  </data>
+  <data name="Media unavailable" xml:space="preserve">
+    <value>मीडिया उपलब्ध नहीं</value>
   </data>
   <data name="Needs attention" xml:space="preserve">
     <value>ध्यान की आवश्यकता है</value>
@@ -102,11 +141,20 @@
   <data name="No sessions found." xml:space="preserve">
     <value>कोई सत्र नहीं मिला।</value>
   </data>
+  <data name="Off" xml:space="preserve">
+    <value>बंद</value>
+  </data>
   <data name="Offline — waiting for connection" xml:space="preserve">
     <value>ऑफ़लाइन — कनेक्शन के लिए प्रतीक्षा कर रहा है</value>
   </data>
+  <data name="On" xml:space="preserve">
+    <value>चालू</value>
+  </data>
   <data name="Only PNG, JPEG, WebP, and GIF images are supported." xml:space="preserve">
     <value>केवल PNG, JPEG, WebP और GIF छवियाँ समर्थित हैं।</value>
+  </data>
+  <data name="Permission mode" xml:space="preserve">
+    <value>अनुमति मोड</value>
   </data>
   <data name="Permission required" xml:space="preserve">
     <value>अनुमति आवश्यक है</value>
@@ -123,14 +171,23 @@
   <data name="Queued" xml:space="preserve">
     <value>कतार में</value>
   </data>
+  <data name="Queued messages" xml:space="preserve">
+    <value>कतार में संदेश</value>
+  </data>
   <data name="Ready for review" xml:space="preserve">
     <value>समीक्षा के लिए तैयार</value>
+  </data>
+  <data name="Remove" xml:space="preserve">
+    <value>हटाएं</value>
   </data>
   <data name="Remove image" xml:space="preserve">
     <value>छवि हटाएँ</value>
   </data>
   <data name="Rename session" xml:space="preserve">
     <value>सत्र का नाम बदलें</value>
+  </data>
+  <data name="Retry" xml:space="preserve">
+    <value>पुनः प्रयास करें</value>
   </data>
   <data name="Save" xml:space="preserve">
     <value>सहेजें</value>
@@ -141,17 +198,32 @@
   <data name="Select or enter an answer first." xml:space="preserve">
     <value>पहले कोई उत्तर चुनें या दर्ज करें।</value>
   </data>
+  <data name="Send now" xml:space="preserve">
+    <value>अभी भेजें</value>
+  </data>
   <data name="Sending..." xml:space="preserve">
     <value>भेज रहे हैं...</value>
   </data>
   <data name="Session actions" xml:space="preserve">
     <value>सत्र क्रियाएँ</value>
   </data>
+  <data name="Session mode" xml:space="preserve">
+    <value>सत्र मोड</value>
+  </data>
   <data name="Show archived sessions" xml:space="preserve">
     <value>अर्काइव्ड सत्र दिखाएँ</value>
   </data>
   <data name="Spawning..." xml:space="preserve">
     <value>उत्पन्न हो रहा है...</value>
+  </data>
+  <data name="Steer" xml:space="preserve">
+    <value>दिशा बदलें</value>
+  </data>
+  <data name="Steering" xml:space="preserve">
+    <value>नियंत्रण</value>
+  </data>
+  <data name="Steering unavailable" xml:space="preserve">
+    <value>स्टीयरिंग अनुपलब्ध</value>
   </data>
   <data name="Stop" xml:space="preserve">
     <value>रोकें</value>
@@ -170,6 +242,9 @@
   </data>
   <data name="Switching..." xml:space="preserve">
     <value>स्विचिंग...</value>
+  </data>
+  <data name="Tap to download" xml:space="preserve">
+    <value>डाउनलोड करने के लिए टैप करें</value>
   </data>
   <data name="Tap to preview" xml:space="preserve">
     <value>पूर्वावलोकन के लिए टैप करें</value>

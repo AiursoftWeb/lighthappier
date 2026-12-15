@@ -42,8 +42,20 @@
   <data name="Archived" xml:space="preserve">
     <value>Archivado</value>
   </data>
+  <data name="Artifact" xml:space="preserve">
+    <value>Artefacto</value>
+  </data>
   <data name="Attach images (paste, drop, or pick)" xml:space="preserve">
     <value>Adjuntar imágenes (pegar, soltar o seleccionar)</value>
+  </data>
+  <data name="Blocked" xml:space="preserve">
+    <value>Bloqueado</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="Controlled locally in terminal" xml:space="preserve">
+    <value>Controlado localmente en la terminal</value>
   </data>
   <data name="Copied" xml:space="preserve">
     <value>Copiado</value>
@@ -60,17 +72,32 @@
   <data name="Default" xml:space="preserve">
     <value>Predeterminado</value>
   </data>
+  <data name="Delivering" xml:space="preserve">
+    <value>Enviando</value>
+  </data>
   <data name="Deny" xml:space="preserve">
     <value>Denegar</value>
   </data>
   <data name="Dismiss" xml:space="preserve">
     <value>Descartar</value>
   </data>
+  <data name="Downloading..." xml:space="preserve">
+    <value>Descargando...</value>
+  </data>
   <data name="Each image must be 10 MB or smaller." xml:space="preserve">
     <value>Cada imagen debe ser de 10 MB o menor.</value>
   </data>
+  <data name="Edit" xml:space="preserve">
+    <value>Editar</value>
+  </data>
+  <data name="Encrypted message (unable to preview)" xml:space="preserve">
+    <value>Mensaje cifrado (no se puede previsualizar)</value>
+  </data>
   <data name="Failed" xml:space="preserve">
     <value>Fallido</value>
+  </data>
+  <data name="Generated" xml:space="preserve">
+    <value>Generado</value>
   </data>
   <data name="Hide archived sessions" xml:space="preserve">
     <value>Ocultar sesiones archivadas</value>
@@ -78,8 +105,17 @@
   <data name="Idle" xml:space="preserve">
     <value>Inactivo</value>
   </data>
+  <data name="Image exceeds the maximum upload size" xml:space="preserve">
+    <value>La imagen supera el tamaño máximo de carga</value>
+  </data>
+  <data name="In-flight steer unavailable" xml:space="preserve">
+    <value>Dirección en vuelo no disponible</value>
+  </data>
   <data name="Inactive" xml:space="preserve">
     <value>Inactiva</value>
+  </data>
+  <data name="Interrupt &amp; Run" xml:space="preserve">
+    <value>Interrumpir y ejecutar</value>
   </data>
   <data name="Loading preview..." xml:space="preserve">
     <value>Cargando vista previa...</value>
@@ -89,6 +125,9 @@
   </data>
   <data name="Mark as unread" xml:space="preserve">
     <value>Marcar como no leído</value>
+  </data>
+  <data name="Media unavailable" xml:space="preserve">
+    <value>Medio no disponible</value>
   </data>
   <data name="Needs attention" xml:space="preserve">
     <value>Requiere atención</value>
@@ -102,11 +141,20 @@
   <data name="No sessions found." xml:space="preserve">
     <value>No se encontraron sesiones.</value>
   </data>
+  <data name="Off" xml:space="preserve">
+    <value>Desactivado</value>
+  </data>
   <data name="Offline — waiting for connection" xml:space="preserve">
     <value>Sin conexión — esperando conexión</value>
   </data>
+  <data name="On" xml:space="preserve">
+    <value>Activado</value>
+  </data>
   <data name="Only PNG, JPEG, WebP, and GIF images are supported." xml:space="preserve">
     <value>Solo se admiten imágenes PNG, JPEG, WebP y GIF.</value>
+  </data>
+  <data name="Permission mode" xml:space="preserve">
+    <value>Modo de permiso</value>
   </data>
   <data name="Permission required" xml:space="preserve">
     <value>Se requiere permiso</value>
@@ -123,14 +171,23 @@
   <data name="Queued" xml:space="preserve">
     <value>En cola</value>
   </data>
+  <data name="Queued messages" xml:space="preserve">
+    <value>Mensajes en cola</value>
+  </data>
   <data name="Ready for review" xml:space="preserve">
     <value>Listo para revisar</value>
+  </data>
+  <data name="Remove" xml:space="preserve">
+    <value>Eliminar</value>
   </data>
   <data name="Remove image" xml:space="preserve">
     <value>Eliminar imagen</value>
   </data>
   <data name="Rename session" xml:space="preserve">
     <value>Renombrar sesión</value>
+  </data>
+  <data name="Retry" xml:space="preserve">
+    <value>Reintentar</value>
   </data>
   <data name="Save" xml:space="preserve">
     <value>Guardar</value>
@@ -141,17 +198,32 @@
   <data name="Select or enter an answer first." xml:space="preserve">
     <value>Seleccione o escriba una respuesta primero.</value>
   </data>
+  <data name="Send now" xml:space="preserve">
+    <value>Enviar ahora</value>
+  </data>
   <data name="Sending..." xml:space="preserve">
     <value>Enviando...</value>
   </data>
   <data name="Session actions" xml:space="preserve">
     <value>Acciones de la sesión</value>
   </data>
+  <data name="Session mode" xml:space="preserve">
+    <value>Modo de sesión</value>
+  </data>
   <data name="Show archived sessions" xml:space="preserve">
     <value>Mostrar sesiones archivadas</value>
   </data>
   <data name="Spawning..." xml:space="preserve">
     <value>Creando...</value>
+  </data>
+  <data name="Steer" xml:space="preserve">
+    <value>Dirigir</value>
+  </data>
+  <data name="Steering" xml:space="preserve">
+    <value>Dirección</value>
+  </data>
+  <data name="Steering unavailable" xml:space="preserve">
+    <value>Dirección no disponible</value>
   </data>
   <data name="Stop" xml:space="preserve">
     <value>Detener</value>
@@ -170,6 +242,9 @@
   </data>
   <data name="Switching..." xml:space="preserve">
     <value>Cambiar...</value>
+  </data>
+  <data name="Tap to download" xml:space="preserve">
+    <value>Toca para descargar</value>
   </data>
   <data name="Tap to preview" xml:space="preserve">
     <value>Toca para previsualizar</value>

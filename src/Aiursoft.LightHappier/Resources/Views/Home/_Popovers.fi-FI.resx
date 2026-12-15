@@ -54,6 +54,9 @@
   <data name="Number of recent messages" xml:space="preserve">
     <value>Viimeisimpien viestien määrä</value>
   </data>
+  <data name="Permission" xml:space="preserve">
+    <value>Lupa</value>
+  </data>
   <data name="Pin session" xml:space="preserve">
     <value>Kiinnitä istunto</value>
   </data>
@@ -69,6 +72,9 @@
   <data name="Session ID" xml:space="preserve">
     <value>Istunnon ID</value>
   </data>
+  <data name="Session Mode" xml:space="preserve">
+    <value>Istunnon tila</value>
+  </data>
   <data name="Session details" xml:space="preserve">
     <value>Istunnon tiedot</value>
   </data>
@@ -83,6 +89,9 @@
   </data>
   <data name="Tab Traffic" xml:space="preserve">
     <value>Välinen liikenne</value>
+  </data>
+  <data name="Thinking" xml:space="preserve">
+    <value>Ajattelu</value>
   </data>
   <data name="Toggle theme" xml:space="preserve">
     <value>Vaihda teemaa</value>

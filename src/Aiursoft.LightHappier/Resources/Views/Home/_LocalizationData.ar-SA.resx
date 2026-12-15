@@ -42,8 +42,20 @@
   <data name="Archived" xml:space="preserve">
     <value>مؤرشف</value>
   </data>
+  <data name="Artifact" xml:space="preserve">
+    <value>مخرَج</value>
+  </data>
   <data name="Attach images (paste, drop, or pick)" xml:space="preserve">
     <value>إرفاق الصور (لصق، إسقاط، أو اختيار)</value>
+  </data>
+  <data name="Blocked" xml:space="preserve">
+    <value>محظور</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>إلغاء</value>
+  </data>
+  <data name="Controlled locally in terminal" xml:space="preserve">
+    <value>تُدار محليًا في الطرفية</value>
   </data>
   <data name="Copied" xml:space="preserve">
     <value>تم النسخ</value>
@@ -60,17 +72,32 @@
   <data name="Default" xml:space="preserve">
     <value>افتراضي</value>
   </data>
+  <data name="Delivering" xml:space="preserve">
+    <value>جارٍ التسليم</value>
+  </data>
   <data name="Deny" xml:space="preserve">
     <value>رفض</value>
   </data>
   <data name="Dismiss" xml:space="preserve">
     <value>تجاهل</value>
   </data>
+  <data name="Downloading..." xml:space="preserve">
+    <value>جارٍ التحميل...</value>
+  </data>
   <data name="Each image must be 10 MB or smaller." xml:space="preserve">
     <value>يجب أن يكون حجم كل صورة 10 ميغابايت أو أقل.</value>
   </data>
+  <data name="Edit" xml:space="preserve">
+    <value>تعديل</value>
+  </data>
+  <data name="Encrypted message (unable to preview)" xml:space="preserve">
+    <value>رسالة مشفّرة (تعذّر المعاينة)</value>
+  </data>
   <data name="Failed" xml:space="preserve">
     <value>فشل</value>
+  </data>
+  <data name="Generated" xml:space="preserve">
+    <value>مولَّد</value>
   </data>
   <data name="Hide archived sessions" xml:space="preserve">
     <value>إخفاء الجلسات المؤرشفة</value>
@@ -78,8 +105,17 @@
   <data name="Idle" xml:space="preserve">
     <value>خامل</value>
   </data>
+  <data name="Image exceeds the maximum upload size" xml:space="preserve">
+    <value>يتجاوز حجم الصورة الحد الأقصى لحجم الرفع</value>
+  </data>
+  <data name="In-flight steer unavailable" xml:space="preserve">
+    <value>تعذّر التوجيه أثناء التشغيل</value>
+  </data>
   <data name="Inactive" xml:space="preserve">
     <value>غير نشط</value>
+  </data>
+  <data name="Interrupt &amp; Run" xml:space="preserve">
+    <value>مقاطعة وتشغيل</value>
   </data>
   <data name="Loading preview..." xml:space="preserve">
     <value>جارٍ تحميل المعاينة...</value>
@@ -89,6 +125,9 @@
   </data>
   <data name="Mark as unread" xml:space="preserve">
     <value>تعيين كغير مقروء</value>
+  </data>
+  <data name="Media unavailable" xml:space="preserve">
+    <value>الوسائط غير متاحة</value>
   </data>
   <data name="Needs attention" xml:space="preserve">
     <value>تحتاج إلى انتباه</value>
@@ -102,11 +141,20 @@
   <data name="No sessions found." xml:space="preserve">
     <value>لم يتم العثور على جلسات.</value>
   </data>
+  <data name="Off" xml:space="preserve">
+    <value>إيقاف</value>
+  </data>
   <data name="Offline — waiting for connection" xml:space="preserve">
     <value>غير متصل — بانتظار الاتصال</value>
   </data>
+  <data name="On" xml:space="preserve">
+    <value>مفعّل</value>
+  </data>
   <data name="Only PNG, JPEG, WebP, and GIF images are supported." xml:space="preserve">
     <value>يُؤمَّن فقط صيغ PNG وJPEG وWebP وGIF للصور.</value>
+  </data>
+  <data name="Permission mode" xml:space="preserve">
+    <value>وضع الإذن</value>
   </data>
   <data name="Permission required" xml:space="preserve">
     <value>مطلوب إذن</value>
@@ -123,14 +171,23 @@
   <data name="Queued" xml:space="preserve">
     <value>في قائمة الانتظار</value>
   </data>
+  <data name="Queued messages" xml:space="preserve">
+    <value>الرسائل في قائمة الانتظار</value>
+  </data>
   <data name="Ready for review" xml:space="preserve">
     <value>جاهز للمراجعة</value>
+  </data>
+  <data name="Remove" xml:space="preserve">
+    <value>إزالة</value>
   </data>
   <data name="Remove image" xml:space="preserve">
     <value>إزالة الصورة</value>
   </data>
   <data name="Rename session" xml:space="preserve">
     <value>إعادة تسمية الجلسة</value>
+  </data>
+  <data name="Retry" xml:space="preserve">
+    <value>إعادة المحاولة</value>
   </data>
   <data name="Save" xml:space="preserve">
     <value>حفظ</value>
@@ -141,17 +198,32 @@
   <data name="Select or enter an answer first." xml:space="preserve">
     <value>اختر إجابة أو اكتبها أولاً.</value>
   </data>
+  <data name="Send now" xml:space="preserve">
+    <value>أرسل الآن</value>
+  </data>
   <data name="Sending..." xml:space="preserve">
     <value>جارٍ الإرسال...</value>
   </data>
   <data name="Session actions" xml:space="preserve">
     <value>إجراءات الجلسة</value>
   </data>
+  <data name="Session mode" xml:space="preserve">
+    <value>وضع الجلسة</value>
+  </data>
   <data name="Show archived sessions" xml:space="preserve">
     <value>عرض الجلسات المؤرشفة</value>
   </data>
   <data name="Spawning..." xml:space="preserve">
     <value>جارٍ الإنشاء...</value>
+  </data>
+  <data name="Steer" xml:space="preserve">
+    <value>توجيه</value>
+  </data>
+  <data name="Steering" xml:space="preserve">
+    <value>التوجيه</value>
+  </data>
+  <data name="Steering unavailable" xml:space="preserve">
+    <value>التوجيه غير متاح</value>
   </data>
   <data name="Stop" xml:space="preserve">
     <value>إيقاف</value>
@@ -170,6 +242,9 @@
   </data>
   <data name="Switching..." xml:space="preserve">
     <value>جارٍ التبديل...</value>
+  </data>
+  <data name="Tap to download" xml:space="preserve">
+    <value>انقر للتنزيل</value>
   </data>
   <data name="Tap to preview" xml:space="preserve">
     <value>اضغط للمعاينة</value>

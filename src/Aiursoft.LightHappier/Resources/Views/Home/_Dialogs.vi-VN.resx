@@ -72,11 +72,17 @@
   <data name="Save" xml:space="preserve">
     <value>Lưu</value>
   </data>
+  <data name="Session Mode (Optional)" xml:space="preserve">
+    <value>Chế độ phiên (Tùy chọn)</value>
+  </data>
   <data name="Session Title" xml:space="preserve">
     <value>Tiêu đề phiên</value>
   </data>
   <data name="Switch Runtime Model" xml:space="preserve">
     <value>Chuyển đổi Mô hình Runtime</value>
+  </data>
+  <data name="Thinking (Optional)" xml:space="preserve">
+    <value>Tư duy (Tùy chọn)</value>
   </data>
   <data name="Workspace Directory" xml:space="preserve">
     <value>Thư mục làm việc</value>

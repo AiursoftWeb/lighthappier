@@ -54,6 +54,9 @@
   <data name="Number of recent messages" xml:space="preserve">
     <value>Broj nedavnih poruka</value>
   </data>
+  <data name="Permission" xml:space="preserve">
+    <value>Dozvola</value>
+  </data>
   <data name="Pin session" xml:space="preserve">
     <value>Pripni sesiju</value>
   </data>
@@ -69,6 +72,9 @@
   <data name="Session ID" xml:space="preserve">
     <value>ID sesije</value>
   </data>
+  <data name="Session Mode" xml:space="preserve">
+    <value>Način sesije</value>
+  </data>
   <data name="Session details" xml:space="preserve">
     <value>Detalji sesije</value>
   </data>
@@ -83,6 +89,9 @@
   </data>
   <data name="Tab Traffic" xml:space="preserve">
     <value>Promet na kartici</value>
+  </data>
+  <data name="Thinking" xml:space="preserve">
+    <value>Razmišljanje</value>
   </data>
   <data name="Toggle theme" xml:space="preserve">
     <value>Promijeni temu</value>

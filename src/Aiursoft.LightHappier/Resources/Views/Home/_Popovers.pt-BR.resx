@@ -54,6 +54,9 @@
   <data name="Number of recent messages" xml:space="preserve">
     <value>Número de mensagens recentes</value>
   </data>
+  <data name="Permission" xml:space="preserve">
+    <value>Permissão</value>
+  </data>
   <data name="Pin session" xml:space="preserve">
     <value>Fixar sessão</value>
   </data>
@@ -69,6 +72,9 @@
   <data name="Session ID" xml:space="preserve">
     <value>ID da sessão</value>
   </data>
+  <data name="Session Mode" xml:space="preserve">
+    <value>Modo da Sessão</value>
+  </data>
   <data name="Session details" xml:space="preserve">
     <value>Detalhes da sessão</value>
   </data>
@@ -83,6 +89,9 @@
   </data>
   <data name="Tab Traffic" xml:space="preserve">
     <value>Tráfego da Aba</value>
+  </data>
+  <data name="Thinking" xml:space="preserve">
+    <value>Raciocínio</value>
   </data>
   <data name="Toggle theme" xml:space="preserve">
     <value>Alternar tema</value>

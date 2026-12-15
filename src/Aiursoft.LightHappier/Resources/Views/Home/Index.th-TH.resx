@@ -33,6 +33,9 @@
   <data name="Back to sessions" xml:space="preserve">
     <value>กลับไปยังเซสชัน</value>
   </data>
+  <data name="Busy send mode" xml:space="preserve">
+    <value>โหมดการส่งขณะไม่ว่าง</value>
+  </data>
   <data name="Clear search" xml:space="preserve">
     <value>ล้างการค้นหา</value>
   </data>
@@ -50,6 +53,9 @@
   </data>
   <data name="Happier access.key is not configured yet." xml:space="preserve">
     <value>Happier access.key ยังไม่ได้ตั้งค่า</value>
+  </data>
+  <data name="Interrupt" xml:space="preserve">
+    <value>ขัดจังหวะ</value>
   </data>
   <data name="Load older messages" xml:space="preserve">
     <value>โหลดข้อความก่อนหน้า</value>
@@ -74,6 +80,9 @@
   </data>
   <data name="Permission Required" xml:space="preserve">
     <value>ต้องได้รับอนุญาต</value>
+  </data>
+  <data name="Queue" xml:space="preserve">
+    <value>คิว</value>
   </data>
   <data name="Quick Reply" xml:space="preserve">
     <value>ตอบกลับด่วน</value>
@@ -129,6 +138,9 @@
   <data name="Start New Session" xml:space="preserve">
     <value>เริ่มเซสชันใหม่</value>
   </data>
+  <data name="Steer" xml:space="preserve">
+    <value>บังคับทิศทาง</value>
+  </data>
   <data name="Stop" xml:space="preserve">
     <value>หยุด</value>
   </data>
@@ -140,6 +152,9 @@
   </data>
   <data name="Ultra-Light Web Console" xml:space="preserve">
     <value>คอนโซลเว็บน้ำหนักเบาพิเศษ</value>
+  </data>
+  <data name="While busy:" xml:space="preserve">
+    <value>ขณะไม่ว่าง:</value>
   </data>
   <data name="Your account needs the TalkWithHappier permission to access Happier sessions." xml:space="preserve">
     <value>บัญชีของคุณต้องได้รับสิทธิ์ TalkWithHappier เพื่อเข้าถึงเซสชัน Happier</value>

@@ -72,11 +72,17 @@
   <data name="Save" xml:space="preserve">
     <value>Αποθήκευση</value>
   </data>
+  <data name="Session Mode (Optional)" xml:space="preserve">
+    <value>Λειτουργία Συνεδρίας (Προαιρετικό)</value>
+  </data>
   <data name="Session Title" xml:space="preserve">
     <value>Τίτλος συνεδρίας</value>
   </data>
   <data name="Switch Runtime Model" xml:space="preserve">
     <value>Εναλλαγή Μοντέλου Εκτέλεσης</value>
+  </data>
+  <data name="Thinking (Optional)" xml:space="preserve">
+    <value>Σκέψη (Προαιρετικό)</value>
   </data>
   <data name="Workspace Directory" xml:space="preserve">
     <value>Κατάλογος Χώρου Εργασίας</value>

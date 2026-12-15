@@ -42,8 +42,20 @@
   <data name="Archived" xml:space="preserve">
     <value>Đã lưu trữ</value>
   </data>
+  <data name="Artifact" xml:space="preserve">
+    <value>Sản phẩm</value>
+  </data>
   <data name="Attach images (paste, drop, or pick)" xml:space="preserve">
     <value>Đính kèm hình ảnh (dán, kéo thả, hoặc chọn)</value>
+  </data>
+  <data name="Blocked" xml:space="preserve">
+    <value>Bị chặn</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Hủy</value>
+  </data>
+  <data name="Controlled locally in terminal" xml:space="preserve">
+    <value>Được kiểm soát cục bộ trong terminal</value>
   </data>
   <data name="Copied" xml:space="preserve">
     <value>Đã sao chép</value>
@@ -60,17 +72,32 @@
   <data name="Default" xml:space="preserve">
     <value>Mặc định</value>
   </data>
+  <data name="Delivering" xml:space="preserve">
+    <value>Đang gửi</value>
+  </data>
   <data name="Deny" xml:space="preserve">
     <value>Từ chối</value>
   </data>
   <data name="Dismiss" xml:space="preserve">
     <value>Bỏ qua</value>
   </data>
+  <data name="Downloading..." xml:space="preserve">
+    <value>Đang tải xuống...</value>
+  </data>
   <data name="Each image must be 10 MB or smaller." xml:space="preserve">
     <value>Mỗi hình ảnh phải có dung lượng 10 MB hoặc nhỏ hơn.</value>
   </data>
+  <data name="Edit" xml:space="preserve">
+    <value>Chỉnh sửa</value>
+  </data>
+  <data name="Encrypted message (unable to preview)" xml:space="preserve">
+    <value>Tin nhắn đã mã hóa (không thể xem trước)</value>
+  </data>
   <data name="Failed" xml:space="preserve">
     <value>Thất bại</value>
+  </data>
+  <data name="Generated" xml:space="preserve">
+    <value>Đã tạo</value>
   </data>
   <data name="Hide archived sessions" xml:space="preserve">
     <value>Ẩn các phiên đã lưu trữ</value>
@@ -78,8 +105,17 @@
   <data name="Idle" xml:space="preserve">
     <value>Nghỉ ngơi</value>
   </data>
+  <data name="Image exceeds the maximum upload size" xml:space="preserve">
+    <value>Hình ảnh vượt quá kích thước tải lên tối đa</value>
+  </data>
+  <data name="In-flight steer unavailable" xml:space="preserve">
+    <value>Không thể điều hướng khi đang chạy</value>
+  </data>
   <data name="Inactive" xml:space="preserve">
     <value>Không hoạt động</value>
+  </data>
+  <data name="Interrupt &amp; Run" xml:space="preserve">
+    <value>Ngắt &amp; Chạy</value>
   </data>
   <data name="Loading preview..." xml:space="preserve">
     <value>Đang tải xem trước...</value>
@@ -89,6 +125,9 @@
   </data>
   <data name="Mark as unread" xml:space="preserve">
     <value>Đánh dấu là chưa đọc</value>
+  </data>
+  <data name="Media unavailable" xml:space="preserve">
+    <value>Phương tiện không khả dụng</value>
   </data>
   <data name="Needs attention" xml:space="preserve">
     <value>Cần chú ý</value>
@@ -102,11 +141,20 @@
   <data name="No sessions found." xml:space="preserve">
     <value>Không tìm thấy phiên nào.</value>
   </data>
+  <data name="Off" xml:space="preserve">
+    <value>Tắt</value>
+  </data>
   <data name="Offline — waiting for connection" xml:space="preserve">
     <value>Ngoại tuyến — đang chờ kết nối</value>
   </data>
+  <data name="On" xml:space="preserve">
+    <value>Bật</value>
+  </data>
   <data name="Only PNG, JPEG, WebP, and GIF images are supported." xml:space="preserve">
     <value>Chỉ hỗ trợ hình ảnh PNG, JPEG, WebP và GIF.</value>
+  </data>
+  <data name="Permission mode" xml:space="preserve">
+    <value>Chế độ quyền</value>
   </data>
   <data name="Permission required" xml:space="preserve">
     <value>Cần quyền truy cập</value>
@@ -123,14 +171,23 @@
   <data name="Queued" xml:space="preserve">
     <value>Đang xếp hàng</value>
   </data>
+  <data name="Queued messages" xml:space="preserve">
+    <value>Tin nhắn trong hàng đợi</value>
+  </data>
   <data name="Ready for review" xml:space="preserve">
     <value>Sẵn sàng để xem xét</value>
+  </data>
+  <data name="Remove" xml:space="preserve">
+    <value>Xóa</value>
   </data>
   <data name="Remove image" xml:space="preserve">
     <value>Xóa ảnh</value>
   </data>
   <data name="Rename session" xml:space="preserve">
     <value>Đổi tên phiên</value>
+  </data>
+  <data name="Retry" xml:space="preserve">
+    <value>Thử lại</value>
   </data>
   <data name="Save" xml:space="preserve">
     <value>Lưu</value>
@@ -141,17 +198,32 @@
   <data name="Select or enter an answer first." xml:space="preserve">
     <value>Hãy chọn hoặc nhập một câu trả lời trước.</value>
   </data>
+  <data name="Send now" xml:space="preserve">
+    <value>Gửi ngay</value>
+  </data>
   <data name="Sending..." xml:space="preserve">
     <value>Đang gửi...</value>
   </data>
   <data name="Session actions" xml:space="preserve">
     <value>Thao tác phiên</value>
   </data>
+  <data name="Session mode" xml:space="preserve">
+    <value>Chế độ phiên</value>
+  </data>
   <data name="Show archived sessions" xml:space="preserve">
     <value>Hiển thị các phiên đã lưu trữ</value>
   </data>
   <data name="Spawning..." xml:space="preserve">
     <value>Đang tạo...</value>
+  </data>
+  <data name="Steer" xml:space="preserve">
+    <value>Điều hướng</value>
+  </data>
+  <data name="Steering" xml:space="preserve">
+    <value>Điều hướng</value>
+  </data>
+  <data name="Steering unavailable" xml:space="preserve">
+    <value>Điều hướng không khả dụng</value>
   </data>
   <data name="Stop" xml:space="preserve">
     <value>Dừng</value>
@@ -170,6 +242,9 @@
   </data>
   <data name="Switching..." xml:space="preserve">
     <value>Đang chuyển đổi...</value>
+  </data>
+  <data name="Tap to download" xml:space="preserve">
+    <value>Chạm để tải xuống</value>
   </data>
   <data name="Tap to preview" xml:space="preserve">
     <value>Chạm để xem trước</value>

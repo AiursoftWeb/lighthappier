@@ -54,6 +54,9 @@
   <data name="Number of recent messages" xml:space="preserve">
     <value>จำนวนข้อความล่าสุด</value>
   </data>
+  <data name="Permission" xml:space="preserve">
+    <value>สิทธิ์</value>
+  </data>
   <data name="Pin session" xml:space="preserve">
     <value>ปักหมุดเซสชัน</value>
   </data>
@@ -69,6 +72,9 @@
   <data name="Session ID" xml:space="preserve">
     <value>รหัสเซสชัน</value>
   </data>
+  <data name="Session Mode" xml:space="preserve">
+    <value>โหมดเซสชัน</value>
+  </data>
   <data name="Session details" xml:space="preserve">
     <value>รายละเอียดเซสชัน</value>
   </data>
@@ -83,6 +89,9 @@
   </data>
   <data name="Tab Traffic" xml:space="preserve">
     <value>ปริมาณการรับส่งข้อมูลของแท็บ</value>
+  </data>
+  <data name="Thinking" xml:space="preserve">
+    <value>การคิด</value>
   </data>
   <data name="Toggle theme" xml:space="preserve">
     <value>สลับธีม</value>

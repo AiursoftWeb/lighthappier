@@ -72,11 +72,17 @@
   <data name="Save" xml:space="preserve">
     <value>저장</value>
   </data>
+  <data name="Session Mode (Optional)" xml:space="preserve">
+    <value>세션 모드 (선택 사항)</value>
+  </data>
   <data name="Session Title" xml:space="preserve">
     <value>세션 제목</value>
   </data>
   <data name="Switch Runtime Model" xml:space="preserve">
     <value>런타임 모델 전환</value>
+  </data>
+  <data name="Thinking (Optional)" xml:space="preserve">
+    <value>사고 (선택 사항)</value>
   </data>
   <data name="Workspace Directory" xml:space="preserve">
     <value>워크스페이스 디렉터리</value>

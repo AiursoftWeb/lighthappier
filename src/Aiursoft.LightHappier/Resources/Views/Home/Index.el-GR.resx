@@ -33,6 +33,9 @@
   <data name="Back to sessions" xml:space="preserve">
     <value>Επιστροφή στις συνεδρίες</value>
   </data>
+  <data name="Busy send mode" xml:space="preserve">
+    <value>Τρόπος αποστολής κατά την απασχόληση</value>
+  </data>
   <data name="Clear search" xml:space="preserve">
     <value>Καθαρισμός αναζήτησης</value>
   </data>
@@ -50,6 +53,9 @@
   </data>
   <data name="Happier access.key is not configured yet." xml:space="preserve">
     <value>Το Happier access.key δεν έχει ρυθμιστεί ακόμη.</value>
+  </data>
+  <data name="Interrupt" xml:space="preserve">
+    <value>Διακοπή</value>
   </data>
   <data name="Load older messages" xml:space="preserve">
     <value>Φόρτωση παλαιότερων μηνυμάτων</value>
@@ -74,6 +80,9 @@
   </data>
   <data name="Permission Required" xml:space="preserve">
     <value>Απαιτείται Άδεια</value>
+  </data>
+  <data name="Queue" xml:space="preserve">
+    <value>Ομάδα αναμονής</value>
   </data>
   <data name="Quick Reply" xml:space="preserve">
     <value>Γρήγορη Απάντηση</value>
@@ -129,6 +138,9 @@
   <data name="Start New Session" xml:space="preserve">
     <value>Έναρξη νέας συνεδρίας</value>
   </data>
+  <data name="Steer" xml:space="preserve">
+    <value>Οδηγία</value>
+  </data>
   <data name="Stop" xml:space="preserve">
     <value>Διακοπή</value>
   </data>
@@ -140,6 +152,9 @@
   </data>
   <data name="Ultra-Light Web Console" xml:space="preserve">
     <value>Υπερελαφρύ Web Console</value>
+  </data>
+  <data name="While busy:" xml:space="preserve">
+    <value>Κατά την απασχόληση:</value>
   </data>
   <data name="Your account needs the TalkWithHappier permission to access Happier sessions." xml:space="preserve">
     <value>Ο λογαριασμός σας χρειάζεται την άδεια TalkWithHappier για πρόσβαση στις συνεδρίες Happier.</value>

@@ -72,11 +72,17 @@
   <data name="Save" xml:space="preserve">
     <value>Spremi</value>
   </data>
+  <data name="Session Mode (Optional)" xml:space="preserve">
+    <value>Način sesije (neobavezno)</value>
+  </data>
   <data name="Session Title" xml:space="preserve">
     <value>Naslov sesije</value>
   </data>
   <data name="Switch Runtime Model" xml:space="preserve">
     <value>Promjena modela za izvođenje</value>
+  </data>
+  <data name="Thinking (Optional)" xml:space="preserve">
+    <value>Razmišljanje (neobavezno)</value>
   </data>
   <data name="Workspace Directory" xml:space="preserve">
     <value>Direktorij radnog prostora</value>
