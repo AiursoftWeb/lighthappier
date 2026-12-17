@@ -63,6 +63,12 @@
   <data name="Copy" xml:space="preserve">
     <value>複製</value>
   </data>
+  <data name="Copy Markdown" xml:space="preserve">
+    <value>複製 Markdown</value>
+  </data>
+  <data name="Copy message" xml:space="preserve">
+    <value>複製訊息</value>
+  </data>
   <data name="Create Session" xml:space="preserve">
     <value>建立 session</value>
   </data>

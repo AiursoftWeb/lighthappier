@@ -63,6 +63,12 @@
   <data name="Copy" xml:space="preserve">
     <value>Kopiuj</value>
   </data>
+  <data name="Copy Markdown" xml:space="preserve">
+    <value>Kopiuj Markdown</value>
+  </data>
+  <data name="Copy message" xml:space="preserve">
+    <value>Kopiuj wiadomość</value>
+  </data>
   <data name="Create Session" xml:space="preserve">
     <value>Utwórz sesję</value>
   </data>
