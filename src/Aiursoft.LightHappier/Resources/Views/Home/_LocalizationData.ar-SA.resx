@@ -63,6 +63,12 @@
   <data name="Copy" xml:space="preserve">
     <value>نسخ</value>
   </data>
+  <data name="Copy Markdown" xml:space="preserve">
+    <value>نسخ ماركداون</value>
+  </data>
+  <data name="Copy message" xml:space="preserve">
+    <value>نسخ الرسالة</value>
+  </data>
   <data name="Create Session" xml:space="preserve">
     <value>إنشاء جلسة</value>
   </data>

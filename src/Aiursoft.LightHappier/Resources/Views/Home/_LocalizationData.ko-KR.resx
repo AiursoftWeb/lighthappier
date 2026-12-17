@@ -63,6 +63,12 @@
   <data name="Copy" xml:space="preserve">
     <value>복사</value>
   </data>
+  <data name="Copy Markdown" xml:space="preserve">
+    <value>마크다운 복사</value>
+  </data>
+  <data name="Copy message" xml:space="preserve">
+    <value>메시지 복사</value>
+  </data>
   <data name="Create Session" xml:space="preserve">
     <value>세션 생성</value>
   </data>
