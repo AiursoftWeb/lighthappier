@@ -136,11 +136,16 @@ export function flashCopyFeedback(btnEl) {
     if (!btnEl) {
         return;
     }
-    btnEl.textContent = L.copied;
+    const labelEl = btnEl.querySelector(".lh-copy-label") || btnEl;
+    if (btnEl.__copyResetTimer) {
+        clearTimeout(btnEl.__copyResetTimer);
+    }
+    labelEl.textContent = L.copied;
     btnEl.classList.add("is-copied");
-    setTimeout(() => {
-        btnEl.textContent = L.copy;
+    btnEl.__copyResetTimer = setTimeout(() => {
+        labelEl.textContent = L.copy;
         btnEl.classList.remove("is-copied");
+        btnEl.__copyResetTimer = null;
     }, 1400);
 }
 

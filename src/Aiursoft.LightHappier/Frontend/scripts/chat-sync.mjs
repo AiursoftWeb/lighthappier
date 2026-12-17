@@ -1,7 +1,9 @@
-import { appEl, els, hooks, L, MAX_ATTACHMENT_BYTES, state, syncCadence, syncState } from "./context.mjs";
+import { appEl, COPY_ICON_SVG, els, hooks, L, MAX_ATTACHMENT_BYTES, state, syncCadence, syncState } from "./context.mjs";
 import {
     apiFetch,
+    copyTextToClipboard,
     escapeHtml,
+    flashCopyFeedback,
     formatClockTime,
     isBrowserOffline,
     makeLocalId,
@@ -113,9 +115,30 @@ export function renderMessages(forceScrollBottom = false) {
 
         const meta = document.createElement("div");
         meta.className = "msg-meta";
-        meta.textContent = m.optimistic
+        const timeSpan = document.createElement("span");
+        timeSpan.className = "msg-time";
+        timeSpan.textContent = m.optimistic
             ? (m.statusLabel || L.sending)
             : formatClockTime(m.createdAt);
+        meta.appendChild(timeSpan);
+
+        if (!m.optimistic && textVal.trim().length > 0) {
+            const copyBtn = document.createElement("button");
+            copyBtn.type = "button";
+            copyBtn.className = "msg-copy-btn";
+            const copyTitle = isUser ? L.copyMessage : L.copyMarkdown;
+            copyBtn.title = copyTitle;
+            copyBtn.setAttribute("aria-label", copyTitle);
+            copyBtn.innerHTML = `${COPY_ICON_SVG}<span class="lh-copy-label">${escapeHtml(L.copy)}</span>`;
+            copyBtn.addEventListener("click", async () => {
+                const ok = await copyTextToClipboard(textVal);
+                if (ok) {
+                    flashCopyFeedback(copyBtn);
+                }
+            });
+            meta.appendChild(copyBtn);
+        }
+
         row.appendChild(meta);
 
         frag.appendChild(row);

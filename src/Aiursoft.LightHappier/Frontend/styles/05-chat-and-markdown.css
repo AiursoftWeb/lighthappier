@@ -164,6 +164,41 @@
     font-size: calc(10.5px * var(--lh-font-scale, 1));
     color: var(--fg-muted);
     padding: 0 3px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.msg-row-user .msg-meta {
+    justify-content: flex-end;
+}
+
+.msg-copy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    background: transparent;
+    color: var(--fg-muted);
+    font-family: inherit;
+    font-size: calc(10.5px * var(--lh-font-scale, 1));
+    font-weight: 600;
+    line-height: 1.2;
+    padding: 2px 6px;
+    cursor: pointer;
+    transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+}
+
+.msg-copy-btn:hover {
+    background: var(--bg-hover);
+    border-color: var(--border-subtle);
+    color: var(--fg-primary);
+}
+
+.msg-copy-btn.is-copied {
+    color: var(--green);
 }
 
 /* Rich Markdown Typography (@aiursoft/uistack-markdown-ui) */
