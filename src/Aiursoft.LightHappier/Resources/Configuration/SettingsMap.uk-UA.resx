@@ -42,6 +42,9 @@
   <data name="Brand Name" xml:space="preserve">
     <value>Назва бренду</value>
   </data>
+  <data name="Default Happier session ID used when /v1/chat/completions receives model=&apos;default&apos; or a generic model name such as gpt-4o." xml:space="preserve">
+    <value>Ідентифікатор сесії Happier за замовчуванням, який використовується, коли /v1/chat/completions отримує model=&apos;default&apos; або загальну назву моделі, наприклад gpt-4o.</value>
+  </data>
   <data name="Default built-in agent backend when starting a new session (for example agy, codex, claude, gemini, or opencode)." xml:space="preserve">
     <value>Типовий вбудований агентський бекенд при старті нової сесії (наприклад, agy, codex, claude, gemini або opencode).</value>
   </data>
@@ -81,6 +84,18 @@
   <data name="JSON content of Happier access.key containing token and account encryption material. Stored encrypted at rest." xml:space="preserve">
     <value>JSON-місткість файлу access.key Happier, що містить токен та матеріали шифрування акаунту. Зберігається у зашифрованому стані.</value>
   </data>
+  <data name="Maximum seconds /v1/chat/completions waits for the Happier session to finish replying (5-600)." xml:space="preserve">
+    <value>Максимальна кількість секунд, які /v1/chat/completions чекає на завершення відповіді сесії Happier (5-600).</value>
+  </data>
+  <data name="OpenAI API Default Session ID" xml:space="preserve">
+    <value>Ідентифікатор сесії за замовчуванням API OpenAI</value>
+  </data>
+  <data name="OpenAI API Response Timeout (Seconds)" xml:space="preserve">
+    <value>Тайм-аут відповіді OpenAI API (секунди)</value>
+  </data>
+  <data name="OpenAI-Compatible API Key" xml:space="preserve">
+    <value>API-ключ, сумісний з OpenAI</value>
+  </data>
   <data name="Optional preferred Happier machine ID when starting a new session. Leave empty to auto-select the active machine." xml:space="preserve">
     <value>Необов&apos;язковий бажаний ID машини Happier при запуску нової сесії. Залиште порожнім для автоматичного вибору активної машини.</value>
   </data>
@@ -89,6 +104,9 @@
   </data>
   <data name="Project Name" xml:space="preserve">
     <value>Назва проекту</value>
+  </data>
+  <data name="Static Bearer API key for /v1/models and /v1/chat/completions (for example MiGPT or Home Assistant). Leave empty to disable /v1 endpoints." xml:space="preserve">
+    <value>Статичний Bearer API-ключ для /v1/models та /v1/chat/completions (наприклад, MiGPT або Home Assistant). Залиште порожнім, щоб вимкнути /v1-кінці.</value>
   </data>
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>Номер ліцензії ICP для користувачів материкового Китаю. Залиште порожнім, щоб приховати.</value>

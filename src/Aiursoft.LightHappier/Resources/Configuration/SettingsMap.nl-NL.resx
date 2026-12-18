@@ -42,6 +42,9 @@
   <data name="Brand Name" xml:space="preserve">
     <value>Merkenaam</value>
   </data>
+  <data name="Default Happier session ID used when /v1/chat/completions receives model=&apos;default&apos; or a generic model name such as gpt-4o." xml:space="preserve">
+    <value>Standaard Happier-sessie-ID die wordt gebruikt wanneer /v1/chat/completions model=&apos;default&apos; of een generieke modelnaam zoals gpt-4o ontvangt.</value>
+  </data>
   <data name="Default built-in agent backend when starting a new session (for example agy, codex, claude, gemini, or opencode)." xml:space="preserve">
     <value>Standaard ingebouwde agent-backend bij het starten van een nieuwe sessie (bijvoorbeeld agy, codex, claude, gemini of opencode).</value>
   </data>
@@ -81,6 +84,18 @@
   <data name="JSON content of Happier access.key containing token and account encryption material. Stored encrypted at rest." xml:space="preserve">
     <value>JSON-inhoud van Happier access.key met token en accountversleutelmateriaal. Versleuteld opgeslagen in rust.</value>
   </data>
+  <data name="Maximum seconds /v1/chat/completions waits for the Happier session to finish replying (5-600)." xml:space="preserve">
+    <value>Maximale seconden die /v1/chat/completions wacht tot de Happier-sessie klaar is met het beantwoorden (5-600).</value>
+  </data>
+  <data name="OpenAI API Default Session ID" xml:space="preserve">
+    <value>OpenAI API Standaard Sessie-ID</value>
+  </data>
+  <data name="OpenAI API Response Timeout (Seconds)" xml:space="preserve">
+    <value>OpenAI API-responstijd (seconden)</value>
+  </data>
+  <data name="OpenAI-Compatible API Key" xml:space="preserve">
+    <value>OpenAI-compatibele API-sleutel</value>
+  </data>
   <data name="Optional preferred Happier machine ID when starting a new session. Leave empty to auto-select the active machine." xml:space="preserve">
     <value>Optionele voorkeurs-Happier machine-ID bij het starten van een nieuwe sessie. Laat leeg om de actieve machine automatisch te selecteren.</value>
   </data>
@@ -89,6 +104,9 @@
   </data>
   <data name="Project Name" xml:space="preserve">
     <value>Projectnaam</value>
+  </data>
+  <data name="Static Bearer API key for /v1/models and /v1/chat/completions (for example MiGPT or Home Assistant). Leave empty to disable /v1 endpoints." xml:space="preserve">
+    <value>Statische Bearer-API-sleutel voor /v1/models en /v1/chat/completions (bijvoorbeeld MiGPT of Home Assistant). Laat leeg om de /v1-endpoints te deactiveren.</value>
   </data>
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>Het ICP-licentienummer voor gebruikers uit het Chinese vasteland. Leeg laten om te verbergen.</value>

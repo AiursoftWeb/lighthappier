@@ -42,6 +42,9 @@
   <data name="Brand Name" xml:space="preserve">
     <value>Название бренда</value>
   </data>
+  <data name="Default Happier session ID used when /v1/chat/completions receives model=&apos;default&apos; or a generic model name such as gpt-4o." xml:space="preserve">
+    <value>Идентификатор сеанса Happier по умолчанию, используемый, когда /v1/chat/completions получает model=&apos;default&apos; или общее название модели, такое как gpt-4o.</value>
+  </data>
   <data name="Default built-in agent backend when starting a new session (for example agy, codex, claude, gemini, or opencode)." xml:space="preserve">
     <value>Встроенный агентский бэкенд по умолчанию при запуске новой сессии (например, agy, codex, claude, gemini или opencode).</value>
   </data>
@@ -81,6 +84,18 @@
   <data name="JSON content of Happier access.key containing token and account encryption material. Stored encrypted at rest." xml:space="preserve">
     <value>Содержимое JSON файла Happier access.key, содержащего токен и данные шифрования учётной записи. Хранится в зашифрованном виде.</value>
   </data>
+  <data name="Maximum seconds /v1/chat/completions waits for the Happier session to finish replying (5-600)." xml:space="preserve">
+    <value>Максимальное время ожидания (в секундах) для /v1/chat/completions до завершения ответа сессии Happier (5–600).</value>
+  </data>
+  <data name="OpenAI API Default Session ID" xml:space="preserve">
+    <value>ID сессии по умолчанию для API OpenAI</value>
+  </data>
+  <data name="OpenAI API Response Timeout (Seconds)" xml:space="preserve">
+    <value>Тайм-аут ответа OpenAI API (секунды)</value>
+  </data>
+  <data name="OpenAI-Compatible API Key" xml:space="preserve">
+    <value>Ключ API, совместимый с OpenAI</value>
+  </data>
   <data name="Optional preferred Happier machine ID when starting a new session. Leave empty to auto-select the active machine." xml:space="preserve">
     <value>Необязательный предпочтительный идентификатор машины Happier при запуске новой сессии. Оставьте пустым для автоматического выбора активной машины.</value>
   </data>
@@ -89,6 +104,9 @@
   </data>
   <data name="Project Name" xml:space="preserve">
     <value>Название проекта</value>
+  </data>
+  <data name="Static Bearer API key for /v1/models and /v1/chat/completions (for example MiGPT or Home Assistant). Leave empty to disable /v1 endpoints." xml:space="preserve">
+    <value>Статический ключ API Bearer для /v1/models и /v1/chat/completions (например, MiGPT или Home Assistant). Оставьте пустым, чтобы отключить эндпоинты /v1.</value>
   </data>
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>Номер лицензии ICP для пользователей из материкового Китая. Оставьте пустым, чтобы скрыть.</value>

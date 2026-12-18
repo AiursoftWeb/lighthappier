@@ -42,6 +42,9 @@
   <data name="Brand Name" xml:space="preserve">
     <value>Tên thương hiệu</value>
   </data>
+  <data name="Default Happier session ID used when /v1/chat/completions receives model=&apos;default&apos; or a generic model name such as gpt-4o." xml:space="preserve">
+    <value>ID phiên Happier mặc định được sử dụng khi /v1/chat/completions nhận được model=&apos;default&apos; hoặc tên mô hình chung chung như gpt-4o.</value>
+  </data>
   <data name="Default built-in agent backend when starting a new session (for example agy, codex, claude, gemini, or opencode)." xml:space="preserve">
     <value>Nền tảng agent tích hợp mặc định khi bắt đầu phiên mới (ví dụ: agy, codex, claude, gemini hoặc opencode).</value>
   </data>
@@ -81,6 +84,18 @@
   <data name="JSON content of Happier access.key containing token and account encryption material. Stored encrypted at rest." xml:space="preserve">
     <value>Nội dung JSON của access.key Happier chứa token và tài liệu mã hóa tài khoản. Được lưu trữ dưới dạng mã hóa khi nghỉ.</value>
   </data>
+  <data name="Maximum seconds /v1/chat/completions waits for the Happier session to finish replying (5-600)." xml:space="preserve">
+    <value>Số giây tối đa mà /v1/chat/completions chờ phiên Happier hoàn tất trả lời (5-600).</value>
+  </data>
+  <data name="OpenAI API Default Session ID" xml:space="preserve">
+    <value>ID Phiên Mặc Định của API OpenAI</value>
+  </data>
+  <data name="OpenAI API Response Timeout (Seconds)" xml:space="preserve">
+    <value>Thời gian chờ phản hồi API OpenAI (giây)</value>
+  </data>
+  <data name="OpenAI-Compatible API Key" xml:space="preserve">
+    <value>Khóa API tương thích OpenAI</value>
+  </data>
   <data name="Optional preferred Happier machine ID when starting a new session. Leave empty to auto-select the active machine." xml:space="preserve">
     <value>ID máy tính Happier ưu tiên (tùy chọn) khi bắt đầu phiên mới. Để trống để tự động chọn máy tính đang hoạt động.</value>
   </data>
@@ -89,6 +104,9 @@
   </data>
   <data name="Project Name" xml:space="preserve">
     <value>Tên dự án</value>
+  </data>
+  <data name="Static Bearer API key for /v1/models and /v1/chat/completions (for example MiGPT or Home Assistant). Leave empty to disable /v1 endpoints." xml:space="preserve">
+    <value>Khóa API Bearer tĩnh cho /v1/models và /v1/chat/completions (ví dụ MiGPT hoặc Home Assistant). Để trống để vô hiệu hóa các endpoint /v1.</value>
   </data>
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>Số giấy phép ICP cho người dùng tại Trung Quốc đại lục. Để trống để ẩn.</value>
