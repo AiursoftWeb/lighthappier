@@ -42,6 +42,9 @@
   <data name="Brand Name" xml:space="preserve">
     <value>Nom de marque</value>
   </data>
+  <data name="Default Happier session ID used when /v1/chat/completions receives model=&apos;default&apos; or a generic model name such as gpt-4o." xml:space="preserve">
+    <value>ID de session Happier par défaut utilisé lorsque /v1/chat/completions reçoit model=&apos;default&apos; ou un nom de modèle générique tel que gpt-4o.</value>
+  </data>
   <data name="Default built-in agent backend when starting a new session (for example agy, codex, claude, gemini, or opencode)." xml:space="preserve">
     <value>Backend d&apos;agent intégré par défaut lors du démarrage d&apos;une nouvelle session (par exemple agy, codex, claude, gemini ou opencode).</value>
   </data>
@@ -81,6 +84,18 @@
   <data name="JSON content of Happier access.key containing token and account encryption material. Stored encrypted at rest." xml:space="preserve">
     <value>Contenu JSON de Happier access.key contenant le jeton et le matériel de chiffrement du compte. Stocké chiffré au repos.</value>
   </data>
+  <data name="Maximum seconds /v1/chat/completions waits for the Happier session to finish replying (5-600)." xml:space="preserve">
+    <value>Nombre maximal de secondes pendant lesquelles /v1/chat/completions attend que la session Happier termine sa réponse (5-600).</value>
+  </data>
+  <data name="OpenAI API Default Session ID" xml:space="preserve">
+    <value>ID de session par défaut de l&apos;API OpenAI</value>
+  </data>
+  <data name="OpenAI API Response Timeout (Seconds)" xml:space="preserve">
+    <value>Délai d&apos;attente de la réponse de l&apos;API OpenAI (secondes)</value>
+  </data>
+  <data name="OpenAI-Compatible API Key" xml:space="preserve">
+    <value>Clé API compatible OpenAI</value>
+  </data>
   <data name="Optional preferred Happier machine ID when starting a new session. Leave empty to auto-select the active machine." xml:space="preserve">
     <value>ID de machine Happier facultatif à privilégier lors du démarrage d&apos;une nouvelle session. Laisser vide pour sélectionner automatiquement la machine active.</value>
   </data>
@@ -89,6 +104,9 @@
   </data>
   <data name="Project Name" xml:space="preserve">
     <value>Nom du projet</value>
+  </data>
+  <data name="Static Bearer API key for /v1/models and /v1/chat/completions (for example MiGPT or Home Assistant). Leave empty to disable /v1 endpoints." xml:space="preserve">
+    <value>Clé d&apos;API Bearer statique pour /v1/models et /v1/chat/completions (par exemple MiGPT ou Home Assistant). Laisser vide pour désactiver les points de terminaison /v1.</value>
   </data>
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>Le numéro de licence ICP pour les utilisateurs du continent chinois. Laissez vide pour masquer.</value>

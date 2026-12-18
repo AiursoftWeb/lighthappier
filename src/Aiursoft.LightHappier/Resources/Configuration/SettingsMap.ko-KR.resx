@@ -42,6 +42,9 @@
   <data name="Brand Name" xml:space="preserve">
     <value>브랜드 이름</value>
   </data>
+  <data name="Default Happier session ID used when /v1/chat/completions receives model=&apos;default&apos; or a generic model name such as gpt-4o." xml:space="preserve">
+    <value>/v1/chat/completions에서 model=&apos;default&apos; 또는 gpt-4o와 같은 일반적인 모델 이름을 받을 때 사용되는 기본 Happier 세션 ID.</value>
+  </data>
   <data name="Default built-in agent backend when starting a new session (for example agy, codex, claude, gemini, or opencode)." xml:space="preserve">
     <value>새 세션을 시작할 때 기본 내장 에이전트 백엔드(예: agy, codex, claude, gemini 또는 opencode).</value>
   </data>
@@ -81,6 +84,18 @@
   <data name="JSON content of Happier access.key containing token and account encryption material. Stored encrypted at rest." xml:space="preserve">
     <value>토큰 및 계정 암호화 자료를 포함하는 Happier access.key의 JSON 내용. 저장 시 암호화되어 저장됩니다.</value>
   </data>
+  <data name="Maximum seconds /v1/chat/completions waits for the Happier session to finish replying (5-600)." xml:space="preserve">
+    <value>/v1/chat/completions가 Happier 세션의 응답 완료까지 대기하는 최대 초 (5-600).</value>
+  </data>
+  <data name="OpenAI API Default Session ID" xml:space="preserve">
+    <value>OpenAI API 기본 세션 ID</value>
+  </data>
+  <data name="OpenAI API Response Timeout (Seconds)" xml:space="preserve">
+    <value>OpenAI API 응답 시간 초과(초)</value>
+  </data>
+  <data name="OpenAI-Compatible API Key" xml:space="preserve">
+    <value>OpenAI 호환 API 키</value>
+  </data>
   <data name="Optional preferred Happier machine ID when starting a new session. Leave empty to auto-select the active machine." xml:space="preserve">
     <value>새 세션을 시작할 때 선택할 수 있는 선호 Happier 머신 ID입니다. 비워 두면 활성 머신이 자동으로 선택됩니다.</value>
   </data>
@@ -89,6 +104,9 @@
   </data>
   <data name="Project Name" xml:space="preserve">
     <value>프로젝트 이름</value>
+  </data>
+  <data name="Static Bearer API key for /v1/models and /v1/chat/completions (for example MiGPT or Home Assistant). Leave empty to disable /v1 endpoints." xml:space="preserve">
+    <value>/v1/models 및 /v1/chat/completions에 사용할 정적 Bearer API 키입니다(예: MiGPT 또는 Home Assistant). /v1 엔드포인트를 비활성화하려면 비워 두세요.</value>
   </data>
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>중국 대륙 사용자를 위한 ICP 라이선스 번호. 비워두면 숨깁니다.</value>

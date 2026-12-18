@@ -42,6 +42,9 @@
   <data name="Brand Name" xml:space="preserve">
     <value>Numele mărcii</value>
   </data>
+  <data name="Default Happier session ID used when /v1/chat/completions receives model=&apos;default&apos; or a generic model name such as gpt-4o." xml:space="preserve">
+    <value>ID-ul sesiunii Happier implicit folosit când /v1/chat/completions primește model=&apos;default&apos; sau un nume de model generic, cum ar fi gpt-4o.</value>
+  </data>
   <data name="Default built-in agent backend when starting a new session (for example agy, codex, claude, gemini, or opencode)." xml:space="preserve">
     <value>Backend integrat de agent implicit la pornirea unei sesiuni noi (de exemplu agy, codex, claude, gemini sau opencode).</value>
   </data>
@@ -81,6 +84,18 @@
   <data name="JSON content of Happier access.key containing token and account encryption material. Stored encrypted at rest." xml:space="preserve">
     <value>Conținutul JSON al fișierului Happier access.key, care conține tokenul și materialele de criptare a contului. Stocat criptat în repaus.</value>
   </data>
+  <data name="Maximum seconds /v1/chat/completions waits for the Happier session to finish replying (5-600)." xml:space="preserve">
+    <value>Numărul maxim de secunde pe care /v1/chat/completions îl așteaptă ca sesiunea Happier să termine răspunsul (5-600).</value>
+  </data>
+  <data name="OpenAI API Default Session ID" xml:space="preserve">
+    <value>ID implicit de sesiune pentru API OpenAI</value>
+  </data>
+  <data name="OpenAI API Response Timeout (Seconds)" xml:space="preserve">
+    <value>Timp limită răspuns API OpenAI (secunde)</value>
+  </data>
+  <data name="OpenAI-Compatible API Key" xml:space="preserve">
+    <value>Cheie API compatibilă cu OpenAI</value>
+  </data>
   <data name="Optional preferred Happier machine ID when starting a new session. Leave empty to auto-select the active machine." xml:space="preserve">
     <value>ID opțional preferat pentru mașina Happier la pornirea unei noi sesiuni. Lăsați gol pentru a selecta automat mașina activă.</value>
   </data>
@@ -89,6 +104,9 @@
   </data>
   <data name="Project Name" xml:space="preserve">
     <value>Numele proiectului</value>
+  </data>
+  <data name="Static Bearer API key for /v1/models and /v1/chat/completions (for example MiGPT or Home Assistant). Leave empty to disable /v1 endpoints." xml:space="preserve">
+    <value>Cheia API Bearer statică pentru /v1/models și /v1/chat/completions (de exemplu, MiGPT sau Home Assistant). Lăsați gol pentru a dezactiva punctele de acces /v1.</value>
   </data>
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>Numărul de înregistrare ICP pentru utilizatorii din China continentală. Lăsați gol pentru a ascunde.</value>

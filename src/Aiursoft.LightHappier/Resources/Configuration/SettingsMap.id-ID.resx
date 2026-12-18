@@ -42,6 +42,9 @@
   <data name="Brand Name" xml:space="preserve">
     <value>Nama Merek</value>
   </data>
+  <data name="Default Happier session ID used when /v1/chat/completions receives model=&apos;default&apos; or a generic model name such as gpt-4o." xml:space="preserve">
+    <value>ID sesi Happier default yang digunakan ketika /v1/chat/completions menerima model=&apos;default&apos; atau nama model generik seperti gpt-4o.</value>
+  </data>
   <data name="Default built-in agent backend when starting a new session (for example agy, codex, claude, gemini, or opencode)." xml:space="preserve">
     <value>Backend agen bawaan default saat memulai sesi baru (misalnya agy, codex, claude, gemini, atau opencode).</value>
   </data>
@@ -81,6 +84,18 @@
   <data name="JSON content of Happier access.key containing token and account encryption material. Stored encrypted at rest." xml:space="preserve">
     <value>Konten JSON dari Happier access.key yang berisi token dan materi enkripsi akun. Disimpan terenkripsi saat tidak aktif.</value>
   </data>
+  <data name="Maximum seconds /v1/chat/completions waits for the Happier session to finish replying (5-600)." xml:space="preserve">
+    <value>Detik maksimum /v1/chat/completions menunggu sesi Happier menyelesaikan balasan (5-600).</value>
+  </data>
+  <data name="OpenAI API Default Session ID" xml:space="preserve">
+    <value>ID Sesi Default API OpenAI</value>
+  </data>
+  <data name="OpenAI API Response Timeout (Seconds)" xml:space="preserve">
+    <value>Waktu Tunggu Respons API OpenAI (Detik)</value>
+  </data>
+  <data name="OpenAI-Compatible API Key" xml:space="preserve">
+    <value>Kunci API yang Kompatibel dengan OpenAI</value>
+  </data>
   <data name="Optional preferred Happier machine ID when starting a new session. Leave empty to auto-select the active machine." xml:space="preserve">
     <value>ID mesin Happier yang diinginkan secara opsional saat memulai sesi baru. Biarkan kosong untuk memilih secara otomatis mesin yang aktif.</value>
   </data>
@@ -89,6 +104,9 @@
   </data>
   <data name="Project Name" xml:space="preserve">
     <value>Nama Proyek</value>
+  </data>
+  <data name="Static Bearer API key for /v1/models and /v1/chat/completions (for example MiGPT or Home Assistant). Leave empty to disable /v1 endpoints." xml:space="preserve">
+    <value>Kunci API Bearer statis untuk /v1/models dan /v1/chat/completions (misalnya MiGPT atau Home Assistant). Kosongkan untuk menonaktifkan endpoint /v1.</value>
   </data>
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>Nomor izin ICP untuk pengguna daratan Tiongkok. Biarkan kosong untuk menyembunyikan.</value>

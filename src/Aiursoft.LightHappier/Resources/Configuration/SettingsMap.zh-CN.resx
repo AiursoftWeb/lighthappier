@@ -42,6 +42,9 @@
   <data name="Brand Name" xml:space="preserve">
     <value>品牌名称</value>
   </data>
+  <data name="Default Happier session ID used when /v1/chat/completions receives model=&apos;default&apos; or a generic model name such as gpt-4o." xml:space="preserve">
+    <value>当 /v1/chat/completions 接收到 model=&apos;default&apos; 或通用模型名称（如 gpt-4o）时使用的默认 Happier 会话 ID。</value>
+  </data>
   <data name="Default built-in agent backend when starting a new session (for example agy, codex, claude, gemini, or opencode)." xml:space="preserve">
     <value>启动新会话时默认使用的内置代理后端（例如 agy、codex、claude、gemini 或 opencode）。</value>
   </data>
@@ -81,6 +84,18 @@
   <data name="JSON content of Happier access.key containing token and account encryption material. Stored encrypted at rest." xml:space="preserve">
     <value>Happier access.key 的 JSON 内容，包含令牌和账户加密材料。静态存储时已加密。</value>
   </data>
+  <data name="Maximum seconds /v1/chat/completions waits for the Happier session to finish replying (5-600)." xml:space="preserve">
+    <value>/v1/chat/completions 等待 Happier 会话完成回复的最大秒数（5-600）。</value>
+  </data>
+  <data name="OpenAI API Default Session ID" xml:space="preserve">
+    <value>OpenAI API 默认会话 ID</value>
+  </data>
+  <data name="OpenAI API Response Timeout (Seconds)" xml:space="preserve">
+    <value>OpenAI API 响应超时（秒）</value>
+  </data>
+  <data name="OpenAI-Compatible API Key" xml:space="preserve">
+    <value>兼容 OpenAI 的 API 密钥</value>
+  </data>
   <data name="Optional preferred Happier machine ID when starting a new session. Leave empty to auto-select the active machine." xml:space="preserve">
     <value>启动新会话时可选的指定 Happier 机器 ID。留空以自动选择当前活动的机器。</value>
   </data>
@@ -89,6 +104,9 @@
   </data>
   <data name="Project Name" xml:space="preserve">
     <value>项目名称</value>
+  </data>
+  <data name="Static Bearer API key for /v1/models and /v1/chat/completions (for example MiGPT or Home Assistant). Leave empty to disable /v1 endpoints." xml:space="preserve">
+    <value>用于 /v1/models 和 /v1/chat/completions 的静态 Bearer API 密钥（例如 MiGPT 或 Home Assistant）。留空以禁用 /v1 端点。</value>
   </data>
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>中国大陆用户使用的 ICP 备案号。留空以隐藏。</value>

@@ -42,6 +42,9 @@
   <data name="Brand Name" xml:space="preserve">
     <value>ブランド名</value>
   </data>
+  <data name="Default Happier session ID used when /v1/chat/completions receives model=&apos;default&apos; or a generic model name such as gpt-4o." xml:space="preserve">
+    <value>/v1/chat/completions で model=&apos;default&apos; や gpt-4o などの汎用モデル名を受け取った際に使用されるデフォルトの Happier セッション ID。</value>
+  </data>
   <data name="Default built-in agent backend when starting a new session (for example agy, codex, claude, gemini, or opencode)." xml:space="preserve">
     <value>新しいセッションを開始する際に使用する既定の組み込みエージェントバックエンド（例: agy、codex、claude、gemini、opencode）。</value>
   </data>
@@ -81,6 +84,18 @@
   <data name="JSON content of Happier access.key containing token and account encryption material. Stored encrypted at rest." xml:space="preserve">
     <value>トークンとアカウント暗号化材料を含む Happier の access.key の JSON 内容。静止時は暗号化して保存されます。</value>
   </data>
+  <data name="Maximum seconds /v1/chat/completions waits for the Happier session to finish replying (5-600)." xml:space="preserve">
+    <value>/v1/chat/completions が Happier セッションの応答完了を待つ最大秒数（5〜600）。</value>
+  </data>
+  <data name="OpenAI API Default Session ID" xml:space="preserve">
+    <value>OpenAI API デフォルトセッションID</value>
+  </data>
+  <data name="OpenAI API Response Timeout (Seconds)" xml:space="preserve">
+    <value>OpenAI API 応答タイムアウト（秒）</value>
+  </data>
+  <data name="OpenAI-Compatible API Key" xml:space="preserve">
+    <value>OpenAI互換APIキー</value>
+  </data>
   <data name="Optional preferred Happier machine ID when starting a new session. Leave empty to auto-select the active machine." xml:space="preserve">
     <value>新しいセッションを開始する際に優先的に使用する任意のHappierマシンID。空欄にすると、アクティブなマシンが自動的に選択されます。</value>
   </data>
@@ -89,6 +104,9 @@
   </data>
   <data name="Project Name" xml:space="preserve">
     <value>プロジェクト名</value>
+  </data>
+  <data name="Static Bearer API key for /v1/models and /v1/chat/completions (for example MiGPT or Home Assistant). Leave empty to disable /v1 endpoints." xml:space="preserve">
+    <value>/v1/models および /v1/chat/completions 用の静的 Bearer API キー（MiGPT や Home Assistant など）。空欄にすると /v1 エンドポイントが無効になります。</value>
   </data>
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>中国本土ユーザー向けのICPライセンス番号。空欄のままにすると非表示になります。</value>

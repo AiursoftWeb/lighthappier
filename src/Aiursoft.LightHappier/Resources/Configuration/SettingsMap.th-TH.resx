@@ -42,6 +42,9 @@
   <data name="Brand Name" xml:space="preserve">
     <value>ชื่อแบรนด์</value>
   </data>
+  <data name="Default Happier session ID used when /v1/chat/completions receives model=&apos;default&apos; or a generic model name such as gpt-4o." xml:space="preserve">
+    <value>ID เซสชัน Happier เริ่มต้นที่ใช้เมื่อ /v1/chat/completions รับ model=&apos;default&apos; หรือชื่อโมเดลทั่วไป เช่น gpt-4o</value>
+  </data>
   <data name="Default built-in agent backend when starting a new session (for example agy, codex, claude, gemini, or opencode)." xml:space="preserve">
     <value>ตัวเริ่มต้นสำหรับ backend ของ agent ที่สร้างไว้ภายในเมื่อเริ่มต้นเซสชันใหม่ (เช่น agy, codex, claude, gemini หรือ opencode)</value>
   </data>
@@ -81,6 +84,18 @@
   <data name="JSON content of Happier access.key containing token and account encryption material. Stored encrypted at rest." xml:space="preserve">
     <value>เนื้อหา JSON ของ Happier access.key ซึ่งประกอบด้วยโทเคนและข้อมูลการเข้ารหัสบัญชี ถูกเก็บรักษาไว้ด้วยการเข้ารหัสเมื่อไม่มีการใช้งาน</value>
   </data>
+  <data name="Maximum seconds /v1/chat/completions waits for the Happier session to finish replying (5-600)." xml:space="preserve">
+    <value>จำนวนวินาทีสูงสุดที่ /v1/chat/completions จะรอให้เซสชัน Happier ตอบกลับเสร็จสิ้น (5-600).</value>
+  </data>
+  <data name="OpenAI API Default Session ID" xml:space="preserve">
+    <value>ID เซสชันเริ่มต้นของ OpenAI API</value>
+  </data>
+  <data name="OpenAI API Response Timeout (Seconds)" xml:space="preserve">
+    <value>เวลาหมดอายุการตอบสนองของ OpenAI API (วินาที)</value>
+  </data>
+  <data name="OpenAI-Compatible API Key" xml:space="preserve">
+    <value>คีย์ API ที่เข้ากันได้กับ OpenAI</value>
+  </data>
   <data name="Optional preferred Happier machine ID when starting a new session. Leave empty to auto-select the active machine." xml:space="preserve">
     <value>Machine ID ของ Happier ที่ต้องการ (ไม่บังคับ) เมื่อเริ่มเซสชันใหม่ ปล่อยว่างไว้เพื่อเลือกเครื่องที่ใช้งานอยู่โดยอัตโนมัติ</value>
   </data>
@@ -89,6 +104,9 @@
   </data>
   <data name="Project Name" xml:space="preserve">
     <value>ชื่อโปรเจกต์</value>
+  </data>
+  <data name="Static Bearer API key for /v1/models and /v1/chat/completions (for example MiGPT or Home Assistant). Leave empty to disable /v1 endpoints." xml:space="preserve">
+    <value>คีย์ API แบบ Bearer ที่คงที่สำหรับ /v1/models และ /v1/chat/completions (ตัวอย่างเช่น MiGPT หรือ Home Assistant) ทิ้งว่างไว้เพื่อปิดใช้งานปลายทาง /v1</value>
   </data>
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>หมายเลขใบอนุญาต ICP สำหรับผู้ใช้ในแผ่นดินใหญ่จีน ปล่อยว่างไว้เพื่อซ่อน</value>

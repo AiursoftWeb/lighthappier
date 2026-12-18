@@ -42,6 +42,9 @@
   <data name="Brand Name" xml:space="preserve">
     <value>Naziv brenda</value>
   </data>
+  <data name="Default Happier session ID used when /v1/chat/completions receives model=&apos;default&apos; or a generic model name such as gpt-4o." xml:space="preserve">
+    <value>Zadani ID Happier sesije koji se koristi kada /v1/chat/completions primi model=&apos;default&apos; ili opći naziv modela poput gpt-4o.</value>
+  </data>
   <data name="Default built-in agent backend when starting a new session (for example agy, codex, claude, gemini, or opencode)." xml:space="preserve">
     <value>Zadani ugrađeni agentov pozadinski sustav pri pokretanju nove sesije (primjerice agy, codex, claude, gemini ili opencode).</value>
   </data>
@@ -81,6 +84,18 @@
   <data name="JSON content of Happier access.key containing token and account encryption material. Stored encrypted at rest." xml:space="preserve">
     <value>JSON sadržaj datoteke Happier access.key koji sadrži token i materijal za šifriranje računa. Spremljeno šifrirano u mirovanju.</value>
   </data>
+  <data name="Maximum seconds /v1/chat/completions waits for the Happier session to finish replying (5-600)." xml:space="preserve">
+    <value>Maksimalni broj sekundi koje /v1/chat/completions čeka da Happier sesija završi odgovor (5-600).</value>
+  </data>
+  <data name="OpenAI API Default Session ID" xml:space="preserve">
+    <value>OpenAI API zadana ID sesije</value>
+  </data>
+  <data name="OpenAI API Response Timeout (Seconds)" xml:space="preserve">
+    <value>Vrijeme isteka odgovora OpenAI API-ja (sekunde)</value>
+  </data>
+  <data name="OpenAI-Compatible API Key" xml:space="preserve">
+    <value>OpenAI-kompatibilni API ključ</value>
+  </data>
   <data name="Optional preferred Happier machine ID when starting a new session. Leave empty to auto-select the active machine." xml:space="preserve">
     <value>Neobavezni preferirani Happier ID stroja pri pokretanju nove sesije. Ostavite prazno za automatski odabir aktivnog stroja.</value>
   </data>
@@ -89,6 +104,9 @@
   </data>
   <data name="Project Name" xml:space="preserve">
     <value>Naziv projekta</value>
+  </data>
+  <data name="Static Bearer API key for /v1/models and /v1/chat/completions (for example MiGPT or Home Assistant). Leave empty to disable /v1 endpoints." xml:space="preserve">
+    <value>Statični Bearer API ključ za /v1/models i /v1/chat/completions (na primjer MiGPT ili Home Assistant). Ostavite prazno za onemogućavanje /v1 krajnjih točaka.</value>
   </data>
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>ICP broj licence za korisnike u kontinentalnoj Kini. Ostavite prazno za sakrivanje.</value>
