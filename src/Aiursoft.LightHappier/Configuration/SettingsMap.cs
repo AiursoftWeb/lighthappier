@@ -18,6 +18,9 @@ public class SettingsMap
     public const string HappierDefaultDirectory = "Happier_DefaultDirectory";
     public const string HappierDefaultBackend = "Happier_DefaultBackend";
     public const string HappierDefaultPermissionMode = "Happier_DefaultPermissionMode";
+    public const string HappierOpenAiApiKey = "Happier_OpenAiApiKey";
+    public const string HappierOpenAiDefaultSessionId = "Happier_OpenAiDefaultSessionId";
+    public const string HappierOpenAiResponseTimeoutSeconds = "Happier_OpenAiResponseTimeoutSeconds";
 
     public class FakeLocalizer
     {
@@ -126,6 +129,30 @@ public class SettingsMap
             Description = Localizer["Default permission mode when starting a new session (for example yolo or default)."],
             Type = SettingType.Text,
             DefaultValue = "yolo"
+        },
+        new GlobalSettingDefinition
+        {
+            Key = HappierOpenAiApiKey,
+            Name = Localizer["OpenAI-Compatible API Key"],
+            Description = Localizer["Static Bearer API key for /v1/models and /v1/chat/completions (for example MiGPT or Home Assistant). Leave empty to disable /v1 endpoints."],
+            Type = SettingType.Secret,
+            DefaultValue = ""
+        },
+        new GlobalSettingDefinition
+        {
+            Key = HappierOpenAiDefaultSessionId,
+            Name = Localizer["OpenAI API Default Session ID"],
+            Description = Localizer["Default Happier session ID used when /v1/chat/completions receives model='default' or a generic model name such as gpt-4o."],
+            Type = SettingType.Text,
+            DefaultValue = ""
+        },
+        new GlobalSettingDefinition
+        {
+            Key = HappierOpenAiResponseTimeoutSeconds,
+            Name = Localizer["OpenAI API Response Timeout (Seconds)"],
+            Description = Localizer["Maximum seconds /v1/chat/completions waits for the Happier session to finish replying (5-600)."],
+            Type = SettingType.Number,
+            DefaultValue = "120"
         },
         new GlobalSettingDefinition
         {

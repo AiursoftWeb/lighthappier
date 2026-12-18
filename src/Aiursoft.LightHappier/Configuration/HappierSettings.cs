@@ -21,4 +21,10 @@ public class HappierSettings
     public string DefaultBackend { get; set; } = "agy";
 
     public string DefaultPermissionMode { get; set; } = "yolo";
+
+    public string OpenAiApiKey { get; set; } = string.Empty;
+
+    public string OpenAiDefaultSessionId { get; set; } = string.Empty;
+
+    public int OpenAiResponseTimeoutSeconds { get; set; } = 120;
 }
