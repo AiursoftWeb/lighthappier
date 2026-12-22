@@ -197,12 +197,131 @@ public class OpenAiApiControllerTests : TestBase
         req.Content = new StringContent("""{"text":"直发消息测试"}""", Encoding.UTF8, "application/json");
 
         var resp = await Http.SendAsync(req);
-        resp.EnsureSuccessStatusCode();
+        Assert.AreEqual(HttpStatusCode.OK, resp.StatusCode);
 
         Assert.IsTrue(relay.ReceivedPendingPosts.Count > initialPosts);
         var lastPost = relay.ReceivedPendingPosts.Last();
         Assert.AreEqual("sess-active", lastPost.SessionId);
         Assert.AreEqual("直发消息测试", lastPost.DecryptedRecord["content"]?["text"]?.Value<string>());
+    }
+
+    [TestMethod]
+    public async Task ChatCompletionAwaitsInPlaceStreamedAgentMessageWithoutTruncation()
+    {
+        var relay = _fakeRelay!;
+        var initialPosts = relay.ReceivedPendingPosts.Count;
+        var part1 = "列昂尼德·伊里奇·勃列日涅夫是苏联历史上任期第二长的最高领导人。出生与";
+        var part2 = part1 + "早年经历：1906年生于乌克兰冶金工人家庭，二战期间任红军政工干部。";
+        var fullText = part2 + "1964年至1982年执政18年，完整结尾。";
+
+        var replyTask = Task.Run(async () =>
+        {
+            var deadline = DateTimeOffset.UtcNow.AddSeconds(10);
+            while (DateTimeOffset.UtcNow < deadline && relay.ReceivedPendingPosts.Count <= initialPosts)
+            {
+                await Task.Delay(50);
+            }
+
+            relay.SetSessionThinking("sess-active", true);
+            // Chunk 1 creates a new seq row while still streaming
+            var seq1 = relay.UpsertStreamedAgentMessage("sess-active", "stream-bio-1", part1, "streaming");
+            await Task.Delay(650); // Let /v1 poll observe chunk 1 and advance cursor past seq1
+
+            // Chunk 2 updates the EXACT same seq row in-place (didUpdate=true, session.Seq unchanged!)
+            var seq2 = relay.UpsertStreamedAgentMessage("sess-active", "stream-bio-1", part2, "streaming");
+            Assert.AreEqual(seq1, seq2);
+            await Task.Delay(650);
+
+            // Final chunk completes the same seq row in-place
+            var seq3 = relay.UpsertStreamedAgentMessage("sess-active", "stream-bio-1", fullText, "complete");
+            Assert.AreEqual(seq1, seq3);
+            relay.SetSessionThinking("sess-active", false);
+        });
+
+        var payload = new
+        {
+            model = "default",
+            messages = new[]
+            {
+                new { role = "user", content = "详细介绍勃列日涅夫的一生" }
+            }
+        };
+
+        using var req = new HttpRequestMessage(HttpMethod.Post, "/v1/chat/completions");
+        req.Headers.Authorization = new AuthenticationHeaderValue("Bearer", TestApiKey);
+        req.Content = new StringContent(JsonConvert.SerializeObject(payload), Encoding.UTF8, "application/json");
+
+        var resp = await Http.SendAsync(req);
+        await replyTask;
+
+        resp.EnsureSuccessStatusCode();
+        var body = JsonConvert.DeserializeObject<OpenAiChatCompletionResponse>(await resp.Content.ReadAsStringAsync())!;
+        Assert.AreEqual(fullText, body.Choices[0].Message.Content);
+        Assert.AreEqual("stop", body.Choices[0].FinishReason);
+    }
+
+    [TestMethod]
+    public async Task ChatCompletionStreamingEmitsAllInPlaceGrowthDeltas()
+    {
+        var relay = _fakeRelay!;
+        var initialPosts = relay.ReceivedPendingPosts.Count;
+        var part1 = "第一段开始，";
+        var part2 = part1 + "第二段原地追加，";
+        var fullText = part2 + "第三段完整收尾。";
+
+        var replyTask = Task.Run(async () =>
+        {
+            var deadline = DateTimeOffset.UtcNow.AddSeconds(10);
+            while (DateTimeOffset.UtcNow < deadline && relay.ReceivedPendingPosts.Count <= initialPosts)
+            {
+                await Task.Delay(50);
+            }
+
+            relay.SetSessionThinking("sess-active", true);
+            relay.UpsertStreamedAgentMessage("sess-active", "stream-sse-1", part1, "streaming");
+            await Task.Delay(650);
+            relay.UpsertStreamedAgentMessage("sess-active", "stream-sse-1", part2, "streaming");
+            await Task.Delay(650);
+            relay.UpsertStreamedAgentMessage("sess-active", "stream-sse-1", fullText, "complete");
+            relay.SetSessionThinking("sess-active", false);
+        });
+
+        var payload = new
+        {
+            model = "sess-active",
+            stream = true,
+            messages = new[]
+            {
+                new { role = "user", content = "测试流式原地追加" }
+            }
+        };
+
+        using var req = new HttpRequestMessage(HttpMethod.Post, "/v1/chat/completions");
+        req.Headers.Authorization = new AuthenticationHeaderValue("Bearer", TestApiKey);
+        req.Content = new StringContent(JsonConvert.SerializeObject(payload), Encoding.UTF8, "application/json");
+
+        var resp = await Http.SendAsync(req);
+        await replyTask;
+
+        resp.EnsureSuccessStatusCode();
+        var sse = await resp.Content.ReadAsStringAsync();
+        var reassembled = new StringBuilder();
+        foreach (var line in sse.Split('\n'))
+        {
+            if (!line.StartsWith("data: ", StringComparison.Ordinal) || line.Trim() == "data: [DONE]")
+            {
+                continue;
+            }
+
+            var chunk = JsonConvert.DeserializeObject<OpenAiChatCompletionChunk>(line["data: ".Length..]);
+            var content = chunk?.Choices.FirstOrDefault()?.Delta.Content;
+            if (!string.IsNullOrEmpty(content))
+            {
+                reassembled.Append(content);
+            }
+        }
+
+        Assert.AreEqual(fullText, reassembled.ToString());
     }
 }
 
