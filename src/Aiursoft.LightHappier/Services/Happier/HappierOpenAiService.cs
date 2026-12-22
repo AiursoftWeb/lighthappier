@@ -258,7 +258,8 @@ public class HappierOpenAiService(
 
         // Capture current session cursor before sending so we only read messages produced by this turn.
         var baseline = await happierService.GetRecentMessagesAsync(sessionId, limit: 1, ct: ct);
-        var cursor = baseline.LatestSeq;
+        var turnStartCursor = baseline.LatestSeq;
+        var cursor = turnStartCursor;
 
         var sendResult = await happierService.SendMessageAsync(
             sessionId,
@@ -274,9 +275,10 @@ public class HappierOpenAiService(
         var waitToken = timeoutCts.Token;
 
         var agentTextsBySeq = new SortedDictionary<int, string>();
+        var streamStatesBySeq = new Dictionary<int, string?>();
         var emittedLength = 0;
         var sawThinking = false;
-        DateTimeOffset? firstReplySeenAt = null;
+        DateTimeOffset? lastTextUpdatedAt = null;
         var finishReason = "stop";
 
         try
@@ -285,10 +287,15 @@ public class HappierOpenAiService(
             {
                 await Task.Delay(TimeSpan.FromMilliseconds(400), waitToken);
 
+                // Re-fetch from the first agent message seq of this turn so upstream in-place
+                // streaming updates (didUpdate=true without advancing session seq) are never missed.
+                int? refreshFromSeq = agentTextsBySeq.Count > 0 ? agentTextsBySeq.Keys.Min() : null;
+
                 var poll = await happierService.GetRecentMessagesAsync(
                     sessionId,
                     limit: 20,
                     afterSeq: cursor,
+                    refreshFromSeq: refreshFromSeq,
                     ct: waitToken);
 
                 if (poll.LatestSeq > cursor)
@@ -304,6 +311,11 @@ public class HappierOpenAiService(
                 var updatedText = false;
                 foreach (var msg in poll.Messages)
                 {
+                    if (msg.Seq <= turnStartCursor)
+                    {
+                        continue;
+                    }
+
                     if (string.Equals(msg.Role, "user", StringComparison.OrdinalIgnoreCase))
                     {
                         continue;
@@ -315,20 +327,30 @@ public class HappierOpenAiService(
                         continue;
                     }
 
+                    streamStatesBySeq[msg.Seq] = msg.StreamState;
+
                     var clean = msg.Text.Trim();
                     if (string.IsNullOrWhiteSpace(clean))
                     {
                         continue;
                     }
 
-                    agentTextsBySeq[msg.Seq] = clean;
-                    updatedText = true;
+                    if (!agentTextsBySeq.TryGetValue(msg.Seq, out var existingText) ||
+                        !string.Equals(existingText, clean, StringComparison.Ordinal))
+                    {
+                        agentTextsBySeq[msg.Seq] = clean;
+                        updatedText = true;
+                    }
                 }
 
                 var combined = string.Join("\n\n", agentTextsBySeq.Values);
+                if (updatedText)
+                {
+                    lastTextUpdatedAt = DateTimeOffset.UtcNow;
+                }
+
                 if (updatedText && combined.Length > emittedLength)
                 {
-                    firstReplySeenAt ??= DateTimeOffset.UtcNow;
                     if (onTextDelta is not null)
                     {
                         var delta = combined[emittedLength..];
@@ -339,12 +361,15 @@ public class HappierOpenAiService(
                 }
 
                 var hasReply = agentTextsBySeq.Count > 0;
-                var sessionSettled = !poll.Session.Thinking && poll.Session.PendingCount == 0;
+                var hasActiveStream = streamStatesBySeq.Values.Any(s =>
+                    string.Equals(s, "streaming", StringComparison.OrdinalIgnoreCase));
+                var sessionSettled = !poll.Session.Thinking && poll.Session.PendingCount == 0 && !hasActiveStream;
                 var turnExplicitlyEnded = string.Equals(poll.Session.LatestTurnStatus, "completed", StringComparison.OrdinalIgnoreCase) ||
                                           string.Equals(poll.Session.LatestTurnStatus, "idle", StringComparison.OrdinalIgnoreCase) ||
                                           string.Equals(poll.Session.LatestTurnStatus, "failed", StringComparison.OrdinalIgnoreCase);
 
-                if (hasReply && sessionSettled)
+                // Never break on the same poll where text just grew; wait for at least one quiet refresh poll.
+                if (hasReply && sessionSettled && !updatedText)
                 {
                     if (sawThinking || turnExplicitlyEnded)
                     {
@@ -352,7 +377,7 @@ public class HappierOpenAiService(
                     }
 
                     // If the turn completed faster than our first poll saw Thinking=true, wait briefly for trailing chunks.
-                    if (firstReplySeenAt.HasValue && DateTimeOffset.UtcNow - firstReplySeenAt.Value >= TimeSpan.FromMilliseconds(800))
+                    if (lastTextUpdatedAt.HasValue && DateTimeOffset.UtcNow - lastTextUpdatedAt.Value >= TimeSpan.FromMilliseconds(800))
                     {
                         break;
                     }
