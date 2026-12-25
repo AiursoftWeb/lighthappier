@@ -282,5 +282,8 @@
   <data name="You can attach up to 6 images per message." xml:space="preserve">
     <value>आप प्रति संदेश अधिकतम 6 चित्र जोड़ सकते हैं।</value>
   </data>
+  <data name="Your sign-in session expired. Please refresh the page and sign in again." xml:space="preserve">
+    <value>आपका साइन-इन सत्र समाप्त हो गया है। कृपया पेज को रीफ्रेश करें और पुनः साइन इन करें।</value>
+  </data>
 
 </root>

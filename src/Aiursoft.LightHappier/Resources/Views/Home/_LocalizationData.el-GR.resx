@@ -282,5 +282,8 @@
   <data name="You can attach up to 6 images per message." xml:space="preserve">
     <value>Μπορείτε να συνδέσετε έως 6 εικόνες ανά μήνυμα.</value>
   </data>
+  <data name="Your sign-in session expired. Please refresh the page and sign in again." xml:space="preserve">
+    <value>Η συνεδρία σύνδεσης λήγει. Ανανεώστε τη σελίδα και συνδεθείτε ξανά.</value>
+  </data>
 
 </root>

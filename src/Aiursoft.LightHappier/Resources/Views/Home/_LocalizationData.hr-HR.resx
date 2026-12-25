@@ -282,5 +282,8 @@
   <data name="You can attach up to 6 images per message." xml:space="preserve">
     <value>Možete priložiti do 6 slika po poruci.</value>
   </data>
+  <data name="Your sign-in session expired. Please refresh the page and sign in again." xml:space="preserve">
+    <value>Vaša prijava je istekla. Osvježite stranicu i ponovno se prijavite.</value>
+  </data>
 
 </root>

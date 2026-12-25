@@ -282,5 +282,8 @@
   <data name="You can attach up to 6 images per message." xml:space="preserve">
     <value>คุณสามารถแนบรูปภาพได้สูงสุด 6 รูปต่อข้อความ</value>
   </data>
+  <data name="Your sign-in session expired. Please refresh the page and sign in again." xml:space="preserve">
+    <value>เซสชันการเข้าสู่ระบบของคุณหมดอายุแล้ว กรุณารีเฟรชหน้าแล้วเข้าสู่ระบบอีกครั้ง</value>
+  </data>
 
 </root>
