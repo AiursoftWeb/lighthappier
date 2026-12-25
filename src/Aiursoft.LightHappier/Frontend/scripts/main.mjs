@@ -1,4 +1,4 @@
-import { appEl, els, state, syncCadence, syncState } from "./context.mjs";
+import { appEl, els, hooks, state, syncCadence, syncState } from "./context.mjs";
 import {
     copyTextToClipboard,
     flashCopyFeedback,
@@ -341,23 +341,85 @@ function bootLightHappier() {
     els.spawnForm?.addEventListener("submit", submitSpawnSession);
     els.btnThemeToggle?.addEventListener("click", toggleTheme);
 
+    let viewportSettleTimers = [];
+
+    function syncViewportBounds() {
+        const root = document.documentElement;
+        const vv = window.visualViewport;
+        const scale = vv && typeof vv.scale === "number" ? vv.scale : 1;
+        const isPinchZoomed = scale > 1.02;
+
+        const scrollEl = els.chatScroll;
+        const wasNearBottom = Boolean(
+            scrollEl &&
+            !els.chatActiveView?.hidden &&
+            scrollEl.scrollHeight - scrollEl.scrollTop - scrollEl.clientHeight < 90
+        );
+
+        const candidates = [window.innerHeight, root.clientHeight];
+        if (!isPinchZoomed && vv && vv.height > 0) {
+            candidates.push(vv.height);
+        }
+        const validHeights = candidates.filter(v => Number.isFinite(v) && v > 120);
+        if (validHeights.length > 0) {
+            const targetH = Math.floor(Math.min(...validHeights));
+            const targetTop = !isPinchZoomed && vv ? Math.max(0, Math.floor(vv.offsetTop || 0)) : 0;
+            root.style.setProperty("--lh-vv-height", `${targetH}px`);
+            root.style.setProperty("--lh-vv-top", `${targetTop}px`);
+        } else {
+            root.style.removeProperty("--lh-vv-height");
+            root.style.removeProperty("--lh-vv-top");
+        }
+
+        if (!isPinchZoomed && document.body.classList.contains("lh-has-shell") && (window.scrollY !== 0 || window.scrollX !== 0)) {
+            window.scrollTo(0, 0);
+        }
+
+        if (wasNearBottom && scrollEl) {
+            scrollEl.scrollTop = scrollEl.scrollHeight;
+        }
+    }
+
+    function scheduleViewportSync() {
+        syncViewportBounds();
+        for (const t of viewportSettleTimers) {
+            clearTimeout(t);
+        }
+        viewportSettleTimers = [
+            setTimeout(syncViewportBounds, 120),
+            setTimeout(syncViewportBounds, 360)
+        ];
+    }
+
+    hooks.syncViewportBounds = scheduleViewportSync;
+
+    window.addEventListener("resize", syncViewportBounds);
+    window.addEventListener("orientationchange", scheduleViewportSync);
+    window.visualViewport?.addEventListener("resize", syncViewportBounds);
+    window.visualViewport?.addEventListener("scroll", syncViewportBounds);
+    els.composerInput?.addEventListener("focus", scheduleViewportSync);
+    els.composerInput?.addEventListener("blur", scheduleViewportSync);
+
     document.addEventListener("visibilitychange", () => {
         if (document.hidden) {
             clearTimeout(state.pollTimer);
             appEl.dataset.chatPollPaused = "true";
             scheduleNextListSync();
         } else {
+            scheduleViewportSync();
             resumeForegroundSync(false);
         }
     });
 
     window.addEventListener("pageshow", e => {
+        scheduleViewportSync();
         if (e.persisted) {
             resumeForegroundSync(true);
         }
     });
 
     window.addEventListener("focus", () => {
+        scheduleViewportSync();
         if (!document.hidden && Date.now() - syncState.lastListSyncAt >= syncCadence.fgWorkingListMs) {
             resumeForegroundSync(false);
         }
@@ -376,6 +438,7 @@ function bootLightHappier() {
     });
 
     // Initial boot
+    scheduleViewportSync();
     syncThemeColorMeta(document.documentElement.dataset.theme || "dark");
     syncFontSizeUi(document.documentElement.dataset.fontSize || "sm");
     syncArchivedToggleButton();

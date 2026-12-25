@@ -362,6 +362,7 @@ export async function selectSession(sessionId, pushHistory = true, options = {})
 
     els.chatEmptyState.hidden = true;
     els.chatActiveView.hidden = false;
+    hooks.syncViewportBounds?.();
     renderStagedAttachments();
     if (cached && shouldMarkRead && cached.hasUnread) {
         setSessionReadState(sessionId, "read", true);

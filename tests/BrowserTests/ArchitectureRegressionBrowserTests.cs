@@ -179,6 +179,7 @@ public class ArchitectureRegressionBrowserTests : BrowserTestBase
         await Expect(Page.Locator("#btn-back-sessions")).ToBeVisibleAsync();
         await Expect(Page.Locator(".lh-table-wrap table.lh-md-table")).ToBeVisibleAsync();
         await AssertNoHorizontalOverflowAsync("320x568 mobile active chat with GFM table & code block");
+        await AssertComposerFullyWithinViewportAsync("320x568 mobile active chat");
 
         // Open popovers & modal dialog at 320x568 and verify floating clamping keeps viewport overflow at 0
         await Page.Locator("#btn-session-info").ClickAsync();
@@ -209,12 +210,82 @@ public class ArchitectureRegressionBrowserTests : BrowserTestBase
         await Page.Locator("[data-session-id='sess-active']").ClickAsync();
         await Expect(Page.Locator("#chat-title")).ToHaveTextAsync("Build Aiursoft.LightHappier");
         await AssertNoHorizontalOverflowAsync("390x844 mobile active chat");
+        await AssertComposerFullyWithinViewportAsync("390x844 mobile active chat");
 
         // 5. Wide desktop 1440x900 two-pane layout (both sidebar and active chat simultaneously visible)
         await Page.SetViewportSizeAsync(1440, 900);
         await Expect(Page.Locator(".lh-sidebar")).ToBeVisibleAsync();
         await Expect(Page.Locator(".lh-chat-pane")).ToBeVisibleAsync();
         await AssertNoHorizontalOverflowAsync("1440x900 desktop two-pane workspace");
+        await AssertComposerFullyWithinViewportAsync("1440x900 desktop two-pane workspace");
+    }
+
+    private async Task AssertComposerFullyWithinViewportAsync(string contextLabel)
+    {
+        var viewportHeight = await Page.EvaluateAsync<double>("() => window.innerHeight");
+        foreach (var selector in new[] { "#composer-form", "#composer-input", "#btn-attach-image", "#btn-send-msg" })
+        {
+            var locator = Page.Locator(selector);
+            await Expect(locator).ToBeVisibleAsync();
+            var box = await locator.BoundingBoxAsync();
+            Assert.IsNotNull(box, $"Expected bounding box for {selector} in {contextLabel}.");
+            Assert.IsGreaterThanOrEqualTo(
+                30,
+                box.Height,
+                $"Expected {selector} to be full height in {contextLabel} (height={box.Height:F1}px).");
+            Assert.IsGreaterThanOrEqualTo(
+                0,
+                box.Y,
+                $"Expected {selector} top >= 0 in {contextLabel} (y={box.Y:F1}px).");
+            Assert.IsLessThanOrEqualTo(
+                viewportHeight + 1,
+                box.Y + box.Height,
+                $"Expected {selector} bottom ({box.Y + box.Height:F1}px) to fit within viewport height ({viewportHeight:F1}px) in {contextLabel}.");
+        }
+    }
+
+    [TestMethod]
+    public async Task MobileComposerStaysPinnedInsideViewportForLongChatsAndShrinkingVisualViewport()
+    {
+        // Seed 18 multi-paragraph Markdown messages so the transcript far exceeds mobile viewport height
+        for (var i = 1; i <= 18; i++)
+        {
+            _fakeRelay!.AppendUserMessage("sess-active", $"Mobile scroll stress message #{i}: checking bottom composer anchoring.");
+            _fakeRelay.AppendAgentMessage(
+                "sess-active",
+                $"### Detailed Reply #{i}\n\n- Verified mobile flex containment (`min-height: 0`)\n- Verified `position: fixed` shell tracks live `visualViewport`\n- Verified `https://happier-light.aiursoft.com/sessions/{i}` wraps cleanly without pushing `#composer-form` off-screen.");
+        }
+
+        await Page.SetViewportSizeAsync(412, 915);
+        await SignInAsAdminAsync();
+        await Page.Locator("[data-session-id='sess-active']").ClickAsync();
+        await Expect(Page.Locator("#chat-title")).ToHaveTextAsync("Build Aiursoft.LightHappier");
+        await Expect(Page.Locator("#message-list .msg-row")).Not.ToHaveCountAsync(0);
+
+        // 1. Composer and all its controls must stay 100% inside the 412x915 Android viewport
+        await AssertNoHorizontalOverflowAsync("412x915 long mobile chat");
+        await AssertComposerFullyWithinViewportAsync("412x915 long mobile chat");
+        var canScroll = await Page.EvaluateAsync<bool>(
+            "() => { const el = document.getElementById('chat-scroll'); return !!el && el.scrollHeight > el.clientHeight; }");
+        Assert.IsTrue(canScroll, "Expected #chat-scroll to scroll internally instead of expanding past the viewport.");
+
+        // 2. Simulate mobile soft-keyboard / Chrome dynamic toolbar shrinking the viewport to 412x520
+        await Page.SetViewportSizeAsync(412, 520);
+        await AssertNoHorizontalOverflowAsync("412x520 shrunk mobile viewport");
+        await AssertComposerFullyWithinViewportAsync("412x520 shrunk mobile viewport");
+
+        // Verify the CSS custom property tracked the shrunk viewport height cleanly
+        var syncedHeight = await Page.EvaluateAsync<string>(
+            "() => getComputedStyle(document.documentElement).getPropertyValue('--lh-vv-height').trim()");
+        Assert.AreEqual("520px", syncedHeight);
+
+        // 3. Simulate returning to full mobile height (412x915) and verify composer stays anchored & usable
+        await Page.SetViewportSizeAsync(412, 915);
+        await AssertComposerFullyWithinViewportAsync("412x915 restored mobile viewport");
+        await Page.Locator("#composer-input").FillAsync("Sent after mobile viewport resize");
+        await Page.Locator("#btn-send-msg").ClickAsync();
+        await Expect(Page.Locator("#message-list")).ToContainTextAsync("Sent after mobile viewport resize");
+        await AssertComposerFullyWithinViewportAsync("412x915 after sending message");
     }
 
     [TestMethod]

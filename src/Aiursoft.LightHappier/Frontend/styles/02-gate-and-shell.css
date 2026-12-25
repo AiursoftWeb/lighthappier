@@ -77,8 +77,19 @@
 }
 
 /* Workspace Shell */
+body.lh-has-shell {
+    overflow: hidden;
+    height: 100%;
+}
+
 .lh-shell {
-    height: 100dvh;
+    position: fixed;
+    top: var(--lh-vv-top, 0px);
+    left: 0;
+    right: 0;
+    height: var(--lh-vv-height, 100%);
+    max-height: calc(100% - var(--lh-vv-top, 0px));
+    width: 100%;
     display: flex;
     flex-direction: column;
     overflow: hidden;
@@ -160,5 +171,6 @@
 .lh-workspace {
     flex: 1;
     min-height: 0;
+    overflow: hidden;
     display: flex;
 }
