@@ -1,7 +1,8 @@
 /* Pending Message Queue Tray & Composer Busy Send-Mode Bar */
 .lh-queue-tray {
-    flex-shrink: 0;
-    max-height: min(32vh, 220px);
+    flex: 0 1 auto;
+    min-height: 0;
+    max-height: min(26%, 200px);
     overflow-y: auto;
     overflow-x: hidden;
     padding: 7px max(14px, env(safe-area-inset-left, 0px)) 7px max(14px, env(safe-area-inset-right, 0px));
@@ -314,7 +315,7 @@
 
 @media (max-width: 480px) {
     .lh-queue-tray {
-        max-height: min(34vh, 200px);
+        max-height: min(24%, 170px);
         padding-top: 6px;
         padding-bottom: 6px;
     }

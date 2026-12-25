@@ -220,9 +220,42 @@ public class ArchitectureRegressionBrowserTests : BrowserTestBase
         await AssertComposerFullyWithinViewportAsync("1440x900 desktop two-pane workspace");
     }
 
+    private static readonly byte[] MinimalValidPngBytes =
+    [
+        0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A,
+        0x00, 0x00, 0x00, 0x0D, 0x49, 0x48, 0x44, 0x52,
+        0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x01,
+        0x08, 0x06, 0x00, 0x00, 0x00, 0x1F, 0x15, 0xC4,
+        0x89, 0x00, 0x00, 0x00, 0x0A, 0x49, 0x44, 0x41,
+        0x54, 0x78, 0x9C, 0x63, 0x00, 0x01, 0x00, 0x00,
+        0x05, 0x00, 0x01, 0x0D, 0x0A, 0x2D, 0xB4, 0x00,
+        0x00, 0x00, 0x00, 0x49, 0x45, 0x4E, 0x44, 0xAE,
+        0x42, 0x60, 0x82
+    ];
+
+    private async Task CaptureOptionalScreenshotAsync(string fileName)
+    {
+        var dir = Environment.GetEnvironmentVariable("LH_CAPTURE_SCREENSHOT_DIR");
+        if (string.IsNullOrWhiteSpace(dir))
+        {
+            return;
+        }
+
+        Directory.CreateDirectory(dir);
+        await Page.ScreenshotAsync(new()
+        {
+            Path = Path.Combine(dir, fileName),
+            FullPage = false
+        });
+    }
+
     private async Task AssertComposerFullyWithinViewportAsync(string contextLabel)
     {
-        var viewportHeight = await Page.EvaluateAsync<double>("() => window.innerHeight");
+        var viewport = await Page.EvaluateAsync<double[]>(
+            "() => [window.innerWidth, Math.min(window.innerHeight, window.visualViewport?.height || window.innerHeight)]");
+        var viewportWidth = viewport[0];
+        var viewportHeight = viewport[1];
+
         foreach (var selector in new[] { "#composer-form", "#composer-input", "#btn-attach-image", "#btn-send-msg" })
         {
             var locator = Page.Locator(selector);
@@ -234,6 +267,14 @@ public class ArchitectureRegressionBrowserTests : BrowserTestBase
                 box.Height,
                 $"Expected {selector} to be full height in {contextLabel} (height={box.Height:F1}px).");
             Assert.IsGreaterThanOrEqualTo(
+                -0.5,
+                box.X,
+                $"Expected {selector} left >= 0 in {contextLabel} (x={box.X:F1}px).");
+            Assert.IsLessThanOrEqualTo(
+                viewportWidth + 1,
+                box.X + box.Width,
+                $"Expected {selector} right ({box.X + box.Width:F1}px) <= viewportWidth ({viewportWidth:F1}px) in {contextLabel}.");
+            Assert.IsGreaterThanOrEqualTo(
                 0,
                 box.Y,
                 $"Expected {selector} top >= 0 in {contextLabel} (y={box.Y:F1}px).");
@@ -242,12 +283,33 @@ public class ArchitectureRegressionBrowserTests : BrowserTestBase
                 box.Y + box.Height,
                 $"Expected {selector} bottom ({box.Y + box.Height:F1}px) to fit within viewport height ({viewportHeight:F1}px) in {contextLabel}.");
         }
+
+        // Hit-test the 3 interactive composer controls via document.elementFromPoint to prove nothing covers them
+        foreach (var interactiveSelector in new[] { "#composer-input", "#btn-attach-image", "#btn-send-msg" })
+        {
+            var hitOk = await Page.EvaluateAsync<bool>(
+                """
+                (sel) => {
+                    const el = document.querySelector(sel);
+                    if (!el) return false;
+                    const rect = el.getBoundingClientRect();
+                    const cx = rect.left + rect.width / 2;
+                    const cy = rect.top + rect.height / 2;
+                    const hit = document.elementFromPoint(cx, cy);
+                    return !!hit && (hit === el || el.contains(hit));
+                }
+                """,
+                interactiveSelector);
+            Assert.IsTrue(
+                hitOk,
+                $"Hit-test failed for {interactiveSelector} in {contextLabel}: element center is covered or outside the viewport.");
+        }
     }
 
     [TestMethod]
     public async Task MobileComposerStaysPinnedInsideViewportForLongChatsAndShrinkingVisualViewport()
     {
-        // Seed 18 multi-paragraph Markdown messages so the transcript far exceeds mobile viewport height
+        // Seed 18 multi-paragraph Markdown messages, active thinking busy bar, a pending approval card, AND 3 queued messages
         for (var i = 1; i <= 18; i++)
         {
             _fakeRelay!.AppendUserMessage("sess-active", $"Mobile scroll stress message #{i}: checking bottom composer anchoring.");
@@ -256,36 +318,101 @@ public class ArchitectureRegressionBrowserTests : BrowserTestBase
                 $"### Detailed Reply #{i}\n\n- Verified mobile flex containment (`min-height: 0`)\n- Verified `position: fixed` shell tracks live `visualViewport`\n- Verified `https://happier-light.aiursoft.com/sessions/{i}` wraps cleanly without pushing `#composer-form` off-screen.");
         }
 
+        var active = _fakeRelay!.GetSession("sess-active");
+        active.Thinking = true;
+        active.LatestTurnStatus = "running";
+        _fakeRelay.SetSteerCapabilities("sess-active", supported: true, available: true);
+        _fakeRelay.UpsertPendingPermissionRequest(
+            sessionId: "sess-active",
+            requestId: "req-mobile-stress-1",
+            tool: "Bash",
+            arguments: new Newtonsoft.Json.Linq.JObject
+            {
+                ["command"] = "dotnet test Aiursoft.LightHappier.sln --filter MobileComposer",
+                ["description"] = "Verify stacked pending dock and queue tray do not clip composer on mobile"
+            },
+            occurrenceId: "occ-mobile-stress-1");
+        for (var q = 1; q <= 3; q++)
+        {
+            _fakeRelay.SeedPendingMessage(
+                "sess-active",
+                $"q-mobile-{q}",
+                $"Queued mobile follow-up #{q} verifying vertical stacking constraints.",
+                "queue");
+        }
+
         await Page.SetViewportSizeAsync(412, 915);
         await SignInAsAdminAsync();
         await Page.Locator("[data-session-id='sess-active']").ClickAsync();
         await Expect(Page.Locator("#chat-title")).ToHaveTextAsync("Build Aiursoft.LightHappier");
         await Expect(Page.Locator("#message-list .msg-row")).Not.ToHaveCountAsync(0);
+        await Expect(Page.Locator("#pending-requests-dock")).ToBeVisibleAsync();
+        await Expect(Page.Locator("#pending-queue-tray")).ToBeVisibleAsync();
+        await Expect(Page.Locator("#composer-mode-bar")).ToBeVisibleAsync();
 
-        // 1. Composer and all its controls must stay 100% inside the 412x915 Android viewport
-        await AssertNoHorizontalOverflowAsync("412x915 long mobile chat");
-        await AssertComposerFullyWithinViewportAsync("412x915 long mobile chat");
-        var canScroll = await Page.EvaluateAsync<bool>(
-            "() => { const el = document.getElementById('chat-scroll'); return !!el && el.scrollHeight > el.clientHeight; }");
-        Assert.IsTrue(canScroll, "Expected #chat-scroll to scroll internally instead of expanding past the viewport.");
+        // 1. Stacked docks + busy bar + long chat at 412x915 Android viewport
+        await AssertNoHorizontalOverflowAsync("412x915 stacked docks + long mobile chat");
+        await AssertComposerFullyWithinViewportAsync("412x915 stacked docks + long mobile chat");
+        await CaptureOptionalScreenshotAsync("01-mobile-412x915-stacked-docks.png");
 
-        // 2. Simulate mobile soft-keyboard / Chrome dynamic toolbar shrinking the viewport to 412x520
+        // 2. Soft keyboard open (412x520) with ALL docks + busy bar STILL open simultaneously
         await Page.SetViewportSizeAsync(412, 520);
-        await AssertNoHorizontalOverflowAsync("412x520 shrunk mobile viewport");
-        await AssertComposerFullyWithinViewportAsync("412x520 shrunk mobile viewport");
+        await AssertNoHorizontalOverflowAsync("412x520 keyboard + stacked docks");
+        await AssertComposerFullyWithinViewportAsync("412x520 keyboard + stacked docks");
+        await CaptureOptionalScreenshotAsync("02-mobile-412x520-keyboard-stacked.png");
 
-        // Verify the CSS custom property tracked the shrunk viewport height cleanly
         var syncedHeight = await Page.EvaluateAsync<string>(
             "() => getComputedStyle(document.documentElement).getPropertyValue('--lh-vv-height').trim()");
         Assert.AreEqual("520px", syncedHeight);
 
-        // 3. Simulate returning to full mobile height (412x915) and verify composer stays anchored & usable
+        // 3. Extreme short ultra-narrow mobile viewport (320x460) with stacked docks still open
+        await Page.SetViewportSizeAsync(320, 460);
+        await AssertNoHorizontalOverflowAsync("320x460 extreme short viewport + stacked docks");
+        await AssertComposerFullyWithinViewportAsync("320x460 extreme short viewport + stacked docks");
+        await CaptureOptionalScreenshotAsync("03-mobile-320x460-extreme.png");
+
+        // 4. Restore to 412x915, clear docks via real mobile clicks, and execute full core mobile workflow (attach image + type + send + verify)
         await Page.SetViewportSizeAsync(412, 915);
-        await AssertComposerFullyWithinViewportAsync("412x915 restored mobile viewport");
-        await Page.Locator("#composer-input").FillAsync("Sent after mobile viewport resize");
+        await Page.Locator("#pending-requests-dock .lh-req-btn-allow-session").ClickAsync();
+        await Expect(Page.Locator("#pending-requests-dock")).ToBeHiddenAsync();
+        for (var q = 0; q < 3; q++)
+        {
+            await Page.Locator("#pending-queue-tray .lh-queue-btn-danger").First.ClickAsync();
+        }
+        await Expect(Page.Locator("#pending-queue-tray")).ToBeHiddenAsync();
+        active.Thinking = false;
+        active.LatestTurnStatus = "completed";
+        await Page.Locator("#btn-chat-actions").ClickAsync();
+        await Page.Locator("#chat-menu-refresh").ClickAsync();
+        await Expect(Page.Locator("#composer-mode-bar")).ToBeHiddenAsync();
+
+        var canScroll = await Page.EvaluateAsync<bool>(
+            "() => { const el = document.getElementById('chat-scroll'); return !!el && el.scrollHeight > el.clientHeight; }");
+        Assert.IsTrue(canScroll, "Expected #chat-scroll to scroll internally instead of expanding past the viewport.");
+        await AssertComposerFullyWithinViewportAsync("412x915 restored normal mobile chat");
+        await CaptureOptionalScreenshotAsync("04-mobile-412x915-normal.png");
+
+        // Stage image on mobile, verify composer stays within viewport & hit-testable, then send text + image
+        await Page.Locator("#composer-file-input").SetInputFilesAsync(
+        [
+            new FilePayload
+            {
+                Name = "mobile-e2e.png",
+                MimeType = "image/png",
+                Buffer = MinimalValidPngBytes
+            }
+        ]);
+        await Expect(Page.Locator("#composer-attachments .lh-staged-item")).ToHaveCountAsync(1);
+        await AssertComposerFullyWithinViewportAsync("412x915 mobile chat with staged image");
+        await Page.Locator("#composer-input").FillAsync("Sent from mobile E2E with image");
         await Page.Locator("#btn-send-msg").ClickAsync();
-        await Expect(Page.Locator("#message-list")).ToContainTextAsync("Sent after mobile viewport resize");
-        await AssertComposerFullyWithinViewportAsync("412x915 after sending message");
+        await Expect(Page.Locator("#composer-attachments")).ToBeHiddenAsync();
+        await Expect(Page.Locator("#message-list")).ToContainTextAsync("Sent from mobile E2E with image");
+        await Expect(Page.Locator(".msg-attachment-pill").Filter(new() { HasText = "mobile-e2e.png" })).ToBeVisibleAsync();
+        await Expect(Page.Locator("#btn-send-msg")).ToBeEnabledAsync();
+        await Expect(Page.Locator("#error-toast")).ToBeHiddenAsync();
+        await AssertComposerFullyWithinViewportAsync("412x915 after mobile send");
+        await CaptureOptionalScreenshotAsync("05-mobile-412x915-after-send.png");
     }
 
     [TestMethod]
