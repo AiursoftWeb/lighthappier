@@ -282,5 +282,8 @@
   <data name="You can attach up to 6 images per message." xml:space="preserve">
     <value>메시지당 최대 6개의 이미지를 첨부할 수 있습니다.</value>
   </data>
+  <data name="Your sign-in session expired. Please refresh the page and sign in again." xml:space="preserve">
+    <value>로그인 세션이 만료되었습니다. 페이지를 새로고침한 후 다시 로그인해 주세요.</value>
+  </data>
 
 </root>

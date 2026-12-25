@@ -282,5 +282,8 @@
   <data name="You can attach up to 6 images per message." xml:space="preserve">
     <value>Você pode anexar até 6 imagens por mensagem.</value>
   </data>
+  <data name="Your sign-in session expired. Please refresh the page and sign in again." xml:space="preserve">
+    <value>Sua sessão de login expirou. Por favor, atualize a página e faça login novamente.</value>
+  </data>
 
 </root>

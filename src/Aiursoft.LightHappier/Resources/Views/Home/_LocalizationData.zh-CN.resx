@@ -282,5 +282,8 @@
   <data name="You can attach up to 6 images per message." xml:space="preserve">
     <value>每条消息最多可添加 6 张图片。</value>
   </data>
+  <data name="Your sign-in session expired. Please refresh the page and sign in again." xml:space="preserve">
+    <value>您的登录会话已过期。请刷新页面并重新登录。</value>
+  </data>
 
 </root>

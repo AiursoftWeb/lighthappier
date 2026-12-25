@@ -282,5 +282,8 @@
   <data name="You can attach up to 6 images per message." xml:space="preserve">
     <value>Du kan bifoga högst 6 bilder per meddelande.</value>
   </data>
+  <data name="Your sign-in session expired. Please refresh the page and sign in again." xml:space="preserve">
+    <value>Din inloggningssession har gått ut. Uppdatera sidan och logga in igen.</value>
+  </data>
 
 </root>
