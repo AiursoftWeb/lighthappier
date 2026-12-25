@@ -10,7 +10,7 @@
 <html lang="@System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName" data-theme="@themeName" data-font-size="@fontSize">
 <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
     <meta name="color-scheme" content="dark light" />
     <meta name="theme-color" id="meta-theme-color" content="@(Model.PreferDarkTheme ? "#111827" : "#ffffff")" />
     <meta name="mobile-web-app-capable" content="yes" />
@@ -24,7 +24,7 @@
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="stylesheet" href="/styles/lighthappier.min.css" asp-append-version="true" />
 </head>
-<body data-mobile-view="list">
+<body data-mobile-view="list" class="@(Model.IsAuthenticated && Model.CanTalkWithHappier ? "lh-has-shell" : null)">
 <form id="csrf-form" hidden>@Html.AntiForgeryToken()</form>
 
 @if (!Model.IsAuthenticated)

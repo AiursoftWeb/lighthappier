@@ -306,5 +306,6 @@ export const hooks = {
     pollDeltaSoon: null,
     refreshSessionsSoon: null,
     refreshActiveSessionWindow: null,
-    autoGrowComposer: null
+    autoGrowComposer: null,
+    syncViewportBounds: null
 };

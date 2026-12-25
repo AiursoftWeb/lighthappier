@@ -1,7 +1,8 @@
 /* Pending Permission, Plan Approval & Interactive Question Cards Dock */
 .lh-pending-dock {
-    flex-shrink: 0;
-    max-height: min(44vh, 340px);
+    flex: 0 1 auto;
+    min-height: 0;
+    max-height: min(36%, 320px);
     overflow-y: auto;
     overflow-x: hidden;
     padding: 8px max(14px, env(safe-area-inset-left, 0px)) 8px max(14px, env(safe-area-inset-right, 0px));
@@ -310,7 +311,7 @@
 
 @media (max-width: 480px) {
     .lh-pending-dock {
-        max-height: min(46vh, 300px);
+        max-height: min(34%, 260px);
         padding-top: 6px;
         padding-bottom: 6px;
     }
