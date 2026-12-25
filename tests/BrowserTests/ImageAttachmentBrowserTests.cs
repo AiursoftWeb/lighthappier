@@ -25,6 +25,15 @@ public class ImageAttachmentBrowserTests : BrowserTestBase
         0x42, 0x60, 0x82
     ];
 
+    private static readonly byte[] OneByOneBmpBytes =
+    [
+        0x42, 0x4D, 0x3A, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x36, 0x00, 0x00, 0x00,
+        0x28, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x01, 0x00,
+        0x18, 0x00, 0x00, 0x00, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00, 0x13, 0x0B, 0x00, 0x00,
+        0x13, 0x0B, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+        0xFF, 0x00, 0x00, 0x00
+    ];
+
     protected override string[] ServerArguments =>
         _fakeRelay is null
             ? ["AppSettings:AuthProvider=Local"]
@@ -263,6 +272,74 @@ public class ImageAttachmentBrowserTests : BrowserTestBase
         Assert.AreEqual(2, _fakeRelay.BulkDownloadHitCount);
 
         // 5. Verify zero horizontal overflow across 1440x900, 390x844, and 320x568
+        foreach (var (w, h) in new[] { (1440, 900), (390, 844), (320, 568) })
+        {
+            await Page.SetViewportSizeAsync(w, h);
+            var overflow = await Page.EvaluateAsync<int>("() => document.documentElement.scrollWidth - window.innerWidth");
+            Assert.IsLessThanOrEqualTo(0, overflow, $"Horizontal overflow detected at {w}x{h} (overflow={overflow}px).");
+        }
+    }
+
+    [TestMethod]
+    public async Task BrowserAutoTranscodesBmpDetectsExtensionlessGalleryImageAndSurfacesSessionExpiry()
+    {
+        await Page.SetViewportSizeAsync(1440, 900);
+        await Page.GotoAsync("/Account/Login?returnUrl=%2F");
+        var loginForm = Page.Locator("form").Filter(new() { Has = Page.Locator("#EmailOrUserName") });
+        await loginForm.Locator("#EmailOrUserName").FillAsync("admin@default.com");
+        await loginForm.Locator("#Password").FillAsync("Admin@123456!");
+        await loginForm.Locator("button[type=submit]").ClickAsync();
+        await Expect(Page).ToHaveURLAsync(new Regex(@"\/(?:#session=.*)?$"));
+        await Expect(Page.Locator("#chat-title")).ToHaveTextAsync("Build Aiursoft.LightHappier");
+
+        // 1. Stage a BMP image (must auto-transcode to PNG) and an extensionless gallery PNG with empty MIME (must sniff PNG magic bytes)
+        await Page.Locator("#composer-file-input").SetInputFilesAsync(
+        [
+            new FilePayload
+            {
+                Name = "mobile-capture.bmp",
+                MimeType = "image/bmp",
+                Buffer = OneByOneBmpBytes
+            },
+            new FilePayload
+            {
+                Name = "1000008618",
+                MimeType = string.Empty,
+                Buffer = OneByOnePngBytes
+            }
+        ]);
+
+        await Expect(Page.Locator("#composer-attachments")).ToBeVisibleAsync();
+        await Expect(Page.Locator("#composer-attachments .lh-staged-item")).ToHaveCountAsync(2);
+        await Expect(Page.Locator("#composer-attachments")).ToContainTextAsync("mobile-capture.png");
+        await Expect(Page.Locator("#composer-attachments")).ToContainTextAsync("1000008618.png");
+
+        // 2. Upload and send both converted/sniffed images cleanly
+        await Page.Locator("#btn-send-msg").ClickAsync();
+        await Expect(Page.Locator("#composer-attachments")).Not.ToBeVisibleAsync();
+        await Expect(Page.Locator(".msg-attachment-pill").Filter(new() { HasText = "mobile-capture.png" })).ToBeVisibleAsync();
+        await Expect(Page.Locator(".msg-attachment-pill").Filter(new() { HasText = "1000008618.png" })).ToBeVisibleAsync();
+        await Expect(Page.Locator("#btn-send-msg")).ToBeEnabledAsync();
+        await Expect(Page.Locator("#error-toast")).ToBeHiddenAsync();
+
+        // 3. Expire auth cookie and verify upload surfaces a clear sign-in expiry error instead of "HTTP 200"
+        await Page.Context.ClearCookiesAsync();
+        await Page.Locator("#composer-file-input").SetInputFilesAsync(
+        [
+            new FilePayload
+            {
+                Name = "after-expiry.png",
+                MimeType = "image/png",
+                Buffer = OneByOnePngBytes
+            }
+        ]);
+        await Expect(Page.Locator("#composer-attachments .lh-staged-item")).ToHaveCountAsync(1);
+        await Page.Locator("#btn-send-msg").ClickAsync();
+        await Expect(Page.Locator("#error-toast")).ToBeVisibleAsync();
+        await Expect(Page.Locator("#error-toast")).ToContainTextAsync("session expired");
+        await Expect(Page.Locator("#error-toast")).Not.ToContainTextAsync("HTTP 200");
+
+        // 4. Verify zero horizontal overflow across 1440x900, 390x844, and 320x568
         foreach (var (w, h) in new[] { (1440, 900), (390, 844), (320, 568) })
         {
             await Page.SetViewportSizeAsync(w, h);

@@ -180,6 +180,7 @@ public class HappierApiController(
     {
         if (file is null || file.Length <= 0)
         {
+            logger.LogWarning("Rejected empty attachment upload for session {SessionId}.", sessionId);
             return BadRequest(new HappierErrorResponse
             {
                 Error = "Please choose a non-empty image file to upload.",
@@ -189,6 +190,10 @@ public class HappierApiController(
 
         if (file.Length > HappierAttachmentService.MaxAllowedAttachmentSizeBytes)
         {
+            logger.LogWarning(
+                "Rejected oversized attachment upload ({SizeBytes} bytes) for session {SessionId}.",
+                file.Length,
+                sessionId);
             return StatusCode(StatusCodes.Status413PayloadTooLarge, new HappierErrorResponse
             {
                 Error = $"Image exceeds the {HappierAttachmentService.MaxAllowedAttachmentSizeBytes / (1024 * 1024)} MB maximum upload limit.",
@@ -237,6 +242,12 @@ public class HappierApiController(
         }
         catch (HappierApiException ex)
         {
+            logger.LogWarning(
+                "Happier API error while downloading session attachment for {SessionId}: HTTP {StatusCode} ({Code}) - {Message}",
+                sessionId,
+                ex.StatusCode,
+                ex.Code,
+                ex.Message);
             return StatusCode(ex.StatusCode, new HappierErrorResponse
             {
                 Error = ex.Message,
@@ -500,6 +511,12 @@ public class HappierApiController(
         }
         catch (HappierApiException ex)
         {
+            logger.LogWarning(
+                "Happier API error during {Operation}: HTTP {StatusCode} ({Code}) - {Message}",
+                operationName,
+                ex.StatusCode,
+                ex.Code,
+                ex.Message);
             return StatusCode(ex.StatusCode, new HappierErrorResponse
             {
                 Error = ex.Message,

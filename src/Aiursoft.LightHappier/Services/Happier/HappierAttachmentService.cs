@@ -1,3 +1,4 @@
+using System.Net.WebSockets;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -55,6 +56,9 @@ public partial class HappierAttachmentService(
         HappierRpcEnvelope? ErrorEnvelope,
         byte[]? Content,
         string? FileName);
+
+    public static bool IsTargetUnavailableForFallback(HappierRpcEnvelope ack) =>
+        HappierValueParsing.IsTargetUnavailableForFallback(ack);
 
     public static bool TryDetectSupportedImageMimeType(
         ReadOnlySpan<byte> bytes,
@@ -821,8 +825,18 @@ public partial class HappierAttachmentService(
 
         if ((uploadResult is null || !uploadResult.TargetAvailable) &&
             !string.IsNullOrWhiteSpace(cachedMeta.MachineId) &&
-            !string.IsNullOrWhiteSpace(cachedMeta.Path))
+            (!string.IsNullOrWhiteSpace(cachedMeta.Path) ||
+             string.Equals(effectiveUploadLocation, "os_temp", StringComparison.Ordinal)))
         {
+            if (rawSession.Active && uploadResult is not null && !uploadResult.TargetAvailable)
+            {
+                logger.LogWarning(
+                    "Session bulk upload target {SessionId} unavailable ({Reason}); falling back to machine daemon {MachineId}.",
+                    cleanSessionId,
+                    uploadResult.ErrorEnvelope?.ErrorCode ?? uploadResult.ErrorEnvelope?.Error ?? "unavailable",
+                    cachedMeta.MachineId);
+            }
+
             var machines = await relayHttp.FetchRawMachinesAsync(cfg, ct);
             var targetMachine = machines.FirstOrDefault(m => string.Equals(m.Id, cachedMeta.MachineId, StringComparison.Ordinal));
             var machineEnc = HappierCrypto.ResolveMachineEncryptionContext(cfg.Credentials!, targetMachine?.DataEncryptionKey);
@@ -1022,7 +1036,7 @@ public partial class HappierAttachmentService(
                     if (!initAck.Ok)
                     {
                         return new BulkUploadExecutionResult(
-                            TargetAvailable: !HappierValueParsing.IsMethodUnavailable(initAck),
+                            TargetAvailable: !HappierValueParsing.IsTargetUnavailableForFallback(initAck),
                             ErrorEnvelope: initAck,
                             Path: null,
                             SizeBytes: 0,
@@ -1165,10 +1179,21 @@ public partial class HappierAttachmentService(
         }
         catch (HappierApiException ex) when (ex.Code is "socket_closed" or "socket_disconnected")
         {
-            logger.LogDebug(ex, "Bulk upload socket target {ScopePrefix} disconnected; allowing fallback.", scopePrefix);
+            logger.LogWarning(ex, "Bulk upload socket target {ScopePrefix} disconnected; allowing fallback.", scopePrefix);
             return new BulkUploadExecutionResult(
                 TargetAvailable: false,
                 ErrorEnvelope: new HappierRpcEnvelope { Ok = false, Error = ex.Message, ErrorCode = ex.Code },
+                Path: null,
+                SizeBytes: 0,
+                Sha256: null);
+        }
+        catch (Exception ex) when ((ex is TaskCanceledException or TimeoutException or WebSocketException or HttpRequestException) &&
+                                   !ct.IsCancellationRequested)
+        {
+            logger.LogWarning(ex, "Bulk upload socket target {ScopePrefix} timed out or failed transiently; allowing fallback.", scopePrefix);
+            return new BulkUploadExecutionResult(
+                TargetAvailable: false,
+                ErrorEnvelope: new HappierRpcEnvelope { Ok = false, Error = ex.Message, ErrorCode = "RPC_TIMEOUT" },
                 Path: null,
                 SizeBytes: 0,
                 Sha256: null);
@@ -1210,7 +1235,7 @@ public partial class HappierAttachmentService(
                     if (!initAck.Ok)
                     {
                         return new BulkDownloadExecutionResult(
-                            TargetAvailable: !HappierValueParsing.IsMethodUnavailable(initAck),
+                            TargetAvailable: !HappierValueParsing.IsTargetUnavailableForFallback(initAck),
                             ErrorEnvelope: initAck,
                             Content: null,
                             FileName: null);
@@ -1345,10 +1370,20 @@ public partial class HappierAttachmentService(
         }
         catch (HappierApiException ex) when (ex.Code is "socket_closed" or "socket_disconnected")
         {
-            logger.LogDebug(ex, "Bulk download socket target {ScopePrefix} disconnected; allowing fallback.", scopePrefix);
+            logger.LogWarning(ex, "Bulk download socket target {ScopePrefix} disconnected; allowing fallback.", scopePrefix);
             return new BulkDownloadExecutionResult(
                 TargetAvailable: false,
                 ErrorEnvelope: new HappierRpcEnvelope { Ok = false, Error = ex.Message, ErrorCode = ex.Code },
+                Content: null,
+                FileName: null);
+        }
+        catch (Exception ex) when ((ex is TaskCanceledException or TimeoutException or WebSocketException or HttpRequestException) &&
+                                   !ct.IsCancellationRequested)
+        {
+            logger.LogWarning(ex, "Bulk download socket target {ScopePrefix} timed out or failed transiently; allowing fallback.", scopePrefix);
+            return new BulkDownloadExecutionResult(
+                TargetAvailable: false,
+                ErrorEnvelope: new HappierRpcEnvelope { Ok = false, Error = ex.Message, ErrorCode = "RPC_TIMEOUT" },
                 Content: null,
                 FileName: null);
         }

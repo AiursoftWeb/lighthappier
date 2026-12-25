@@ -203,6 +203,29 @@ internal static class HappierValueParsing
                 ack.Error.Contains("not available", StringComparison.OrdinalIgnoreCase));
     }
 
+    public static bool IsTargetUnavailableForFallback(HappierRpcEnvelope ack)
+    {
+        if (IsMethodUnavailable(ack))
+        {
+            return true;
+        }
+
+        if (string.Equals(ack.ErrorCode, "RPC_TIMEOUT", StringComparison.OrdinalIgnoreCase) ||
+            string.Equals(ack.ErrorCode, "TARGET_OFFLINE", StringComparison.OrdinalIgnoreCase) ||
+            string.Equals(ack.ErrorCode, "TARGET_NOT_CONNECTED", StringComparison.OrdinalIgnoreCase) ||
+            string.Equals(ack.ErrorCode, "SESSION_OFFLINE", StringComparison.OrdinalIgnoreCase))
+        {
+            return true;
+        }
+
+        return ack.Error is not null &&
+               (ack.Error.Contains("timed out", StringComparison.OrdinalIgnoreCase) ||
+                ack.Error.Contains("timeout", StringComparison.OrdinalIgnoreCase) ||
+                ack.Error.Contains("not connected", StringComparison.OrdinalIgnoreCase) ||
+                ack.Error.Contains("offline", StringComparison.OrdinalIgnoreCase) ||
+                ack.Error.Contains("disconnected", StringComparison.OrdinalIgnoreCase));
+    }
+
     public static string FirstNonBlank(params string?[] candidates)
     {
         foreach (var candidate in candidates)

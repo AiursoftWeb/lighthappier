@@ -271,6 +271,42 @@ public class AttachmentApiControllerTests : TestBase
     }
 
     [TestMethod]
+    public async Task FallsBackToMachineDaemonWhenActiveSessionBulkTransferTimesOut()
+    {
+        _fakeRelay!.SimulateSessionBulkTransferTimeout = true;
+        await LoginAsAdmin();
+        var csrf = await GetAntiCsrfToken("/");
+        var pngBytes = CreateMultiChunkPngBytes(1500);
+
+        using var form = new MultipartFormDataContent();
+        var fileContent = new ByteArrayContent(pngBytes);
+        fileContent.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("image/png");
+        form.Add(fileContent, "file", "timeout-fallback.png");
+        form.Add(new StringContent("loc-timeout-1"), "messageLocalId");
+
+        using var upReq = new HttpRequestMessage(HttpMethod.Post, "/api/happier/sessions/sess-active/attachments");
+        upReq.Content = form;
+        upReq.Headers.Add("RequestVerificationToken", csrf);
+
+        using var upResp = await Http.SendAsync(upReq);
+        upResp.EnsureSuccessStatusCode();
+        var upDto = JsonConvert.DeserializeObject<HappierUploadAttachmentResponse>(
+            await upResp.Content.ReadAsStringAsync())!;
+
+        Assert.IsTrue(upDto.Ok);
+        Assert.AreEqual("machine", upDto.Transport);
+        Assert.AreEqual("image/png", upDto.Attachment.MimeType);
+        Assert.IsTrue(_fakeRelay.RpcCalls.Any(c => c.Method == "machine-proart:daemon.bulkTransfer.upload.init"));
+
+        var dlUrl = $"/api/happier/sessions/sess-active/attachments?path={Uri.EscapeDataString(upDto.Attachment.Path)}";
+        using var dlResp = await Http.GetAsync(dlUrl);
+        dlResp.EnsureSuccessStatusCode();
+        Assert.AreEqual("image/png", dlResp.Content.Headers.ContentType?.MediaType);
+        CollectionAssert.AreEqual(pngBytes, await dlResp.Content.ReadAsByteArrayAsync());
+        Assert.IsTrue(_fakeRelay.RpcCalls.Any(c => c.Method == "machine-proart:daemon.bulkTransfer.download.init"));
+    }
+
+    [TestMethod]
     public async Task RejectsMissingCsrfDisguisedSvgAndPathTraversalRequests()
     {
         await LoginAsAdmin();
