@@ -8,6 +8,7 @@ namespace Aiursoft.LightHappier.Tests.FakeRelay;
 public sealed partial class FakeHappierRelayServer
 {
     public bool SimulateSessionBulkTransferUnavailable { get; set; }
+    public bool SimulateSessionBulkTransferTimeout { get; set; }
     public bool SimulateMachineBulkTransferUnavailable { get; set; }
     public int BulkTransferChunkSizeBytes { get; set; } = 1024;
     public int BulkDownloadHitCount;
@@ -263,6 +264,16 @@ public sealed partial class FakeHappierRelayServer
 
         if (_sessions.TryGetValue(scopePrefix, out var sessionRecord))
         {
+            if (SimulateSessionBulkTransferTimeout)
+            {
+                return new JArray(new JObject
+                {
+                    ["ok"] = false,
+                    ["error"] = "RPC call timed out",
+                    ["errorCode"] = "RPC_TIMEOUT"
+                });
+            }
+
             if (!sessionRecord.Active || SimulateSessionBulkTransferUnavailable)
             {
                 return new JArray(new JObject

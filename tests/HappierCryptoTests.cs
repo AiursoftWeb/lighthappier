@@ -461,4 +461,26 @@ public class HappierCryptoTests
         Assert.IsNotNull(fallbackOpened);
         Assert.AreEqual("updated", fallbackOpened["sessionListOrderingModeV1"]?.Value<string>());
     }
+
+    [TestMethod]
+    public void ClassifiesTargetUnavailableFallbackErrorsAccurately()
+    {
+        Assert.IsFalse(HappierAttachmentService.IsTargetUnavailableForFallback(
+            new HappierRpcEnvelope { Ok = true, Result = "ok" }));
+        Assert.IsFalse(HappierAttachmentService.IsTargetUnavailableForFallback(
+            new HappierRpcEnvelope { Ok = false, Error = "Invalid fileName", ErrorCode = "INVALID_INPUT" }));
+
+        Assert.IsTrue(HappierAttachmentService.IsTargetUnavailableForFallback(
+            new HappierRpcEnvelope { Ok = false, Error = "RPC method not available", ErrorCode = "RPC_METHOD_NOT_AVAILABLE" }));
+        Assert.IsTrue(HappierAttachmentService.IsTargetUnavailableForFallback(
+            new HappierRpcEnvelope { Ok = false, Error = "RPC call timed out", ErrorCode = "RPC_TIMEOUT" }));
+        Assert.IsTrue(HappierAttachmentService.IsTargetUnavailableForFallback(
+            new HappierRpcEnvelope { Ok = false, Error = "Target offline", ErrorCode = "TARGET_OFFLINE" }));
+        Assert.IsTrue(HappierAttachmentService.IsTargetUnavailableForFallback(
+            new HappierRpcEnvelope { Ok = false, Error = "Target not connected", ErrorCode = "TARGET_NOT_CONNECTED" }));
+        Assert.IsTrue(HappierAttachmentService.IsTargetUnavailableForFallback(
+            new HappierRpcEnvelope { Ok = false, Error = "Session offline", ErrorCode = "SESSION_OFFLINE" }));
+        Assert.IsTrue(HappierAttachmentService.IsTargetUnavailableForFallback(
+            new HappierRpcEnvelope { Ok = false, Error = "Upstream socket disconnected" }));
+    }
 }

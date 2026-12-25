@@ -62,6 +62,7 @@ export const L = {
     imageTooLarge: locEl?.dataset.imageTooLarge || "Image exceeds the maximum upload size",
     tooManyImages: locEl?.dataset.tooManyImages || "You can attach up to 6 images per message.",
     unsupportedImage: locEl?.dataset.unsupportedImage || "Only PNG, JPEG, WebP, and GIF images are supported.",
+    sessionExpired: locEl?.dataset.sessionExpired || "Your sign-in session expired. Please refresh the page and sign in again.",
     permTitle: locEl?.dataset.permTitle || "Permission required",
     actionTitle: locEl?.dataset.actionTitle || "Approval required",
     questionTitle: locEl?.dataset.questionTitle || "Question from agent",

@@ -54,6 +54,25 @@ export function showError(msg) {
     els.errorToast.hidden = false;
 }
 
+export function isAuthRedirectResponse(resp, rawText = "", rejectHtml = true) {
+    if (!resp) {
+        return false;
+    }
+    if (resp.status === 401) {
+        return true;
+    }
+    if (resp.redirected && /\/account\/login/i.test(resp.url || "")) {
+        return true;
+    }
+    if (rejectHtml) {
+        const contentType = (resp.headers?.get("content-type") || "").toLowerCase();
+        if (contentType.includes("text/html") && (!rawText || /^\s*</.test(rawText))) {
+            return true;
+        }
+    }
+    return false;
+}
+
 export async function apiFetch(path, options = {}) {
     const headers = {
         Accept: "application/json",
@@ -74,6 +93,13 @@ export async function apiFetch(path, options = {}) {
 
     const raw = await resp.text();
     addTransferredBytes(raw);
+
+    if (isAuthRedirectResponse(resp, raw, true)) {
+        const err = new Error(L.sessionExpired);
+        err.status = 401;
+        err.code = "session_expired";
+        throw err;
+    }
 
     let data = null;
     if (raw) {
