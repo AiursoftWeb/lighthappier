@@ -1,10 +1,11 @@
-<?xml version='1.0' encoding='utf-8'?>
-<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-    <xs:schema id="root">
-        <xs:element name="root" ns1:IsDataSet="true">
+<?xml version="1.0" encoding="utf-8"?>
 
-        </xs:element>
-    </xs:schema>
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -140,7 +141,7 @@
   <data name="Designed specifically for checking and steering long-running AI agents from phones, tablets, high-speed rail, or FRP tunnels." xml:space="preserve">
     <value>Proiectat special pentru verificarea și dirijarea agenților AI cu execuție prelungită de pe telefoane, tablete, trenuri de mare viteză sau prin tuneluri FRP.</value>
   </data>
-  <data name="Develop exclusively in UTC while the system automatically converts and displays dates in the user's local time zone." xml:space="preserve">
+  <data name="Develop exclusively in UTC while the system automatically converts and displays dates in the user&apos;s local time zone." xml:space="preserve">
     <value>Dezvoltați exclusiv în UTC, în timp ce sistemul convertește și afișează automat datele în fusul orar local al utilizatorului.</value>
   </data>
   <data name="Dockerized for Deployment" xml:space="preserve">
@@ -209,7 +210,7 @@
   <data name="Handle recurring jobs like cleanup and synchronization with a comprehensive GUI for monitoring execution history and logs." xml:space="preserve">
     <value>Gestionează sarcinile periodice, cum ar fi curățarea și sincronizarea, cu o interfață grafică completă pentru monitorizarea istoricului de execuție și a jurnalelor.</value>
   </data>
-  <data name="Happier's /v2/sessions endpoint returns high-entropy encrypted agentState (~29–37 MB) on every poll, bypassing Brotli/Gzip and saturating under 1 MB/s cellular or FRP links." xml:space="preserve">
+  <data name="Happier&apos;s /v2/sessions endpoint returns high-entropy encrypted agentState (~29–37 MB) on every poll, bypassing Brotli/Gzip and saturating under 1 MB/s cellular or FRP links." xml:space="preserve">
     <value>Endpoint-ul /v2/sessions al Happier returnează agentState criptat cu entropie mare (~29–37 MB) la fiecare poll, ocolind Brotli/Gzip și saturând legăturile celulare sau FRP sub 1 MB/s.</value>
   </data>
   <data name="Hello World!" xml:space="preserve">
@@ -365,10 +366,10 @@
   <data name="Smart Configuration Overrides" xml:space="preserve">
     <value>Suprascrieri inteligente de configurare</value>
   </data>
-  <data name="Smart dark mode that adapts to the user's system settings." xml:space="preserve">
+  <data name="Smart dark mode that adapts to the user&apos;s system settings." xml:space="preserve">
     <value>Mod întunecat inteligent care se adaptează la setările sistemului utilizatorului.</value>
   </data>
-  <data name="Smart dark mode that automatically adapts to the user's system settings." xml:space="preserve">
+  <data name="Smart dark mode that automatically adapts to the user&apos;s system settings." xml:space="preserve">
     <value>Mod întunecat inteligent care se adaptează automat la setările de sistem ale utilizatorului.</value>
   </data>
   <data name="Spawn &amp; Manage Remotely" xml:space="preserve">
