@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -37,16 +36,16 @@
     <value>อนุมัติ</value>
   </data>
   <data name="Archive session" xml:space="preserve">
-    <value>เก็บเซสชันเป็นเอกสาร</value>
+    <value>เก็บถาวรเซสชัน</value>
   </data>
   <data name="Archived" xml:space="preserve">
     <value>ถูกจัดเก็บถาวร</value>
   </data>
   <data name="Artifact" xml:space="preserve">
-    <value>Artefact</value>
+    <value>อาร์ติแฟกต์</value>
   </data>
   <data name="Attach images (paste, drop, or pick)" xml:space="preserve">
-    <value>แนบรูปภาพ (วาง เลื่อน หรือเลือก)</value>
+    <value>แนบรูปภาพ (วาง, ลากวาง หรือเลือก)</value>
   </data>
   <data name="Blocked" xml:space="preserve">
     <value>ถูกบล็อก</value>

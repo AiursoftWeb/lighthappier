@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -37,7 +36,7 @@
     <value>允許</value>
   </data>
   <data name="Archive session" xml:space="preserve">
-    <value>封存 session</value>
+    <value>封存工作階段</value>
   </data>
   <data name="Archived" xml:space="preserve">
     <value>已封存</value>
@@ -70,7 +69,7 @@
     <value>複製訊息</value>
   </data>
   <data name="Create Session" xml:space="preserve">
-    <value>建立 session</value>
+    <value>建立工作階段</value>
   </data>
   <data name="Custom model..." xml:space="preserve">
     <value>自訂模型...</value>
@@ -91,7 +90,7 @@
     <value>下載中...</value>
   </data>
   <data name="Each image must be 10 MB or smaller." xml:space="preserve">
-    <value>每張圖片大細唔可以超過 10 MB。</value>
+    <value>每張圖片大小不可超過 10 MB。</value>
   </data>
   <data name="Edit" xml:space="preserve">
     <value>編輯</value>
@@ -142,10 +141,10 @@
     <value>未找到機器</value>
   </data>
   <data name="No messages in this window yet." xml:space="preserve">
-    <value>呢個視窗仲未有任何訊息。</value>
+    <value>此視窗尚未有任何訊息。</value>
   </data>
   <data name="No sessions found." xml:space="preserve">
-    <value>搵唔到任何 session。</value>
+    <value>找不到任何工作階段。</value>
   </data>
   <data name="Off" xml:space="preserve">
     <value>關閉</value>
@@ -157,7 +156,7 @@
     <value>開</value>
   </data>
   <data name="Only PNG, JPEG, WebP, and GIF images are supported." xml:space="preserve">
-    <value>只支援 PNG、JPEG、WebP 同 GIF 格式嘅圖片。</value>
+    <value>僅支援 PNG、JPEG、WebP 及 GIF 格式的圖片。</value>
   </data>
   <data name="Permission mode" xml:space="preserve">
     <value>權限模式</value>
@@ -283,7 +282,7 @@
     <value>每條訊息最多可以附加 6 張圖片。</value>
   </data>
   <data name="Your sign-in session expired. Please refresh the page and sign in again." xml:space="preserve">
-    <value>你嘅登入階段已過期。請重新整理頁面並重新登入。</value>
+    <value>您的登入階段已過期。請重新整理頁面並重新登入。</value>
   </data>
 
 </root>

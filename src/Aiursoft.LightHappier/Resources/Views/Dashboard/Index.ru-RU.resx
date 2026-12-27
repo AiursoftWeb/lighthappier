@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -19,7 +18,7 @@
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
       <data name="&quot;Fire-and-forget&quot; support for long-running tasks (like emails or AI), featuring a GUI for queue management, parallel processing, and cancellation." xml:space="preserve">
-    <value>Поддержка &quot;fire-and-forget&quot; для длительных задач (например, электронной почты или ИИ), с графическим интерфейсом для управления очередями, параллельной обработки и отмены.</value>
+    <value>Поддержка "fire-and-forget" для длительных задач (например, электронной почты или ИИ), с графическим интерфейсом для управления очередями, параллельной обработки и отмены.</value>
   </data>
   <data name="1. Optimal Deployment Topology &amp; Link Bandwidth" xml:space="preserve">
     <value>1. Оптимальная топология развёртывания и пропускная способность каналов</value>
@@ -100,7 +99,7 @@
     <value>Выберите Antigravity, Codex, Claude Code, Gemini CLI или OpenCode</value>
   </data>
   <data name="Co-Located Loopback Bus" xml:space="preserve">
-    <value>Совместно размещённая шина обратной связи</value>
+    <value>Локальная loopback-шина (на одном хосте)</value>
   </data>
   <data name="Co-locate LightHappier next to your Happier server so ~30 MB E2EE agentState payloads stay on 10+ Gbps local loopback while mobile and FRP browsers transfer only ~2 KB per refresh." xml:space="preserve">
     <value>Разместите LightHappier рядом с вашим сервером Happier, чтобы полезная нагрузка agentState объёмом ~30 МБ с E2EE передавалась по локальному loopback-каналу со скоростью 10+ Гбит/с, в то время как мобильные устройства и браузеры FRP передают лишь ~2 КБ за обновление.</value>
@@ -141,17 +140,17 @@
   <data name="Designed specifically for checking and steering long-running AI agents from phones, tablets, high-speed rail, or FRP tunnels." xml:space="preserve">
     <value>Специально разработан для мониторинга и управления длительными ИИ-агентами со смартфонов, планшетов, на высокоскоростных поездах или через FRP-туннели.</value>
   </data>
-  <data name="Develop exclusively in UTC while the system automatically converts and displays dates in the user&apos;s local time zone." xml:space="preserve">
+  <data name="Develop exclusively in UTC while the system automatically converts and displays dates in the user's local time zone." xml:space="preserve">
     <value>Разрабатывайте исключительно в UTC, а система автоматически преобразует и отображает даты в часовом поясе пользователя.</value>
   </data>
   <data name="Dockerized for Deployment" xml:space="preserve">
     <value>Готово к развертыванию в Docker</value>
   </data>
   <data name="Dockerized for Easy Deployment" xml:space="preserve">
-    <value>Dockerized для простого развертывания</value>
+    <value>Готово к простому развёртыванию в Docker</value>
   </data>
   <data name="Down from ~30 MB on native clients (under 5 Kbps idle polling over 4G/5G or FRP)." xml:space="preserve">
-    <value>В ~30 раз меньше, чем ~30 МБ на нативных клиентах (менее 5 Кбит/с при опросе в режиме ожидания по 4G/5G или FRP).</value>
+    <value>Вместо ~30 МБ на нативных клиентах (менее 5 Кбит/с при опросе в режиме ожидания по 4G/5G или FRP).</value>
   </data>
   <data name="Dynamic Navigation Bar" xml:space="preserve">
     <value>Динамическая панель навигации</value>
@@ -199,7 +198,7 @@
     <value>Назначение роли и настройка значений по умолчанию</value>
   </data>
   <data name="Grant TalkWithHappier to your role in Administration → Roles to unlock the / console." xml:space="preserve">
-    <value>Предоставьте TalkWithHappier вашей роли в разделе Administration → Roles, чтобы открыть консоль /.</value>
+    <value>Предоставьте TalkWithHappier вашей роли в разделе Администрирование → Роли, чтобы открыть консоль /.</value>
   </data>
   <data name="Green dot:" xml:space="preserve">
     <value>Зелёная точка:</value>
@@ -210,7 +209,7 @@
   <data name="Handle recurring jobs like cleanup and synchronization with a comprehensive GUI for monitoring execution history and logs." xml:space="preserve">
     <value>Управляйте повторяющимися задачами, такими как очистка и синхронизация, с помощью комплексного графического интерфейса для мониторинга истории выполнения и журналов.</value>
   </data>
-  <data name="Happier&apos;s /v2/sessions endpoint returns high-entropy encrypted agentState (~29–37 MB) on every poll, bypassing Brotli/Gzip and saturating under 1 MB/s cellular or FRP links." xml:space="preserve">
+  <data name="Happier's /v2/sessions endpoint returns high-entropy encrypted agentState (~29–37 MB) on every poll, bypassing Brotli/Gzip and saturating under 1 MB/s cellular or FRP links." xml:space="preserve">
     <value>Конечная точка /v2/sessions Happier возвращает зашифрованный agentState с высокой энтропией (~29–37 МБ) при каждом опросе, минуя сжатие Brotli/Gzip и исчерпывая каналы мобильной связи или FRP со скоростью менее 1 МБ/с.</value>
   </data>
   <data name="Hello World!" xml:space="preserve">
@@ -280,7 +279,7 @@
     <value>На любом компьютере, где уже выполнен вход в Happier CLI, выведите файл учётных данных и вставьте весь JSON в Happier_AccessKeyJson:</value>
   </data>
   <data name="One-Tap Reply Chips &amp; Windowing" xml:space="preserve">
-    <value>Однонажатийные чипы ответа и оконное отображение</value>
+    <value>Быстрые кнопки ответа в одно касание и оконная подгрузка</value>
   </data>
   <data name="Open Global Settings" xml:space="preserve">
     <value>Открыть глобальные настройки</value>
@@ -310,7 +309,7 @@
     <value>Недостаточно прав</value>
   </data>
   <data name="Pick target workstation/container &amp; auto-completed workspace path" xml:space="preserve">
-    <value>Выберите целевой рабочий станок/контейнер и автозаполненный путь рабочей области</value>
+    <value>Выберите целевую рабочую станцию/контейнер и автозаполненный путь рабочей области</value>
   </data>
   <data name="Pin/unpin or E2EE-rename sessions from the ··· menu" xml:space="preserve">
     <value>Закрепить/открепить или переименовать сессии с E2EE-шифрованием из меню ···</value>
@@ -366,10 +365,10 @@
   <data name="Smart Configuration Overrides" xml:space="preserve">
     <value>Умные переопределения конфигурации</value>
   </data>
-  <data name="Smart dark mode that adapts to the user&apos;s system settings." xml:space="preserve">
+  <data name="Smart dark mode that adapts to the user's system settings." xml:space="preserve">
     <value>Умный темный режим, который адаптируется к настройкам системы пользователя.</value>
   </data>
-  <data name="Smart dark mode that automatically adapts to the user&apos;s system settings." xml:space="preserve">
+  <data name="Smart dark mode that automatically adapts to the user's system settings." xml:space="preserve">
     <value>Умный тёмный режим, который автоматически подстраивается под системные настройки пользователя.</value>
   </data>
   <data name="Spawn &amp; Manage Remotely" xml:space="preserve">
@@ -394,7 +393,7 @@
     <value>Требуется разрешение TalkWithHappier:</value>
   </data>
   <data name="Tap + New in the / console to wake any online Happier daemon machine over encrypted Socket.IO machine RPC:" xml:space="preserve">
-    <value>Нажмите + New в консоли /, чтобы разбудить любой онлайн-демон-машина Happier через зашифрованный RPC по Socket.IO:</value>
+    <value>Нажмите «+ Новый» в консоли /, чтобы разбудить любой онлайн-демон Happier через зашифрованный машинный RPC по Socket.IO:</value>
   </data>
   <data name="The navigation bar automatically adjusts based on user roles and permissions." xml:space="preserve">
     <value>Панель навигации автоматически адаптируется в зависимости от ролей и разрешений пользователя.</value>
@@ -442,7 +441,7 @@
     <value>Ваша учётная запись может просматривать, отвечать, переименовывать, закреплять и создавать сессии в /.</value>
   </data>
   <data name="Your account is signed in, but needs an administrator to grant the TalkWithHappier permission to your role before opening the / console." xml:space="preserve">
-    <value>Ваша учетная запись авторизована, но для открытия консоли / администратор должен предоставить вашему ролю разрешение TalkWithHappier.</value>
+    <value>Ваша учётная запись авторизована, но для открытия консоли / администратор должен предоставить вашей роли разрешение TalkWithHappier.</value>
   </data>
   <data name="initial UI" xml:space="preserve">
     <value>первичный UI</value>

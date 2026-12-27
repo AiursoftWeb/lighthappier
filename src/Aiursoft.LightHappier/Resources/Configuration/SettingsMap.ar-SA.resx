@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -18,7 +17,7 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name=" The link to the brand&apos;s home page." xml:space="preserve">
+      <data name=" The link to the brand's home page." xml:space="preserve">
     <value>الرابط إلى صفحة العلامة الرئيسية.</value>
   </data>
   <data name="A dummy choice for testing." xml:space="preserve">
@@ -42,8 +41,8 @@
   <data name="Brand Name" xml:space="preserve">
     <value>اسم العلامة التجارية</value>
   </data>
-  <data name="Default Happier session ID used when /v1/chat/completions receives model=&apos;default&apos; or a generic model name such as gpt-4o." xml:space="preserve">
-    <value>معرّف جلسة Happier الافتراضي المستخدم عندما يستقبل /v1/chat/completions نموذجًا باسم &apos;default&apos; أو اسم نموذج عام مثل gpt-4o.</value>
+  <data name="Default Happier session ID used when /v1/chat/completions receives model='default' or a generic model name such as gpt-4o." xml:space="preserve">
+    <value>معرّف جلسة Happier الافتراضي المستخدم عندما يستقبل /v1/chat/completions نموذجًا باسم 'default' أو اسم نموذج عام مثل gpt-4o.</value>
   </data>
   <data name="Default built-in agent backend when starting a new session (for example agy, codex, claude, gemini, or opencode)." xml:space="preserve">
     <value>خادم الوكيل المدمج الافتراضي عند بدء جلسة جديدة (على سبيل المثال agy أو codex أو claude أو gemini أو opencode).</value>
@@ -64,10 +63,10 @@
     <value>مفتاح وصول Happier بصيغة JSON</value>
   </data>
   <data name="Happier Default Backend" xml:space="preserve">
-    <value>الواجهة الخلفية الافتراضية لحظّير</value>
+    <value>الواجهة الخلفية الافتراضية لـ Happier</value>
   </data>
   <data name="Happier Default Directory" xml:space="preserve">
-    <value>الافتراضي للمجلد Happier</value>
+    <value>المجلد الافتراضي لـ Happier</value>
   </data>
   <data name="Happier Default Machine ID" xml:space="preserve">
     <value>معرف الجهاز الافتراضي لـ Happier</value>
@@ -85,7 +84,7 @@
     <value>محتوى JSON لملف Happier access.key الذي يحتوي على رمز الحساب ومواد تشفير الحساب. يُخزَّن مشفَّرًا أثناء السكون.</value>
   </data>
   <data name="Maximum seconds /v1/chat/completions waits for the Happier session to finish replying (5-600)." xml:space="preserve">
-    <value>الحد الأقصى بالثواني الذي ينتظره /v1/chat/completions حتى ينتهي جلسة Happier من الرد (5-600).</value>
+    <value>الحد الأقصى بالثواني الذي ينتظره /v1/chat/completions حتى تنتهي جلسة Happier من الرد (5-600).</value>
   </data>
   <data name="OpenAI API Default Session ID" xml:space="preserve">
     <value>معرف الجلسة الافتراضي لواجهة OpenAI API</value>
@@ -112,13 +111,13 @@
     <value>رقم ترخيص ICP للمستخدمين في الصين القارية. اتركه فارغًا لإخفائه.</value>
   </data>
   <data name="The brand name displayed in the footer." xml:space="preserve">
-    <value>اسم العلامة التجارية المُعرض في التذييل.</value>
+    <value>اسم العلامة التجارية المعروض في التذييل.</value>
   </data>
   <data name="The logo of the project displayed in the navbar and footer. Support jpg, png, svg." xml:space="preserve">
-    <value>الشعار الخاص بالمشروع يتم عرضه في شريط التنقل والقدم. يدعم jpg، png، svg.</value>
+    <value>شعار المشروع المعروض في شريط التنقل والتذييل. يدعم jpg وpng وsvg.</value>
   </data>
   <data name="The name of the project displayed in the frontend." xml:space="preserve">
-    <value>اسم المشروع المُعرض في الواجهة الأمامية.</value>
+    <value>اسم المشروع المعروض في الواجهة الأمامية.</value>
   </data>
 
 </root>

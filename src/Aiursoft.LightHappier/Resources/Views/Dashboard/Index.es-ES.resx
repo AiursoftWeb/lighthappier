@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -19,7 +18,7 @@
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
       <data name="&quot;Fire-and-forget&quot; support for long-running tasks (like emails or AI), featuring a GUI for queue management, parallel processing, and cancellation." xml:space="preserve">
-    <value>Soporte &quot;fire-and-forget&quot; para tareas de larga duración (como correos electrónicos o IA), con una interfaz gráfica para la gestión de colas, procesamiento paralelo y cancelación.</value>
+    <value>Soporte "fire-and-forget" para tareas de larga duración (como correos electrónicos o IA), con una interfaz gráfica para la gestión de colas, procesamiento paralelo y cancelación.</value>
   </data>
   <data name="1. Optimal Deployment Topology &amp; Link Bandwidth" xml:space="preserve">
     <value>1. Topología de despliegue óptima y ancho de banda de enlace</value>
@@ -55,7 +54,7 @@
     <value>Todas las dependencias se registran automáticamente y están siempre disponibles mediante inyección de constructor.</value>
   </data>
   <data name="All users granted TalkWithHappier share the configured Happier session pool equally. Assign it to your trusted OIDC or local role, and set spawn defaults:" xml:space="preserve">
-    <value>Todos los usuarios a los que se les concede TalkWithHappier comparten de manera equitativa la piscina de sesiones de Happier configurada. Asigne este permiso a su rol OIDC o local de confianza y configure los valores predeterminados de inicio:</value>
+    <value>Todos los usuarios a los que se les concede TalkWithHappier comparten de manera equitativa el grupo de sesiones de Happier configurado. Asigne este permiso a su rol OIDC o local de confianza y configure los valores predeterminados de inicio:</value>
   </data>
   <data name="Amber dot:" xml:space="preserve">
     <value>Punto ámbar:</value>
@@ -141,7 +140,7 @@
   <data name="Designed specifically for checking and steering long-running AI agents from phones, tablets, high-speed rail, or FRP tunnels." xml:space="preserve">
     <value>Diseñado específicamente para supervisar y dirigir agentes de IA de larga duración desde teléfonos, tabletas, trenes de alta velocidad o túneles FRP.</value>
   </data>
-  <data name="Develop exclusively in UTC while the system automatically converts and displays dates in the user&apos;s local time zone." xml:space="preserve">
+  <data name="Develop exclusively in UTC while the system automatically converts and displays dates in the user's local time zone." xml:space="preserve">
     <value>Desarrolle exclusivamente en UTC mientras el sistema convierte y muestra automáticamente las fechas en la zona horaria local del usuario.</value>
   </data>
   <data name="Dockerized for Deployment" xml:space="preserve">
@@ -169,7 +168,7 @@
     <value>Cambia fácilmente entre proveedores como SQLite, MySQL, SQL Server y una base de datos en memoria para pruebas.</value>
   </data>
   <data name="Effortlessly write integration tests using in-memory databases, temporary file systems, built-in mocking, and real-world HTTP request simulation." xml:space="preserve">
-    <value>Escribe pruebas de integración sin esfuerzo utilizando bases de datos en memoria, sistemas de archivos temporales, simulación integrada de mocking y simulación de solicitudes HTTP del mundo real.</value>
+    <value>Escribe pruebas de integración sin esfuerzo utilizando bases de datos en memoria, sistemas de archivos temporales, mocking integrado y simulación de solicitudes HTTP del mundo real.</value>
   </data>
   <data name="Encrypted at rest via ASP.NET Core DataProtection." xml:space="preserve">
     <value>Cifrado en reposo mediante ASP.NET Core DataProtection.</value>
@@ -210,7 +209,7 @@
   <data name="Handle recurring jobs like cleanup and synchronization with a comprehensive GUI for monitoring execution history and logs." xml:space="preserve">
     <value>Administra tareas periódicas como limpieza y sincronización con una interfaz gráfica completa para supervisar el historial de ejecución y los registros.</value>
   </data>
-  <data name="Happier&apos;s /v2/sessions endpoint returns high-entropy encrypted agentState (~29–37 MB) on every poll, bypassing Brotli/Gzip and saturating under 1 MB/s cellular or FRP links." xml:space="preserve">
+  <data name="Happier's /v2/sessions endpoint returns high-entropy encrypted agentState (~29–37 MB) on every poll, bypassing Brotli/Gzip and saturating under 1 MB/s cellular or FRP links." xml:space="preserve">
     <value>El endpoint /v2/sessions de Happier devuelve un agentState cifrado de alta entropía (~29–37 MB) en cada sondeo, eludiendo Brotli/Gzip y saturando enlaces celulares o FRP inferiores a 1 MB/s.</value>
   </data>
   <data name="Hello World!" xml:space="preserve">
@@ -250,7 +249,7 @@
     <value>Comprobación de preparación de la instancia en vivo</value>
   </data>
   <data name="Local / Co-located" xml:space="preserve">
-    <value>Local / Colocado</value>
+    <value>Local / Coubicado</value>
   </data>
   <data name="Manage Roles" xml:space="preserve">
     <value>Gestionar roles</value>
@@ -319,7 +318,7 @@
     <value>Los grupos fijados, activos e inactivos permanecen sincronizados con los clientes completos de Happier:</value>
   </data>
   <data name="Point to Local Relay" xml:space="preserve">
-    <value>Punto de reenvío local</value>
+    <value>Apuntar al relay local</value>
   </data>
   <data name="Public / Cellular Link" xml:space="preserve">
     <value>Enlace público / celular</value>
@@ -366,10 +365,10 @@
   <data name="Smart Configuration Overrides" xml:space="preserve">
     <value>Sobrescrituras inteligentes de configuración</value>
   </data>
-  <data name="Smart dark mode that adapts to the user&apos;s system settings." xml:space="preserve">
+  <data name="Smart dark mode that adapts to the user's system settings." xml:space="preserve">
     <value>Modo oscuro inteligente que se adapta a la configuración del sistema del usuario.</value>
   </data>
-  <data name="Smart dark mode that automatically adapts to the user&apos;s system settings." xml:space="preserve">
+  <data name="Smart dark mode that automatically adapts to the user's system settings." xml:space="preserve">
     <value>Modo oscuro inteligente que se adapta automáticamente a la configuración del sistema del usuario.</value>
   </data>
   <data name="Spawn &amp; Manage Remotely" xml:space="preserve">

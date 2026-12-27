@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -19,7 +18,7 @@
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
       <data name="Admin Console" xml:space="preserve">
-    <value>Console d&apos;administration</value>
+    <value>Console d'administration</value>
   </data>
   <data name="Archive session" xml:space="preserve">
     <value>Archiver la session</value>
@@ -49,7 +48,7 @@
     <value>Moyen</value>
   </data>
   <data name="Model" xml:space="preserve">
-    <value>Model</value>
+    <value>Modèle</value>
   </data>
   <data name="Number of recent messages" xml:space="preserve">
     <value>Nombre de messages récents</value>
@@ -88,7 +87,7 @@
     <value>Statut</value>
   </data>
   <data name="Tab Traffic" xml:space="preserve">
-    <value>Trafic de l&apos;onglet</value>
+    <value>Trafic de l'onglet</value>
   </data>
   <data name="Thinking" xml:space="preserve">
     <value>Réflexion</value>

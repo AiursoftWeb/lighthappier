@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -19,7 +18,7 @@
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
       <data name="&quot;Fire-and-forget&quot; support for long-running tasks (like emails or AI), featuring a GUI for queue management, parallel processing, and cancellation." xml:space="preserve">
-    <value>긴 실행 시간이 필요한 작업(예: 이메일 또는 AI)에 대한 &quot;파이어 앤 포겟&quot;(Fire-and-forget) 지원, 대기열 관리, 병렬 처리 및 취소 기능을 갖춘 GUI를 제공합니다.</value>
+    <value>긴 실행 시간이 필요한 작업(예: 이메일 또는 AI)에 대한 "파이어 앤 포겟"(Fire-and-forget) 지원, 대기열 관리, 병렬 처리 및 취소 기능을 갖춘 GUI를 제공합니다.</value>
   </data>
   <data name="1. Optimal Deployment Topology &amp; Link Bandwidth" xml:space="preserve">
     <value>1. 최적 배포 토폴로지 및 링크 대역폭</value>
@@ -133,7 +132,7 @@
     <value>콘솔 프론트엔드 셸</value>
   </data>
   <data name="Daily Console Entry:" xml:space="preserve">
-    <value>데일리 콘솔 입력:</value>
+    <value>일상 콘솔 진입점:</value>
   </data>
   <data name="Decrypted titles/paths are cached by (sessionId, metadataVersion), and inactive tabs short-circuit via afterSeq delta checks." xml:space="preserve">
     <value>복호화된 제목/경로는 (sessionId, metadataVersion)으로 캐시되며, 비활성 탭은 afterSeq 델타 검사를 통해 단축됩니다.</value>
@@ -141,7 +140,7 @@
   <data name="Designed specifically for checking and steering long-running AI agents from phones, tablets, high-speed rail, or FRP tunnels." xml:space="preserve">
     <value>스마트폰, 태블릿, 고속철도, FRP 터널에서 장시간 실행되는 AI 에이전트를 점검하고 조종하도록 특별히 설계되었습니다.</value>
   </data>
-  <data name="Develop exclusively in UTC while the system automatically converts and displays dates in the user&apos;s local time zone." xml:space="preserve">
+  <data name="Develop exclusively in UTC while the system automatically converts and displays dates in the user's local time zone." xml:space="preserve">
     <value>UTC에서만 개발하고 시스템이 사용자의 로컬 시간대에 맞게 날짜를 자동으로 변환하여 표시합니다.</value>
   </data>
   <data name="Dockerized for Deployment" xml:space="preserve">
@@ -160,7 +159,7 @@
     <value>E2EE access.key 자료</value>
   </data>
   <data name="E2EE ciphertext cannot be compressed by Caddy/Nginx:" xml:space="preserve">
-    <value>Caddy/Nginx로 E2EE 평문암호를 압축할 수 없습니다:</value>
+    <value>Caddy/Nginx로 E2EE 암호문을 압축할 수 없습니다:</value>
   </data>
   <data name="Easily switch between database providers, including SQLite, MySQL, SQL Server, and an in-memory database for testing." xml:space="preserve">
     <value>SQLite, MySQL, SQL Server 및 테스트용 메모리 내 데이터베이스를 포함하여 데이터베이스 공급자를 쉽게 전환할 수 있습니다.</value>
@@ -199,7 +198,7 @@
     <value>역할 부여 및 기본값 조정</value>
   </data>
   <data name="Grant TalkWithHappier to your role in Administration → Roles to unlock the / console." xml:space="preserve">
-    <value>Administration → Roles에서 TalkWithHappier 권한을 역할에 부여하여 / 콘솔을 잠금 해제하세요.</value>
+    <value>관리 → 역할에서 TalkWithHappier 권한을 역할에 부여하여 / 콘솔을 잠금 해제하세요.</value>
   </data>
   <data name="Green dot:" xml:space="preserve">
     <value>초록 점:</value>
@@ -210,7 +209,7 @@
   <data name="Handle recurring jobs like cleanup and synchronization with a comprehensive GUI for monitoring execution history and logs." xml:space="preserve">
     <value>정기적인 작업(예: 정리 및 동기화)을 처리하고 실행 이력 및 로그를 모니터링할 수 있는 포괄적인 GUI를 통해 관리하세요.</value>
   </data>
-  <data name="Happier&apos;s /v2/sessions endpoint returns high-entropy encrypted agentState (~29–37 MB) on every poll, bypassing Brotli/Gzip and saturating under 1 MB/s cellular or FRP links." xml:space="preserve">
+  <data name="Happier's /v2/sessions endpoint returns high-entropy encrypted agentState (~29–37 MB) on every poll, bypassing Brotli/Gzip and saturating under 1 MB/s cellular or FRP links." xml:space="preserve">
     <value>Happier의 /v2/sessions 엔드포인트는 모든 폴링 시마다 고엔트로피 암호화 agentState(약 29–37 MB)를 반환하여 Brotli/Gzip 압축을 우회하고, 1 MB/s 미만의 셀룰러 또는 FRP 링크를 포화 상태로 만듭니다.</value>
   </data>
   <data name="Hello World!" xml:space="preserve">
@@ -328,7 +327,7 @@
     <value>빠른 작업</value>
   </data>
   <data name="RBAC Authorization" xml:space="preserve">
-    <value>RBAC 인증</value>
+    <value>RBAC 권한 부여</value>
   </data>
   <data name="Read the document" xml:space="preserve">
     <value>문서 읽기</value>
@@ -340,7 +339,7 @@
     <value>서버 측에서 세션 메타데이터 및 최근 메시지를 복호화하고 나가는 답장을 암호화할 준비가 되었습니다(DataProtection을 통해 암호화되어 저장됨).</value>
   </data>
   <data name="Recommended Docker Co-Location Example (docker-compose.yml)" xml:space="preserve">
-    <value>권장 Docker 동적 배치 예시 (docker-compose.yml)</value>
+    <value>권장 Docker 동일 위치 배치 예시 (docker-compose.yml)</value>
   </data>
   <data name="Responsive Design" xml:space="preserve">
     <value>반응형 디자인</value>
@@ -358,7 +357,7 @@
     <value>어떤 OpenID Connect 공급자와도 원활하게 통합되며, 자동 역할 동기화를 지원합니다.</value>
   </data>
   <data name="Set Happier__ServerUrl via environment variable (or Happier_ServerUrl in Global Settings) to your internal relay address:" xml:space="preserve">
-    <value>환경 변수로 `Happier__ServerUrl`을(를) 설정하세요(또는 글로벌 설정에서 `Happier_ServerUrl`을(를) 사용). 내부 릴레이 주소로 지정하세요:</value>
+    <value>환경 변수로 Happier__ServerUrl을(를) 설정하세요(또는 글로벌 설정에서 Happier_ServerUrl을(를) 사용). 내부 릴레이 주소로 지정하세요:</value>
   </data>
   <data name="Sign in" xml:space="preserve">
     <value>로그인</value>
@@ -366,10 +365,10 @@
   <data name="Smart Configuration Overrides" xml:space="preserve">
     <value>스마트 설정 오버라이드</value>
   </data>
-  <data name="Smart dark mode that adapts to the user&apos;s system settings." xml:space="preserve">
+  <data name="Smart dark mode that adapts to the user's system settings." xml:space="preserve">
     <value>사용자 시스템 설정에 맞춰 자동으로 조정되는 스마트 다크 모드입니다.</value>
   </data>
-  <data name="Smart dark mode that automatically adapts to the user&apos;s system settings." xml:space="preserve">
+  <data name="Smart dark mode that automatically adapts to the user's system settings." xml:space="preserve">
     <value>사용자의 시스템 설정에 자동으로 적응하는 스마트 다크 모드.</value>
   </data>
   <data name="Spawn &amp; Manage Remotely" xml:space="preserve">
@@ -415,7 +414,7 @@
     <value>초경량 E2EE 콘솔 · 리프레시당 약 2 KB</value>
   </data>
   <data name="Upstream Relay Link" xml:space="preserve">
-    <value>상류 릴레이 링크</value>
+    <value>업스트림 릴레이 링크</value>
   </data>
   <data name="Visible only to signed-in authorized users" xml:space="preserve">
     <value>로그인된 승인된 사용자만 볼 수 있습니다</value>
@@ -439,10 +438,10 @@
     <value>Aiursoft 템플릿을 사용하는 이유는 무엇인가요?</value>
   </data>
   <data name="Your account can view, reply to, rename, pin, and spawn sessions at /." xml:space="preserve">
-    <value>사용자 계정으로 / 에서 세션을 görüntüleme, 응답, 이름 변경, 고정 및 생성할 수 있습니다.</value>
+    <value>사용자 계정으로 / 에서 세션을 조회, 응답, 이름 변경, 고정 및 생성할 수 있습니다.</value>
   </data>
   <data name="Your account is signed in, but needs an administrator to grant the TalkWithHappier permission to your role before opening the / console." xml:space="preserve">
-    <value>계정이 로그인되어 있지만, / 콘솔을 열기 전에 관리자가 역할을 TalkWithHappier 권한에 부여해야 합니다.</value>
+    <value>계정이 로그인되어 있지만, / 콘솔을 열기 전에 관리자가 역할에 TalkWithHappier 권한을 부여해야 합니다.</value>
   </data>
   <data name="initial UI" xml:space="preserve">
     <value>초기 UI</value>

@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -19,7 +18,7 @@
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
       <data name="&quot;Fire-and-forget&quot; support for long-running tasks (like emails or AI), featuring a GUI for queue management, parallel processing, and cancellation." xml:space="preserve">
-    <value>&quot;Fire-and-forget&quot;-Unterstützung für langlaufende Aufgaben (z. B. E-Mails oder KI), mit einer GUI zur Warteschlangenverwaltung, paralleler Verarbeitung und Abbruchfunktion.</value>
+    <value>"Fire-and-forget"-Unterstützung für langlaufende Aufgaben (z. B. E-Mails oder KI), mit einer GUI zur Warteschlangenverwaltung, paralleler Verarbeitung und Abbruchfunktion.</value>
   </data>
   <data name="1. Optimal Deployment Topology &amp; Link Bandwidth" xml:space="preserve">
     <value>1. Optimale Deployment-Topologie &amp; Link-Bandbreite</value>
@@ -58,7 +57,7 @@
     <value>Alle Benutzer, denen TalkWithHappier zugewiesen wurde, teilen sich den konfigurierten Happier-Sitzungspool gleichmäßig. Weisen Sie es Ihrer vertrauenswürdigen OIDC- oder lokalen Rolle zu und legen Sie die Standardwerte für die Erzeugung fest:</value>
   </data>
   <data name="Amber dot:" xml:space="preserve">
-    <value>Ambra-Punkt:</value>
+    <value>Bernsteinfarbener Punkt:</value>
   </data>
   <data name="Approve &amp; submit MR" xml:space="preserve">
     <value>Genehmigen &amp; MR einreichen</value>
@@ -141,7 +140,7 @@
   <data name="Designed specifically for checking and steering long-running AI agents from phones, tablets, high-speed rail, or FRP tunnels." xml:space="preserve">
     <value>Speziell entwickelt zum Überwachen und Steuern langlaufender KI-Agenten von Smartphones, Tablets, Hochgeschwindigkeitszügen oder über FRP-Tunnel.</value>
   </data>
-  <data name="Develop exclusively in UTC while the system automatically converts and displays dates in the user&apos;s local time zone." xml:space="preserve">
+  <data name="Develop exclusively in UTC while the system automatically converts and displays dates in the user's local time zone." xml:space="preserve">
     <value>Entwickeln Sie ausschließlich in UTC, während das System Daten automatisch in die lokale Zeitzone des Benutzers konvertiert und anzeigt.</value>
   </data>
   <data name="Dockerized for Deployment" xml:space="preserve">
@@ -178,7 +177,7 @@
     <value>Externe WAN-URL</value>
   </data>
   <data name="Features a built-in file management system with automatic avatar compression and privacy protection." xml:space="preserve">
-    <value>Verfügt über ein integriertes Dateiverwaltungssystem mit automatischer Avatar-Komprimierung und Datenschutzschutz.</value>
+    <value>Verfügt über ein integriertes Dateiverwaltungssystem mit automatischer Avatar-Komprimierung und Datenschutz.</value>
   </data>
   <data name="Features a built-in file management system with automatic avatar compression." xml:space="preserve">
     <value>Verfügt über ein integriertes Dateiverwaltungssystem mit automatischer Avatar-Komprimierung.</value>
@@ -190,7 +189,7 @@
     <value>Globale Einstellungen</value>
   </data>
   <data name="Go to / Console Now" xml:space="preserve">
-    <value>Zum /-Console gehen</value>
+    <value>Zur /-Konsole gehen</value>
   </data>
   <data name="Golden Rule: Co-locate on Same Host" xml:space="preserve">
     <value>Goldene Regel: Gemeinsame Platzierung auf demselben Host</value>
@@ -208,9 +207,9 @@
     <value>Handgefertigtes Vanilla HTML/CSS/JS mit bedarfsgesteuerter GFM-Markdown- und Dual-Theme-highlight.js-Unterstützung.</value>
   </data>
   <data name="Handle recurring jobs like cleanup and synchronization with a comprehensive GUI for monitoring execution history and logs." xml:space="preserve">
-    <value>Verwalten Sie wiederkehrende Aufgaben wie Bereinigung und Synchronisation mit einer umfassenden GUI zur Überwachung der Ausführungsverlauf und Protokolle.</value>
+    <value>Verwalten Sie wiederkehrende Aufgaben wie Bereinigung und Synchronisation mit einer umfassenden GUI zur Überwachung des Ausführungsverlaufs und der Protokolle.</value>
   </data>
-  <data name="Happier&apos;s /v2/sessions endpoint returns high-entropy encrypted agentState (~29–37 MB) on every poll, bypassing Brotli/Gzip and saturating under 1 MB/s cellular or FRP links." xml:space="preserve">
+  <data name="Happier's /v2/sessions endpoint returns high-entropy encrypted agentState (~29–37 MB) on every poll, bypassing Brotli/Gzip and saturating under 1 MB/s cellular or FRP links." xml:space="preserve">
     <value>Der /v2/sessions-Endpunkt von Happier gibt bei jedem Poll eine hochentropige, verschlüsselte agentState (~29–37 MB) zurück, umgeht Brotli/Gzip und sättigt Mobilfunk- oder FRP-Links unter 1 MB/s.</value>
   </data>
   <data name="Hello World!" xml:space="preserve">
@@ -250,7 +249,7 @@
     <value>Live-Instanz-Bereitschaftsprüfung</value>
   </data>
   <data name="Local / Co-located" xml:space="preserve">
-    <value>Lokal / Koliert</value>
+    <value>Lokal / Ko-lokalisiert</value>
   </data>
   <data name="Manage Roles" xml:space="preserve">
     <value>Rollen verwalten</value>
@@ -316,7 +315,7 @@
     <value>Sitzungen anheften/abheften oder per E2EE umbenennen über das ···-Menü</value>
   </data>
   <data name="Pinned, Active, and Inactive groups stay synchronized with full Happier clients:" xml:space="preserve">
-    <value>Gefestigte, aktive und inaktive Gruppen bleiben mit vollen Happier-Clients synchronisiert:</value>
+    <value>Angeheftete, aktive und inaktive Gruppen bleiben mit vollen Happier-Clients synchronisiert:</value>
   </data>
   <data name="Point to Local Relay" xml:space="preserve">
     <value>Auf lokalen Relay zeigen</value>
@@ -364,12 +363,12 @@
     <value>Anmelden</value>
   </data>
   <data name="Smart Configuration Overrides" xml:space="preserve">
-    <value>Intelligente Konfigurationsoverrides</value>
+    <value>Intelligente Konfigurationsüberschreibungen</value>
   </data>
-  <data name="Smart dark mode that adapts to the user&apos;s system settings." xml:space="preserve">
+  <data name="Smart dark mode that adapts to the user's system settings." xml:space="preserve">
     <value>Intelligenter Dunkelmodus, der sich an die Systemeinstellungen des Benutzers anpasst.</value>
   </data>
-  <data name="Smart dark mode that automatically adapts to the user&apos;s system settings." xml:space="preserve">
+  <data name="Smart dark mode that automatically adapts to the user's system settings." xml:space="preserve">
     <value>Intelligenter Dunkelmodus, der sich automatisch an die Systemeinstellungen des Benutzers anpasst.</value>
   </data>
   <data name="Spawn &amp; Manage Remotely" xml:space="preserve">
@@ -388,7 +387,7 @@
     <value>Unterstützt sowohl Umgebungsvariablen als auch datenbankbasierte Einstellungen, wobei Umgebungsvariablen automatisch Vorrang erhalten, um nahtlose Überschreibungen zu ermöglichen.</value>
   </data>
   <data name="Switch between the last 8 / 12 / 25 / 40 messages on demand and track cumulative session bytes in the topbar KB badge." xml:space="preserve">
-    <value>Wechseln Sie auf Abruf zwischen den letzten 8 / 12 / 25 / 40 Nachrichten und verfolgen Sie die kumulierten Sitzungsbaytes im KB-Badge der Topbar.</value>
+    <value>Wechseln Sie auf Abruf zwischen den letzten 8 / 12 / 25 / 40 Nachrichten und verfolgen Sie die kumulierten Sitzungsbytes im KB-Badge der Topbar.</value>
   </data>
   <data name="TalkWithHappier permission required:" xml:space="preserve">
     <value>Berechtigung TalkWithHappier erforderlich:</value>

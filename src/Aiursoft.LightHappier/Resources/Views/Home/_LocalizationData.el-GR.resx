@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -22,7 +21,7 @@
     <value>Ενεργή</value>
   </data>
   <data name="Allow for session" xml:space="preserve">
-    <value>Επιτρεψτε για τη συνεδρία</value>
+    <value>Επιτρέψτε για τη συνεδρία</value>
   </data>
   <data name="Apply" xml:space="preserve">
     <value>Εφαρμογή</value>
@@ -34,10 +33,10 @@
     <value>Απαιτείται έγκριση</value>
   </data>
   <data name="Approve" xml:space="preserve">
-    <value>Ενέκριση</value>
+    <value>Έγκριση</value>
   </data>
   <data name="Archive session" xml:space="preserve">
-    <value>Αρχικοποίηση συνεδρίας</value>
+    <value>Αρχειοθέτηση συνεδρίας</value>
   </data>
   <data name="Archived" xml:space="preserve">
     <value>Αρχειοθετημένο</value>
@@ -46,10 +45,10 @@
     <value>Προϊόν</value>
   </data>
   <data name="Attach images (paste, drop, or pick)" xml:space="preserve">
-    <value>Συνηψίστε εικόνες (επικόλληση, απόθεση ή επιλογή)</value>
+    <value>Επισυνάψτε εικόνες (επικόλληση, απόθεση ή επιλογή)</value>
   </data>
   <data name="Blocked" xml:space="preserve">
-    <value>Με μπλοκ</value>
+    <value>Αποκλεισμένο</value>
   </data>
   <data name="Cancel" xml:space="preserve">
     <value>Ακύρωση</value>
@@ -112,7 +111,7 @@
     <value>Ανενεργό</value>
   </data>
   <data name="Image exceeds the maximum upload size" xml:space="preserve">
-    <value>Η εικόνα υπερβαίνει το μέγιστο μέγεθος ανέλιξης</value>
+    <value>Η εικόνα υπερβαίνει το μέγιστο μέγεθος μεταφόρτωσης</value>
   </data>
   <data name="In-flight steer unavailable" xml:space="preserve">
     <value>Η πλοήγηση κατά την εκτέλεση δεν είναι διαθέσιμη</value>
@@ -226,13 +225,13 @@
     <value>Οδηγία</value>
   </data>
   <data name="Steering" xml:space="preserve">
-    <value>Οδηγός</value>
+    <value>Καθοδήγηση</value>
   </data>
   <data name="Steering unavailable" xml:space="preserve">
-    <value>Οδηγός μη διαθέσιμος</value>
+    <value>Η καθοδήγηση δεν είναι διαθέσιμη</value>
   </data>
   <data name="Stop" xml:space="preserve">
-    <value>Στάμα</value>
+    <value>Διακοπή</value>
   </data>
   <data name="Stopping..." xml:space="preserve">
     <value>Διακοπή...</value>
@@ -265,7 +264,7 @@
     <value>Πληκτρολογήστε μια προσαρμοσμένη απάντηση...</value>
   </data>
   <data name="Unarchive session" xml:space="preserve">
-    <value>Αφαίρεση αρχείου συνεδρίας</value>
+    <value>Κατάργηση αρχειοθέτησης συνεδρίας</value>
   </data>
   <data name="Unpin session" xml:space="preserve">
     <value>Αποστέρεωση συνεδρίας</value>
@@ -283,7 +282,7 @@
     <value>Μπορείτε να συνδέσετε έως 6 εικόνες ανά μήνυμα.</value>
   </data>
   <data name="Your sign-in session expired. Please refresh the page and sign in again." xml:space="preserve">
-    <value>Η συνεδρία σύνδεσης λήγει. Ανανεώστε τη σελίδα και συνδεθείτε ξανά.</value>
+    <value>Η συνεδρία σύνδεσής σας έληξε. Ανανεώστε τη σελίδα και συνδεθείτε ξανά.</value>
   </data>
 
 </root>

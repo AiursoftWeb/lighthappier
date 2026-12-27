@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -19,10 +18,10 @@
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
       <data name="&quot;Fire-and-forget&quot; support for long-running tasks (like emails or AI), featuring a GUI for queue management, parallel processing, and cancellation." xml:space="preserve">
-    <value>การสนับสนุนแบบ &quot;Fire-and-forget&quot; สำหรับงานที่ใช้เวลานาน (เช่น อีเมลหรือปัญญาประดิษฐ์) พร้อมด้วยอินเทอร์เฟซกราฟิกสำหรับการจัดการคิว การประมวลผลแบบขนาน และการยกเลิก</value>
+    <value>การสนับสนุนแบบ "Fire-and-forget" สำหรับงานที่ใช้เวลานาน (เช่น อีเมลหรือปัญญาประดิษฐ์) พร้อมด้วยอินเทอร์เฟซกราฟิกสำหรับการจัดการคิว การประมวลผลแบบขนาน และการยกเลิก</value>
   </data>
   <data name="1. Optimal Deployment Topology &amp; Link Bandwidth" xml:space="preserve">
-    <value>1. ท็อปโลยีการดีพลอยที่ оптималь และแบนด์วิธของลิงก์</value>
+    <value>1. ท็อปโลยีการดีพลอยที่เหมาะสมที่สุด และแบนด์วิธของลิงก์</value>
   </data>
   <data name="2. Three-Step Configuration Checklist" xml:space="preserve">
     <value>2. รายการตรวจสอบการกำหนดค่า 3 ขั้นตอน</value>
@@ -73,7 +72,7 @@
     <value>โหมดมืดอัตโนมัติ</value>
   </data>
   <data name="Automatic Dependency Injection" xml:space="preserve">
-    <value>การฉีดกำหนดการอัตโนมัติ</value>
+    <value>การฉีดการพึ่งพา (Dependency Injection) อัตโนมัติ</value>
   </data>
   <data name="Automatic Time Zone Handling" xml:space="preserve">
     <value>การจัดการเขตเวลาอัตโนมัติ</value>
@@ -106,7 +105,7 @@
     <value>ติดตั้ง LightHappier ให้ใกล้กับเซิร์ฟเวอร์ Happier ของคุณ เพื่อให้ข้อมูล agentState E2EE ขนาดประมาณ 30 MB ยังคงอยู่บน local loopback ที่ความเร็ว 10+ Gbps ในขณะเดียวกันเบราว์เซอร์บนมือถือและ FRP จะถ่ายโอนข้อมูลเพียงประมาณ 2 KB ต่อการรีเฟรช</value>
   </data>
   <data name="Comes with Docker support for simplified and consistent deployments." xml:space="preserve">
-    <value>มาพร้อมการรองรับ Docker สำหรับการจัดส่งที่ง่ายและสอดคล้องกัน</value>
+    <value>มาพร้อมการรองรับ Docker สำหรับการปรับใช้ที่ง่ายและสม่ำเสมอ</value>
   </data>
   <data name="Comes with full Docker support for simplified, consistent, and reliable deployments." xml:space="preserve">
     <value>มาพร้อมการสนับสนุน Docker เต็มรูปแบบเพื่อให้การปรับใช้เป็นเรื่องง่าย สม่ำเสมอ และเชื่อถือได้</value>
@@ -133,7 +132,7 @@
     <value>เปลือกหน้าคอนโซล</value>
   </data>
   <data name="Daily Console Entry:" xml:space="preserve">
-    <value>การเข้าสู่ระบบคอนโซลประจำวัน:</value>
+    <value>ทางเข้าคอนโซลประจำวัน:</value>
   </data>
   <data name="Decrypted titles/paths are cached by (sessionId, metadataVersion), and inactive tabs short-circuit via afterSeq delta checks." xml:space="preserve">
     <value>ชื่อ/เส้นทางที่ถอดรหัสแล้วจะถูกแคชตาม (sessionId, metadataVersion) และแท็บที่ไม่ได้ใช้งานจะข้ามขั้นตอนผ่าน delta checks ของ afterSeq</value>
@@ -141,7 +140,7 @@
   <data name="Designed specifically for checking and steering long-running AI agents from phones, tablets, high-speed rail, or FRP tunnels." xml:space="preserve">
     <value>ออกแบบมาโดยเฉพาะสำหรับตรวจสอบและควบคุม AI agents ที่ทำงานเป็นระยะเวลานานจากโทรศัพท์ แท็บเล็ต รถไฟความเร็วสูง หรืออุโมงค์ FRP</value>
   </data>
-  <data name="Develop exclusively in UTC while the system automatically converts and displays dates in the user&apos;s local time zone." xml:space="preserve">
+  <data name="Develop exclusively in UTC while the system automatically converts and displays dates in the user's local time zone." xml:space="preserve">
     <value>พัฒนาเฉพาะในเวลา UTC โดยระบบจะแปลงและแสดงวันที่โดยอัตโนมัติเป็นเขตเวลาท้องถิ่นของผู้ใช้</value>
   </data>
   <data name="Dockerized for Deployment" xml:space="preserve">
@@ -199,18 +198,18 @@
     <value>มอบหมายบทบาทและปรับค่าเริ่มต้น</value>
   </data>
   <data name="Grant TalkWithHappier to your role in Administration → Roles to unlock the / console." xml:space="preserve">
-    <value>มอบสิทธิ์ TalkWithHappier ให้กับบทบาทของคุณใน Administration → Roles เพื่อปลดล็อกคอนโซล /</value>
+    <value>มอบสิทธิ์ TalkWithHappier ให้กับบทบาทของคุณใน การจัดการ → บทบาท เพื่อปลดล็อกคอนโซล /</value>
   </data>
   <data name="Green dot:" xml:space="preserve">
     <value>จุดสีเขียว:</value>
   </data>
   <data name="Handcrafted Vanilla HTML/CSS/JS with on-demand GFM Markdown &amp; dual-theme highlight.js." xml:space="preserve">
-    <value>HTML/CSS/JS แบบ Vanilla ที่เขียนด้วยมือ พร้อม GFM Markdown แบบ按需 และ highlight.js แบบสองธีม</value>
+    <value>HTML/CSS/JS แบบ Vanilla ที่เขียนด้วยมือ พร้อม GFM Markdown แบบโหลดตามต้องการ และ highlight.js แบบสองธีม</value>
   </data>
   <data name="Handle recurring jobs like cleanup and synchronization with a comprehensive GUI for monitoring execution history and logs." xml:space="preserve">
     <value>จัดการงานที่เกิดซ้ำ เช่น การทำความสะอาดและซิงค์ข้อมูล ด้วยอินเทอร์เฟซกราฟิกที่ครอบคลุมสำหรับติดตามประวัติการดำเนินงานและบันทึกการใช้งาน</value>
   </data>
-  <data name="Happier&apos;s /v2/sessions endpoint returns high-entropy encrypted agentState (~29–37 MB) on every poll, bypassing Brotli/Gzip and saturating under 1 MB/s cellular or FRP links." xml:space="preserve">
+  <data name="Happier's /v2/sessions endpoint returns high-entropy encrypted agentState (~29–37 MB) on every poll, bypassing Brotli/Gzip and saturating under 1 MB/s cellular or FRP links." xml:space="preserve">
     <value>เอนด์พอยต์ /v2/sessions ของ Happier จะส่งกลับ agentState ที่เข้ารหัสซึ่งมีเอนโทรปีสูง (~29–37 MB) ทุกครั้งที่มีการเรียกเก็บข้อมูล ทำให้การบีบอัดด้วย Brotli/Gzip ไม่มีผล และทำให้ลิงก์เซลลูลาร์หรือ FRP ที่มีความจุต่ำกว่า 1 MB/s ทำงานจนเต็มขีดจำกัด</value>
   </data>
   <data name="Hello World!" xml:space="preserve">
@@ -241,7 +240,7 @@
     <value>เปิดคอนโซล</value>
   </data>
   <data name="LightHappier Administration" xml:space="preserve">
-    <value>LightHappier Administration</value>
+    <value>การจัดการ LightHappier</value>
   </data>
   <data name="LightHappier deployment topology and link bandwidth diagram" xml:space="preserve">
     <value>แผนผังโทโพโลยีการติดตั้ง LightHappier และแบนด์วิดท์ของลิงก์</value>
@@ -262,7 +261,7 @@
     <value>ข้อมูลเมตาและการแคชแบบเดลต้า:</value>
   </data>
   <data name="Models are validated on both client and server sides based on data annotations." xml:space="preserve">
-    <value>โมเดลจะได้รับการตรวจสอบความถูกต้องทั้งในด้านไคลเอนต์และเซิร์ฟเวอร์ตามการตั้งค่าข้อมูล</value>
+    <value>โมเดลจะได้รับการตรวจสอบความถูกต้องทั้งฝั่งไคลเอนต์และเซิร์ฟเวอร์ตาม Data Annotations</value>
   </data>
   <data name="Multiple Database Provider Support" xml:space="preserve">
     <value>การรองรับผู้ให้บริการฐานข้อมูลหลายตัว</value>
@@ -366,10 +365,10 @@
   <data name="Smart Configuration Overrides" xml:space="preserve">
     <value>การแทนที่การตั้งค่าอัจฉริยะ</value>
   </data>
-  <data name="Smart dark mode that adapts to the user&apos;s system settings." xml:space="preserve">
+  <data name="Smart dark mode that adapts to the user's system settings." xml:space="preserve">
     <value>โหมดมืดอัจฉริยะที่ปรับตัวตามการตั้งค่าระบบของผู้ใช้</value>
   </data>
-  <data name="Smart dark mode that automatically adapts to the user&apos;s system settings." xml:space="preserve">
+  <data name="Smart dark mode that automatically adapts to the user's system settings." xml:space="preserve">
     <value>โหมดมืดอัจฉริยะที่ปรับเปลี่ยนให้เข้ากับการตั้งค่าระบบของผู้ใช้โดยอัตโนมัติ</value>
   </data>
   <data name="Spawn &amp; Manage Remotely" xml:space="preserve">
@@ -403,7 +402,7 @@
     <value>นี่คือโปรเจกต์เทมเพลต ซึ่งเป็นจุดเริ่มต้นของการเดินทางของเรา...</value>
   </data>
   <data name="Tip: if LightHappier runs on the same host as happier-server, point Happier_ServerUrl to http://happier:3005 or http://127.0.0.1:3005 to avoid external traffic." xml:space="preserve">
-    <value>เคล็ดลับ: หาก LightHappier ทำงานอยู่บนโฮสต์เดียวกันกับ happier-server ให้กำหนดค่า Happier_ServerUrl เป็น http://happier:3005 หรือ http://127.0.0.1:3005 เพื่อหลีกเลี่ยงการจราจรภายนอก</value>
+    <value>เคล็ดลับ: หาก LightHappier รันอยู่บนโฮสต์เดียวกับ happier-server ให้ชี้ Happier_ServerUrl ไปที่ http://happier:3005 หรือ http://127.0.0.1:3005 เพื่อหลีกเลี่ยงทราฟฟิกภายนอก</value>
   </data>
   <data name="Trailing option blocks render as touch-friendly pills so you can approve plans or pick options on mobile with one tap:" xml:space="preserve">
     <value>บล็อกตัวเลือกท้ายข้อความจะแสดงเป็นปุ่มที่แตะง่าย เพื่อให้คุณอนุมัติแผนหรือเลือกตัวเลือกบนมือถือด้วยการแตะเพียงครั้งเดียว:</value>
@@ -448,7 +447,7 @@
     <value>UI เริ่มต้น</value>
   </data>
   <data name="local" xml:space="preserve">
-    <value>local</value>
+    <value>ในเครื่อง</value>
   </data>
   <data name="refresh" xml:space="preserve">
     <value>รีเฟรช</value>

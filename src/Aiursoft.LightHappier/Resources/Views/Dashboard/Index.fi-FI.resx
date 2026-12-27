@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -19,7 +18,7 @@
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
       <data name="&quot;Fire-and-forget&quot; support for long-running tasks (like emails or AI), featuring a GUI for queue management, parallel processing, and cancellation." xml:space="preserve">
-    <value>&quot;Tule ja unohda&quot; -tuki pitkäkestoisille tehtäville (kuten sähköposteille tai AI:lle), jossa on käyttöliittymä jonon hallintaan, rinnakkaisprosessointiin ja peruutukseen.</value>
+    <value>"Käynnistä ja unohda" (Fire-and-forget) -tuki pitkäkestoisille tehtäville (kuten sähköposteille tai tekoälylle), jossa on käyttöliittymä jonon hallintaan, rinnakkaisprosessointiin ja peruutukseen.</value>
   </data>
   <data name="1. Optimal Deployment Topology &amp; Link Bandwidth" xml:space="preserve">
     <value>1. Optimaalinen deployointitopologia ja linkin kaista</value>
@@ -141,14 +140,14 @@
   <data name="Designed specifically for checking and steering long-running AI agents from phones, tablets, high-speed rail, or FRP tunnels." xml:space="preserve">
     <value>Suunniteltu erityisesti pitkään ajettavien tekoälyagenttien tarkkaamiseksi ja ohjaamiseksi puhelimista, tableteista, nopeajunista tai FRP-tunneleista.</value>
   </data>
-  <data name="Develop exclusively in UTC while the system automatically converts and displays dates in the user&apos;s local time zone." xml:space="preserve">
-    <value>Kehitä vain UTC:ssä, kunnes järjestelmä muuntaa ja näyttää päivämäärät käyttäjän paikalliseen aikavyöhön automaattisesti.</value>
+  <data name="Develop exclusively in UTC while the system automatically converts and displays dates in the user's local time zone." xml:space="preserve">
+    <value>Kehitä yksinomaan UTC-ajassa, samalla kun järjestelmä muuntaa ja näyttää päivämäärät automaattisesti käyttäjän paikallisella aikavyöhykkeellä.</value>
   </data>
   <data name="Dockerized for Deployment" xml:space="preserve">
     <value>Dockeröity käyttöönottoa varten</value>
   </data>
   <data name="Dockerized for Easy Deployment" xml:space="preserve">
-    <value>Docker-kehytys helpottaa käyttöönottoa</value>
+    <value>Docker-kontitettu helppoa käyttöönottoa varten</value>
   </data>
   <data name="Down from ~30 MB on native clients (under 5 Kbps idle polling over 4G/5G or FRP)." xml:space="preserve">
     <value>Laskenut ~30 MB:sta natiivisissa asiakkaissa (alle 5 Kbps tyhjäkuormapollaus 4G/5G- tai FRP-yhteyden yli).</value>
@@ -210,7 +209,7 @@
   <data name="Handle recurring jobs like cleanup and synchronization with a comprehensive GUI for monitoring execution history and logs." xml:space="preserve">
     <value>Käsittele toistuvia tehtäviä, kuten tyhjennyksen ja synkronoinnin, laajalla GUI:lla suoritushistorian ja lokien seuraamiseksi.</value>
   </data>
-  <data name="Happier&apos;s /v2/sessions endpoint returns high-entropy encrypted agentState (~29–37 MB) on every poll, bypassing Brotli/Gzip and saturating under 1 MB/s cellular or FRP links." xml:space="preserve">
+  <data name="Happier's /v2/sessions endpoint returns high-entropy encrypted agentState (~29–37 MB) on every poll, bypassing Brotli/Gzip and saturating under 1 MB/s cellular or FRP links." xml:space="preserve">
     <value>Happierin /v2/sessions-päätepiste palauttaa korkean entropian kryptatun agentState-tiedon (n. 29–37 Mt) jokaisella kyselyllä, ohittaen Brotli/Gzip-pakkaamisen ja kyllästämällä alle 1 Mt/s:n mobiili- tai FRP-yhteydet.</value>
   </data>
   <data name="Hello World!" xml:space="preserve">
@@ -265,7 +264,7 @@
     <value>Mallit tarkistetaan molemmilla puolilla, asiakas- ja palvelinpuolella, tietojen annotaatioiden perusteella.</value>
   </data>
   <data name="Multiple Database Provider Support" xml:space="preserve">
-    <value>Useita tietokantapalveluntarjoajia tukeva tuki</value>
+    <value>Useiden tietokantapalveluntarjoajien tuki</value>
   </data>
   <data name="Multiple Database Support" xml:space="preserve">
     <value>Usean tietokannan tuki</value>
@@ -355,7 +354,7 @@
     <value>Suunnitellun tehtävän hallinta</value>
   </data>
   <data name="Seamlessly integrate with any OpenID Connect provider, with automatic role synchronization." xml:space="preserve">
-    <value>Saatonta integrointi minkä tahansa OpenID Connect -palveluntarjoajan kanssa, automaattisella roolisynkronoinnilla.</value>
+    <value>Saumaton integrointi minkä tahansa OpenID Connect -palveluntarjoajan kanssa automaattisella roolisynkronoinnilla.</value>
   </data>
   <data name="Set Happier__ServerUrl via environment variable (or Happier_ServerUrl in Global Settings) to your internal relay address:" xml:space="preserve">
     <value>Aseta Happier__ServerUrl ympäristömuuttujana (tai Happier_ServerUrl Yleisissä asetuksissa) sisäiseen välitysosoitteesi:</value>
@@ -366,10 +365,10 @@
   <data name="Smart Configuration Overrides" xml:space="preserve">
     <value>Älykäs asetusten ohittaminen</value>
   </data>
-  <data name="Smart dark mode that adapts to the user&apos;s system settings." xml:space="preserve">
+  <data name="Smart dark mode that adapts to the user's system settings." xml:space="preserve">
     <value>Älykäs tumma tila, joka sopeutuu käyttäjän järjestelmäasetuksiin.</value>
   </data>
-  <data name="Smart dark mode that automatically adapts to the user&apos;s system settings." xml:space="preserve">
+  <data name="Smart dark mode that automatically adapts to the user's system settings." xml:space="preserve">
     <value>Älykäs tumma tila, joka mukautuu automaattisesti käyttäjän järjestelmäasetuksiin.</value>
   </data>
   <data name="Spawn &amp; Manage Remotely" xml:space="preserve">

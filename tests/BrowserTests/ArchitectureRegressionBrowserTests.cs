@@ -139,7 +139,7 @@ public class ArchitectureRegressionBrowserTests : BrowserTestBase
 
         await Page.Locator("#btn-new-session").ClickAsync();
         await Expect(Page.Locator("#spawn-dialog")).ToBeVisibleAsync();
-        await Expect(Page.Locator("#spawn-dialog h3")).ToHaveTextAsync("新建更愉快的会话");
+        await Expect(Page.Locator("#spawn-dialog h3")).ToHaveTextAsync("新建 Happier 会话");
         await Expect(Page.Locator("#spawn-dialog")).ToContainTextAsync("工作区目录");
         await Expect(Page.Locator("#spawn-dialog")).ToContainTextAsync("代理后端");
         await Expect(Page.Locator("#btn-submit-spawn")).ToHaveTextAsync("创建会话");

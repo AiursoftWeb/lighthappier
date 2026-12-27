@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -28,22 +27,22 @@
     <value>2. 三步配置清單</value>
   </data>
   <data name="3. How to Get the Best Daily Experience" xml:space="preserve">
-    <value>3. 點樣獲得最佳日常體驗</value>
+    <value>3. 如何獲得最佳日常體驗</value>
   </data>
   <data name="A built-in Role-Based Access Control (RBAC) system for fine-grained permission management." xml:space="preserve">
-    <value>內置基於角色嘅存取控制（RBAC）系統，用於精細化權限管理。</value>
+    <value>內置基於角色的存取控制（RBAC）系統，用於精細化權限管理。</value>
   </data>
   <data name="A complete solution for user authentication and profile management right out of the box." xml:space="preserve">
     <value>一套完整的用戶認證與個人檔案管理方案，開箱即用。</value>
   </data>
   <data name="A complete solution for user authentication and profile management." xml:space="preserve">
-    <value>用戶身分認證及個人資料管理的完整解決方案</value>
+    <value>用戶身分認證及個人資料管理的完整解決方案。</value>
   </data>
   <data name="A fully responsive layout that looks great on both desktop and mobile devices." xml:space="preserve">
-    <value>一個完全響應式嘅版面設計，喺桌面同流動裝置上都睇落好靚。</value>
+    <value>完全響應式的版面設計，在桌面及流動裝置上均呈現出色效果。</value>
   </data>
   <data name="A modern, feature-rich, and highly extensible foundation for your next web application." xml:space="preserve">
-    <value>一個現代化、功能豐富且高度可擴展嘅基礎，為您嘅下一個網頁應用程式提供強大支援。</value>
+    <value>一個現代化、功能豐富且高度可擴展的基礎，為您的下一個網頁應用程式提供強大支援。</value>
   </data>
   <data name="AI-Powered Translations" xml:space="preserve">
     <value>人工智能翻譯</value>
@@ -55,7 +54,7 @@
     <value>所有依賴項都會自動註冊，並可隨時透過構造函數注入使用。</value>
   </data>
   <data name="All users granted TalkWithHappier share the configured Happier session pool equally. Assign it to your trusted OIDC or local role, and set spawn defaults:" xml:space="preserve">
-    <value>所有獲授 TalkWithHappier 權限嘅用戶，會平均分享已設定嘅 Happier 會話池。請將佢分配俾你信任嘅 OIDC 或本地角色，並設定啟動預設值：</value>
+    <value>所有獲授 TalkWithHappier 權限的用戶會共同使用已設定的 Happier 會話池。請將其指派給您信任的 OIDC 或本地角色，並設定啟動預設值：</value>
   </data>
   <data name="Amber dot:" xml:space="preserve">
     <value>黃色圓點：</value>
@@ -79,7 +78,7 @@
     <value>自動時區處理</value>
   </data>
   <data name="Automatic, AI-driven translation into 28 languages for global reach." xml:space="preserve">
-    <value>自動化、人工智能驅動嘅翻譯，支援 28 種語言，助你拓展全球市場。</value>
+    <value>自動化、人工智能驅動的翻譯，支援 28 種語言，助您拓展全球市場。</value>
   </data>
   <data name="Automatic, AI-driven translation into 28 languages." xml:space="preserve">
     <value>自動、由人工智能驅動的翻譯，支援 28 種語言。</value>
@@ -103,7 +102,7 @@
     <value>同置環回匯流排</value>
   </data>
   <data name="Co-locate LightHappier next to your Happier server so ~30 MB E2EE agentState payloads stay on 10+ Gbps local loopback while mobile and FRP browsers transfer only ~2 KB per refresh." xml:space="preserve">
-    <value>將 LightHappier 部署於您的 Happier 伺服器旁邊，令約 30 MB 嘅 E2EE agentState 數據包行經 10+ Gbps 嘅本地環迴，而手機同 FRP 瀏覽器每次刷新只傳約 2 KB。</value>
+    <value>將 LightHappier 部署於您的 Happier 伺服器旁邊，使約 30 MB 的 E2EE agentState 數據包透過 10+ Gbps 本地環迴傳輸，而手機與 FRP 瀏覽器每次重新整理僅需傳輸約 2 KB。</value>
   </data>
   <data name="Comes with Docker support for simplified and consistent deployments." xml:space="preserve">
     <value>內建 Docker 支援，簡化並確保部署的一致性。</value>
@@ -136,12 +135,12 @@
     <value>每日控制台入口：</value>
   </data>
   <data name="Decrypted titles/paths are cached by (sessionId, metadataVersion), and inactive tabs short-circuit via afterSeq delta checks." xml:space="preserve">
-    <value>解碼後嘅標題／路徑會按 (sessionId, metadataVersion) 進行快取，而唔活躍嘅分頁會透過 afterSeq 增量檢查直接短路。</value>
+    <value>解密後的標題／路徑會按 (sessionId, metadataVersion) 進行快取，而非使用中的分頁會透過 afterSeq 增量檢查直接略過。</value>
   </data>
   <data name="Designed specifically for checking and steering long-running AI agents from phones, tablets, high-speed rail, or FRP tunnels." xml:space="preserve">
     <value>專為透過手機、平板、高鐵或 FRP 隧道監控及操控長時間運行的 AI 代理而設計。</value>
   </data>
-  <data name="Develop exclusively in UTC while the system automatically converts and displays dates in the user&apos;s local time zone." xml:space="preserve">
+  <data name="Develop exclusively in UTC while the system automatically converts and displays dates in the user's local time zone." xml:space="preserve">
     <value>在開發時一律使用 UTC，系統會自動將日期轉換並以用戶的本地時間顯示。</value>
   </data>
   <data name="Dockerized for Deployment" xml:space="preserve">
@@ -151,7 +150,7 @@
     <value>Docker 化，輕鬆部署</value>
   </data>
   <data name="Down from ~30 MB on native clients (under 5 Kbps idle polling over 4G/5G or FRP)." xml:space="preserve">
-    <value>較原生客戶端嘅約 30 MB 大幅減少（透過 4G/5G 或 FRP 嘅閒置輪詢低於 5 Kbps）。</value>
+    <value>較原生客戶端的約 30 MB 大幅減少（透過 4G/5G 或 FRP 進行閒置輪詢低於 5 Kbps）。</value>
   </data>
   <data name="Dynamic Navigation Bar" xml:space="preserve">
     <value>動態導航欄</value>
@@ -166,7 +165,7 @@
     <value>輕鬆切換資料庫提供者，包括 SQLite、MySQL、SQL Server，以及用於測試的記憶體資料庫。</value>
   </data>
   <data name="Easily switch between providers like SQLite, MySQL, SQL Server, and an in-memory database for testing." xml:space="preserve">
-    <value>輕鬆切換不同供應商，例如 SQLite、MySQL、SQL Server 同用於測試嘅記憶體數據庫。</value>
+    <value>輕鬆切換不同供應商，例如 SQLite、MySQL、SQL Server 及用於測試的記憶體資料庫。</value>
   </data>
   <data name="Effortlessly write integration tests using in-memory databases, temporary file systems, built-in mocking, and real-world HTTP request simulation." xml:space="preserve">
     <value>輕鬆編寫整合測試，使用記憶體資料庫、暫存檔案系統、內建模擬功能，以及真實世界的 HTTP 請求模擬。</value>
@@ -210,8 +209,8 @@
   <data name="Handle recurring jobs like cleanup and synchronization with a comprehensive GUI for monitoring execution history and logs." xml:space="preserve">
     <value>處理重複執行的工作，例如清理及同步，並透過全面的圖形介面監控執行歷史記錄及日誌。</value>
   </data>
-  <data name="Happier&apos;s /v2/sessions endpoint returns high-entropy encrypted agentState (~29–37 MB) on every poll, bypassing Brotli/Gzip and saturating under 1 MB/s cellular or FRP links." xml:space="preserve">
-    <value>Happier 嘅 /v2/sessions 端點喺每次輪詢時都會傳返高熵加密嘅 agentState（約 29–37 MB），繞過 Brotli/Gzip 壓縮，令 1 MB/s 以下嘅流動網絡或 FRP 連結飽和。</value>
+  <data name="Happier's /v2/sessions endpoint returns high-entropy encrypted agentState (~29–37 MB) on every poll, bypassing Brotli/Gzip and saturating under 1 MB/s cellular or FRP links." xml:space="preserve">
+    <value>Happier 的 /v2/sessions 端點每次輪詢都會回傳高熵加密的 agentState（約 29–37 MB），繞過 Brotli/Gzip 壓縮，導致低於 1 MB/s 的流動網絡或 FRP 連線飽和。</value>
   </data>
   <data name="Hello World!" xml:space="preserve">
     <value>你好世界！</value>
@@ -223,7 +222,7 @@
     <value>匯入 access.key JSON</value>
   </data>
   <data name="Includes extensive documentation and practical examples to get you started quickly." xml:space="preserve">
-    <value>包含詳盡嘅說明文件同埋實用例子，助你快速上手。</value>
+    <value>包含詳盡的說明文件及實用範例，助您快速上手。</value>
   </data>
   <data name="Install / as Standalone PWA" xml:space="preserve">
     <value>安裝 / 為獨立 PWA</value>
@@ -232,7 +231,7 @@
     <value>整合式檔案管理</value>
   </data>
   <data name="JsonTextReader discards multi-MB agentState ciphertext blobs in-stream without buffering." xml:space="preserve">
-    <value>JsonTextReader 以串流方式捨棄多 MB 嘅 agentState 密文數據塊，無需緩衝。</value>
+    <value>JsonTextReader 會以串流方式捨棄數 MB 的 agentState 密文資料塊，無需緩衝。</value>
   </data>
   <data name="Keep the 30 MB pipe inside kernel memory:" xml:space="preserve">
     <value>將 30 MB 資料流保留在核心記憶體內：</value>
@@ -277,7 +276,7 @@
     <value>未配置</value>
   </data>
   <data name="On any machine already logged into Happier CLI, print your credential file and paste the entire JSON into Happier_AccessKeyJson:" xml:space="preserve">
-    <value>喺任何已登入 Happier CLI 嘅機器上，打印你嘅憑證檔案，並將完整嘅 JSON 貼上到 Happier_AccessKeyJson：</value>
+    <value>在任何已登入 Happier CLI 的機器上，輸出您的憑證檔案，並將完整的 JSON 貼上至 Happier_AccessKeyJson：</value>
   </data>
   <data name="One-Tap Reply Chips &amp; Windowing" xml:space="preserve">
     <value>一鍵回覆選項與視窗切換</value>
@@ -289,7 +288,7 @@
     <value>開啟 LightHappier 控制台</value>
   </data>
   <data name="Open the root console (/) in iOS Safari or Android Chrome and tap Add to Home Screen for full-screen standalone mode, live unread badges, and adaptive wake-up sync:" xml:space="preserve">
-    <value>喺 iOS Safari 或 Android Chrome 打開根控制台 (/)，然後撳「新增到主畫面」，即可享受全螢幕獨立模式、即時未讀訊息徽章，以及自適應喚醒同步：</value>
+    <value>在 iOS Safari 或 Android Chrome 開啟根控制台 (/)，然後點擊「新增至主畫面」，即可享全螢幕獨立模式、即時未讀訊息徽章及自適應喚醒同步：</value>
   </data>
   <data name="OpenID Connect Integration" xml:space="preserve">
     <value>OpenID Connect 整合</value>
@@ -301,7 +300,7 @@
     <value>最佳：多 MB 級 agentState 串流保留於內部環回/LAN，WAN 頻寬開銷為零。</value>
   </data>
   <data name="Paste the JSON content of ~/.happier/access.key into Happier_AccessKeyJson to connect your Happier session pool." xml:space="preserve">
-    <value>將 ~/.happier/access.key 嘅 JSON 內容貼入 Happier_AccessKeyJson，以連接你嘅 Happier 會話池。</value>
+    <value>將 ~/.happier/access.key 的 JSON 內容貼入 Happier_AccessKeyJson，以連接您的 Happier 會話池。</value>
   </data>
   <data name="Pending" xml:space="preserve">
     <value>待定</value>
@@ -310,13 +309,13 @@
     <value>缺少權限</value>
   </data>
   <data name="Pick target workstation/container &amp; auto-completed workspace path" xml:space="preserve">
-    <value>揀選目標工作站/容器及自動完成嘅工作區路徑</value>
+    <value>選擇目標工作站／容器及自動補全的工作區路徑</value>
   </data>
   <data name="Pin/unpin or E2EE-rename sessions from the ··· menu" xml:space="preserve">
     <value>從 ··· 選單固定/取消固定或進行 E2EE 重新命名工作階段</value>
   </data>
   <data name="Pinned, Active, and Inactive groups stay synchronized with full Happier clients:" xml:space="preserve">
-    <value>已釘選、啟用及停用群組會與完整版 Happier 客戶端保持同步：</value>
+    <value>已釘選、活躍及非活躍群組會與完整版 Happier 客戶端保持同步：</value>
   </data>
   <data name="Point to Local Relay" xml:space="preserve">
     <value>指向本機中繼</value>
@@ -337,10 +336,10 @@
     <value>就緒</value>
   </data>
   <data name="Ready to unwrap session metadata &amp; recent messages server-side and encrypt outgoing replies (stored encrypted via DataProtection)." xml:space="preserve">
-    <value>準備就緒，將於伺服器端解包 session metadata 及近期訊息，並加密外發回覆（透過 DataProtection 加密儲存）。</value>
+    <value>準備就緒，將於伺服器端解包工作階段中繼資料及近期訊息，並加密外發回覆（透過 DataProtection 加密儲存）。</value>
   </data>
   <data name="Recommended Docker Co-Location Example (docker-compose.yml)" xml:space="preserve">
-    <value>建議嘅 Docker 同機部署範例 (docker-compose.yml)</value>
+    <value>建議的 Docker 同機部署範例 (docker-compose.yml)</value>
   </data>
   <data name="Responsive Design" xml:space="preserve">
     <value>自適應設計</value>
@@ -358,7 +357,7 @@
     <value>無縫整合任何 OpenID Connect 供應商，並自動同步角色權限。</value>
   </data>
   <data name="Set Happier__ServerUrl via environment variable (or Happier_ServerUrl in Global Settings) to your internal relay address:" xml:space="preserve">
-    <value>透過環境變數設定 Happier__ServerUrl（或在 Global Settings 中設定 Happier_ServerUrl）為您的內部中繼位址：</value>
+    <value>透過環境變數設定 Happier__ServerUrl（或在「全域設定」中設定 Happier_ServerUrl）為您的內部中繼位址：</value>
   </data>
   <data name="Sign in" xml:space="preserve">
     <value>登入</value>
@@ -366,11 +365,11 @@
   <data name="Smart Configuration Overrides" xml:space="preserve">
     <value>智能設定覆蓋</value>
   </data>
-  <data name="Smart dark mode that adapts to the user&apos;s system settings." xml:space="preserve">
+  <data name="Smart dark mode that adapts to the user's system settings." xml:space="preserve">
     <value>智能暗黑模式，可根據用戶系統設定自動調整。</value>
   </data>
-  <data name="Smart dark mode that automatically adapts to the user&apos;s system settings." xml:space="preserve">
-    <value>智能深色模式，會自動適應使用者嘅系統設定。</value>
+  <data name="Smart dark mode that automatically adapts to the user's system settings." xml:space="preserve">
+    <value>智能深色模式，會自動適應使用者的系統設定。</value>
   </data>
   <data name="Spawn &amp; Manage Remotely" xml:space="preserve">
     <value>遠端啟動及管理</value>
@@ -394,7 +393,7 @@
     <value>需要 TalkWithHappier 權限：</value>
   </data>
   <data name="Tap + New in the / console to wake any online Happier daemon machine over encrypted Socket.IO machine RPC:" xml:space="preserve">
-    <value>喺 / 控制台撳 + New，透過加密嘅 Socket.IO 機器 RPC 喚醒任何線上 Happier daemon 機器：</value>
+    <value>在 / 控制台點擊「+ 新增」，透過加密的 Socket.IO 機器 RPC 喚醒任何線上 Happier 守護程式機器：</value>
   </data>
   <data name="The navigation bar automatically adjusts based on user roles and permissions." xml:space="preserve">
     <value>導覽列會根據用戶角色和權限自動調整。</value>
@@ -430,13 +429,13 @@
     <value>當 LightHappier 連接至同一個 Docker 橋接網絡上的 http://happier:3005 時，30 MB 的數據流會於本地約 30 ms 內完成，且完全不會經過你的公共網絡介面卡。</value>
   </data>
   <data name="Why Co-Location Makes It Blazingly Fast" xml:space="preserve">
-    <value>點解同機部署令速度極快</value>
+    <value>為何同機部署能實現極致速度</value>
   </data>
   <data name="Why LightHappier should always sit right next to happier-server (:3005) on the same host or Docker network" xml:space="preserve">
-    <value>點解 LightHappier 要一直緊貼 happier-server（:3005），部署喺同一部主機或者同一個 Docker 網絡入面</value>
+    <value>為何 LightHappier 應始終緊鄰 happier-server（:3005），部署於同一主機或同一個 Docker 網絡內</value>
   </data>
   <data name="Why use the Aiursoft Template?" xml:space="preserve">
-    <value>點解要使用 Aiursoft 模板？</value>
+    <value>為何要使用 Aiursoft 模板？</value>
   </data>
   <data name="Your account can view, reply to, rename, pin, and spawn sessions at /." xml:space="preserve">
     <value>您的賬號可以檢視、回覆、重新命名、固定及在 / 建立工作階段。</value>
@@ -457,7 +456,7 @@
     <value>略過</value>
   </data>
   <data name="~30 MB internal relay fetch finishes in ~30 ms on Docker bridge with 0 WAN cost." xml:space="preserve">
-    <value>約 30 MB 內部中繼擷取喺 Docker 橋接上只需約 30 ms 完成，WAN 成本為 0。</value>
+    <value>約 30 MB 內部中繼擷取在 Docker 橋接網絡上僅需約 30 ms 完成，WAN 流量成本為 0。</value>
   </data>
 
 </root>

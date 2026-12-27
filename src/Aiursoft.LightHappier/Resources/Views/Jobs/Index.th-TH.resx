@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -46,7 +45,7 @@
     <value>รันครั้งล่าสุด</value>
   </data>
   <data name="Monitor and manage background job queues and their execution status." xml:space="preserve">
-    <value>ติดตามและจัดการคิวงานหลังบ้านและสถานะการดำเนินงานของพวกเขา</value>
+    <value>ติดตามและจัดการคิวงานเบื้องหลังและสถานะการทำงาน</value>
   </data>
   <data name="Monitor and manage background job queues. Trigger any registered job manually or let the scheduler run it automatically." xml:space="preserve">
     <value>ตรวจสอบและจัดการคิวงานพื้นหลัง เริ่มใช้งานงานที่ลงทะเบียนด้วยตนเองหรือปล่อยให้ตัวกำหนดเวลาทำงานอัตโนมัติ</value>
