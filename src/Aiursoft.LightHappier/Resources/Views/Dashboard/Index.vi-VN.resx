@@ -1,10 +1,11 @@
-<?xml version='1.0' encoding='utf-8'?>
-<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-    <xs:schema id="root">
-        <xs:element name="root" ns1:IsDataSet="true">
+<?xml version="1.0" encoding="utf-8"?>
 
-        </xs:element>
-    </xs:schema>
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -18,7 +19,7 @@
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
       <data name="&quot;Fire-and-forget&quot; support for long-running tasks (like emails or AI), featuring a GUI for queue management, parallel processing, and cancellation." xml:space="preserve">
-    <value>Hỗ trợ "Fire-and-forget" cho các tác vụ dài hạn (như email hoặc AI), đi kèm giao diện người dùng (GUI) để quản lý hàng đợi, xử lý song song và hủy bỏ.</value>
+    <value>Hỗ trợ &quot;Fire-and-forget&quot; cho các tác vụ dài hạn (như email hoặc AI), đi kèm giao diện người dùng (GUI) để quản lý hàng đợi, xử lý song song và hủy bỏ.</value>
   </data>
   <data name="1. Optimal Deployment Topology &amp; Link Bandwidth" xml:space="preserve">
     <value>1. Cấu trúc triển khai tối ưu &amp; Băng thông liên kết</value>
@@ -140,7 +141,7 @@
   <data name="Designed specifically for checking and steering long-running AI agents from phones, tablets, high-speed rail, or FRP tunnels." xml:space="preserve">
     <value>Được thiết kế đặc biệt để kiểm tra và điều hướng các tác nhân AI chạy dài từ điện thoại, máy tính bảng, tàu cao tốc, hoặc các đường hầm FRP.</value>
   </data>
-  <data name="Develop exclusively in UTC while the system automatically converts and displays dates in the user's local time zone." xml:space="preserve">
+  <data name="Develop exclusively in UTC while the system automatically converts and displays dates in the user&apos;s local time zone." xml:space="preserve">
     <value>Phát triển riêng biệt bằng múi giờ UTC, trong khi hệ thống tự động chuyển đổi và hiển thị ngày tháng theo múi giờ địa phương của người dùng.</value>
   </data>
   <data name="Dockerized for Deployment" xml:space="preserve">
@@ -209,7 +210,7 @@
   <data name="Handle recurring jobs like cleanup and synchronization with a comprehensive GUI for monitoring execution history and logs." xml:space="preserve">
     <value>Xử lý các công việc lặp lại như dọn dẹp và đồng bộ hóa với giao diện người dùng toàn diện để theo dõi lịch sử thực thi và nhật ký.</value>
   </data>
-  <data name="Happier's /v2/sessions endpoint returns high-entropy encrypted agentState (~29–37 MB) on every poll, bypassing Brotli/Gzip and saturating under 1 MB/s cellular or FRP links." xml:space="preserve">
+  <data name="Happier&apos;s /v2/sessions endpoint returns high-entropy encrypted agentState (~29–37 MB) on every poll, bypassing Brotli/Gzip and saturating under 1 MB/s cellular or FRP links." xml:space="preserve">
     <value>Endpoint /v2/sessions của Happier trả về agentState đã mã hóa có entropy cao (~29–37 MB) ở mỗi lần poll, bỏ qua Brotli/Gzip và làm bão hòa các kết nối di động hoặc FRP dưới 1 MB/s.</value>
   </data>
   <data name="Hello World!" xml:space="preserve">
@@ -365,10 +366,10 @@
   <data name="Smart Configuration Overrides" xml:space="preserve">
     <value>Ghi đè cấu hình thông minh</value>
   </data>
-  <data name="Smart dark mode that adapts to the user's system settings." xml:space="preserve">
+  <data name="Smart dark mode that adapts to the user&apos;s system settings." xml:space="preserve">
     <value>Chế độ tối thông minh tự điều chỉnh theo cài đặt hệ thống của người dùng.</value>
   </data>
-  <data name="Smart dark mode that automatically adapts to the user's system settings." xml:space="preserve">
+  <data name="Smart dark mode that automatically adapts to the user&apos;s system settings." xml:space="preserve">
     <value>Chế độ tối thông minh tự động điều chỉnh theo cài đặt hệ thống của người dùng.</value>
   </data>
   <data name="Spawn &amp; Manage Remotely" xml:space="preserve">

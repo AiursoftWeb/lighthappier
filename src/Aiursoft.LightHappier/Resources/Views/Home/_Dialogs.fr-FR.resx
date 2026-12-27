@@ -1,10 +1,11 @@
-<?xml version='1.0' encoding='utf-8'?>
-<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-    <xs:schema id="root">
-        <xs:element name="root" ns1:IsDataSet="true">
+<?xml version="1.0" encoding="utf-8"?>
 
-        </xs:element>
-    </xs:schema>
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -18,7 +19,7 @@
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
       <data name="Agent Backend" xml:space="preserve">
-    <value>Backend de l'agent</value>
+    <value>Backend de l&apos;agent</value>
   </data>
   <data name="Apply" xml:space="preserve">
     <value>Appliquer</value>
@@ -45,7 +46,7 @@
     <value>Premier message (Facultatif)</value>
   </data>
   <data name="Image Preview" xml:space="preserve">
-    <value>Aperçu de l'image</value>
+    <value>Aperçu de l&apos;image</value>
   </data>
   <data name="Machine" xml:space="preserve">
     <value>Machine</value>
@@ -63,7 +64,7 @@
     <value>Invite optionnelle pour démarrer immédiatement...</value>
   </data>
   <data name="Permission Mode" xml:space="preserve">
-    <value>Mode d'autorisation</value>
+    <value>Mode d&apos;autorisation</value>
   </data>
   <data name="Rename Session" xml:space="preserve">
     <value>Renommer la session</value>
@@ -78,13 +79,13 @@
     <value>Titre de la session</value>
   </data>
   <data name="Switch Runtime Model" xml:space="preserve">
-    <value>Changer le modèle d'exécution</value>
+    <value>Changer le modèle d&apos;exécution</value>
   </data>
   <data name="Thinking (Optional)" xml:space="preserve">
     <value>Réflexion (Facultatif)</value>
   </data>
   <data name="Workspace Directory" xml:space="preserve">
-    <value>Répertoire de l'espace de travail</value>
+    <value>Répertoire de l&apos;espace de travail</value>
   </data>
   <data name="e.g. carbon, neon, claude-sonnet-4-6 (blank for Default)" xml:space="preserve">
     <value>p. ex. carbon, neon, claude-sonnet-4-6 (vide pour Défaut)</value>

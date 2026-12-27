@@ -1,10 +1,11 @@
-<?xml version='1.0' encoding='utf-8'?>
-<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-    <xs:schema id="root">
-        <xs:element name="root" ns1:IsDataSet="true">
+<?xml version="1.0" encoding="utf-8"?>
 
-        </xs:element>
-    </xs:schema>
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -17,7 +18,7 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name=" The link to the brand's home page." xml:space="preserve">
+      <data name=" The link to the brand&apos;s home page." xml:space="preserve">
     <value>Markanın ana sayfasına bağlantı</value>
   </data>
   <data name="A dummy choice for testing." xml:space="preserve">
@@ -33,16 +34,16 @@
     <value>Kullanıcıların profil yönetimi sayfasında takma isimlerini ayarlamasına izin ver.</value>
   </data>
   <data name="Base URL of the upstream Happier relay server (for example http://relay:3005 or https://happier.aiursoft.com)." xml:space="preserve">
-    <value>Yukarı akış Happier iletim sunucusunun temel URL'si (örneğin http://relay:3005 veya https://happier.aiursoft.com).</value>
+    <value>Yukarı akış Happier iletim sunucusunun temel URL&apos;si (örneğin http://relay:3005 veya https://happier.aiursoft.com).</value>
   </data>
   <data name="Brand Home URL" xml:space="preserve">
-    <value>Marka Ana Sayfa URL'si</value>
+    <value>Marka Ana Sayfa URL&apos;si</value>
   </data>
   <data name="Brand Name" xml:space="preserve">
     <value>Marka Adı</value>
   </data>
-  <data name="Default Happier session ID used when /v1/chat/completions receives model='default' or a generic model name such as gpt-4o." xml:space="preserve">
-    <value>/v1/chat/completions, model='default' veya gpt-4o gibi genel bir model adı aldığında kullanılacak varsayılan Happier oturum kimliği.</value>
+  <data name="Default Happier session ID used when /v1/chat/completions receives model=&apos;default&apos; or a generic model name such as gpt-4o." xml:space="preserve">
+    <value>/v1/chat/completions, model=&apos;default&apos; veya gpt-4o gibi genel bir model adı aldığında kullanılacak varsayılan Happier oturum kimliği.</value>
   </data>
   <data name="Default built-in agent backend when starting a new session (for example agy, codex, claude, gemini, or opencode)." xml:space="preserve">
     <value>Yeni bir oturum başlatılırken varsayılan yerleşik ajan arka ucu (örneğin agy, codex, claude, gemini veya opencode).</value>
@@ -84,7 +85,7 @@
     <value>Happier access.key dosyasının JSON içeriği; token ve hesap şifreleme materyali içerir. Saklama sırasında şifreli olarak depolanır.</value>
   </data>
   <data name="Maximum seconds /v1/chat/completions waits for the Happier session to finish replying (5-600)." xml:space="preserve">
-    <value>/v1/chat/completions'un Happier oturumunun yanıtını bitirmesini beklediği maksimum saniye (5-600).</value>
+    <value>/v1/chat/completions&apos;un Happier oturumunun yanıtını bitirmesini beklediği maksimum saniye (5-600).</value>
   </data>
   <data name="OpenAI API Default Session ID" xml:space="preserve">
     <value>OpenAI API Varsayılan Oturum Kimliği</value>
@@ -111,13 +112,13 @@
     <value>Çin ana karasındaki kullanıcılar için ICP lisans numarası. Gizlemek için boş bırakın.</value>
   </data>
   <data name="The brand name displayed in the footer." xml:space="preserve">
-    <value>Footer'da gösterilen marka adı.</value>
+    <value>Footer&apos;da gösterilen marka adı.</value>
   </data>
   <data name="The logo of the project displayed in the navbar and footer. Support jpg, png, svg." xml:space="preserve">
-    <value>Projenin logosu navbar ve footer'da gösterilir. jpg, png, svg desteklenir.</value>
+    <value>Projenin logosu navbar ve footer&apos;da gösterilir. jpg, png, svg desteklenir.</value>
   </data>
   <data name="The name of the project displayed in the frontend." xml:space="preserve">
-    <value>Frontend'de görüntülenen proje adı.</value>
+    <value>Frontend&apos;de görüntülenen proje adı.</value>
   </data>
 
 </root>
