@@ -134,7 +134,7 @@ public class FrontendResourcesTests : TestBase
         Assert.Contains("刷新消息", html);
 
         // _Dialogs.cshtml localized strings
-        Assert.Contains("新建更愉快的会话", html);
+        Assert.Contains("新建 Happier 会话", html);
         Assert.Contains("工作区目录", html);
         Assert.Contains("代理后端", html);
         Assert.Contains("权限模式", html);
