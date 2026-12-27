@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -19,7 +18,7 @@
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
       <data name="&quot;Fire-and-forget&quot; support for long-running tasks (like emails or AI), featuring a GUI for queue management, parallel processing, and cancellation." xml:space="preserve">
-    <value>دعم &quot;إطلاق ونسي&quot; للمهام الطويلة (مثل البريد الإلكتروني أو الذكاء الاصطناعي)، يشمل واجهة رسومية لإدارة الطابور، والمعالجة المتوازية، والإلغاء.</value>
+    <value>دعم نمط "أطلق وانسَ" (Fire-and-forget) للمهام الطويلة (مثل البريد الإلكتروني أو الذكاء الاصطناعي)، مع واجهة رسومية لإدارة الطابور والمعالجة المتوازية والإلغاء.</value>
   </data>
   <data name="1. Optimal Deployment Topology &amp; Link Bandwidth" xml:space="preserve">
     <value>1. بنية النشر المثالية وعرض النطاق الترددي للروابط</value>
@@ -55,7 +54,7 @@
     <value>يتم تسجيل جميع التبعيات تلقائيًا وهي متاحة دائمًا عبر حقن المُنشئ.</value>
   </data>
   <data name="All users granted TalkWithHappier share the configured Happier session pool equally. Assign it to your trusted OIDC or local role, and set spawn defaults:" xml:space="preserve">
-    <value>تشارك جميع المستخدمين الذين مُنحوا صلاحية TalkWithHappier في مجمّع جلسات Happier المُهيّأ بالتساوي. اسند هذه الصلاحية إلى دور OIDC أو الدور المحلي الموثوق به لديك، وقم بإعداد القيم الافتراضية للتوليد:</value>
+    <value>يتشارك جميع المستخدمين الذين مُنحوا صلاحية TalkWithHappier في مجمّع جلسات Happier المُهيّأ بالتساوي. أسند هذه الصلاحية إلى دور OIDC أو الدور المحلي الموثوق به لديك، وقم بإعداد القيم الافتراضية للتوليد:</value>
   </data>
   <data name="Amber dot:" xml:space="preserve">
     <value>نقطة كهرمانية:</value>
@@ -91,7 +90,7 @@
     <value>معالجة المهام الخلفية</value>
   </data>
   <data name="Blue spinner:" xml:space="preserve">
-    <value>المُعالِج الأزرق:</value>
+    <value>مؤشر التحميل الأزرق:</value>
   </data>
   <data name="Built-in User Management" xml:space="preserve">
     <value>إدارة المستخدمين المدمجة</value>
@@ -100,13 +99,13 @@
     <value>اختر Antigravity أو Codex أو Claude Code أو Gemini CLI أو OpenCode</value>
   </data>
   <data name="Co-Located Loopback Bus" xml:space="preserve">
-    <value>مِجْمَعُ حلقة الإرجاع المشترك الموقع</value>
+    <value>ناقل حلقة الإرجاع المحلي (في نفس الموقع)</value>
   </data>
   <data name="Co-locate LightHappier next to your Happier server so ~30 MB E2EE agentState payloads stay on 10+ Gbps local loopback while mobile and FRP browsers transfer only ~2 KB per refresh." xml:space="preserve">
     <value>ضع LightHappier بجوار خادم Happier الخاص بك حتى تبقى حمولات agentState المشفرة من الطرف إلى الطرف بحجم ~30 ميغابايت على حلقة الـ loopback المحلية بسرعة 10+ جيجابت في الثانية، بينما تنتقل عبر متصفحات الجوال وFRP فقط ~2 كيلوبايت مع كل تحديث.</value>
   </data>
   <data name="Comes with Docker support for simplified and consistent deployments." xml:space="preserve">
-    <value>يأتي مع دعم دوكير لDeployment مبسطة وموحدة.</value>
+    <value>يأتي مع دعم Docker لنشر مبسط ومتسق.</value>
   </data>
   <data name="Comes with full Docker support for simplified, consistent, and reliable deployments." xml:space="preserve">
     <value>يأتي مع دعم كامل لـ Docker لنشر مبسط، متسق، وموثوق.</value>
@@ -141,14 +140,14 @@
   <data name="Designed specifically for checking and steering long-running AI agents from phones, tablets, high-speed rail, or FRP tunnels." xml:space="preserve">
     <value>صُمِّم خصيصًا لمراقبة وتوجيه وكلاء الذكاء الاصطناعي طويلي التشغيل من الهواتف والأجهزة اللوحية والقطارات فائقة السرعة أو أنفاق FRP.</value>
   </data>
-  <data name="Develop exclusively in UTC while the system automatically converts and displays dates in the user&apos;s local time zone." xml:space="preserve">
-    <value>طور بشكل حصري باستخدام التوقيت العالمي الموحد (UTC) بينما يقوم النظام تلقائيًا بتحويل وتظهر التواريخ بالتوقيت المحلي للمستخدم.</value>
+  <data name="Develop exclusively in UTC while the system automatically converts and displays dates in the user's local time zone." xml:space="preserve">
+    <value>طوّر حصريًا باستخدام التوقيت العالمي الموحد (UTC) بينما يقوم النظام تلقائيًا بتحويل التواريخ وعرضها بالتوقيت المحلي للمستخدم.</value>
   </data>
   <data name="Dockerized for Deployment" xml:space="preserve">
     <value>مُحَضَّرٌ باستخدام Docker للنشر</value>
   </data>
   <data name="Dockerized for Easy Deployment" xml:space="preserve">
-    <value>مُضمن بـ Docker لDeployment سهل</value>
+    <value>مُعبّأ في حاويات Docker لنشر سهل</value>
   </data>
   <data name="Down from ~30 MB on native clients (under 5 Kbps idle polling over 4G/5G or FRP)." xml:space="preserve">
     <value>انخفض من ~30 ميجابايت على العملاء الأصليين (أقل من 5 كيلوبت/ثانية للاستطلاع في وضع الخمول عبر شبكات 4G/5G أو FRP).</value>
@@ -210,8 +209,8 @@
   <data name="Handle recurring jobs like cleanup and synchronization with a comprehensive GUI for monitoring execution history and logs." xml:space="preserve">
     <value>قم بإدارة المهام المتكررة مثل التنظيف والمزامنة باستخدام واجهة رسومية شاملة لمراقبة سجلات تاريخ التنفيذ والسجلات.</value>
   </data>
-  <data name="Happier&apos;s /v2/sessions endpoint returns high-entropy encrypted agentState (~29–37 MB) on every poll, bypassing Brotli/Gzip and saturating under 1 MB/s cellular or FRP links." xml:space="preserve">
-    <value>يعيد نقطة نهاية /v2/sessions في Happier حالة وكيل مشفرة عالية الانتروبيا (agentState بحجم ~29–37 ميغابايت) مع كل استطلاع، متجاوزًا ضغط Brotli/Gzip ومشبّعًا روابط الشبكة الخلوية أو FRP التي تقل سرعتها عن 1 ميغابايت/ثانية.</value>
+  <data name="Happier's /v2/sessions endpoint returns high-entropy encrypted agentState (~29–37 MB) on every poll, bypassing Brotli/Gzip and saturating under 1 MB/s cellular or FRP links." xml:space="preserve">
+    <value>تعيد نقطة نهاية /v2/sessions في Happier حالة وكيل مشفرة عالية الإنتروبيا (agentState بحجم ~29–37 ميغابايت) مع كل استطلاع، متجاوزةً ضغط Brotli/Gzip ومشبّعةً روابط الشبكة الخلوية أو FRP التي تقل سرعتها عن 1 ميغابايت/ثانية.</value>
   </data>
   <data name="Hello World!" xml:space="preserve">
     <value>مرحباً أيها العالم!</value>
@@ -289,7 +288,7 @@
     <value>افتح وحدة تحكم LightHappier</value>
   </data>
   <data name="Open the root console (/) in iOS Safari or Android Chrome and tap Add to Home Screen for full-screen standalone mode, live unread badges, and adaptive wake-up sync:" xml:space="preserve">
-    <value>افتح وحدة التحكم الجذرية (/) في iOS Safari أو Android Chrome واضغط على &quot;إضافة إلى الشاشة الرئيسية&quot; للحصول على وضع مستقل ملء الشاشة، وشارات غير المقروءة المباشرة، ومزامنة الاستيقاظ التكيفية:</value>
+    <value>افتح وحدة التحكم الجذرية (/) في iOS Safari أو Android Chrome واضغط على "إضافة إلى الشاشة الرئيسية" للحصول على وضع مستقل ملء الشاشة، وشارات غير المقروءة المباشرة، ومزامنة الاستيقاظ التكيفية:</value>
   </data>
   <data name="OpenID Connect Integration" xml:space="preserve">
     <value>دمج OpenID Connect</value>
@@ -364,12 +363,12 @@
     <value>تسجيل الدخول</value>
   </data>
   <data name="Smart Configuration Overrides" xml:space="preserve">
-    <value>الإعادة تعيين الإعدادات الذكية</value>
+    <value>تجاوزات الإعدادات الذكية</value>
   </data>
-  <data name="Smart dark mode that adapts to the user&apos;s system settings." xml:space="preserve">
+  <data name="Smart dark mode that adapts to the user's system settings." xml:space="preserve">
     <value>وضع داكن ذكي يتكيف مع إعدادات النظام الخاصة بالمستخدم.</value>
   </data>
-  <data name="Smart dark mode that automatically adapts to the user&apos;s system settings." xml:space="preserve">
+  <data name="Smart dark mode that automatically adapts to the user's system settings." xml:space="preserve">
     <value>وضع الظلام الذكي الذي يتكيف تلقائيًا مع إعدادات نظام المستخدم.</value>
   </data>
   <data name="Spawn &amp; Manage Remotely" xml:space="preserve">

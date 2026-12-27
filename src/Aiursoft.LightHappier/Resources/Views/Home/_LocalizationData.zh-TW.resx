@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -19,7 +18,7 @@
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
       <data name="Active" xml:space="preserve">
-    <value>啟用中</value>
+    <value>活躍</value>
   </data>
   <data name="Allow for session" xml:space="preserve">
     <value>本工作階段始終允許</value>
@@ -226,10 +225,10 @@
     <value>引導</value>
   </data>
   <data name="Steering" xml:space="preserve">
-    <value>轉向中</value>
+    <value>引導中</value>
   </data>
   <data name="Steering unavailable" xml:space="preserve">
-    <value>轉向不可用</value>
+    <value>無法引導</value>
   </data>
   <data name="Stop" xml:space="preserve">
     <value>停止</value>

@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -142,7 +141,7 @@
     <value>لم يتم العثور على أجهزة</value>
   </data>
   <data name="No messages in this window yet." xml:space="preserve">
-    <value>لا توجد رسائل في هذا النافذة بعد.</value>
+    <value>لا توجد رسائل في هذه النافذة بعد.</value>
   </data>
   <data name="No sessions found." xml:space="preserve">
     <value>لم يتم العثور على جلسات.</value>
@@ -157,7 +156,7 @@
     <value>مفعّل</value>
   </data>
   <data name="Only PNG, JPEG, WebP, and GIF images are supported." xml:space="preserve">
-    <value>يُؤمَّن فقط صيغ PNG وJPEG وWebP وGIF للصور.</value>
+    <value>تُدعَم صور PNG وJPEG وWebP وGIF فقط.</value>
   </data>
   <data name="Permission mode" xml:space="preserve">
     <value>وضع الإذن</value>

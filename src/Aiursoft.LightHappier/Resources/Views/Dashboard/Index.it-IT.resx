@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -19,7 +18,7 @@
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
       <data name="&quot;Fire-and-forget&quot; support for long-running tasks (like emails or AI), featuring a GUI for queue management, parallel processing, and cancellation." xml:space="preserve">
-    <value>Supporto &quot;fire-and-forget&quot; per attività a lungo termine (come email o IA), con interfaccia grafica per la gestione della coda, elaborazione parallela e annullamento.</value>
+    <value>Supporto "fire-and-forget" per attività a lungo termine (come email o IA), con interfaccia grafica per la gestione della coda, elaborazione parallela e annullamento.</value>
   </data>
   <data name="1. Optimal Deployment Topology &amp; Link Bandwidth" xml:space="preserve">
     <value>1. Topologia di deployment ottimale e larghezza di banda dei collegamenti</value>
@@ -34,10 +33,10 @@
     <value>Un sistema RBAC (Role-Based Access Control) integrato per la gestione granulare delle autorizzazioni.</value>
   </data>
   <data name="A complete solution for user authentication and profile management right out of the box." xml:space="preserve">
-    <value>Una soluzione completa per l&apos;autenticazione utente e la gestione del profilo, immediatamente utilizzabile.</value>
+    <value>Una soluzione completa per l'autenticazione utente e la gestione del profilo, immediatamente utilizzabile.</value>
   </data>
   <data name="A complete solution for user authentication and profile management." xml:space="preserve">
-    <value>Una soluzione completa per l&apos;autenticazione utente e la gestione del profilo.</value>
+    <value>Una soluzione completa per l'autenticazione utente e la gestione del profilo.</value>
   </data>
   <data name="A fully responsive layout that looks great on both desktop and mobile devices." xml:space="preserve">
     <value>Un layout completamente reattivo che appare eccellente sia su dispositivi desktop che mobili.</value>
@@ -46,13 +45,13 @@
     <value>Una base moderna, ricca di funzionalità e altamente estensibile per la tua prossima applicazione web.</value>
   </data>
   <data name="AI-Powered Translations" xml:space="preserve">
-    <value>Traduzioni Basate sull&apos;Intelligenza Artificiale</value>
+    <value>Traduzioni Basate sull'Intelligenza Artificiale</value>
   </data>
   <data name="Agent is actively thinking" xml:space="preserve">
-    <value>L&apos;agente sta pensando attivamente</value>
+    <value>L'agente sta pensando attivamente</value>
   </data>
   <data name="All dependencies are automatically registered and always available via constructor injection." xml:space="preserve">
-    <value>Tutte le dipendenze vengono registrate automaticamente e sono sempre disponibili tramite l&apos;iniezione tramite costruttore.</value>
+    <value>Tutte le dipendenze vengono registrate automaticamente e sono sempre disponibili tramite l'iniezione tramite costruttore.</value>
   </data>
   <data name="All users granted TalkWithHappier share the configured Happier session pool equally. Assign it to your trusted OIDC or local role, and set spawn defaults:" xml:space="preserve">
     <value>Tutti gli utenti a cui è stato concesso TalkWithHappier condividono equamente la pool di sessioni Happier configurata. Assegnalo al tuo ruolo OIDC o locale di fiducia e imposta i valori predefiniti di spawn:</value>
@@ -76,13 +75,13 @@
     <value>Iniezione Automatica delle Dipendenze</value>
   </data>
   <data name="Automatic Time Zone Handling" xml:space="preserve">
-    <value>Gestione automatica dell&apos;ora locale</value>
+    <value>Gestione automatica dell'ora locale</value>
   </data>
   <data name="Automatic, AI-driven translation into 28 languages for global reach." xml:space="preserve">
     <value>Traduzione automatica basata su intelligenza artificiale in 28 lingue per una portata globale.</value>
   </data>
   <data name="Automatic, AI-driven translation into 28 languages." xml:space="preserve">
-    <value>Traduzione automatica, guidata dall&apos;IA, in 28 lingue.</value>
+    <value>Traduzione automatica, guidata dall'IA, in 28 lingue.</value>
   </data>
   <data name="Awaiting permission / input" xml:space="preserve">
     <value>In attesa di autorizzazione / input</value>
@@ -118,7 +117,7 @@
     <value>Configura ora</value>
   </data>
   <data name="Configure via Global Settings UI (persisted in SQLite/MySQL) or environment variables with double underscores (__)." xml:space="preserve">
-    <value>Configura tramite l&apos;interfaccia delle impostazioni globali (conservate in SQLite/MySQL) o variabili di ambiente con doppi trattini bassi (__).</value>
+    <value>Configura tramite l'interfaccia delle impostazioni globali (conservate in SQLite/MySQL) o variabili di ambiente con doppi trattini bassi (__).</value>
   </data>
   <data name="Configured" xml:space="preserve">
     <value>Configurato</value>
@@ -141,8 +140,8 @@
   <data name="Designed specifically for checking and steering long-running AI agents from phones, tablets, high-speed rail, or FRP tunnels." xml:space="preserve">
     <value>Progettato specificamente per monitorare e dirigere agenti AI in esecuzione prolungata da telefoni, tablet, treni ad alta velocità o tunnel FRP.</value>
   </data>
-  <data name="Develop exclusively in UTC while the system automatically converts and displays dates in the user&apos;s local time zone." xml:space="preserve">
-    <value>Sviluppa esclusivamente in UTC mentre il sistema converte e visualizza automaticamente le date nell&apos;ora locale dell&apos;utente.</value>
+  <data name="Develop exclusively in UTC while the system automatically converts and displays dates in the user's local time zone." xml:space="preserve">
+    <value>Sviluppa esclusivamente in UTC mentre il sistema converte e visualizza automaticamente le date nell'ora locale dell'utente.</value>
   </data>
   <data name="Dockerized for Deployment" xml:space="preserve">
     <value>Containerizzato per il Deployment</value>
@@ -163,13 +162,13 @@
     <value>Il cifrario E2EE non può essere compresso da Caddy/Nginx:</value>
   </data>
   <data name="Easily switch between database providers, including SQLite, MySQL, SQL Server, and an in-memory database for testing." xml:space="preserve">
-    <value>Passa facilmente da un provider di database all&apos;altro, inclusi SQLite, MySQL, SQL Server e un database in memoria per i test.</value>
+    <value>Passa facilmente da un provider di database all'altro, inclusi SQLite, MySQL, SQL Server e un database in memoria per i test.</value>
   </data>
   <data name="Easily switch between providers like SQLite, MySQL, SQL Server, and an in-memory database for testing." xml:space="preserve">
     <value>Passa facilmente tra provider come SQLite, MySQL, SQL Server e un database in memoria per i test.</value>
   </data>
   <data name="Effortlessly write integration tests using in-memory databases, temporary file systems, built-in mocking, and real-world HTTP request simulation." xml:space="preserve">
-    <value>Scriverli in modo semplice gli test di integrazione utilizzando database in memoria, sistemi di file temporanei, mock integrati e simulazione di richieste HTTP reali.</value>
+    <value>Scrivi facilmente test di integrazione utilizzando database in memoria, file system temporanei, mock integrati e simulazione di richieste HTTP reali.</value>
   </data>
   <data name="Encrypted at rest via ASP.NET Core DataProtection." xml:space="preserve">
     <value>Crittografato a riposo tramite ASP.NET Core DataProtection.</value>
@@ -193,7 +192,7 @@
     <value>Vai alla console / ora</value>
   </data>
   <data name="Golden Rule: Co-locate on Same Host" xml:space="preserve">
-    <value>Regola d&apos;oro: Co-locare sullo stesso host</value>
+    <value>Regola d'oro: Co-locare sullo stesso host</value>
   </data>
   <data name="Grant Role &amp; Tune Defaults" xml:space="preserve">
     <value>Concedi ruolo e regola predefiniti</value>
@@ -208,10 +207,10 @@
     <value>HTML/CSS/JS Vanilla artigianale con Markdown GFM on-demand e highlight.js a doppio tema.</value>
   </data>
   <data name="Handle recurring jobs like cleanup and synchronization with a comprehensive GUI for monitoring execution history and logs." xml:space="preserve">
-    <value>Gestisci i compiti ricorrenti come pulizia e sincronizzazione con un&apos;interfaccia grafica completa per il monitoraggio della cronologia di esecuzione e dei log.</value>
+    <value>Gestisci i compiti ricorrenti come pulizia e sincronizzazione con un'interfaccia grafica completa per il monitoraggio della cronologia di esecuzione e dei log.</value>
   </data>
-  <data name="Happier&apos;s /v2/sessions endpoint returns high-entropy encrypted agentState (~29–37 MB) on every poll, bypassing Brotli/Gzip and saturating under 1 MB/s cellular or FRP links." xml:space="preserve">
-    <value>L&apos;endpoint /v2/sessions di Happier restituisce agentState cifrato ad alta entropia (~29–37 MB) a ogni polling, bypassando Brotli/Gzip e saturando i link cellulari o FRP inferiori a 1 MB/s.</value>
+  <data name="Happier's /v2/sessions endpoint returns high-entropy encrypted agentState (~29–37 MB) on every poll, bypassing Brotli/Gzip and saturating under 1 MB/s cellular or FRP links." xml:space="preserve">
+    <value>L'endpoint /v2/sessions di Happier restituisce agentState cifrato ad alta entropia (~29–37 MB) a ogni polling, bypassando Brotli/Gzip e saturando i link cellulari o FRP inferiori a 1 MB/s.</value>
   </data>
   <data name="Hello World!" xml:space="preserve">
     <value>Ciao Mondo!</value>
@@ -247,7 +246,7 @@
     <value>Diagramma della topologia di deployment e della larghezza di banda dei collegamenti di LightHappier</value>
   </data>
   <data name="Live Instance Readiness Check" xml:space="preserve">
-    <value>Controllo di readiness dell&apos;istanza live</value>
+    <value>Controllo di readiness dell'istanza live</value>
   </data>
   <data name="Local / Co-located" xml:space="preserve">
     <value>Locale / Co-located</value>
@@ -277,7 +276,7 @@
     <value>Non configurato</value>
   </data>
   <data name="On any machine already logged into Happier CLI, print your credential file and paste the entire JSON into Happier_AccessKeyJson:" xml:space="preserve">
-    <value>Su qualsiasi macchina già autenticata con Happier CLI, stampa il file delle credenziali e incolla l&apos;intero JSON in Happier_AccessKeyJson:</value>
+    <value>Su qualsiasi macchina già autenticata con Happier CLI, stampa il file delle credenziali e incolla l'intero JSON in Happier_AccessKeyJson:</value>
   </data>
   <data name="One-Tap Reply Chips &amp; Windowing" xml:space="preserve">
     <value>Risposta con un tocco e gestione finestre</value>
@@ -366,11 +365,11 @@
   <data name="Smart Configuration Overrides" xml:space="preserve">
     <value>Sovrascrizioni Intelligenti alla Configurazione</value>
   </data>
-  <data name="Smart dark mode that adapts to the user&apos;s system settings." xml:space="preserve">
-    <value>Modalità scura intelligente che si adatta alle impostazioni di sistema dell&apos;utente.</value>
+  <data name="Smart dark mode that adapts to the user's system settings." xml:space="preserve">
+    <value>Modalità scura intelligente che si adatta alle impostazioni di sistema dell'utente.</value>
   </data>
-  <data name="Smart dark mode that automatically adapts to the user&apos;s system settings." xml:space="preserve">
-    <value>Modalità scura intelligente che si adatta automaticamente alle impostazioni di sistema dell&apos;utente.</value>
+  <data name="Smart dark mode that automatically adapts to the user's system settings." xml:space="preserve">
+    <value>Modalità scura intelligente che si adatta automaticamente alle impostazioni di sistema dell'utente.</value>
   </data>
   <data name="Spawn &amp; Manage Remotely" xml:space="preserve">
     <value>Avvia e gestisci in remoto</value>
@@ -385,7 +384,7 @@
     <value>Deserializer in streaming</value>
   </data>
   <data name="Supports both environment variables and database-backed settings, with automatic priority given to environment variables for seamless overrides." xml:space="preserve">
-    <value>Supporta sia le variabili d&apos;ambiente che le impostazioni basate sul database, con priorità automatica alle variabili d&apos;ambiente per sovrascritture senza interruzioni.</value>
+    <value>Supporta sia le variabili d'ambiente che le impostazioni basate sul database, con priorità automatica alle variabili d'ambiente per sovrascritture senza interruzioni.</value>
   </data>
   <data name="Switch between the last 8 / 12 / 25 / 40 messages on demand and track cumulative session bytes in the topbar KB badge." xml:space="preserve">
     <value>Passa tra gli ultimi 8 / 12 / 25 / 40 messaggi su richiesta e monitora i byte cumulativi della sessione nel badge KB nella barra superiore.</value>
@@ -397,7 +396,7 @@
     <value>Tocca + Nuovo nella console / per attivare qualsiasi macchina daemon Happier online tramite RPC Socket.IO crittografato:</value>
   </data>
   <data name="The navigation bar automatically adjusts based on user roles and permissions." xml:space="preserve">
-    <value>La barra di navigazione si adatta automaticamente in base ai ruoli e alle autorizzazioni dell&apos;utente.</value>
+    <value>La barra di navigazione si adatta automaticamente in base ai ruoli e alle autorizzazioni dell'utente.</value>
   </data>
   <data name="This is a template project, where we start the voyager..." xml:space="preserve">
     <value>Questo è un progetto template, da cui iniziamo il viaggio...</value>
@@ -442,7 +441,7 @@
     <value>Il tuo account può visualizzare, rispondere, rinominare, fissare e creare sessioni in /.</value>
   </data>
   <data name="Your account is signed in, but needs an administrator to grant the TalkWithHappier permission to your role before opening the / console." xml:space="preserve">
-    <value>Il tuo account è connesso, ma è necessario che un amministratore conceda l&apos;autorizzazione TalkWithHappier al tuo ruolo prima di aprire la console /.</value>
+    <value>Il tuo account è connesso, ma è necessario che un amministratore conceda l'autorizzazione TalkWithHappier al tuo ruolo prima di aprire la console /.</value>
   </data>
   <data name="initial UI" xml:space="preserve">
     <value>UI iniziale</value>

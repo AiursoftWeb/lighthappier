@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -19,10 +18,10 @@
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
       <data name="&quot;Fire-and-forget&quot; support for long-running tasks (like emails or AI), featuring a GUI for queue management, parallel processing, and cancellation." xml:space="preserve">
-    <value>Υποστήριξη &quot;Fire-and-forget&quot; για μακροχρόνιες εργασίες (όπως email ή ΤΝ), με GUI για διαχείριση ουράς, παράλληλη επεξεργασία και ακύρωση.</value>
+    <value>Υποστήριξη "Fire-and-forget" για μακροχρόνιες εργασίες (όπως email ή ΤΝ), με GUI για διαχείριση ουράς, παράλληλη επεξεργασία και ακύρωση.</value>
   </data>
   <data name="1. Optimal Deployment Topology &amp; Link Bandwidth" xml:space="preserve">
-    <value>1. Βέλτιστη Τοπολογία Ανάπτυξης &amp; Λαβή Συνδέσεων</value>
+    <value>1. Βέλτιστη Τοπολογία Ανάπτυξης &amp; Εύρος Ζώνης Συνδέσεων</value>
   </data>
   <data name="2. Three-Step Configuration Checklist" xml:space="preserve">
     <value>2. Έλεγχος Ρύθμισης σε Τρία Βήματα</value>
@@ -40,7 +39,7 @@
     <value>Μια πλήρης λύση για την πιστοποίηση χρηστών και τη διαχείριση προφίλ.</value>
   </data>
   <data name="A fully responsive layout that looks great on both desktop and mobile devices." xml:space="preserve">
-    <value>Μια πλήρως ανταποκρινόμενη διάταξη που φαίνεται εξαιρετική τόσο σε επιτραπέζιους όσο και σε κινητές συσκευές.</value>
+    <value>Μια πλήρως προσαρμόσιμη διάταξη που φαίνεται εξαιρετική τόσο σε επιτραπέζιους υπολογιστές όσο και σε κινητές συσκευές.</value>
   </data>
   <data name="A modern, feature-rich, and highly extensible foundation for your next web application." xml:space="preserve">
     <value>Μια σύγχρονη, πλούσια σε λειτουργίες και εξαιρετικά επεκτάσιμη βάση για την επόμενη εφαρμογή σας στον ιστό.</value>
@@ -55,13 +54,13 @@
     <value>Όλες οι εξαρτήσεις καταχωρούνται αυτόματα και είναι πάντα διαθέσιμες μέσω της εισαγωγής στον κατασκευαστή.</value>
   </data>
   <data name="All users granted TalkWithHappier share the configured Happier session pool equally. Assign it to your trusted OIDC or local role, and set spawn defaults:" xml:space="preserve">
-    <value>Όλοι οι χρήστες που έχουν χορηγηθεί το TalkWithHappier μοιράζονται εξίσου την ρυθμισμένη πομπή συνεδριών Happier. Ορίστε το σε έναν αξιόπιστο ρόλο OIDC ή τοπικό ρόλο και ορίστε τις προεπιλογές δημιουργίας:</value>
+    <value>Όλοι οι χρήστες στους οποίους έχει χορηγηθεί το TalkWithHappier μοιράζονται εξίσου το ρυθμισμένο σύνολο συνεδριών Happier. Αναθέστε το σε έναν αξιόπιστο ρόλο OIDC ή τοπικό ρόλο και ορίστε τις προεπιλογές δημιουργίας:</value>
   </data>
   <data name="Amber dot:" xml:space="preserve">
     <value>Κίτρινο σημείο:</value>
   </data>
   <data name="Approve &amp; submit MR" xml:space="preserve">
-    <value>Εγκρίνιση &amp; υποβολή MR</value>
+    <value>Έγκριση &amp; υποβολή MR</value>
   </data>
   <data name="Assign Role" xml:space="preserve">
     <value>Ανάθεση Ρόλου</value>
@@ -76,13 +75,13 @@
     <value>Αυτόματη Ενσωμάτωση Εξαρτήσεων</value>
   </data>
   <data name="Automatic Time Zone Handling" xml:space="preserve">
-    <value>Αυτόματη Χειρισμός Ζώνης Ώρας</value>
+    <value>Αυτόματος Χειρισμός Ζώνης Ώρας</value>
   </data>
   <data name="Automatic, AI-driven translation into 28 languages for global reach." xml:space="preserve">
     <value>Αυτόματη μετάφραση με τεχνητή νοημοσύνη σε 28 γλώσσες για παγκόσμια προβολή.</value>
   </data>
   <data name="Automatic, AI-driven translation into 28 languages." xml:space="preserve">
-    <value>Αυτόματη, προωθούμενη από ΤΝ μετάφραση σε 28 γλώσσες.</value>
+    <value>Αυτόματη μετάφραση με τεχνητή νοημοσύνη σε 28 γλώσσες.</value>
   </data>
   <data name="Awaiting permission / input" xml:space="preserve">
     <value>Αναμονή άδειας / εισόδου</value>
@@ -100,13 +99,13 @@
     <value>Επιλέξτε Antigravity, Codex, Claude Code, Gemini CLI ή OpenCode</value>
   </data>
   <data name="Co-Located Loopback Bus" xml:space="preserve">
-    <value>Συνοικουμένη Συγκρότηση Loopback</value>
+    <value>Συνεγκατεστημένος Δίαυλος Loopback</value>
   </data>
   <data name="Co-locate LightHappier next to your Happier server so ~30 MB E2EE agentState payloads stay on 10+ Gbps local loopback while mobile and FRP browsers transfer only ~2 KB per refresh." xml:space="preserve">
     <value>Τοποθετήστε το LightHappier δίπλα στον διακομιστή Happier, ώστε τα φορτία agentState E2EE ~30 MB να παραμένουν στον τοπικό loopback 10+ Gbps, ενώ οι κινητές συσκευές και οι περιηγητές FRP μεταφέρουν μόνο ~2 KB ανά ανανέωση.</value>
   </data>
   <data name="Comes with Docker support for simplified and consistent deployments." xml:space="preserve">
-    <value>Διαθέτει υποστήριξη για Docker για απλοποιημένη και συνεκτική μεταφόρτωση.</value>
+    <value>Διαθέτει υποστήριξη Docker για απλοποιημένες και συνεπείς αναπτύξεις.</value>
   </data>
   <data name="Comes with full Docker support for simplified, consistent, and reliable deployments." xml:space="preserve">
     <value>Διαθέτει πλήρη υποστήριξη Docker για απλοποιημένες, συνεπείς και αξιόπιστες αναπτύξεις.</value>
@@ -127,10 +126,10 @@
     <value>Έλεγχος Συνοχής</value>
   </data>
   <data name="Console Access &amp; Defaults" xml:space="preserve">
-    <value>Πρόσβαση Konsolas &amp; Προεπιλογές</value>
+    <value>Πρόσβαση Κονσόλας &amp; Προεπιλογές</value>
   </data>
   <data name="Console Frontend Shell" xml:space="preserve">
-    <value>Κελύφος Προεπιλογής Konsole</value>
+    <value>Κέλυφος Frontend Κονσόλας</value>
   </data>
   <data name="Daily Console Entry:" xml:space="preserve">
     <value>Καθημερινή είσοδος κονσόλας:</value>
@@ -141,17 +140,17 @@
   <data name="Designed specifically for checking and steering long-running AI agents from phones, tablets, high-speed rail, or FRP tunnels." xml:space="preserve">
     <value>Σχεδιασμένο ειδικά για την παρακολούθηση και τον έλεγχο μακροχρόνιων AI agents από smartphones, tablets, τρένα υψηλής ταχύτητας ή FRP tunnels.</value>
   </data>
-  <data name="Develop exclusively in UTC while the system automatically converts and displays dates in the user&apos;s local time zone." xml:space="preserve">
+  <data name="Develop exclusively in UTC while the system automatically converts and displays dates in the user's local time zone." xml:space="preserve">
     <value>Αναπτύξτε αποκλειστικά στο UTC, ενώ το σύστημα μετατρέπει και εμφανίζει αυτόματα τις ημερομηνίες στην τοπική ώρα του χρήστη.</value>
   </data>
   <data name="Dockerized for Deployment" xml:space="preserve">
     <value>Σε Docker για Ανάπτυξη</value>
   </data>
   <data name="Dockerized for Easy Deployment" xml:space="preserve">
-    <value>Δοκερισμένο για εύκολη εγκατάσταση</value>
+    <value>Έτοιμο για εύκολη ανάπτυξη με Docker</value>
   </data>
   <data name="Down from ~30 MB on native clients (under 5 Kbps idle polling over 4G/5G or FRP)." xml:space="preserve">
-    <value>Μείωση από ~30 MB σε νειτίβ κλιεντ (κάτω από 5 Kbps κενού pollings σε 4G/5G ή FRP).</value>
+    <value>Μείωση από ~30 MB σε εγγενείς πελάτες (κάτω από 5 Kbps σε αδρανές polling μέσω 4G/5G ή FRP).</value>
   </data>
   <data name="Dynamic Navigation Bar" xml:space="preserve">
     <value>Δυναμική Γραμμή Πλοήγησης</value>
@@ -160,7 +159,7 @@
     <value>Υλικό access.key E2EE</value>
   </data>
   <data name="E2EE ciphertext cannot be compressed by Caddy/Nginx:" xml:space="preserve">
-    <value>Το κρυπτοκείμενο E2EE δεν μπορεί να συμπαχθεί από Caddy/Nginx:</value>
+    <value>Το κρυπτοκείμενο E2EE δεν μπορεί να συμπιεστεί από Caddy/Nginx:</value>
   </data>
   <data name="Easily switch between database providers, including SQLite, MySQL, SQL Server, and an in-memory database for testing." xml:space="preserve">
     <value>Εύκολη αλλαγή μεταξύ προμηθευτών βάσης δεδομένων, συμπεριλαμβανομένων του SQLite, MySQL, SQL Server και μιας βάσης δεδομένων στη μνήμη για δοκιμές.</value>
@@ -169,7 +168,7 @@
     <value>Εύκολη εναλλαγή μεταξύ παρόχων όπως SQLite, MySQL, SQL Server και μιας βάσης δεδομένων στη μνήμη για δοκιμές.</value>
   </data>
   <data name="Effortlessly write integration tests using in-memory databases, temporary file systems, built-in mocking, and real-world HTTP request simulation." xml:space="preserve">
-    <value>Εύκολα γράψτε δοκιμές ενσωμάτωσης χρησιμοποιώντας βάσεις δεδομένων στη μνήμη, προσωρινά συστήματα αρχείων, ενσωματωμένη μοκινγκ και πραγματική προσομοίωση αιτήσεων HTTP.</value>
+    <value>Γράψτε εύκολα δοκιμές ενοποίησης χρησιμοποιώντας βάσεις δεδομένων στη μνήμη, προσωρινά συστήματα αρχείων, ενσωματωμένο mocking και προσομοίωση πραγματικών αιτημάτων HTTP.</value>
   </data>
   <data name="Encrypted at rest via ASP.NET Core DataProtection." xml:space="preserve">
     <value>Κρυπτογραφημένο σε κατάσταση ηρεμίας μέσω ASP.NET Core DataProtection.</value>
@@ -199,7 +198,7 @@
     <value>Ανάθεση Ρόλου &amp; Ρύθμιση Προεπιλογών</value>
   </data>
   <data name="Grant TalkWithHappier to your role in Administration → Roles to unlock the / console." xml:space="preserve">
-    <value>Εκχωρήστε το TalkWithHappier στον ρόλο σας στις Διοίκηση → Ρόλοι για να αποκλειδώσετε την κονσόλα /.</value>
+    <value>Εκχωρήστε το TalkWithHappier στον ρόλο σας στη Διαχείριση → Ρόλοι για να ξεκλειδώσετε την κονσόλα /.</value>
   </data>
   <data name="Green dot:" xml:space="preserve">
     <value>Πράσινο σημείο:</value>
@@ -210,8 +209,8 @@
   <data name="Handle recurring jobs like cleanup and synchronization with a comprehensive GUI for monitoring execution history and logs." xml:space="preserve">
     <value>Διαχείριση επαναλαμβανόμενων εργασιών όπως καθαρισμός και συγχρονισμός με ένα εκτεταμένο GUI για την παρακολούθηση της ιστορίας εκτέλεσης και των καταγραφών.</value>
   </data>
-  <data name="Happier&apos;s /v2/sessions endpoint returns high-entropy encrypted agentState (~29–37 MB) on every poll, bypassing Brotli/Gzip and saturating under 1 MB/s cellular or FRP links." xml:space="preserve">
-    <value>Το endpoint /v2/sessions του Happier επιστρέφει κρυπτογραφημένο agentState υψηλής εντροπίας (~29–37 MB) σε κάθε poll, παρακάμπτοντας το Brotli/Gzip και κορεάζοντας συνδέσεις κινητής τηλεφωνίας ή FRP κάτω από 1 MB/s.</value>
+  <data name="Happier's /v2/sessions endpoint returns high-entropy encrypted agentState (~29–37 MB) on every poll, bypassing Brotli/Gzip and saturating under 1 MB/s cellular or FRP links." xml:space="preserve">
+    <value>Το endpoint /v2/sessions του Happier επιστρέφει κρυπτογραφημένο agentState υψηλής εντροπίας (~29–37 MB) σε κάθε poll, παρακάμπτοντας το Brotli/Gzip και υπερφορτώνοντας συνδέσεις κινητής τηλεφωνίας ή FRP κάτω από 1 MB/s.</value>
   </data>
   <data name="Hello World!" xml:space="preserve">
     <value>Γεια σου Κόσμε!</value>
@@ -238,7 +237,7 @@
     <value>Κρατήστε το σωλήνα 30 MB εντός της μνήμης του kernel:</value>
   </data>
   <data name="Launch Console" xml:space="preserve">
-    <value>Έναρξη Konσόλ</value>
+    <value>Εκκίνηση Κονσόλας</value>
   </data>
   <data name="LightHappier Administration" xml:space="preserve">
     <value>LightHappier Διαχείριση</value>
@@ -247,7 +246,7 @@
     <value>Διάγραμμα τοπολογίας ανάπτυξης και εύρους ζώνης συνδέσεων LightHappier</value>
   </data>
   <data name="Live Instance Readiness Check" xml:space="preserve">
-    <value>Έλεγχος Ετοιμότητας Ζωντανής Πράξης</value>
+    <value>Έλεγχος Ετοιμότητας Ενεργής Εγκατάστασης</value>
   </data>
   <data name="Local / Co-located" xml:space="preserve">
     <value>Τοπικό / Κοινοχρησιμοποιούμενο</value>
@@ -259,7 +258,7 @@
     <value>Διαχείριση χρηστών, ρόλων, δικαιωμάτων OIDC και ρυθμίσεων σύνδεσης με το upstream Happier.</value>
   </data>
   <data name="Metadata &amp; delta caching:" xml:space="preserve">
-    <value>Μεταδεδομένα &amp; μερική ταμιοποίηση:</value>
+    <value>Προσωρινή αποθήκευση μεταδεδομένων &amp; διαφορών:</value>
   </data>
   <data name="Models are validated on both client and server sides based on data annotations." xml:space="preserve">
     <value>Τα μοντέλα ελέγχονται σε επίπεδο πελάτη και εξυπηρετητή βάσει σημειώσεων δεδομένων.</value>
@@ -289,7 +288,7 @@
     <value>Ανοίξτε το LightHappier Console</value>
   </data>
   <data name="Open the root console (/) in iOS Safari or Android Chrome and tap Add to Home Screen for full-screen standalone mode, live unread badges, and adaptive wake-up sync:" xml:space="preserve">
-    <value>Ανοίξτε την κύρια konσόλα (/) στο iOS Safari ή στο Android Chrome και πατήστε «Προσθήκη στην αρχική οθόνη» για λειτουργία πλήρους οθόνης ως ανεξάρτητη εφαρμογή, ζωντανά σήματα μη αναγνωσμένων και προσαρμοστική συγχρονισμένη ξύπνηση:</value>
+    <value>Ανοίξτε την κύρια κονσόλα (/) στο iOS Safari ή στο Android Chrome και πατήστε «Προσθήκη στην αρχική οθόνη» για λειτουργία πλήρους οθόνης ως ανεξάρτητη εφαρμογή, ζωντανά σήματα μη αναγνωσμένων και προσαρμοστικό συγχρονισμό αφύπνισης:</value>
   </data>
   <data name="OpenID Connect Integration" xml:space="preserve">
     <value>Ενσωμάτωση OpenID Connect</value>
@@ -298,7 +297,7 @@
     <value>Βέλτιστο</value>
   </data>
   <data name="Optimal: multi-megabyte agentState streams stay on internal loopback/LAN with zero WAN bandwidth overhead." xml:space="preserve">
-    <value>Οптималь: οι ροές agentState πολλών μεγαβατ παραμένουν στο εσωτερικό loopback/LAN με μηδενική επιβάρυνση εύρους ζώνης WAN.</value>
+    <value>Βέλτιστο: οι ροές agentState πολλών megabyte παραμένουν στο εσωτερικό loopback/LAN με μηδενική επιβάρυνση εύρους ζώνης WAN.</value>
   </data>
   <data name="Paste the JSON content of ~/.happier/access.key into Happier_AccessKeyJson to connect your Happier session pool." xml:space="preserve">
     <value>Επικολλήστε το περιεχόμενο JSON του ~/.happier/access.key στο Happier_AccessKeyJson για να συνδέσετε τη δεξαμενή συνεδριών Happier.</value>
@@ -310,7 +309,7 @@
     <value>Λείπει Άδεια</value>
   </data>
   <data name="Pick target workstation/container &amp; auto-completed workspace path" xml:space="preserve">
-    <value>Επιλέξτε τη σταθμό εργασίας/επιφάνεια εργασίας και αυτόματη συμπλήρωση διαδρομής</value>
+    <value>Επιλέξτε τον σταθμό εργασίας/container προορισμού και τη διαδρομή χώρου εργασίας με αυτόματη συμπλήρωση</value>
   </data>
   <data name="Pin/unpin or E2EE-rename sessions from the ··· menu" xml:space="preserve">
     <value>Στερέωση/αποστερέωση ή μετονομασία συνεδριών E2EE από το μενού ···</value>
@@ -319,7 +318,7 @@
     <value>Οι προσαρτημένες, ενεργές και μη ενεργές ομάδες παραμένουν συγχρονισμένες με τους πλήρεις πελάτες Happier:</value>
   </data>
   <data name="Point to Local Relay" xml:space="preserve">
-    <value>Συζευξίτε με τοπικό μεταδότη</value>
+    <value>Σύνδεση με τοπικό μεσολαβητή</value>
   </data>
   <data name="Public / Cellular Link" xml:space="preserve">
     <value>Δημόσια / Κινητή Σύνδεση</value>
@@ -343,7 +342,7 @@
     <value>Προτεινόμενο Παράδειγμα Docker Co-Location (docker-compose.yml)</value>
   </data>
   <data name="Responsive Design" xml:space="preserve">
-    <value>Αποκρισιμό Σχεδιασμό</value>
+    <value>Προσαρμόσιμος Σχεδιασμός</value>
   </data>
   <data name="Robust Integration Testing" xml:space="preserve">
     <value>Ανθεκτικός Έλεγχος Ενοποίησης</value>
@@ -366,10 +365,10 @@
   <data name="Smart Configuration Overrides" xml:space="preserve">
     <value>Έξυπνες Αντικαταστάσεις Ρυθμίσεων</value>
   </data>
-  <data name="Smart dark mode that adapts to the user&apos;s system settings." xml:space="preserve">
+  <data name="Smart dark mode that adapts to the user's system settings." xml:space="preserve">
     <value>Έξυπνη σκοτεινή λειτουργία που προσαρμόζεται στις ρυθμίσεις του συστήματος του χρήστη.</value>
   </data>
-  <data name="Smart dark mode that automatically adapts to the user&apos;s system settings." xml:space="preserve">
+  <data name="Smart dark mode that automatically adapts to the user's system settings." xml:space="preserve">
     <value>Έξυπνη λειτουργία σκούρου θέματος που προσαρμόζεται αυτόματα στις ρυθμίσεις του συστήματος του χρήστη.</value>
   </data>
   <data name="Spawn &amp; Manage Remotely" xml:space="preserve">
@@ -382,10 +381,10 @@
     <value>Ξεκινήστε ένα νέο έργο</value>
   </data>
   <data name="Streaming Deserializer" xml:space="preserve">
-    <value>Ροή αποσυνδετήρα</value>
+    <value>Αποσειριοποιητής ροής</value>
   </data>
   <data name="Supports both environment variables and database-backed settings, with automatic priority given to environment variables for seamless overrides." xml:space="preserve">
-    <value>Υποστηρίζει και τις δύο μεταβλητές περιβάλλοντος και ρυθμίσεις που βασίζονται σε βάση δεδομένων, με αυτόματη προτεραιότητα προς τις μεταβλητές περιβάλλοντος για ομαλή αντικατάσταση.</value>
+    <value>Υποστηρίζει τόσο μεταβλητές περιβάλλοντος όσο και ρυθμίσεις που αποθηκεύονται στη βάση δεδομένων, με αυτόματη προτεραιότητα στις μεταβλητές περιβάλλοντος για απρόσκοπτη αντικατάσταση.</value>
   </data>
   <data name="Switch between the last 8 / 12 / 25 / 40 messages on demand and track cumulative session bytes in the topbar KB badge." xml:space="preserve">
     <value>Εναλλαγή μεταξύ των τελευταίων 8 / 12 / 25 / 40 μηνυμάτων κατά παραγγελία και παρακολούθηση των σωρευτικών bytes της συνεδρίας στο σήμα KB στην επάνω μπάρα.</value>
@@ -394,7 +393,7 @@
     <value>Απαιτείται άδεια TalkWithHappier:</value>
   </data>
   <data name="Tap + New in the / console to wake any online Happier daemon machine over encrypted Socket.IO machine RPC:" xml:space="preserve">
-    <value>Πατήστε + New στο κονσόλα / για να ξυπνήσετε οποιονδήποτε online daemon Happier μέσω κρυπτογραφημένου RPC μηχανής Socket.IO:</value>
+    <value>Πατήστε + Νέο στην κονσόλα / για να ξυπνήσετε οποιονδήποτε online daemon Happier μέσω κρυπτογραφημένου RPC μηχανής Socket.IO:</value>
   </data>
   <data name="The navigation bar automatically adjusts based on user roles and permissions." xml:space="preserve">
     <value>Η γραμμή πλοήγησης προσαρμόζεται αυτόματα με βάση τους ρόλους και τα δικαιώματα των χρηστών.</value>
@@ -406,7 +405,7 @@
     <value>Συμβουλή: αν το LightHappier εκτελείται στον ίδιο φιλοξενούμενο με το happier-server, ορίστε το Happier_ServerUrl στην τιμή http://happier:3005 ή http://127.0.0.1:3005 για να αποφύγετε εξωτερική κίνηση.</value>
   </data>
   <data name="Trailing option blocks render as touch-friendly pills so you can approve plans or pick options on mobile with one tap:" xml:space="preserve">
-    <value>Οι τερματικοί μπλοκ επιλογών εμφανίζονται ως φιλικά προς την αφή κουμπιά, ώστε να μπορείτε να εγκρίνετε σχέδια ή να επιλέξετε επιλογές σε κινητή συσκευή με μία μόνο αφή:</value>
+    <value>Τα τελικά μπλοκ επιλογών εμφανίζονται ως φιλικά προς την αφή κουμπιά, ώστε να μπορείτε να εγκρίνετε σχέδια ή να επιλέξετε επιλογές σε κινητή συσκευή με μία μόνο αφή:</value>
   </data>
   <data name="Two-Way Attention Dots" xml:space="preserve">
     <value>Διπλής κατεύθυνσης σημεία προσοχής</value>
@@ -415,7 +414,7 @@
     <value>Υπερελαφρύ E2EE Console · ~2 KB / ανανέωση</value>
   </data>
   <data name="Upstream Relay Link" xml:space="preserve">
-    <value>Σύνδεση ανωρρεύοντος μεσολαβητή</value>
+    <value>Σύνδεση μεσολαβητή upstream</value>
   </data>
   <data name="Visible only to signed-in authorized users" xml:space="preserve">
     <value>Ορατό μόνο σε συνδεδεμένους εξουσιοδοτημένους χρήστες</value>
@@ -439,10 +438,10 @@
     <value>Γιατί να χρησιμοποιήσετε το Πρότυπο Aiursoft;</value>
   </data>
   <data name="Your account can view, reply to, rename, pin, and spawn sessions at /." xml:space="preserve">
-    <value>Ο λογαριασμός σας μπορεί να görüntüleyει, να απαντά, να μετονομάζει, να καρφιτσωίνει και να δημιουργεί συνεδρίες στο /.</value>
+    <value>Ο λογαριασμός σας μπορεί να προβάλλει, να απαντά, να μετονομάζει, να καρφιτσώνει και να δημιουργεί συνεδρίες στο /.</value>
   </data>
   <data name="Your account is signed in, but needs an administrator to grant the TalkWithHappier permission to your role before opening the / console." xml:space="preserve">
-    <value>Ο λογαριασμός σας είναι συνδεδεμένος, αλλά χρειάζεται ένας διαχειριστής να χορηγήσει την άδεια TalkWithHappier στον ρόλο σας πριν ανοίξετε το κονσόλα /.</value>
+    <value>Ο λογαριασμός σας είναι συνδεδεμένος, αλλά χρειάζεται ένας διαχειριστής να χορηγήσει την άδεια TalkWithHappier στον ρόλο σας πριν ανοίξετε την κονσόλα /.</value>
   </data>
   <data name="initial UI" xml:space="preserve">
     <value>αρχική UI</value>

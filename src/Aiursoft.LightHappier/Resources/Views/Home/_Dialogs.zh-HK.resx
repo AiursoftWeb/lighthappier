@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -31,7 +30,7 @@
     <value>關閉</value>
   </data>
   <data name="Create Session" xml:space="preserve">
-    <value>建立 session</value>
+    <value>建立工作階段</value>
   </data>
   <data name="Default (or pick / type e.g. neon, carbon)" xml:space="preserve">
     <value>預設（或揀選／輸入，例如 neon、carbon）</value>
@@ -40,7 +39,7 @@
     <value>下載</value>
   </data>
   <data name="Enter session title..." xml:space="preserve">
-    <value>輸入會議標題...</value>
+    <value>輸入工作階段標題...</value>
   </data>
   <data name="First Message (Optional)" xml:space="preserve">
     <value>首條訊息（選填）</value>
@@ -58,7 +57,7 @@
     <value>模型 ID</value>
   </data>
   <data name="New Happier Session" xml:space="preserve">
-    <value>新快活工作階段</value>
+    <value>新增 Happier 工作階段</value>
   </data>
   <data name="Optional prompt to kick off right away..." xml:space="preserve">
     <value>可選提示詞，立即開始...</value>

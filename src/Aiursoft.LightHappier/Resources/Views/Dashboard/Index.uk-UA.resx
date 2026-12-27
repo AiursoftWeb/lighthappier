@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -19,7 +18,7 @@
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
       <data name="&quot;Fire-and-forget&quot; support for long-running tasks (like emails or AI), featuring a GUI for queue management, parallel processing, and cancellation." xml:space="preserve">
-    <value>Підтримка «відстрілюй і забудь» для довготривалих завдань (наприклад, електронних листів або штучного інтелекту), із графічним інтерфейсом для управління чергою, паралельною обробкою та скасуванням.</value>
+    <value>Підтримка «запусти й забудь» (fire-and-forget) для тривалих завдань (наприклад, електронної пошти або ШІ) із графічним інтерфейсом для керування чергою, паралельною обробкою та скасуванням.</value>
   </data>
   <data name="1. Optimal Deployment Topology &amp; Link Bandwidth" xml:space="preserve">
     <value>1. Оптимальна топологія розгортання та пропускна здатність каналів</value>
@@ -37,7 +36,7 @@
     <value>Повне рішення для автентифікації користувачів та управління профілями, готове до використання з коробки.</value>
   </data>
   <data name="A complete solution for user authentication and profile management." xml:space="preserve">
-    <value>Повний рішення для автентифікації користувачів та управління профілями.</value>
+    <value>Повне рішення для автентифікації користувачів та управління профілями.</value>
   </data>
   <data name="A fully responsive layout that looks great on both desktop and mobile devices." xml:space="preserve">
     <value>Адаптивна верстка, яка чудово виглядає як на настільних комп’ютерах, так і на мобільних пристроях.</value>
@@ -52,7 +51,7 @@
     <value>Агент активно думає</value>
   </data>
   <data name="All dependencies are automatically registered and always available via constructor injection." xml:space="preserve">
-    <value>Усі залежності автоматично реєструються та завжди доступні через ін&apos;єкцію в конструктор.</value>
+    <value>Усі залежності автоматично реєструються та завжди доступні через ін'єкцію в конструктор.</value>
   </data>
   <data name="All users granted TalkWithHappier share the configured Happier session pool equally. Assign it to your trusted OIDC or local role, and set spawn defaults:" xml:space="preserve">
     <value>Усі користувачі, яким надано TalkWithHappier, рівномірно ділять налаштований пул сесій Happier. Призначте його для вашої довіреної ролі OIDC або локальної ролі та встановіть значення за замовчуванням для запуску:</value>
@@ -73,7 +72,7 @@
     <value>Автоматичний темний режим</value>
   </data>
   <data name="Automatic Dependency Injection" xml:space="preserve">
-    <value>Автоматична Ін&apos;єкція Залежностей</value>
+    <value>Автоматична Ін'єкція Залежностей</value>
   </data>
   <data name="Automatic Time Zone Handling" xml:space="preserve">
     <value>Автоматичне управління часовими зонами</value>
@@ -82,7 +81,7 @@
     <value>Автоматичний переклад за допомогою штучного інтелекту на 28 мов для глобального охоплення.</value>
   </data>
   <data name="Automatic, AI-driven translation into 28 languages." xml:space="preserve">
-    <value>Автоматична, заснована на штучному інтелекті переклад у 28 мовах.</value>
+    <value>Автоматичний переклад на 28 мов за допомогою штучного інтелекту.</value>
   </data>
   <data name="Awaiting permission / input" xml:space="preserve">
     <value>Очікування дозволу / вводу</value>
@@ -124,7 +123,7 @@
     <value>Налаштовано</value>
   </data>
   <data name="Consistency Validation" xml:space="preserve">
-    <value>Перевірка сумісності</value>
+    <value>Перевірка узгодженості</value>
   </data>
   <data name="Console Access &amp; Defaults" xml:space="preserve">
     <value>Доступ до консолі та значення за замовчуванням</value>
@@ -141,14 +140,14 @@
   <data name="Designed specifically for checking and steering long-running AI agents from phones, tablets, high-speed rail, or FRP tunnels." xml:space="preserve">
     <value>Розроблено спеціально для перевірки та керування довго працюючими AI-агентами зі смартфонів, планшетів, швидкісних поїздів або через FRP-тунелі.</value>
   </data>
-  <data name="Develop exclusively in UTC while the system automatically converts and displays dates in the user&apos;s local time zone." xml:space="preserve">
+  <data name="Develop exclusively in UTC while the system automatically converts and displays dates in the user's local time zone." xml:space="preserve">
     <value>Розробляйте виключно в UTC, тоді як система автоматично перетворює та відображає дати у часовому поясі користувача.</value>
   </data>
   <data name="Dockerized for Deployment" xml:space="preserve">
     <value>Підготовлено для розгортання в Docker</value>
   </data>
   <data name="Dockerized for Easy Deployment" xml:space="preserve">
-    <value>Dockerized для легкого розгортання</value>
+    <value>Готово для легкого розгортання в Docker</value>
   </data>
   <data name="Down from ~30 MB on native clients (under 5 Kbps idle polling over 4G/5G or FRP)." xml:space="preserve">
     <value>Зменшено з ~30 МБ на нативних клієнтах (менше 5 Кбіт/с при очікуванні в режимі опитування через 4G/5G або FRP).</value>
@@ -163,10 +162,10 @@
     <value>Шифротекст E2EE не може стискатися Caddy/Nginx:</value>
   </data>
   <data name="Easily switch between database providers, including SQLite, MySQL, SQL Server, and an in-memory database for testing." xml:space="preserve">
-    <value>Легко переключатися між постачальниками баз даних, включаючи SQLite, MySQL, SQL Server та вбудовану базу даних у пам&apos;яті для тестування.</value>
+    <value>Легко переключатися між постачальниками баз даних, включаючи SQLite, MySQL, SQL Server та вбудовану базу даних у пам'яті для тестування.</value>
   </data>
   <data name="Easily switch between providers like SQLite, MySQL, SQL Server, and an in-memory database for testing." xml:space="preserve">
-    <value>Легко перемикайтеся між провайдерами, такими як SQLite, MySQL, SQL Server, та оперативною базою даних у пам&apos;яті для тестування.</value>
+    <value>Легко перемикайтеся між провайдерами, такими як SQLite, MySQL, SQL Server, та оперативною базою даних у пам'яті для тестування.</value>
   </data>
   <data name="Effortlessly write integration tests using in-memory databases, temporary file systems, built-in mocking, and real-world HTTP request simulation." xml:space="preserve">
     <value>Легко створюйте інтеграційні тести за допомогою ін-меморі баз даних, тимчасових файлових систем, вбудованого мокування та симуляції реальних HTTP-запитів.</value>
@@ -210,8 +209,8 @@
   <data name="Handle recurring jobs like cleanup and synchronization with a comprehensive GUI for monitoring execution history and logs." xml:space="preserve">
     <value>Керуйте періодичними завданнями, такими як очищення та синхронізація, за допомогою комплексного графічного інтерфейсу для моніторингу історії виконання та журналів.</value>
   </data>
-  <data name="Happier&apos;s /v2/sessions endpoint returns high-entropy encrypted agentState (~29–37 MB) on every poll, bypassing Brotli/Gzip and saturating under 1 MB/s cellular or FRP links." xml:space="preserve">
-    <value>Кінцева точка /v2/sessions Happier повертає зашифрований agentState з високою ентропією (~29–37 МБ) при кожному опитуванні, обходячи Brotli/Gzip і перевантажуючи мобільні або FRP-з&apos;єднання зі швидкістю менше 1 МБ/с.</value>
+  <data name="Happier's /v2/sessions endpoint returns high-entropy encrypted agentState (~29–37 MB) on every poll, bypassing Brotli/Gzip and saturating under 1 MB/s cellular or FRP links." xml:space="preserve">
+    <value>Кінцева точка /v2/sessions Happier повертає зашифрований agentState з високою ентропією (~29–37 МБ) при кожному опитуванні, обходячи Brotli/Gzip і перевантажуючи мобільні або FRP-з'єднання зі швидкістю менше 1 МБ/с.</value>
   </data>
   <data name="Hello World!" xml:space="preserve">
     <value>Привіт, Світе!</value>
@@ -235,7 +234,7 @@
     <value>JsonTextReader відкидає багатомегабайтові блоки шифротексту agentState у потоці без буферизації.</value>
   </data>
   <data name="Keep the 30 MB pipe inside kernel memory:" xml:space="preserve">
-    <value>Тримайте 30 МБ канал у пам&apos;яті ядра:</value>
+    <value>Тримайте 30 МБ канал у пам'яті ядра:</value>
   </data>
   <data name="Launch Console" xml:space="preserve">
     <value>Запустити консоль</value>
@@ -244,7 +243,7 @@
     <value>Адміністрування LightHappier</value>
   </data>
   <data name="LightHappier deployment topology and link bandwidth diagram" xml:space="preserve">
-    <value>Діаграма топології розгортання LightHappier та пропускної здатності зв&apos;язку</value>
+    <value>Діаграма топології розгортання LightHappier та пропускної здатності зв'язку</value>
   </data>
   <data name="Live Instance Readiness Check" xml:space="preserve">
     <value>Перевірка готовності живого екземпляра</value>
@@ -277,7 +276,7 @@
     <value>Не налаштовано</value>
   </data>
   <data name="On any machine already logged into Happier CLI, print your credential file and paste the entire JSON into Happier_AccessKeyJson:" xml:space="preserve">
-    <value>На будь-якому комп&apos;ютері, де вже виконано вхід до Happier CLI, виведіть ваш файл облікових даних і вставте весь JSON у Happier_AccessKeyJson:</value>
+    <value>На будь-якому комп'ютері, де вже виконано вхід до Happier CLI, виведіть ваш файл облікових даних і вставте весь JSON у Happier_AccessKeyJson:</value>
   </data>
   <data name="One-Tap Reply Chips &amp; Windowing" xml:space="preserve">
     <value>Відповіді одним дотиком та віконне відображення</value>
@@ -322,7 +321,7 @@
     <value>Вказати на локальний релей</value>
   </data>
   <data name="Public / Cellular Link" xml:space="preserve">
-    <value>Публічне / мобільне з&apos;єднання</value>
+    <value>Публічне / мобільне з'єднання</value>
   </data>
   <data name="Quick Actions" xml:space="preserve">
     <value>Швидкі дії</value>
@@ -366,10 +365,10 @@
   <data name="Smart Configuration Overrides" xml:space="preserve">
     <value>Розумні перевизначення конфігурації</value>
   </data>
-  <data name="Smart dark mode that adapts to the user&apos;s system settings." xml:space="preserve">
+  <data name="Smart dark mode that adapts to the user's system settings." xml:space="preserve">
     <value>Розумний темний режим, який адаптується до налаштувань системи користувача.</value>
   </data>
-  <data name="Smart dark mode that automatically adapts to the user&apos;s system settings." xml:space="preserve">
+  <data name="Smart dark mode that automatically adapts to the user's system settings." xml:space="preserve">
     <value>Розумний темний режим, який автоматично адаптується до системних налаштувань користувача.</value>
   </data>
   <data name="Spawn &amp; Manage Remotely" xml:space="preserve">
@@ -385,7 +384,7 @@
     <value>Потоковий десеріалізатор</value>
   </data>
   <data name="Supports both environment variables and database-backed settings, with automatic priority given to environment variables for seamless overrides." xml:space="preserve">
-    <value>Підтримує як змінні середовища, так і налаштування, зберігаються в базі даних, з автоматичним пріоритетом для змінних середовища для безперервного перекриття.</value>
+    <value>Підтримує як змінні середовища, так і налаштування, що зберігаються в базі даних, з автоматичним пріоритетом для змінних середовища для безшовного перевизначення.</value>
   </data>
   <data name="Switch between the last 8 / 12 / 25 / 40 messages on demand and track cumulative session bytes in the topbar KB badge." xml:space="preserve">
     <value>Перемикайтеся між останніми 8 / 12 / 25 / 40 повідомленнями за потреби та відстежуйте накопичувальний обсяг даних сесії в індикаторі КБ на верхній панелі.</value>
@@ -415,7 +414,7 @@
     <value>Надлегка консоль E2EE · ~2 КБ / оновлення</value>
   </data>
   <data name="Upstream Relay Link" xml:space="preserve">
-    <value>Зв&apos;язок із upstream-реле</value>
+    <value>Зв'язок із upstream-реле</value>
   </data>
   <data name="Visible only to signed-in authorized users" xml:space="preserve">
     <value>Видно лише автентифікованим уповноваженим користувачам</value>
@@ -427,7 +426,7 @@
     <value>Ласкаво просимо</value>
   </data>
   <data name="When LightHappier connects to http://happier:3005 on the same Docker bridge, the 30 MB stream completes in ~30 ms locally and never touches your public NIC." xml:space="preserve">
-    <value>Коли LightHappier з&apos;єднується з http://happier:3005 на тому самому Docker-містку, 30 МБ потік завершується локально за ~30 мс і ніколи не торкається вашого публічного NIC.</value>
+    <value>Коли LightHappier з'єднується з http://happier:3005 на тому самому Docker-містку, 30 МБ потік завершується локально за ~30 мс і ніколи не торкається вашого публічного NIC.</value>
   </data>
   <data name="Why Co-Location Makes It Blazingly Fast" xml:space="preserve">
     <value>Чому спільне розташування робить роботу блискавично швидкою</value>

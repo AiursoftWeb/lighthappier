@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -19,10 +18,10 @@
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
       <data name="&quot;Fire-and-forget&quot; support for long-running tasks (like emails or AI), featuring a GUI for queue management, parallel processing, and cancellation." xml:space="preserve">
-    <value>Hỗ trợ &quot;Fire-and-forget&quot; cho các tác vụ dài hạn (như email hoặc AI), đi kèm giao diện người dùng (GUI) để quản lý hàng đợi, xử lý song song và hủy bỏ.</value>
+    <value>Hỗ trợ "Fire-and-forget" cho các tác vụ dài hạn (như email hoặc AI), đi kèm giao diện người dùng (GUI) để quản lý hàng đợi, xử lý song song và hủy bỏ.</value>
   </data>
   <data name="1. Optimal Deployment Topology &amp; Link Bandwidth" xml:space="preserve">
-    <value>1. Tầm nhìn triển khai tối ưu &amp; Băng thông liên kết</value>
+    <value>1. Cấu trúc triển khai tối ưu &amp; Băng thông liên kết</value>
   </data>
   <data name="2. Three-Step Configuration Checklist" xml:space="preserve">
     <value>2. Danh sách kiểm tra cấu hình ba bước</value>
@@ -91,7 +90,7 @@
     <value>Xử lý công việc nền</value>
   </data>
   <data name="Blue spinner:" xml:space="preserve">
-    <value>Biểu tượng xoay màu xanh:</value>
+    <value>Biểu tượng xoay màu xanh dương:</value>
   </data>
   <data name="Built-in User Management" xml:space="preserve">
     <value>Quản lý Người dùng Tích hợp sẵn</value>
@@ -141,7 +140,7 @@
   <data name="Designed specifically for checking and steering long-running AI agents from phones, tablets, high-speed rail, or FRP tunnels." xml:space="preserve">
     <value>Được thiết kế đặc biệt để kiểm tra và điều hướng các tác nhân AI chạy dài từ điện thoại, máy tính bảng, tàu cao tốc, hoặc các đường hầm FRP.</value>
   </data>
-  <data name="Develop exclusively in UTC while the system automatically converts and displays dates in the user&apos;s local time zone." xml:space="preserve">
+  <data name="Develop exclusively in UTC while the system automatically converts and displays dates in the user's local time zone." xml:space="preserve">
     <value>Phát triển riêng biệt bằng múi giờ UTC, trong khi hệ thống tự động chuyển đổi và hiển thị ngày tháng theo múi giờ địa phương của người dùng.</value>
   </data>
   <data name="Dockerized for Deployment" xml:space="preserve">
@@ -202,7 +201,7 @@
     <value>Cấp quyền TalkWithHappier cho vai trò của bạn trong Quản trị → Vai trò để mở khóa console /.</value>
   </data>
   <data name="Green dot:" xml:space="preserve">
-    <value>Điểm xanh:</value>
+    <value>Chấm màu xanh lá:</value>
   </data>
   <data name="Handcrafted Vanilla HTML/CSS/JS with on-demand GFM Markdown &amp; dual-theme highlight.js." xml:space="preserve">
     <value>HTML/CSS/JS thuần tự viết tay với Markdown GFM theo yêu cầu và highlight.js hai giao diện.</value>
@@ -210,7 +209,7 @@
   <data name="Handle recurring jobs like cleanup and synchronization with a comprehensive GUI for monitoring execution history and logs." xml:space="preserve">
     <value>Xử lý các công việc lặp lại như dọn dẹp và đồng bộ hóa với giao diện người dùng toàn diện để theo dõi lịch sử thực thi và nhật ký.</value>
   </data>
-  <data name="Happier&apos;s /v2/sessions endpoint returns high-entropy encrypted agentState (~29–37 MB) on every poll, bypassing Brotli/Gzip and saturating under 1 MB/s cellular or FRP links." xml:space="preserve">
+  <data name="Happier's /v2/sessions endpoint returns high-entropy encrypted agentState (~29–37 MB) on every poll, bypassing Brotli/Gzip and saturating under 1 MB/s cellular or FRP links." xml:space="preserve">
     <value>Endpoint /v2/sessions của Happier trả về agentState đã mã hóa có entropy cao (~29–37 MB) ở mỗi lần poll, bỏ qua Brotli/Gzip và làm bão hòa các kết nối di động hoặc FRP dưới 1 MB/s.</value>
   </data>
   <data name="Hello World!" xml:space="preserve">
@@ -244,10 +243,10 @@
     <value>Quản trị LightHappier</value>
   </data>
   <data name="LightHappier deployment topology and link bandwidth diagram" xml:space="preserve">
-    <value>Sơ đồ toplogy triển khai và băng thông liên kết của LightHappier</value>
+    <value>Sơ đồ cấu trúc triển khai và băng thông liên kết của LightHappier</value>
   </data>
   <data name="Live Instance Readiness Check" xml:space="preserve">
-    <value>Kiểm tra Sẵn sàng Thước Thực Hiện Trực Tiếp</value>
+    <value>Kiểm tra mức độ sẵn sàng của phiên bản đang chạy</value>
   </data>
   <data name="Local / Co-located" xml:space="preserve">
     <value>Cục bộ / Cùng vị trí</value>
@@ -310,7 +309,7 @@
     <value>Thiếu quyền</value>
   </data>
   <data name="Pick target workstation/container &amp; auto-completed workspace path" xml:space="preserve">
-    <value>Chọn máy trạm/containơ đích &amp; đường dẫn workspace hoàn thành tự động</value>
+    <value>Chọn máy trạm/container đích &amp; đường dẫn workspace tự động hoàn tất</value>
   </data>
   <data name="Pin/unpin or E2EE-rename sessions from the ··· menu" xml:space="preserve">
     <value>Ghim/bỏ ghim hoặc đổi tên phiên E2EE từ menu ···</value>
@@ -366,10 +365,10 @@
   <data name="Smart Configuration Overrides" xml:space="preserve">
     <value>Ghi đè cấu hình thông minh</value>
   </data>
-  <data name="Smart dark mode that adapts to the user&apos;s system settings." xml:space="preserve">
+  <data name="Smart dark mode that adapts to the user's system settings." xml:space="preserve">
     <value>Chế độ tối thông minh tự điều chỉnh theo cài đặt hệ thống của người dùng.</value>
   </data>
-  <data name="Smart dark mode that automatically adapts to the user&apos;s system settings." xml:space="preserve">
+  <data name="Smart dark mode that automatically adapts to the user's system settings." xml:space="preserve">
     <value>Chế độ tối thông minh tự động điều chỉnh theo cài đặt hệ thống của người dùng.</value>
   </data>
   <data name="Spawn &amp; Manage Remotely" xml:space="preserve">
@@ -382,7 +381,7 @@
     <value>Bắt đầu một dự án mới</value>
   </data>
   <data name="Streaming Deserializer" xml:space="preserve">
-    <value>Trình phân tích chuỗi</value>
+    <value>Trình giải tuần tự luồng</value>
   </data>
   <data name="Supports both environment variables and database-backed settings, with automatic priority given to environment variables for seamless overrides." xml:space="preserve">
     <value>Hỗ trợ cả biến môi trường và cài đặt dựa trên cơ sở dữ liệu, với ưu tiên tự động dành cho biến môi trường để ghi đè một cách liền mạch.</value>
@@ -394,7 +393,7 @@
     <value>Cần quyền TalkWithHappier:</value>
   </data>
   <data name="Tap + New in the / console to wake any online Happier daemon machine over encrypted Socket.IO machine RPC:" xml:space="preserve">
-    <value>Nhấn + New trong console / để đánh thức bất kỳ máy daemon Happier nào đang trực tuyến qua RPC Socket.IO máy mã hóa:</value>
+    <value>Nhấn + Mới trong bảng điều khiển / để đánh thức bất kỳ máy daemon Happier trực tuyến nào qua RPC máy Socket.IO được mã hóa:</value>
   </data>
   <data name="The navigation bar automatically adjusts based on user roles and permissions." xml:space="preserve">
     <value>Thanh điều hướng sẽ tự động điều chỉnh dựa trên vai trò và quyền của người dùng.</value>
@@ -430,7 +429,7 @@
     <value>Khi LightHappier kết nối đến http://happier:3005 trên cùng một cầu Docker, luồng 30 MB hoàn thành trong ~30 ms cục bộ và không bao giờ chạm đến NIC công khai của bạn.</value>
   </data>
   <data name="Why Co-Location Makes It Blazingly Fast" xml:space="preserve">
-    <value>Tại sao vị trí đồng bộ giúp tốc độ cực nhanh</value>
+    <value>Tại sao đặt cùng máy chủ giúp tốc độ cực nhanh</value>
   </data>
   <data name="Why LightHappier should always sit right next to happier-server (:3005) on the same host or Docker network" xml:space="preserve">
     <value>Tại sao LightHappier luôn phải đặt ngay cạnh happier-server (:3005) trên cùng một host hoặc mạng Docker</value>

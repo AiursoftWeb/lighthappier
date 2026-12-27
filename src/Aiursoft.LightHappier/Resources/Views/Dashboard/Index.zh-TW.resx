@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -141,7 +140,7 @@
   <data name="Designed specifically for checking and steering long-running AI agents from phones, tablets, high-speed rail, or FRP tunnels." xml:space="preserve">
     <value>專為透過手機、平板、高鐵或 FRP 隧道監控與操控長時間運行的 AI 代理而設計。</value>
   </data>
-  <data name="Develop exclusively in UTC while the system automatically converts and displays dates in the user&apos;s local time zone." xml:space="preserve">
+  <data name="Develop exclusively in UTC while the system automatically converts and displays dates in the user's local time zone." xml:space="preserve">
     <value>以 UTC 為唯一開發時區，系統會自動將日期轉換並顯示為使用者的本地時間。</value>
   </data>
   <data name="Dockerized for Deployment" xml:space="preserve">
@@ -157,7 +156,7 @@
     <value>動態導航列</value>
   </data>
   <data name="E2EE access.key Material" xml:space="preserve">
-    <value>E2EE access.key 素材</value>
+    <value>E2EE access.key 金鑰資料</value>
   </data>
   <data name="E2EE ciphertext cannot be compressed by Caddy/Nginx:" xml:space="preserve">
     <value>E2EE 密文無法被 Caddy/Nginx 壓縮：</value>
@@ -210,7 +209,7 @@
   <data name="Handle recurring jobs like cleanup and synchronization with a comprehensive GUI for monitoring execution history and logs." xml:space="preserve">
     <value>處理如清理與同步等重複性工作，並透過功能齊全的圖形介面監控執行歷程與記錄。</value>
   </data>
-  <data name="Happier&apos;s /v2/sessions endpoint returns high-entropy encrypted agentState (~29–37 MB) on every poll, bypassing Brotli/Gzip and saturating under 1 MB/s cellular or FRP links." xml:space="preserve">
+  <data name="Happier's /v2/sessions endpoint returns high-entropy encrypted agentState (~29–37 MB) on every poll, bypassing Brotli/Gzip and saturating under 1 MB/s cellular or FRP links." xml:space="preserve">
     <value>Happier 的 /v2/sessions 端點在每次輪詢時都會傳回高熵加密的 agentState（約 29–37 MB），繞過 Brotli/Gzip 壓縮，並使低於 1 MB/s 的行動網路或 FRP 連線達到飽和。</value>
   </data>
   <data name="Hello World!" xml:space="preserve">
@@ -316,7 +315,7 @@
     <value>從 ··· 選單固定/取消固定或透過 E2EE 重新命名工作階段</value>
   </data>
   <data name="Pinned, Active, and Inactive groups stay synchronized with full Happier clients:" xml:space="preserve">
-    <value>釘選、啟用及停用群組會與完整的 Happier 客戶端保持同步：</value>
+    <value>已釘選、活躍及非活躍群組會與完整的 Happier 客戶端保持同步：</value>
   </data>
   <data name="Point to Local Relay" xml:space="preserve">
     <value>指向本機中繼</value>
@@ -337,7 +336,7 @@
     <value>就緒</value>
   </data>
   <data name="Ready to unwrap session metadata &amp; recent messages server-side and encrypt outgoing replies (stored encrypted via DataProtection)." xml:space="preserve">
-    <value>已準備好在伺服器端解包工作階段金鑰與近期訊息，並加密外發回覆（透過 DataProtection 以加密方式儲存）。</value>
+    <value>已準備好在伺服器端解包工作階段中繼資料與近期訊息，並加密外發回覆（透過 DataProtection 以加密方式儲存）。</value>
   </data>
   <data name="Recommended Docker Co-Location Example (docker-compose.yml)" xml:space="preserve">
     <value>建議的 Docker 同置範例 (docker-compose.yml)</value>
@@ -366,10 +365,10 @@
   <data name="Smart Configuration Overrides" xml:space="preserve">
     <value>智慧型設定覆寫</value>
   </data>
-  <data name="Smart dark mode that adapts to the user&apos;s system settings." xml:space="preserve">
+  <data name="Smart dark mode that adapts to the user's system settings." xml:space="preserve">
     <value>智慧型深色模式，可根據使用者的系統設定自動調整。</value>
   </data>
-  <data name="Smart dark mode that automatically adapts to the user&apos;s system settings." xml:space="preserve">
+  <data name="Smart dark mode that automatically adapts to the user's system settings." xml:space="preserve">
     <value>智慧深色模式，可自動適應使用者的系統設定。</value>
   </data>
   <data name="Spawn &amp; Manage Remotely" xml:space="preserve">
@@ -388,13 +387,13 @@
     <value>支援環境變數與資料庫儲存的設定，並自動優先使用環境變數以達成無縫覆蓋。</value>
   </data>
   <data name="Switch between the last 8 / 12 / 25 / 40 messages on demand and track cumulative session bytes in the topbar KB badge." xml:space="preserve">
-    <value>按需切換最近 8 / 12 / 25 / 40 則訊息，並透過頂部列的 KB 徽章追蹤累計的會議位元組數。</value>
+    <value>按需切換最近 8 / 12 / 25 / 40 則訊息，並透過頂部列的 KB 徽章追蹤累計的工作階段位元組數。</value>
   </data>
   <data name="TalkWithHappier permission required:" xml:space="preserve">
     <value>需要 TalkWithHappier 權限：</value>
   </data>
   <data name="Tap + New in the / console to wake any online Happier daemon machine over encrypted Socket.IO machine RPC:" xml:space="preserve">
-    <value>在 / 主控台點擊 + New，即可透過加密的 Socket.IO 機器 RPC 喚醒任何線上 Happier 守護程序機器：</value>
+    <value>在 / 主控台點擊「+ 新增」，即可透過加密的 Socket.IO 機器 RPC 喚醒任何線上 Happier 背景服務機器：</value>
   </data>
   <data name="The navigation bar automatically adjusts based on user roles and permissions." xml:space="preserve">
     <value>導覽列會根據使用者角色和權限自動調整。</value>

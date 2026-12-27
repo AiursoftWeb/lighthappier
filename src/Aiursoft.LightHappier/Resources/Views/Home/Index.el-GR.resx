@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -28,7 +27,7 @@
     <value>Εφαρμογή στον εκτελεστή</value>
   </data>
   <data name="Attach images (paste, drop, or pick)" xml:space="preserve">
-    <value>Συνηψίστε εικόνες (επικόλληση, σύρσιμο ή επιλογή)</value>
+    <value>Επισυνάψτε εικόνες (επικόλληση, απόθεση ή επιλογή)</value>
   </data>
   <data name="Back to sessions" xml:space="preserve">
     <value>Επιστροφή στις συνεδρίες</value>
@@ -43,7 +42,7 @@
     <value>Ρύθμιση στις Γενικές Ρυθμίσεις</value>
   </data>
   <data name="Connect to your Happier sessions over mobile or low-bandwidth links in kilobytes instead of megabytes." xml:space="preserve">
-    <value>Συνδεθείτε στις συνεδρίες σας Happier μέσω κινητής συσκευής ή συνδέσεων χαμηλής ζώνης, σε χιλιόμπαιτα αντί για μεγαμπάιτα.</value>
+    <value>Συνδεθείτε στις συνεδρίες σας Happier μέσω κινητής συσκευής ή συνδέσεων χαμηλού εύρους ζώνης, σε kilobyte αντί για megabyte.</value>
   </data>
   <data name="Default" xml:space="preserve">
     <value>Προεπιλογή</value>
@@ -70,10 +69,10 @@
     <value>Νέο</value>
   </data>
   <data name="New Session" xml:space="preserve">
-    <value>Νέα Σύνοψη</value>
+    <value>Νέα Συνεδρία</value>
   </data>
   <data name="Offline — background polling paused. Changes will sync automatically as soon as your connection returns." xml:space="preserve">
-    <value>Αποσυνδεδεμένο — η ενσωματωμένη παρακολούθηση έχει παύσει. Οι αλλαγές θα συγχρονιστούν αυτόματα μόλις επανέλθει η σύνδεσή σας.</value>
+    <value>Εκτός σύνδεσης — η ανανέωση παρασκηνίου έχει παύσει. Οι αλλαγές θα συγχρονιστούν αυτόματα μόλις επανέλθει η σύνδεσή σας.</value>
   </data>
   <data name="Only the last few messages are fetched on demand — zero agentState bloat." xml:space="preserve">
     <value>Ανακτώνται μόνο τα τελευταία μηνύματα κατά την απαίτηση — μηδενική διόγκωση agentState.</value>

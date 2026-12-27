@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -18,7 +17,7 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name=" The link to the brand&apos;s home page." xml:space="preserve">
+      <data name=" The link to the brand's home page." xml:space="preserve">
     <value>Link do strony głównej marki.</value>
   </data>
   <data name="A dummy choice for testing." xml:space="preserve">
@@ -31,7 +30,7 @@
     <value>Zezwól użytkownikowi na zmianę pseudonimu</value>
   </data>
   <data name="Allow users to adjust their nickname in the profile management page." xml:space="preserve">
-    <value>Zezwól użytkownikom na dostosowanie swojej nazwy użytkownika na stronie zarządzania profilu.</value>
+    <value>Zezwól użytkownikom na zmianę swojego pseudonimu na stronie zarządzania profilem.</value>
   </data>
   <data name="Base URL of the upstream Happier relay server (for example http://relay:3005 or https://happier.aiursoft.com)." xml:space="preserve">
     <value>Podstawowy adres URL serwera przekaźnika Happier (na przykład http://relay:3005 lub https://happier.aiursoft.com).</value>
@@ -42,8 +41,8 @@
   <data name="Brand Name" xml:space="preserve">
     <value>Nazwa marki</value>
   </data>
-  <data name="Default Happier session ID used when /v1/chat/completions receives model=&apos;default&apos; or a generic model name such as gpt-4o." xml:space="preserve">
-    <value>Domyślny identyfikator sesji Happier używany, gdy /v1/chat/completions otrzymuje model=&apos;default&apos; lub ogólną nazwę modelu, taką jak gpt-4o.</value>
+  <data name="Default Happier session ID used when /v1/chat/completions receives model='default' or a generic model name such as gpt-4o." xml:space="preserve">
+    <value>Domyślny identyfikator sesji Happier używany, gdy /v1/chat/completions otrzymuje model='default' lub ogólną nazwę modelu, taką jak gpt-4o.</value>
   </data>
   <data name="Default built-in agent backend when starting a new session (for example agy, codex, claude, gemini, or opencode)." xml:space="preserve">
     <value>Domyślny wbudowany backend agenta przy uruchamianiu nowej sesji (na przykład agy, codex, claude, gemini lub opencode).</value>
@@ -115,7 +114,7 @@
     <value>Nazwa marki wyświetlana w stopce.</value>
   </data>
   <data name="The logo of the project displayed in the navbar and footer. Support jpg, png, svg." xml:space="preserve">
-    <value>Logo projektu wyświetlany w pasku nawigacyjnym i stopce. Obsługiwane formaty: jpg, png, svg.</value>
+    <value>Logo projektu wyświetlane w pasku nawigacyjnym i stopce. Obsługiwane formaty: jpg, png, svg.</value>
   </data>
   <data name="The name of the project displayed in the frontend." xml:space="preserve">
     <value>Nazwa projektu wyświetlana w interfejsie użytkownika</value>

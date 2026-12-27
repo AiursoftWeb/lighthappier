@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -19,7 +18,7 @@
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
       <data name="&quot;Fire-and-forget&quot; support for long-running tasks (like emails or AI), featuring a GUI for queue management, parallel processing, and cancellation." xml:space="preserve">
-    <value>Uzun süre çalışan görevler için &quot;fire-and-forget&quot; desteği (e-postalar veya AI gibi), kuyruk yönetimi, paralel işlem ve iptal için grafik arayüzle birlikte.</value>
+    <value>Uzun süre çalışan görevler için "fire-and-forget" desteği (e-postalar veya AI gibi), kuyruk yönetimi, paralel işlem ve iptal için grafik arayüzle birlikte.</value>
   </data>
   <data name="1. Optimal Deployment Topology &amp; Link Bandwidth" xml:space="preserve">
     <value>1. Optimal Dağıtım Topolojisi ve Bağlantı Bant Genişliği</value>
@@ -88,7 +87,7 @@
     <value>İzin / girdi bekleniyor</value>
   </data>
   <data name="Background Job Processing" xml:space="preserve">
-    <value>Arka Plan İşlem İşleme</value>
+    <value>Arka Plan Görev İşleme</value>
   </data>
   <data name="Blue spinner:" xml:space="preserve">
     <value>Mavi dönenci:</value>
@@ -103,7 +102,7 @@
     <value>Aynı Konumlu Döngü İçi Hat (Loopback) Veri Yolu</value>
   </data>
   <data name="Co-locate LightHappier next to your Happier server so ~30 MB E2EE agentState payloads stay on 10+ Gbps local loopback while mobile and FRP browsers transfer only ~2 KB per refresh." xml:space="preserve">
-    <value>LightHappier&apos;i Happier sunucunuzun yanına yerleştirin; böylece ~30 MB E2EE agentState yükleri 10+ Gbps yerel döngü üzerinden kalırken, mobil ve FRP tarayıcıları her yenilemede yalnızca ~2 KB aktarır.</value>
+    <value>LightHappier'i Happier sunucunuzun yanına yerleştirin; böylece ~30 MB E2EE agentState yükleri 10+ Gbps yerel döngü üzerinden kalırken, mobil ve FRP tarayıcıları her yenilemede yalnızca ~2 KB aktarır.</value>
   </data>
   <data name="Comes with Docker support for simplified and consistent deployments." xml:space="preserve">
     <value>Docker desteğiyle gelir, basitleştirilmiş ve tutarlı dağıtımlar için.</value>
@@ -118,7 +117,7 @@
     <value>Şimdi Yapılandır</value>
   </data>
   <data name="Configure via Global Settings UI (persisted in SQLite/MySQL) or environment variables with double underscores (__)." xml:space="preserve">
-    <value>Global Ayarlar arayüzü (SQLite/MySQL&apos;de kalıcı olarak saklanır) veya çift alt çizgi (__) içeren ortam değişkenleri ile yapılandırın.</value>
+    <value>Global Ayarlar arayüzü (SQLite/MySQL'de kalıcı olarak saklanır) veya çift alt çizgi (__) içeren ortam değişkenleri ile yapılandırın.</value>
   </data>
   <data name="Configured" xml:space="preserve">
     <value>Yapılandırıldı</value>
@@ -141,8 +140,8 @@
   <data name="Designed specifically for checking and steering long-running AI agents from phones, tablets, high-speed rail, or FRP tunnels." xml:space="preserve">
     <value>Uzun süreli yapay zekâ ajanlarını telefonlardan, tabletlere, hızlı trenlerden veya FRP tünellerinden izlemek ve yönlendirmek için özel olarak tasarlandı.</value>
   </data>
-  <data name="Develop exclusively in UTC while the system automatically converts and displays dates in the user&apos;s local time zone." xml:space="preserve">
-    <value>UTC&apos;de yalnızca geliştirin, sistem tarihleri otomatik olarak kullanıcının yerel saat dilimine dönüştürür ve görüntüler.</value>
+  <data name="Develop exclusively in UTC while the system automatically converts and displays dates in the user's local time zone." xml:space="preserve">
+    <value>Yalnızca UTC ile geliştirin; sistem tarihleri otomatik olarak kullanıcının yerel saat dilimine dönüştürür ve görüntüler.</value>
   </data>
   <data name="Dockerized for Deployment" xml:space="preserve">
     <value>Dağıtım İçin Dockerize Edildi</value>
@@ -151,7 +150,7 @@
     <value>Docker ile Kolay Dağıtım İçin Hazır</value>
   </data>
   <data name="Down from ~30 MB on native clients (under 5 Kbps idle polling over 4G/5G or FRP)." xml:space="preserve">
-    <value>Yerel istemcilerdeki ~30 MB&apos;dan aşağıya (4G/5G veya FRP üzerinde beklemede 5 Kbps&apos;nin altında yoklama).</value>
+    <value>Yerel istemcilerdeki ~30 MB'dan aşağıya (4G/5G veya FRP üzerinde beklemede 5 Kbps'nin altında yoklama).</value>
   </data>
   <data name="Dynamic Navigation Bar" xml:space="preserve">
     <value>Dinamik Gezinti Çubuğu</value>
@@ -169,7 +168,7 @@
     <value>SQLite, MySQL, SQL Server gibi sağlayıcılar ile testler için kullanılan bellek içi veritabanı arasında kolayca geçiş yapın.</value>
   </data>
   <data name="Effortlessly write integration tests using in-memory databases, temporary file systems, built-in mocking, and real-world HTTP request simulation." xml:space="preserve">
-    <value>Hafifçe entegrasyon testleri yazın, bellekte çalışan veritabanları, geçici dosya sistemleri, yerleşik mocklama ve gerçek dünya HTTP isteği simülasyonu kullanarak.</value>
+    <value>Bellek içi veritabanları, geçici dosya sistemleri, yerleşik mocklama ve gerçek dünya HTTP isteği simülasyonu kullanarak zahmetsizce entegrasyon testleri yazın.</value>
   </data>
   <data name="Encrypted at rest via ASP.NET Core DataProtection." xml:space="preserve">
     <value>ASP.NET Core DataProtection ile dinlenme sırasında şifrelenir.</value>
@@ -210,8 +209,8 @@
   <data name="Handle recurring jobs like cleanup and synchronization with a comprehensive GUI for monitoring execution history and logs." xml:space="preserve">
     <value>Temizlik ve senkronizasyon gibi tekrar eden görevleri, yürütme geçmişi ve günlükleri izlemek için kapsamlı bir GUI ile yönetin.</value>
   </data>
-  <data name="Happier&apos;s /v2/sessions endpoint returns high-entropy encrypted agentState (~29–37 MB) on every poll, bypassing Brotli/Gzip and saturating under 1 MB/s cellular or FRP links." xml:space="preserve">
-    <value>Happier&apos;ın /v2/sessions uç noktası, her sorgulamada yüksek entropili şifreli agentState&apos;i (~29–37 MB) döndürür; bu durum Brotli/Gzip&apos;i atlayarak 1 MB/s&apos;nin altındaki hücresel veya FRP bağlantılarını doyma noktasına getirir.</value>
+  <data name="Happier's /v2/sessions endpoint returns high-entropy encrypted agentState (~29–37 MB) on every poll, bypassing Brotli/Gzip and saturating under 1 MB/s cellular or FRP links." xml:space="preserve">
+    <value>Happier'ın /v2/sessions uç noktası, her sorgulamada yüksek entropili şifreli agentState'i (~29–37 MB) döndürür; bu durum Brotli/Gzip'i atlayarak 1 MB/s'nin altındaki hücresel veya FRP bağlantılarını doyma noktasına getirir.</value>
   </data>
   <data name="Hello World!" xml:space="preserve">
     <value>Merhaba Dünya!</value>
@@ -220,22 +219,22 @@
     <value>Boşta &amp; zaten incelenmiş</value>
   </data>
   <data name="Import access.key JSON" xml:space="preserve">
-    <value>access.key JSON&apos;ı içe aktar</value>
+    <value>access.key JSON'ı içe aktar</value>
   </data>
   <data name="Includes extensive documentation and practical examples to get you started quickly." xml:space="preserve">
     <value>Kapsamlı belgeler ve hızlı bir şekilde başlamanızı sağlayacak pratik örnekler içerir.</value>
   </data>
   <data name="Install / as Standalone PWA" xml:space="preserve">
-    <value>/ &apos;yi Bağımsız PWA Olarak Yükle</value>
+    <value>/ 'yi Bağımsız PWA Olarak Yükle</value>
   </data>
   <data name="Integrated File Management" xml:space="preserve">
     <value>Entegre Dosya Yönetimi</value>
   </data>
   <data name="JsonTextReader discards multi-MB agentState ciphertext blobs in-stream without buffering." xml:space="preserve">
-    <value>JsonTextReader, çoklu MB&apos;lik agentState şifreli veri bloklarını tamponlama olmadan akış içinde atar.</value>
+    <value>JsonTextReader, çoklu MB'lik agentState şifreli veri bloklarını tamponlama olmadan akış içinde atar.</value>
   </data>
   <data name="Keep the 30 MB pipe inside kernel memory:" xml:space="preserve">
-    <value>30 MB&apos;lik boruyu çekirdek bellek içinde tutun:</value>
+    <value>30 MB'lik boruyu çekirdek bellek içinde tutun:</value>
   </data>
   <data name="Launch Console" xml:space="preserve">
     <value>Konsolu Başlat</value>
@@ -277,7 +276,7 @@
     <value>Yapılandırılmadı</value>
   </data>
   <data name="On any machine already logged into Happier CLI, print your credential file and paste the entire JSON into Happier_AccessKeyJson:" xml:space="preserve">
-    <value>Happier CLI&apos;ye zaten oturum açılmış herhangi bir makinede kimlik bilgisi dosyanızı yazdırın ve JSON&apos;un tamamını Happier_AccessKeyJson alanına yapıştırın:</value>
+    <value>Happier CLI'ye zaten oturum açılmış herhangi bir makinede kimlik bilgisi dosyanızı yazdırın ve JSON'un tamamını Happier_AccessKeyJson alanına yapıştırın:</value>
   </data>
   <data name="One-Tap Reply Chips &amp; Windowing" xml:space="preserve">
     <value>Tek Dokunuşla Yanıt Çipleri ve Pencereleme</value>
@@ -289,7 +288,7 @@
     <value>LightHappier Konsolunu Aç</value>
   </data>
   <data name="Open the root console (/) in iOS Safari or Android Chrome and tap Add to Home Screen for full-screen standalone mode, live unread badges, and adaptive wake-up sync:" xml:space="preserve">
-    <value>iOS Safari veya Android Chrome&apos;da kök konsolu (/) açın ve tam ekran bağımsız mod, canlı okunmamış rozetleri ve uyumlu uyandırma senkronizasyonu için Ana Ekrana Ekle&apos;ye dokunun:</value>
+    <value>iOS Safari veya Android Chrome'da kök konsolu (/) açın ve tam ekran bağımsız mod, canlı okunmamış rozetleri ve uyumlu uyandırma senkronizasyonu için Ana Ekrana Ekle'ye dokunun:</value>
   </data>
   <data name="OpenID Connect Integration" xml:space="preserve">
     <value>OpenID Connect Entegrasyonu</value>
@@ -319,7 +318,7 @@
     <value>Sabitlenmiş, Aktif ve Pasif gruplar, tam Happier istemcileriyle senkronize kalır:</value>
   </data>
   <data name="Point to Local Relay" xml:space="preserve">
-    <value>Yerel Röle&apos;ye Göster</value>
+    <value>Yerel Röle'ye Göster</value>
   </data>
   <data name="Public / Cellular Link" xml:space="preserve">
     <value>Halka Açık / Hücresel Bağlantı</value>
@@ -358,7 +357,7 @@
     <value>Herhangi bir OpenID Connect sağlayıcısıyla sorunsuz entegre olun, otomatik rol senkronizasyonu ile.</value>
   </data>
   <data name="Set Happier__ServerUrl via environment variable (or Happier_ServerUrl in Global Settings) to your internal relay address:" xml:space="preserve">
-    <value>Happier__ServerUrl değerini ortam değişkeni (veya Global Ayarlar&apos;daki Happier_ServerUrl) aracılığıyla dahili aktarım adresinize ayarlayın:</value>
+    <value>Happier__ServerUrl değerini ortam değişkeni (veya Global Ayarlar'daki Happier_ServerUrl) aracılığıyla dahili aktarım adresinize ayarlayın:</value>
   </data>
   <data name="Sign in" xml:space="preserve">
     <value>Giriş yap</value>
@@ -366,10 +365,10 @@
   <data name="Smart Configuration Overrides" xml:space="preserve">
     <value>Akıllı Yapılandırma Geçersiz Kılma</value>
   </data>
-  <data name="Smart dark mode that adapts to the user&apos;s system settings." xml:space="preserve">
+  <data name="Smart dark mode that adapts to the user's system settings." xml:space="preserve">
     <value>Akıllı karanlık mod, kullanıcı sistem ayarlarına uyar.</value>
   </data>
-  <data name="Smart dark mode that automatically adapts to the user&apos;s system settings." xml:space="preserve">
+  <data name="Smart dark mode that automatically adapts to the user's system settings." xml:space="preserve">
     <value>Kullanıcının sistem ayarlarına otomatik olarak uyum sağlayan akıllı karanlık mod.</value>
   </data>
   <data name="Spawn &amp; Manage Remotely" xml:space="preserve">
@@ -394,7 +393,7 @@
     <value>TalkWithHappier izni gerekli:</value>
   </data>
   <data name="Tap + New in the / console to wake any online Happier daemon machine over encrypted Socket.IO machine RPC:" xml:space="preserve">
-    <value>/ konsolunda + Yeni&apos;ye dokunarak, şifreli Socket.IO makine RPC üzerinden çevrimiçi herhangi bir Happier daemon makinesini uyandırın:</value>
+    <value>/ konsolunda + Yeni'ye dokunarak, şifreli Socket.IO makine RPC üzerinden çevrimiçi herhangi bir Happier daemon makinesini uyandırın:</value>
   </data>
   <data name="The navigation bar automatically adjusts based on user roles and permissions." xml:space="preserve">
     <value>Gezinme çubuğu, kullanıcı rollerine ve izinlerine göre otomatik olarak ayarlanır.</value>
@@ -427,13 +426,13 @@
     <value>Hoş Geldiniz</value>
   </data>
   <data name="When LightHappier connects to http://happier:3005 on the same Docker bridge, the 30 MB stream completes in ~30 ms locally and never touches your public NIC." xml:space="preserve">
-    <value>LightHappier, aynı Docker köprüsünde http://happier:3005 adresine bağlandığında, 30 MB&apos;lık akış yerel olarak ~30 ms içinde tamamlanır ve asla genel ağ arayüzünüze (NIC) ulaşmaz.</value>
+    <value>LightHappier, aynı Docker köprüsünde http://happier:3005 adresine bağlandığında, 30 MB'lık akış yerel olarak ~30 ms içinde tamamlanır ve asla genel ağ arayüzünüze (NIC) ulaşmaz.</value>
   </data>
   <data name="Why Co-Location Makes It Blazingly Fast" xml:space="preserve">
     <value>Neden Birlikte Konumlandırma Bunu Çok Hızlı Kılar</value>
   </data>
   <data name="Why LightHappier should always sit right next to happier-server (:3005) on the same host or Docker network" xml:space="preserve">
-    <value>LightHappier&apos;in aynı ana bilgisayar veya Docker ağı üzerinde happier-server&apos;in (:3005) hemen yanında neden her zaman bulunması gerektiği</value>
+    <value>LightHappier'in aynı ana bilgisayar veya Docker ağı üzerinde happier-server'in (:3005) hemen yanında neden her zaman bulunması gerektiği</value>
   </data>
   <data name="Why use the Aiursoft Template?" xml:space="preserve">
     <value>Neden Aiursoft Template Kullanmalısınız?</value>
@@ -457,7 +456,7 @@
     <value>atlandı</value>
   </data>
   <data name="~30 MB internal relay fetch finishes in ~30 ms on Docker bridge with 0 WAN cost." xml:space="preserve">
-    <value>~30 MB&apos;lik dahili röle alımı, Docker köprüsünde ~30 ms içinde, 0 WAN maliyetiyle tamamlanır.</value>
+    <value>~30 MB'lik dahili röle alımı, Docker köprüsünde ~30 ms içinde, 0 WAN maliyetiyle tamamlanır.</value>
   </data>
 
 </root>

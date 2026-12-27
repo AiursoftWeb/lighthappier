@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -28,7 +27,7 @@
     <value>Appliquer</value>
   </data>
   <data name="Applying on runner" xml:space="preserve">
-    <value>Application sur l&apos;agent...</value>
+    <value>Application sur l'agent...</value>
   </data>
   <data name="Approval required" xml:space="preserve">
     <value>Approbation requise</value>
@@ -79,7 +78,7 @@
     <value>Par défaut</value>
   </data>
   <data name="Delivering" xml:space="preserve">
-    <value>En cours d&apos;envoi</value>
+    <value>En cours d'envoi</value>
   </data>
   <data name="Deny" xml:space="preserve">
     <value>Refuser</value>
@@ -112,10 +111,10 @@
     <value>Inactif</value>
   </data>
   <data name="Image exceeds the maximum upload size" xml:space="preserve">
-    <value>L’image dépasse la taille maximale de téléchargement</value>
+    <value>L’image dépasse la taille maximale de téléversement</value>
   </data>
   <data name="In-flight steer unavailable" xml:space="preserve">
-    <value>Steering en cours non disponible</value>
+    <value>Guidage en cours non disponible</value>
   </data>
   <data name="Inactive" xml:space="preserve">
     <value>Inactif</value>
@@ -124,7 +123,7 @@
     <value>Interrompre et exécuter</value>
   </data>
   <data name="Loading preview..." xml:space="preserve">
-    <value>Chargement de l&apos;aperçu...</value>
+    <value>Chargement de l'aperçu...</value>
   </data>
   <data name="Mark as read" xml:space="preserve">
     <value>Marquer comme lu</value>
@@ -160,7 +159,7 @@
     <value>Seules les images PNG, JPEG, WebP et GIF sont prises en charge.</value>
   </data>
   <data name="Permission mode" xml:space="preserve">
-    <value>Mode d&apos;autorisation</value>
+    <value>Mode d'autorisation</value>
   </data>
   <data name="Permission required" xml:space="preserve">
     <value>Permission requise</value>
@@ -172,10 +171,10 @@
     <value>Épinglé</value>
   </data>
   <data name="Question from agent" xml:space="preserve">
-    <value>Question de l&apos;agent</value>
+    <value>Question de l'agent</value>
   </data>
   <data name="Queued" xml:space="preserve">
-    <value>En file d&apos;attente</value>
+    <value>En file d'attente</value>
   </data>
   <data name="Queued messages" xml:space="preserve">
     <value>Messages en file</value>
@@ -187,7 +186,7 @@
     <value>Supprimer</value>
   </data>
   <data name="Remove image" xml:space="preserve">
-    <value>Supprimer l&apos;image</value>
+    <value>Supprimer l'image</value>
   </data>
   <data name="Rename session" xml:space="preserve">
     <value>Renommer la session</value>
@@ -202,7 +201,7 @@
     <value>Enregistrement...</value>
   </data>
   <data name="Select or enter an answer first." xml:space="preserve">
-    <value>Sélectionnez ou saisissez d&apos;abord une réponse.</value>
+    <value>Sélectionnez ou saisissez d'abord une réponse.</value>
   </data>
   <data name="Send now" xml:space="preserve">
     <value>Envoyer maintenant</value>
@@ -244,7 +243,7 @@
     <value>Envoi...</value>
   </data>
   <data name="Switch runtime model" xml:space="preserve">
-    <value>Changer le modèle d&apos;exécution</value>
+    <value>Changer le modèle d'exécution</value>
   </data>
   <data name="Switching..." xml:space="preserve">
     <value>Changement...</value>
@@ -271,7 +270,7 @@
     <value>Désépingler la session</value>
   </data>
   <data name="Uploading images..." xml:space="preserve">
-    <value>Téléchargement des images...</value>
+    <value>Téléversement des images...</value>
   </data>
   <data name="Use backend default model" xml:space="preserve">
     <value>Utiliser le modèle par défaut du backend</value>
@@ -280,7 +279,7 @@
     <value>En cours de traitement</value>
   </data>
   <data name="You can attach up to 6 images per message." xml:space="preserve">
-    <value>Vous pouvez joindre jusqu&apos;à 6 images par message.</value>
+    <value>Vous pouvez joindre jusqu'à 6 images par message.</value>
   </data>
   <data name="Your sign-in session expired. Please refresh the page and sign in again." xml:space="preserve">
     <value>Votre session de connexion a expiré. Veuillez actualiser la page et vous connecter à nouveau.</value>

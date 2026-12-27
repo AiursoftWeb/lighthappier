@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -73,7 +72,7 @@
     <value>新しいセッション</value>
   </data>
   <data name="Offline — background polling paused. Changes will sync automatically as soon as your connection returns." xml:space="preserve">
-    <value>オフライン — 背景ポーリングを一時停止中。接続が復旧すると、変更は自動的に同期されます。</value>
+    <value>オフライン — バックグラウンドポーリングを一時停止中。接続が復旧すると、変更は自動的に同期されます。</value>
   </data>
   <data name="Only the last few messages are fetched on demand — zero agentState bloat." xml:space="preserve">
     <value>直近のメッセージのみオンデマンドで取得されます — agentStateの肥大化ゼロ。</value>
