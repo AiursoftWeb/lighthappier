@@ -190,7 +190,16 @@ public class PendingRequestsBrowserTests : BrowserTestBase
             });
 
         await Page.SetViewportSizeAsync(320, 568);
-        await Page.GotoAsync("/Culture/Set?culture=zh-CN&returnUrl=%2F");
+        var setCultureForm = Page.APIRequest.CreateFormData();
+        setCultureForm.Set("culture", "zh-CN");
+        setCultureForm.Set("returnUrl", "/");
+        var cultureResp = await Page.APIRequest.PostAsync("/Culture/Set", new Microsoft.Playwright.APIRequestContextOptions
+        {
+            Form = setCultureForm,
+            MaxRedirects = 0
+        });
+        Assert.AreEqual(302, cultureResp.Status);
+        await Page.GotoAsync("/");
         await Page.Locator(".session-item[data-session-id='sess-active']").ClickAsync();
 
         var zhPermCard = dock.Locator(".lh-req-card[data-request-id='req-mobile-zh-perm']");
